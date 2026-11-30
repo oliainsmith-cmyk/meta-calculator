@@ -8,6 +8,8 @@ Open `index.html` in any modern browser, or use the live version on GitHub Pages
 
 - **825-unit roster** built from awtd-wiki.fyi data, including evolutions, with wiki artwork icons, rarity (R to MR+++), element and passives for each unit.
 - **Wiki-style unit pages** with overview, ability, evolution chain and requirement images, plus an infobox (stamina, placement, leader buff, buffer and category-buff multipliers).
+- **Official Tiers**: the community's January 2026 tier list as roles (Early/Late damage per element, Overall, Support, Buffers, Farms), with a fitted Role Score out of 10 that seeds each listed unit's ratings.
+- **Rate Units** grid and an Unrated state, so only rated units appear in the Tier List.
 - **Content Updates** tab with the wiki's patch notes and recently updated units.
 - **89 categories** with wiki-sourced membership, adjustable weights and drag-to-rank ordering.
 - **100-point scoring** across:
