@@ -1,31 +1,37 @@
-A single-file scoring and tracking tool for Anime World Tower Defense. It ranks every unit on a 100-point meta scale so you can compare units objectively instead of by feel.
+# AWTD Meta Calculator
 
-Open awtd-meta-calculator.html in any modern browser. There is no build step, no dependencies and no server, and your data stays in your browser's local storage.
+A single-file scoring and tracking tool for **Anime World Tower Defense**. It ranks every unit on a 100-point meta scale so you can compare units objectively instead of by feel.
 
-Features
-825-unit roster built from awtd-wiki.fyi data, including evolutions, with wiki-stated rarity (R to MR+++) and element for each unit.
-89 categories with wiki-sourced membership, adjustable weights and drag-to-rank ordering.
-100-point scoring across:
-rarity, obtainability and availability
-category grade and category buffs
-Meta Bonuses and Penalties checklist (including Meta Definer)
-Star Recommendation (Progressive, Infinite, Support)
-World Performance (Star Path, Raid/Legend, Abyss, Early Game, Late Game)
-multi-element access bonus, Abyss Platinum Star and the rainbow Meta Star
-Units browser with filters for rarity, element, category, passive, category buff, tier, evaluation status and event status. Filters persist until you change them.
-Live Tier List, Statistics and Abyss views, plus a downloadable score card image.
-Wiki page importer for saved awtd-wiki.fyi pages (.mht or .html), covering unit pages, the units index and category pages.
-Undo history, import/export share codes and per-unit score history.
-Customisable UI with theme presets, accent colours, glass blur, transparency, glow, corner radius, UI scale, font size, layout density and animation intensity.
-Usage
-Open the HTML file in a browser.
-Go to Units, pick a unit and press Calculate.
-Set its elements, star ratings, World Performance and Meta checklist.
-The score, tier and strengths/weaknesses update live. Check the Tier List to see where it ranks.
-Tech
+Open `index.html` in any modern browser, or use the live version on GitHub Pages. There is no build step, no dependencies and no server, and your data stays in your browser's local storage.
 
-Vanilla HTML, CSS and JavaScript in one file. State is saved to localStorage.
+## Features
 
-Credits
+- **825-unit roster** built from awtd-wiki.fyi data, including evolutions, with wiki-stated rarity (R to MR+++) and element for each unit.
+- **89 categories** with wiki-sourced membership, adjustable weights and drag-to-rank ordering.
+- **100-point scoring** across:
+  - rarity, obtainability and availability
+  - category grade and category buffs
+  - Meta Bonuses and Penalties checklist (including Meta Definer)
+  - Star Recommendation (Progressive, Infinite, Support)
+  - World Performance (Star Path, Raid/Legend, Abyss, Early Game, Late Game)
+  - multi-element access bonus, Abyss Platinum Star and the rainbow **Meta Star**
+- **Units browser** with filters for rarity, element, category, passive, category buff, tier, evaluation status and event status. Filters persist until you change them.
+- **Live Tier List**, **Statistics** and **Abyss** views, plus a downloadable score card image.
+- **Wiki page importer** for saved awtd-wiki.fyi pages (`.mht` or `.html`), covering unit pages, the units index and category pages.
+- **Undo history**, import/export share codes and per-unit score history.
+- **Customisable UI** with theme presets, accent colours, glass blur, transparency, glow, corner radius, UI scale, font size, layout density and animation intensity.
+
+## Usage
+
+1. Open `index.html` in a browser.
+2. Go to **Units**, pick a unit and press **Calculate**.
+3. Set its elements, star ratings, World Performance and Meta checklist.
+4. The score, tier and strengths/weaknesses update live. Check the **Tier List** to see where it ranks.
+
+## Tech
+
+Vanilla HTML, CSS and JavaScript in one file. State is saved to `localStorage`.
+
+## Credits
 
 Unit, rarity, element and category data sourced from the community AWTD wiki. This is an unofficial fan tool and is not affiliated with the game or its developers.
