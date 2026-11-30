@@ -6,7 +6,9 @@ Open `index.html` in any modern browser, or use the live version on GitHub Pages
 
 ## Features
 
-- **825-unit roster** built from awtd-wiki.fyi data, including evolutions, with wiki-stated rarity (R to MR+++) and element for each unit.
+- **825-unit roster** built from awtd-wiki.fyi data, including evolutions, with wiki artwork icons, rarity (R to MR+++), element and passives for each unit.
+- **Wiki-style unit pages** with overview, ability, evolution chain and requirement images, plus an infobox (stamina, placement, leader buff, buffer and category-buff multipliers).
+- **Content Updates** tab with the wiki's patch notes and recently updated units.
 - **89 categories** with wiki-sourced membership, adjustable weights and drag-to-rank ordering.
 - **100-point scoring** across:
   - rarity, obtainability and availability
