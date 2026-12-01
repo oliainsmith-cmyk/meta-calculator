@@ -23,6 +23,7 @@ Open `index.html` in any modern browser, or use the live version on GitHub Pages
 - **Live Tier List**, **Statistics** and **Abyss** views, plus a downloadable score card image.
 - **Upgrade-by-upgrade stats** (cost, ATK, range, SPA for every upgrade) for 289 units: 210 from in-game recordings, the rest from the old Fandom wiki as a baseline, shown in each unit's Build & Buffs table with level, trait, leader, category, support and Raise Attack layers.
 - **Unit tags** (Placement, Damage Type), Stats / Placement / Damage Type filters, and a **Conditional Buffs & Unique Damage** calculator where trait DOT bonuses (e.g. The Fallen One) multiply unique damage.
+- **Installable app**: open the GitHub Pages site on your phone and use **⬇ Get the App** (or your browser's Add to Home Screen). It works offline and updates itself. Every version is also on the [Releases](../../releases) page as a single downloadable HTML file.
 - **Wiki page importer** for saved awtd-wiki.fyi pages (`.mht` or `.html`), covering unit pages, the units index and category pages.
 - **Undo history**, import/export share codes and per-unit score history.
 - **Customisable UI** with theme presets, accent colours, glass blur, transparency, glow, corner radius, UI scale, font size, layout density and animation intensity.
