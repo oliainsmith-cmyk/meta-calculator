@@ -2,7 +2,7 @@ name: Release on version bump
 on:
   push:
     branches: [main]
-    paths: [index.html]
+    paths: [index.html, 'android/**', '.github/workflows/release.yml']
   workflow_dispatch:
 permissions:
   contents: write
@@ -24,16 +24,42 @@ jobs:
           title = dec(m.group(2)) if m else ''
           notes = re.findall(r'^\s*"(.*)",?\s*$', m.group(3), re.M) if m else []
           body = "## " + title + "\n\n" + "\n".join("- " + dec(n) for n in notes)
-          body += "\n\nDownload **awtd-meta-calculator.html** below and open it in any browser (works offline), or install the app from the GitHub Pages site with **Get the App**."
+          body += "\n\n**Android:** download **AWTD-Meta-Calculator.apk** below and open it to install (allow installs from your browser/Files app when asked). It loads the live site, so it updates itself.\n\n**Any device:** download **awtd-meta-calculator.html** and open it in a browser (works offline), or install from the GitHub Pages site with **Get the App**."
           open('notes.md', 'w', encoding='utf-8').write(body)
           open('title.txt', 'w', encoding='utf-8').write(title)
           PY
           cp index.html awtd-meta-calculator.html
-      - name: Create release (skipped if this version already has one)
+      - name: Create release if this version doesn't have one
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
           TAG="v${{ steps.v.outputs.ver }}"
-          if gh release view "$TAG" >/dev/null 2>&1; then echo "Release $TAG already exists"; exit 0; fi
-          gh release create "$TAG" awtd-meta-calculator.html icons/icon-512.png \
-            --title "$TAG — $(cat title.txt)" --notes-file notes.md --latest
+          if gh release view "$TAG" >/dev/null 2>&1; then echo "Release $TAG already exists"; else
+            gh release create "$TAG" awtd-meta-calculator.html icons/icon-512.png \
+              --title "$TAG — $(cat title.txt)" --notes-file notes.md --latest
+          fi
+      - uses: actions/setup-java@v4
+        with:
+          distribution: temurin
+          java-version: '17'
+      - uses: gradle/actions/setup-gradle@v4
+        with:
+          gradle-version: '8.7'
+      - name: Build Android APK
+        env:
+          KEYSTORE_B64: ${{ secrets.ANDROID_KEYSTORE_B64 }}
+          KEY_PASS: ${{ secrets.ANDROID_KEY_PASS }}
+        run: |
+          # Signing key comes from the repo secrets (keeps updates installable over the old app).
+          # Without them a one-off key is made, so that APK has to be uninstalled before the next one.
+          if [ -n "$KEYSTORE_B64" ]; then echo "$KEYSTORE_B64" | base64 -d > "$RUNNER_TEMP/awtd.keystore"; export AWTD_KEY_PASS="$KEY_PASS";
+          else keytool -genkeypair -keystore "$RUNNER_TEMP/awtd.keystore" -alias awtd -keyalg RSA -keysize 2048 -validity 10000 -storepass awtdmeta -keypass awtdmeta -dname "CN=AWTD Meta Calculator"; fi
+          export AWTD_KEYSTORE="$RUNNER_TEMP/awtd.keystore"
+          cp index.html android/app/src/main/assets/index.html
+          cp -r icons manifest.webmanifest android/app/src/main/assets/ 2>/dev/null || true
+          cd android && gradle --no-daemon assembleRelease
+          cp app/build/outputs/apk/release/app-release.apk ../AWTD-Meta-Calculator.apk
+      - name: Attach APK to the release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh release upload "v${{ steps.v.outputs.ver }}" AWTD-Meta-Calculator.apk --clobber
