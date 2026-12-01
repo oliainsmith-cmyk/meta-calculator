@@ -1,5 +1,5 @@
 // AWTD Meta Calculator service worker: works offline once opened, picks up updates when online.
-const CACHE="awtd-meta-v2.36.1";
+const CACHE="awtd-meta-v2.37.0";
 const CORE=["./","./index.html","./manifest.webmanifest","./icon.svg","./icons/icon-192.png","./icons/icon-512.png","./icons/icon-180.png"];
 self.addEventListener("install",e=>{ e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())); });
 self.addEventListener("activate",e=>{ e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())); });
@@ -9,7 +9,7 @@ self.addEventListener("fetch",e=>{
   if(url.origin!==location.origin) return; // fonts, wiki images: straight to network
   if(r.mode==="navigate"||url.pathname.endsWith("index.html")||url.pathname.endsWith("/")){
     // network first so new versions arrive, cache fallback for offline
-    e.respondWith(fetch(r).then(res=>{ const cp=res.clone(); caches.open(CACHE).then(c=>c.put("./index.html",cp)); return res; }).catch(()=>caches.match("./index.html")));
+    e.respondWith(fetch(r,{cache:"no-store"}).then(res=>{ const cp=res.clone(); caches.open(CACHE).then(c=>c.put("./index.html",cp)); return res; }).catch(()=>caches.match("./index.html")));
     return;
   }
   e.respondWith(caches.match(r).then(hit=>hit||fetch(r).then(res=>{ if(res.ok){ const cp=res.clone(); caches.open(CACHE).then(c=>c.put(r,cp)); } return res; })));
