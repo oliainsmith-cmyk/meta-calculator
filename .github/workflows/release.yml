@@ -1,0 +1,39 @@
+name: Release on version bump
+on:
+  push:
+    branches: [main]
+    paths: [index.html]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Read version and latest changelog entry
+        id: v
+        run: |
+          VER=$(grep -o 'const APP_VERSION="[^"]*"' index.html | head -1 | cut -d'"' -f2)
+          echo "ver=$VER" >> "$GITHUB_OUTPUT"
+          python3 - <<'PY'
+          import re, json
+          s = open('index.html', encoding='utf-8').read()
+          m = re.search(r'\{v:"([^"]+)",title:"([^"]*)",date:"[^"]*",notes:\[(.*?)\n \]\}', s, re.S)
+          dec = lambda t: json.loads('"' + t + '"')
+          title = dec(m.group(2)) if m else ''
+          notes = re.findall(r'^\s*"(.*)",?\s*$', m.group(3), re.M) if m else []
+          body = "## " + title + "\n\n" + "\n".join("- " + dec(n) for n in notes)
+          body += "\n\nDownload **awtd-meta-calculator.html** below and open it in any browser (works offline), or install the app from the GitHub Pages site with **Get the App**."
+          open('notes.md', 'w', encoding='utf-8').write(body)
+          open('title.txt', 'w', encoding='utf-8').write(title)
+          PY
+          cp index.html awtd-meta-calculator.html
+      - name: Create release (skipped if this version already has one)
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          TAG="v${{ steps.v.outputs.ver }}"
+          if gh release view "$TAG" >/dev/null 2>&1; then echo "Release $TAG already exists"; exit 0; fi
+          gh release create "$TAG" awtd-meta-calculator.html icons/icon-512.png \
+            --title "$TAG — $(cat title.txt)" --notes-file notes.md --latest
