@@ -22,6 +22,7 @@ Open `index.html` in any modern browser, or use the live version on GitHub Pages
 - **Units browser** with filters for rarity, element, category, passive, category buff, tier, evaluation status and event status. Filters persist until you change them.
 - **Live Tier List**, **Statistics** and **Abyss** views, plus a downloadable score card image.
 - **Baseline stats** for R–UR units from the old Fandom wiki (peak-converted, tagged so they can be re-checked for buffs), plus a Stats filter (has / missing / baseline).
+- **In-game stats & tags** (Placement, Damage Type) for units recorded in game, with inferred tags for the rest, plus a per-unit **Buffs & Traits calculator** (conditional buffs, stacks, DOT/unique damage, editable traits).
 - **Wiki page importer** for saved awtd-wiki.fyi pages (`.mht` or `.html`), covering unit pages, the units index and category pages.
 - **Undo history**, import/export share codes and per-unit score history.
 - **Customisable UI** with theme presets, accent colours, glass blur, transparency, glow, corner radius, UI scale, font size, layout density and animation intensity.
