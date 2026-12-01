@@ -708,6 +708,64 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center;
 .uq-f{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;}
 .uq-k-m{color:#f59e0b;border-color:#f59e0b;} .uq-k-p{color:#34d399;border-color:#34d399;}
 .uq-wiki{white-space:normal;overflow-wrap:anywhere;}
+.obj-top{display:flex;gap:14px;align-items:center;margin-bottom:12px;}
+.obj-num{flex-shrink:0;width:72px;height:72px;border-radius:50%;border:2px solid;display:flex;align-items:center;justify-content:center;font-size:26px;font-weight:800;font-variant-numeric:tabular-nums;flex-direction:column;line-height:1;}
+.obj-num small{font-size:10px;font-weight:600;opacity:.7;margin-top:2px;}
+.obj-bars{display:flex;flex-direction:column;gap:6px;}
+.obj-bar{display:grid;grid-template-columns:110px 1fr 64px;gap:10px;align-items:center;font-size:12px;}
+.obj-bar b{text-align:right;font-variant-numeric:tabular-nums;} .obj-bar b small{opacity:.6;font-weight:500;}
+.obj-track{height:7px;border-radius:4px;background:rgba(255,255,255,.07);overflow:hidden;} .obj-track>div{height:100%;border-radius:4px;}
+
+
+.h2h-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-bottom:14px;}
+.h2h-side{border-top:3px solid var(--sc);min-width:0;}
+.h2h-sh{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;} .h2h-sh b{color:var(--sc);font-size:14px;}
+.h2h-chk{display:flex;gap:6px;align-items:center;font-size:12px;color:var(--text-dim);cursor:pointer;}
+.h2h-slot{display:flex;align-items:center;gap:10px;padding:8px;border:1px solid var(--border);border-radius:10px;margin-bottom:6px;min-height:58px;}
+.h2h-slot input{flex:1;min-width:0;}
+.h2h-ico{width:42px;height:42px;border-radius:10px;overflow:hidden;flex-shrink:0;box-shadow:0 0 0 2px var(--sc,#666);} .h2h-ico.sm{width:34px;height:34px;}
+.h2h-ico .ot-img{width:100%;height:100%;object-fit:cover;}
+.h2h-sn{flex:1;min-width:0;display:flex;flex-direction:column;} .h2h-sn b{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;} .h2h-sn small{font-size:11px;color:var(--text-dim);}
+.h2h-crown,.h2h-x{background:transparent;border:1px solid var(--border);color:var(--text-dim);border-radius:8px;width:30px;height:30px;cursor:pointer;flex-shrink:0;}
+.h2h-crown.on{color:#fbbf24;border-color:#fbbf24;background:rgba(251,191,36,.12);}
+.h2h-bar{display:flex;height:34px;border-radius:10px;overflow:hidden;margin:6px 0 10px;font-weight:800;font-size:12.5px;}
+.h2h-bar>div{display:flex;align-items:center;padding:0 10px;transition:width .4s var(--ease);min-width:0;white-space:nowrap;}
+.h2h-bar>div:first-child{background:linear-gradient(90deg,#2563eb,#5aa9e6);color:#fff;} .h2h-bar>div:last-child{flex:1;background:linear-gradient(90deg,#ff6b6b,#b91c1c);color:#fff;justify-content:flex-end;}
+.h2h-verdict{font-size:14px;margin-bottom:12px;}
+.h2h-tab{min-width:0 !important;table-layout:fixed;} .h2h-tab td{text-align:center !important;white-space:normal !important;} .h2h-tab td.h2h-m{color:var(--text-dim);font-size:11.5px;} .h2h-tab td.h2h-w{color:#34d399;font-weight:800;}
+.h2h-mems{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px;} .h2h-mh{font-weight:800;font-size:12px;margin-bottom:6px;}
+.h2h-mem{display:flex;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--border);} .h2h-mem b{font-size:12.5px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;} .h2h-mem small{font-size:10.5px;color:var(--text-dim);display:block;}
+@media(max-width:800px){.h2h-grid,.h2h-mems{grid-template-columns:minmax(0,1fr);}}
+.seg{display:inline-flex;border:1px solid var(--border);border-radius:10px;overflow:hidden;}
+.seg button{background:transparent;border:0;color:var(--text-dim);padding:7px 14px;font-weight:600;font-size:12.5px;cursor:pointer;}
+.seg button.on{background:var(--accent);color:#0b0f17;}
+.tl2-filters{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px;} .tl2-filters input{flex:1;min-width:160px;} .tl2-filters select{min-width:130px;flex:0 1 auto;}
+.tl2-cnt{font-size:11px;font-weight:700;opacity:.65;}
+.tl2-lab-big span{font-size:28px;line-height:1;}
+.tl2-score{left:auto !important;right:3px;}
+.tl2-cat{width:190px;padding:10px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.08);cursor:pointer;transition:transform var(--dur) var(--ease),border-color var(--dur) var(--ease);}
+.tl2-cat:hover{transform:translateY(-2px);border-color:var(--tc);}
+.tl2-cat-top{display:flex;justify-content:space-between;gap:6px;font-size:12.5px;} .tl2-cat-top b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;} .tl2-cat-top span{color:var(--tc);font-weight:800;font-variant-numeric:tabular-nums;}
+.tl2-cat-icons{display:flex;gap:4px;margin:8px 0 6px;} .tl2-mini-ico{width:30px;height:30px;border-radius:8px;overflow:hidden;box-shadow:0 0 0 1.5px var(--tc);}
+.tl2-mini-ico .ot-img{width:100%;height:100%;object-fit:cover;} .tl2-cat-meta{font-size:10.5px;color:var(--text-dim);}
+@media(max-width:700px){.tl2-cat{width:100%;}}
+.tl2-head{margin-bottom:14px;}
+.tl2-title{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start;}
+.tl2-row{display:flex;margin-bottom:10px;border-radius:14px;overflow:hidden;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.07);}
+.tl2-lab{width:150px;flex-shrink:0;padding:12px 14px;background:linear-gradient(90deg,var(--tc),color-mix(in srgb,var(--tc) 35%,transparent));color:#0b0f17;font-weight:800;font-size:13.5px;letter-spacing:.02em;display:flex;flex-direction:column;justify-content:center;gap:6px;}
+.tl2-labin{width:100%;font-weight:700;}
+.tl2-mini{padding:2px 7px !important;font-size:11px !important;}
+.tl2-items{display:flex;flex-wrap:wrap;gap:10px;padding:12px;flex:1;min-width:0;align-items:flex-start;}
+.tl2-unit{width:68px;display:flex;flex-direction:column;align-items:center;gap:4px;cursor:pointer;position:relative;}
+.tl2-ico{position:relative;width:60px;height:60px;border-radius:14px;overflow:hidden;box-shadow:0 0 0 2px var(--tc),0 6px 14px -6px rgba(0,0,0,.7);transition:transform var(--dur) var(--ease);}
+.tl2-unit:hover .tl2-ico{transform:translateY(-3px) scale(1.05);}
+.tl2-unit.sel .tl2-ico{box-shadow:0 0 0 3px #fff,0 0 18px var(--tc);}
+.tl2-name{font-size:10px;line-height:1.15;color:var(--text-dim);max-width:68px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;text-align:center;}
+.tl2-ctl{position:absolute;top:64px;left:50%;transform:translateX(-50%);display:flex;gap:2px;background:#0b0f17;border:1px solid var(--border);border-radius:8px;padding:3px;z-index:5;box-shadow:0 8px 20px rgba(0,0,0,.6);}
+.tl2-ctl button{background:transparent;border:0;color:var(--text);font-size:12px;padding:3px 5px;cursor:pointer;border-radius:5px;} .tl2-ctl button:hover{background:rgba(255,255,255,.1);}
+.tl2-add input{width:120px;height:60px;border-style:dashed;}
+@media(max-width:700px){.tl2-row{flex-direction:column;} .tl2-lab{width:auto;flex-direction:row;align-items:center;flex-wrap:wrap;}}
+
 .pe-grid{grid-template-columns:repeat(auto-fill,minmax(150px,1fr)) !important;}
 html{-webkit-text-size-adjust:100%;text-size-adjust:100%;}
 html,body{max-width:100%;overflow-x:hidden;}
@@ -800,10 +858,18 @@ html,body{max-width:100%;overflow-x:hidden;}
 // LZString (compressToBase64 / decompressFromBase64) — public domain. Used only to read
 // export codes generated by the earlier Meta Calculator, for the legacy import feature.
 var LZString=function(){function o(o,r){if(!t[o]){t[o]={};for(var n=0;n<o.length;n++)t[o][o.charAt(n)]=n}return t[o][r]}var r=String.fromCharCode,n="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=",t={},i={compressToBase64:function(o){if(null==o)return"";var r=i._compress(o,6,function(o){return n.charAt(o)});switch(r.length%4){default:case 0:return r;case 1:return r+"===";case 2:return r+"==";case 3:return r+"="}},decompressFromBase64:function(r){return null==r?"":""==r?null:i._decompress(r.length,32,function(e){return o(n,r.charAt(e))})},_compress:function(o,r,n){if(null==o)return"";var e,t,i,s={},p={},u="",c="",a="",l=2,f=3,h=2,d=[],m=0,v=0;for(i=0;i<o.length;i+=1)if(u=o.charAt(i),Object.prototype.hasOwnProperty.call(s,u)||(s[u]=f++,p[u]=!0),c=a+u,Object.prototype.hasOwnProperty.call(s,c))a=c;else{if(Object.prototype.hasOwnProperty.call(p,a)){if(a.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==r-1?(v=0,d.push(n(m)),m=0):v++;for(t=a.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=a.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}l--,0==l&&(l=Math.pow(2,h),h++),delete p[a]}else for(t=s[a],e=0;e<h;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;l--,0==l&&(l=Math.pow(2,h),h++),s[c]=f++,a=String(u)}if(""!==a){if(Object.prototype.hasOwnProperty.call(p,a)){if(a.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==r-1?(v=0,d.push(n(m)),m=0):v++;for(t=a.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=a.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}l--,0==l&&(l=Math.pow(2,h),h++),delete p[a]}else for(t=s[a],e=0;e<h;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;l--,0==l&&(l=Math.pow(2,h),h++)}for(t=2,e=0;e<h;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;for(;;){if(m<<=1,v==r-1){d.push(n(m));break}v++}return d.join("")},_decompress:function(o,n,e){var t,i,s,p,u,c,a,l=[],f=4,h=4,d=3,m="",v=[],g={val:e(0),position:n,index:1};for(t=0;t<3;t+=1)l[t]=t;for(s=0,u=Math.pow(2,2),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;switch(s){case 0:for(s=0,u=Math.pow(2,8),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;a=r(s);break;case 1:for(s=0,u=Math.pow(2,16),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;a=r(s);break;case 2:return""}for(l[3]=a,i=a,v.push(a);;){if(g.index>o)return"";for(s=0,u=Math.pow(2,d),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;switch(a=s){case 0:for(s=0,u=Math.pow(2,8),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;l[h++]=r(s),a=h-1,f--;break;case 1:for(s=0,u=Math.pow(2,16),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;l[h++]=r(s),a=h-1,f--;break;case 2:return v.join("")}if(0==f&&(f=Math.pow(2,d),d++),l[a])m=l[a];else{if(a!==h)return null;m=i+i.charAt(0)}v.push(m),l[h++]=i+m.charAt(0),f--,i=m,0==f&&(f=Math.pow(2,d),d++)}}};return i}();
-const APP_VERSION="2.33.0";
+const APP_VERSION="2.34.0";
 const STORE_KEY="awtd_meta_calc_v1";
 
 const CHANGELOG=[
+ {v:"2.34.0",title:"Objective Scores & Head to Head",date:"2026-12-01",notes:[
+  "Scores are now objective (0–100), built from what units actually do on a standard build: DPS 45, range 12, field DPS (×placements) 8, cost efficiency 7, utility/crowd control 13, support (leader + category buffs) 7 and your category ratings 8. The old star system (meta checks, world ratings, penalties) is still there under Settings → Scoring → Legacy.",
+  "Every unit page shows an Objective Score card with the breakdown and the standard-build numbers.",
+  "New Head to Head tab: 1v1 up to 6v6, DPS or Utility battles, Showdown-style verdict bar, metric-by-metric winners, time to kill, team leaders (♛) and category buffers applied to the right members, per-side Abyss buff, and a \"best team for a category\" builder.",
+  "Official Tier List: download it as an image, edit it (move, re-row, add, remove units, rename/recolour rows), reset to official, or make new tier lists in the same format.",
+  "Unit and Category tier lists redesigned with tier rows, score badges, filters (rarity, element, category) and image download. The Category view ranks categories by their best 6-unit team.",
+  "Build & Buffs has an Abyss buff layer (+50% ATK, editable) for checking Abyss DPS. It doesn't touch the score.",
+  "Fixed: passive mechanic edits and the time-on-target setting now save between visits."]},
  {v:"2.33.0",title:"Unique Abilities",date:"2026-12-01",notes:[
   "Unit pages have a Unique abilities section with the wiki text for all 283 units that have one, read from awtd-wiki.fyi.",
   "119 units have their self-damage effects built in: ATK ×/+%, SPA, range, DOT boosts, extra damage, guaranteed effects, passive switches, stacks and levels.",
@@ -2706,7 +2772,7 @@ function persist(){
  try{
   const data={v:APP_VERSION,theme:state.theme,savedThemes:state.savedThemes,rarities:state.rarities,tiers:state.tiers,
    grades:state.grades,overallGrades:state.overallGrades,categories:state.categories,passives:state.passives,units:state.units,lastSeenVersion:state.lastSeenVersion,
-   abyssBuffCategoryIds:state.abyssBuffCategoryIds,wikiRosterSeeded:!!state.wikiRosterSeeded,wikiRosterSeeded2:!!state.wikiRosterSeeded2,wikiRosterPurged:!!state.wikiRosterPurged,wikiCatSeedV:state.wikiCatSeedV||0,wikiPassiveSeedV:state.wikiPassiveSeedV||0,extraUnitsV:state.extraUnitsV||0,rolesSeedV:state.rolesSeedV||0,v30:state.v30||0,pruneEvoV:state.pruneEvoV||0,tiersV:state.tiersV||0,upgradesV:state.upgradesV||0,seriesRemovedV1:!!state.seriesRemovedV1};
+   abyssBuffCategoryIds:state.abyssBuffCategoryIds,passRules:state.passRules||{},peFight:state.peFight||30,passView:state.passView||"mech",scoreMode:state.scoreMode||"objective",tierLists:state.tierLists||null,activeTierList:state.activeTierList||"official",h2h:state.h2h||null,wikiRosterSeeded:!!state.wikiRosterSeeded,wikiRosterSeeded2:!!state.wikiRosterSeeded2,wikiRosterPurged:!!state.wikiRosterPurged,wikiCatSeedV:state.wikiCatSeedV||0,wikiPassiveSeedV:state.wikiPassiveSeedV||0,extraUnitsV:state.extraUnitsV||0,rolesSeedV:state.rolesSeedV||0,v30:state.v30||0,pruneEvoV:state.pruneEvoV||0,tiersV:state.tiersV||0,upgradesV:state.upgradesV||0,seriesRemovedV1:!!state.seriesRemovedV1};
   localStorage.setItem(STORE_KEY,JSON.stringify(data));
  }catch(e){ showToast("Save failed — storage may be full."); }
 }
@@ -2812,6 +2878,7 @@ function load(){
    state.units=d.units||state.units;
    state.lastSeenVersion=d.lastSeenVersion||null;
    state.abyssBuffCategoryIds=d.abyssBuffCategoryIds||[];
+   state.passRules=d.passRules||{}; state.peFight=d.peFight||30; state.passView=d.passView||"mech"; state.scoreMode=d.scoreMode||"objective"; state.tierLists=d.tierLists||null; state.activeTierList=d.activeTierList||"official"; state.h2h=d.h2h||null;
    state.wikiRosterSeeded=!!d.wikiRosterSeeded;
    state.wikiRosterSeeded2=!!d.wikiRosterSeeded2;
    state.wikiRosterPurged=!!d.wikiRosterPurged;
@@ -3330,6 +3397,74 @@ function metaStarBarCount(unit){
 function metaStarActive(unit){ return metaStarBarCount(unit)>=3; }
 function metaStarBonus(unit){ return metaStarActive(unit)?5:0; }
 
+// ===== Objective scoring (v2.34) =====
+// Scores come from what a unit actually does: DPS, range, field DPS (DPS × placements), cost efficiency,
+// utility (crowd control / debuffs), support (leader + category buffs) and its category ratings.
+// Every unit is measured on the same standard build: max upgrade, level 100, stat mods on, no trait,
+// leader, category, support or Abyss buff, and only its always-on unique abilities.
+// Percentiles are taken across every unit that has stats, so the score is "how this unit compares".
+// Units without stats fall back to their old star score (marked as legacy).
+const OBJ_WEIGHTS=[
+ {k:"dps",l:"DPS",w:45,d:"Damage per second on the standard build, including passives (Overpower, DOTs...)."},
+ {k:"rng",l:"Range",w:12,d:"Range at max upgrade."},
+ {k:"field",l:"Field DPS",w:8,d:"DPS × placement limit."},
+ {k:"eff",l:"Cost efficiency",w:7,d:"DPS per total upgrade cost."},
+ {k:"util",l:"Utility",w:13,d:"Crowd control and debuffs from its passives (Stun, Freeze, Slow, Vulnerable...)."},
+ {k:"sup",l:"Support",w:7,d:"Leader buff and category-buffer strength."},
+ {k:"cat",l:"Categories",w:8,d:"Your category ratings (Category Grade)."},
+];
+const OBJ_UTIL={Stun:.35,Freeze:.35,Paralyze:.3,Slow:.25,Blind:.2,Knockback:.2,Knockout:.2,Fear:.3,Vulnerable:.4,Cosmic:.4,Drown:.35,Gravity:.2,Despair:.2,Resist:.15,Counter:.1,Purify:.15,Nullify:.2,Control:.25,Pressure:.2,Sensitive:.15};
+const OBJ_TIER_MINS={unusable:0,low:20,mid:33,high:45,submeta:55,meta:64,toptier:72,broken:80,ascendant:88};
+let _objCache={sig:null,map:null};
+function objSig(){
+ let h=0; const add=str=>{ for(let i=0;i<str.length;i++){ h=(h*31+str.charCodeAt(i))|0; } };
+ add(JSON.stringify(state.passRules||{})+"|"+(state.peFight||30));
+ state.units.forEach(u=>{ add(u.id+(u.upgrades?u.upgrades.length+":"+JSON.stringify(u.upgrades[u.upgrades.length-1]||0):"")+JSON.stringify(u.pctl||0)+(u.passOv||"")+(u.catIds||[]).join(",")); });
+ return h;
+}
+function objRaw(u,catMap){
+ const r=calcBuffed(u,{std:true}); if(!r||!(r.dps>0)) return null;
+ const rows=bdRows(u), cost=rows.reduce((a,x)=>a+(Number(x.cost)||0),0);
+ const w=wikiInfoFor(u)||{}, pl=Math.max(1,parseInt((u.game&&u.game.plim)||w.pl)||1);
+ let util=0; (r.pnames||[]).forEach(n=>{ util+=OBJ_UTIL[n]||0; });
+ const d=uqFor(u), wt=((d&&d.w)||"")+" "+(w.a||"");
+ if(/units in (range|rng)|of all units|units in the map/i.test(wt)&&/(ATK|damage|DMG|RNG)/i.test(wt)) util+=0.15;
+ if(/(timestop|time ?stop|rewind|freeze all|stun)/i.test(wt)) util+=0.1;
+ const lb=(w.lb&&Number(w.lb.atk))||0, cb=(w.m&&w.m.categoryBuff&&Number(w.m.categoryBuff.multiplier))||0;
+ const sup=Math.min(1,lb/200*0.6+(cb>1?Math.min(0.6,(cb-1)*0.9):0)+(/Category by \d+%/i.test(wt)?0.2:0));
+ const cat=Math.max(0,Math.min(1,unitCategoryAvg(u,catMap)/10));
+ return {dps:r.dps,rng:Number(r.rng)||0,field:r.dps*pl,eff:cost>0?r.dps/cost:0,util:Math.min(1,util),sup:sup,cat:cat,pl:pl,cost:cost,spa:r.spa,pnames:r.pnames||[]};
+}
+function objAll(){
+ const now=performance.now(); if(_objCache.map&&now-(_objCache.at||0)<800) return _objCache.map;
+ const sig=objSig(); if(_objCache.sig===sig&&_objCache.map){ _objCache.at=now; return _objCache.map; }
+ const catMap=buildCatMap(), raw={};
+ state.units.forEach(u=>{ try{ const x=objRaw(u,catMap); if(x) raw[u.id]=x; }catch(e){} });
+ const ids=Object.keys(raw), pctOf={};
+ ["dps","rng","field","eff"].forEach(k=>{ const vals=ids.map(id=>raw[id][k]).sort((a,b)=>a-b), N=vals.length;
+  ids.forEach(id=>{ const v=raw[id][k]; let lo=0,hi=N; while(lo<hi){ const m=(lo+hi)>>1; if(vals[m]<v) lo=m+1; else hi=m; } let eq=lo; while(eq<N&&vals[eq]===v) eq++;
+   (pctOf[id]=pctOf[id]||{})[k]=N>1?(lo+(eq-lo)/2)/N:1; }); });
+ const map={};
+ ids.forEach(id=>{ const x=raw[id], p=Object.assign({},pctOf[id],{util:x.util,sup:x.sup,cat:x.cat});
+  const parts=OBJ_WEIGHTS.map(o=>({k:o.k,l:o.l,w:o.w,v:p[o.k]||0,pts:o.w*(p[o.k]||0)}));
+  map[id]={raw:x,parts:parts,total:Math.round(parts.reduce((a,q)=>a+q.pts,0))}; });
+ _objCache={sig:sig,map:map,at:performance.now()}; return map;
+}
+function objTierFor(total){ let t=state.tiers[0]; state.tiers.forEach(x=>{ const m=OBJ_TIER_MINS[x.key]; if((m!=null?m:x.min*100/30)<=total) t=x; }); return t; }
+function objectiveOn(){ return (state.scoreMode||"objective")!=="legacy"; }
+function objCardHTML(u){
+ if(!objectiveOn()) return "";
+ const o=objAll()[u.id];
+ if(!o) return `<div class="card wk-sec"><h3>Objective Score</h3><div class="wk-note">No stats yet, so this unit uses its old star score. Add upgrade rows to score it on DPS, range and passives.</div></div>`;
+ const t=objTierFor(o.total), x=o.raw;
+ return `<div class="card wk-sec obj-card"><h3>Objective Score</h3>
+  <div class="obj-top"><div class="obj-num" style="color:${t.color};border-color:${t.color};">${o.total}<small>/100</small></div>
+   <div><div style="font-weight:700;color:${t.color};">${esc(t.label)}</div><div class="wk-note" style="margin:2px 0 0;">Standard build: ${fmtNum(x.dps)} DPS · ${fmtNum(x.rng)} range · ${fmtNum(x.spa)}s SPA · ${x.pl} placement${x.pl>1?"s":""} · ${fmtNum(x.cost)} total cost${x.pnames.length?" · "+esc(x.pnames.join(" & ")):""}</div></div></div>
+  <div class="obj-bars">${o.parts.map(p=>`<div class="obj-bar" title="${esc((OBJ_WEIGHTS.find(w=>w.k===p.k)||{}).d||"")}"><span>${esc(p.l)}</span><div class="obj-track"><div style="width:${Math.round(p.v*100)}%;background:${t.color};"></div></div><b>${p.pts.toFixed(1)}<small>/${p.w}</small></b></div>`).join("")}</div>
+  <div class="wk-note" style="margin:8px 0 0;">DPS, range, field DPS and cost efficiency are percentiles against every unit with stats. Switch back to the old star score in Settings → Scoring.</div>
+ </div>`;
+}
+
 function computeScore(unit,catMap){
  const avg=unitCategoryAvg(unit,catMap); // 0-10
  const catScore=Math.round(avg*10); // 0-100%
@@ -3357,8 +3492,12 @@ function computeScore(unit,catMap){
  const overall=overallGradeFor(total);
  let tier=state.tiers[0];
  state.tiers.forEach(t=>{ if(total>=t.min) tier=t; });
- return {rated,avg,catScore,grade,rarity,metaBonus,metaPenalty,eventBonus,reqBonus,catBuffBonus,obsBonus,starBonus,worldMastery,worldNet,platinumBonus,elementBonus,metaStar,metaStarPts,base,total,overall,tier,
-  pct:clamp((total/SCORE_DISPLAY_MAX)*100,0,100)};
+ const legacy={rated,avg,catScore,grade,rarity,metaBonus,metaPenalty,eventBonus,reqBonus,catBuffBonus,obsBonus,starBonus,worldMastery,worldNet,platinumBonus,elementBonus,metaStar,metaStarPts,base,total,overall,tier,
+  pct:clamp((total/SCORE_DISPLAY_MAX)*100,0,100),legacyTotal:total,objSrc:"legacy"};
+ if(!objectiveOn()) return legacy;
+ const o=objAll()[unit.id];
+ const ot=o?o.total:Math.min(100,Math.round(total*100/SCORE_DISPLAY_MAX));
+ return Object.assign(legacy,{total:ot,obj:o||null,objSrc:o?"stats":"legacy",rated:!!o,overall:overallGradeFor(Math.round(ot*SCORE_DISPLAY_MAX/100)),tier:objTierFor(ot),pct:clamp(ot,0,100)});
 }
 // Records a snapshot of a unit's score whenever it's actually recalculated
 // (Save/Close in the Meta Calculator) — skips writing a duplicate entry if
@@ -3539,6 +3678,7 @@ const NAV=[
  {id:"abyss",label:"Abyss",ic:"🌌"},
  {id:"stats",label:"Statistics",ic:"▲"},
  {id:"tierlist",label:"Tier List",ic:"🏆"},
+ {id:"h2h",label:"Head to Head",ic:"⚔"},
  {id:"updates",label:"Content Updates",ic:"\u{1F4E2}"},
  {id:"updatelog",label:"Update Log",ic:"◉"},
  {id:"settings",label:"Settings",ic:"⚙"},
@@ -3590,7 +3730,7 @@ function renderContent(resetScroll){
  c.innerHTML="";
  const map={
   home:buildHome, calculator:buildCalculator, units:buildUnits, roles:buildOfficialTiers, rate:buildRate, categories:buildCategories,
-  passives:buildPassives, abyss:buildAbyss, stats:buildStats, tierlist:buildTierList, updates:buildContentUpdates, wikiunit:buildWikiUnit, updatelog:buildUpdateLogView, settings:buildSettings
+  passives:buildPassives, abyss:buildAbyss, stats:buildStats, tierlist:buildTierList, h2h:buildH2H, updates:buildContentUpdates, wikiunit:buildWikiUnit, updatelog:buildUpdateLogView, settings:buildSettings
  };
  const fn=map[state.tab]||buildHome;
  c.appendChild(fn());
@@ -4023,6 +4163,8 @@ function buildCalculator(){
    <button class="btn btn-accent" id="calcTopSave">✓ Save</button>
    <button class="btn" id="calcTopClose" title="Close">✕</button>
   </div>
+  ${objectiveOn()?`<div class="card" style="margin-bottom:14px;border-left:3px solid var(--accent);font-size:12.5px;">
+   <b>Objective scoring is on.</b> This unit's score comes from its stats: ${s.objSrc==="stats"?`<b>${s.total}/100</b> (${esc(s.tier.label)})`:"no stats yet, so it isn't ranked"}. Only <b>category assignments and ratings</b> on this page still count (as the Categories part of the score); star recommendations, meta checks, world ratings and penalties only apply in Legacy mode (Settings → Scoring).</div>`:""}
   <div class="card" style="margin-bottom:14px;">
    <label class="field">Select Unit<div id="calcUnitSel"></div></label>
   </div>
@@ -5650,9 +5792,9 @@ const UQ_DATA={"Future Thanks [Super]":{"w":"Future Hope · Manual · Gain 10% B
 const UQ_FX_KEYS={aX:["ATK ×",0.1],aP:["ATK +%",1],sP:["SPA −%",1],sS:["SPA set to",0.01],rX:["Range ×",0.1],rS:["Range set to",1],dP:["DOT DMG +%",1],hX:["Hit DMG × (not DOT)",0.1],xD:["Extra DMG (% ATK per s)",1]};
 let _uqIdx=null;
 function uqFor(u){ if(!_uqIdx){ _uqIdx={}; Object.keys(UQ_DATA).forEach(n=>_uqIdx[normUnitName(n)]=UQ_DATA[n]); } return _uqIdx[normUnitName(u.name)]||null; }
-function uqList(u){
- const d=uqFor(u), base=(d&&d.a)||[], st=u.uq||{};
- return base.concat(u.uqCustom||[]).map(a=>{ const s=st[a.n]||{}; const fx=Object.assign({},a.fx||{},s.fx||{});
+function uqList(u,std){
+ const d=uqFor(u), base=(d&&d.a)||[], st=std?{}:(u.uq||{});
+ return base.concat(std?[]:(u.uqCustom||[])).map(a=>{ const s=st[a.n]||{}; const fx=Object.assign({},a.fx||{},s.fx||{});
   return Object.assign({},a,{fx,on:s.on!=null?s.on:!!a.on,up:s.up!=null?s.up:(a.up!=null?a.up:100),cnt:s.cnt!=null?s.cnt:(a.st?(a.on?a.st.max:0):0),tier:s.tier!=null?s.tier:(a.ti?a.ti.length-1:0),custom:(u.uqCustom||[]).includes(a)}); });
 }
 function uqSet(u,n,k,v){ u.uq=u.uq||{}; const s=u.uq[n]=u.uq[n]||{}; s[k]=v; persistSoon(); }
@@ -6152,91 +6294,205 @@ function buildStats(){
 }
 
 /* ---- TIER LIST (auto-generated, live) ---- */
-function buildTierList(){
+// ===== Head to Head (v2.34) =====
+// Pit 1 unit against 1, or teams of up to 6, Showdown-style. DPS mode compares damage; Utility mode weighs
+// range, crowd control, support and cost too. Leader buffs apply to team members in the leader's category,
+// category buffers multiply members with their tag, and the Abyss buff can be switched on per side.
+function leaderInfo(u){
+ if(!u) return null;
+ const w=wikiInfoFor(u)||{}, txt=(u.game&&u.game.leader)||"";
+ let cats=[], atk=(w.lb&&Number(w.lb.atk))||0, spa=(w.lb&&Number(w.lb.spa))||0, rng=(w.lb&&Number(w.lb.rng))||0;
+ const m=txt.match(/\[([^\]]+)\]\s*Category(.*)$/i);
+ if(m){ cats=m[1].split(/\s*[,&]\s*|\]\s*\[/).map(x=>x.trim()).filter(Boolean);
+  const a=m[2].match(/ATK\s*\+?(-?\d+(?:\.\d+)?)%/i), sp=m[2].match(/SPA\s*([+-]?\d+(?:\.\d+)?)%/i), r=m[2].match(/(?:RNG|Range)\s*\+?(-?\d+(?:\.\d+)?)%/i);
+  if(a) atk=Number(a[1]); if(sp) spa=Number(sp[1]); if(r) rng=Number(r[1]); }
+ if(!cats.length) Object.keys(CATBUFF_DATA).forEach(c=>{ const lb=CATBUFF_DATA[c].lb; if(lb&&normUnitName(lb.unit)===normUnitName(u.name)){ cats.push(c); atk=lb.atk||atk; spa=lb.spa||spa; rng=lb.rng||rng; } });
+ return cats.length&&(atk||spa||rng)?{cats,atk,spa,rng}:null;
+}
+function unitCatNames(u){ const m={}; state.categories.forEach(c=>m[c.id]=c.name); return (u.catIds||[]).map(id=>m[id]).filter(Boolean); }
+function bufferInfo(u){ const w=wikiInfoFor(u)||{}; const cb=w.m&&w.m.categoryBuff; return cb&&cb.tag&&Number(cb.multiplier)>1?{tag:cb.tag,mult:Number(cb.multiplier)}:null; }
+function h2hUnitsWithStats(){ const m=objAll(); return state.units.filter(u=>m[u.id]).sort((a,b)=>a.name.localeCompare(b.name)); }
+// Work out every member of a side with team buffs applied.
+function h2hSide(ids,opts){
+ const units=ids.map(id=>state.units.find(u=>u.id===id)).filter(Boolean);
+ const lead=opts.lead!=null?units[opts.lead]:null, li=leaderInfo(lead);
+ const bufs=units.map(bufferInfo).filter(Boolean);
+ const members=units.map(u=>{
+  const cats=unitCatNames(u).map(x=>x.toLowerCase()); const notes=[]; let atkX=1,spaX=1,rngX=1;
+  if(li&&li.cats.some(c=>cats.includes(c.toLowerCase()))){ atkX*=1+li.atk/100; spaX*=1+li.spa/100; rngX*=1+li.rng/100; notes.push(`Leader +${li.atk}% ATK`+(li.spa?` ${li.spa}% SPA`:"")); }
+  bufs.forEach(b=>{ if(cats.includes(b.tag.toLowerCase())){ atkX*=b.mult; notes.push(`×${b.mult} ${b.tag} buffer`); } });
+  if(opts.abyss&&unitGetsAbyssBuff(u)){ atkX*=1.5; notes.push("Abyss +50%"); }
+  const r=calcBuffed(u,{std:!opts.saved,ext:{atkX,spaX,rngX}})||{dps:0,hit:0,pdot:0,dot:0,rng:0,spa:0,pnames:[]};
+  const w=wikiInfoFor(u)||{}, pl=opts.place?Math.max(1,parseInt((u.game&&u.game.plim)||w.pl)||1):1;
+  const cost=bdRows(u).reduce((a,x)=>a+(Number(x.cost)||0),0)*pl;
+  const cc=(r.pnames||[]).filter(n=>OBJ_UTIL[n]);
+  const util=Math.min(1,cc.reduce((a,n)=>a+OBJ_UTIL[n],0));
+  return {u,r,pl,dps:r.dps*pl,hit:r.hit*pl,dot:(r.pdot+r.dot)*pl,rng:Number(r.rng)||0,spa:r.spa,cost,cc,util,notes,lead:u===lead,li:u===lead?li:null,buf:bufferInfo(u)};
+ });
+ const t={members,dps:0,hit:0,dot:0,cost:0,maxRng:0,avgRng:0,util:0,cc:[]};
+ members.forEach(m=>{ t.dps+=m.dps; t.hit+=m.hit; t.dot+=m.dot; t.cost+=m.cost; t.maxRng=Math.max(t.maxRng,m.rng); t.avgRng+=m.rng; m.cc.forEach(c=>{ if(!t.cc.includes(c)) t.cc.push(c); }); });
+ t.avgRng=members.length?t.avgRng/members.length:0; t.util=Math.min(1,t.cc.reduce((a,n)=>a+OBJ_UTIL[n],0));
+ t.sup=(li?Math.min(1,li.atk/150):0)*0.6+(bufs.length?0.4:0); t.eff=t.cost>0?t.dps/t.cost*1000:0;
+ return t;
+}
+// Best 6 for a category: tries each leader that leads it (or none) and each matching category buffer.
+function h2hBestTeam(catName,opts){
+ const all=h2hUnitsWithStats(), lc=catName.toLowerCase();
+ const pool=all.filter(u=>unitCatNames(u).some(c=>c.toLowerCase()===lc));
+ if(!pool.length) return null;
+ const base={}; pool.concat(all).forEach(u=>{ if(base[u.id]==null){ const r=calcBuffed(u,{std:true}); const w=wikiInfoFor(u)||{}; base[u.id]=(r?r.dps:0)*(opts.place?Math.max(1,parseInt((u.game&&u.game.plim)||w.pl)||1):1); } });
+ const leaders=[null].concat(all.filter(u=>{ const li=leaderInfo(u); return li&&li.cats.some(c=>c.toLowerCase()===lc); }));
+ const buffers=[null].concat(all.filter(u=>{ const b=bufferInfo(u); return b&&b.tag.toLowerCase()===lc; }));
+ let best=null;
+ leaders.forEach(L=>buffers.forEach(B=>{
+  const li=leaderInfo(L), lm=li?1+li.atk/100:1, bm=B?bufferInfo(B).mult:1;
+  const fixed=[L,B].filter(Boolean).filter((x,i,a)=>a.indexOf(x)===i);
+  const val=u=>base[u.id]*(unitCatNames(u).some(c=>c.toLowerCase()===lc)?lm*bm:1);
+  const rest=pool.filter(u=>!fixed.includes(u)).sort((a,b)=>val(b)-val(a)).slice(0,6-fixed.length);
+  const team=fixed.concat(rest); const tot=team.reduce((a,u)=>a+val(u),0);
+  if(!best||tot>best.tot) best={tot,team,lead:L?team.indexOf(L):(team.findIndex(u=>{ const x=leaderInfo(u); return x&&x.cats.some(c=>c.toLowerCase()===lc); }))};
+ }));
+ if(best&&best.lead<0) best.lead=null;
+ return best;
+}
+function buildH2H(){
  const wrap=document.createElement("div");
- if(!state.units.length){
-  wrap.innerHTML=`<div class="card"><div class="empty">Add and score some units in the Meta Calculator to see them ranked here.</div></div>`;
-  return wrap;
+ const H=state.h2h=Object.assign({mode:"dps",size:1,saved:false,a:[],b:[],leadA:null,leadB:null,abyssA:false,abyssB:false,hp:1e9},state.h2h||{});
+ const units=h2hUnitsWithStats(), byId={}; units.forEach(u=>byId[u.id]=u);
+ function sideHTML(k){
+  const ids=H[k], col=k==="a"?"#5aa9e6":"#ff6b6b", lead=H[k==="a"?"leadA":"leadB"], ab=H[k==="a"?"abyssA":"abyssB"];
+  const slots=[]; for(let i=0;i<H.size;i++){ const u=byId[ids[i]];
+   slots.push(`<div class="h2h-slot" data-side="${k}" data-i="${i}">${u?`<div class="h2h-ico">${unitIconInner(u,"ot-img","ot-glyph")}</div><div class="h2h-sn"><b>${esc(u.name)}</b><small>${esc(u.rarity||"")}${unitCatNames(u).length?" · "+unitCatNames(u).length+" categories":""}</small></div>
+    ${H.size>1?`<button class="h2h-crown${lead===i?" on":""}" data-lead="${i}" title="Team leader" type="button">♛</button>`:""}<button class="h2h-x" data-clr="${i}" type="button">✕</button>`:`<input list="h2hDl" placeholder="Pick unit ${i+1}…" data-pick="${i}">`}</div>`); }
+  return `<div class="card h2h-side" style="--sc:${col};"><div class="h2h-sh"><b>${k==="a"?"Side A":"Side B"}</b>
+   <label class="h2h-chk"><input type="checkbox" data-abyss="${k}" ${ab?"checked":""}> Abyss buff</label></div>
+   ${H.size>1?`<div class="row" style="gap:6px;margin-bottom:8px;"><select data-best="${k}" style="flex:1;min-width:0;"><option value="">Best team for a category…</option>${[...state.categories].sort((a,b)=>a.name.localeCompare(b.name)).map(c=>`<option value="${esc(c.name)}">${esc(c.name)}</option>`).join("")}</select><button class="btn" data-clrall="${k}" type="button">Clear</button></div>`:""}
+   ${slots.join("")}</div>`;
  }
- wrap.innerHTML=`
-  <div class="card" style="margin-bottom:14px;">
-   <div class="row" style="justify-content:space-between;margin-bottom:10px;flex-wrap:wrap;gap:8px;">
-    <input id="tlSearch" placeholder="Search units..." style="width:180px;" value="${esc(uiFilters.tierlist.text)}">
-    <div style="font-size:11px;color:var(--text-dim);">Live — regenerated from current scores, not manually ordered.</div>
-   </div>
-   <div class="grid" style="grid-template-columns:1fr 1fr 1fr;">
-    <label class="field">Rarity<div id="tlRarityFilter"></div></label>
-    <label class="field">Tier<div id="tlTierFilter"></div></label>
-    <label class="field">Element<div id="tlElementFilter"></div></label>
-   </div>
-  </div>
-  <div id="tlGroups"></div>`;
-
- const tf=uiFilters.tierlist;
-
- renderCustomSelect(wrap.querySelector("#tlRarityFilter"),{
-  value:tf.rarity,
-  options:[{value:"",label:"All Rarities"}].concat(state.rarities.map(r=>({value:r.key,label:r.label}))),
-  placeholder:"Rarity",
-  onChange:(v)=>{ tf.rarity=v; draw(); }
- });
- renderCustomSelect(wrap.querySelector("#tlTierFilter"),{
-  value:tf.tier,
-  options:[{value:"",label:"All Tiers"}].concat(state.tiers.map(t=>({value:t.key,label:t.label}))),
-  placeholder:"Tier",
-  onChange:(v)=>{ tf.tier=v; draw(); }
- });
- renderCustomSelect(wrap.querySelector("#tlElementFilter"),{
-  value:tf.element,
-  options:[{value:"",label:"All Elements"}].concat(ELEMENTS.map(e=>({value:e.key,label:e.label}))),
-  placeholder:"Element",
-  onChange:(v)=>{ tf.element=v; draw(); }
- });
-
+ function resultHTML(){
+  const A=H.a.slice(0,H.size).filter(id=>byId[id]), B=H.b.slice(0,H.size).filter(id=>byId[id]);
+  if(!A.length||!B.length) return `<div class="card"><div class="empty">Pick at least one unit on each side.</div></div>`;
+  const o={saved:H.saved,place:H.size>1};
+  const sa=h2hSide(H.a.slice(0,H.size).filter(id=>byId[id]),Object.assign({},o,{lead:H.leadA!=null&&H.a[H.leadA]?A.indexOf(H.a[H.leadA]):null,abyss:H.abyssA}));
+  const sb=h2hSide(H.b.slice(0,H.size).filter(id=>byId[id]),Object.assign({},o,{lead:H.leadB!=null&&H.b[H.leadB]?B.indexOf(H.b[H.leadB]):null,abyss:H.abyssB}));
+  const hp=Number(H.hp)||1e9, ttk=t=>t.dps>0?hp/t.dps:Infinity, f=v=>isFinite(v)?fmtNum(v):"∞";
+  const rows=[["Total DPS",sa.dps,sb.dps,1,fmtNum],["Hit DPS",sa.hit,sb.hit,1,fmtNum],["DOT & unique DPS",sa.dot,sb.dot,1,fmtNum],[`Time to deal ${fmtNum(hp)}`,ttk(sa),ttk(sb),-1,v=>f(v)+"s"],["Max range",sa.maxRng,sb.maxRng,1,fmtNum],["Average range",sa.avgRng,sb.avgRng,1,fmtNum],["Total cost",sa.cost,sb.cost,-1,fmtNum],["DPS per 1k cost",sa.eff,sb.eff,1,fmtNum],["Crowd control",sa.util,sb.util,1,(v,t)=>t.cc.length?t.cc.join(", "):"none"],["Support",sa.sup,sb.sup,1,v=>(v*100).toFixed(0)+"%"]];
+  const share=(x,y)=>x+y>0?x/(x+y):0.5;
+  let pa;
+  if(H.mode==="dps") pa=share(sa.dps,sb.dps);
+  else { const W=[[40,share(sa.dps,sb.dps)],[20,share(sa.maxRng+sa.avgRng,sb.maxRng+sb.avgRng)],[20,share(sa.util+0.05,sb.util+0.05)],[10,share(sa.eff,sb.eff)],[10,share(sa.sup+0.05,sb.sup+0.05)]]; pa=W.reduce((s,[w,v])=>s+w*v,0)/100; }
+  const win=pa>0.5005?"A":pa<0.4995?"B":null, diff=Math.abs(pa-0.5)*2;
+  const verdict=!win?"Dead even.":`<b style="color:${win==="A"?"#5aa9e6":"#ff6b6b"};">Side ${win}</b> wins ${H.mode==="dps"?`the DPS battle: ${fmtNum(Math.max(sa.dps,sb.dps)/Math.max(1e-9,Math.min(sa.dps,sb.dps)))}× the damage`:`on utility + DPS (${(Math.max(pa,1-pa)*100).toFixed(1)}% of the weighted points)`}${diff<0.1?" (close)":diff>0.5?" (one-sided)":""}.`;
+  const mem=(t,col)=>t.members.map(m=>`<div class="h2h-mem"><div class="h2h-ico sm">${unitIconInner(m.u,"ot-img","ot-glyph")}</div><div style="min-width:0;flex:1;"><b>${esc(m.u.name)}${m.lead?" ♛":""}</b><small>${fmtNum(m.dps)} DPS${m.pl>1?` (${m.pl} placements)`:""} · ${fmtNum(m.rng)} range · ${fmtNum(m.spa)}s${m.notes.length?" · "+esc(m.notes.join(", ")):""}${m.cc.length?" · "+esc(m.cc.join(", ")):""}</small></div><span style="color:${col};font-weight:800;">${t.dps>0?(m.dps/t.dps*100).toFixed(0):0}%</span></div>`).join("");
+  return `<div class="card h2h-res"><h3 style="margin:0 0 8px;">${H.mode==="dps"?"DPS battle":"Utility battle"}</h3>
+   <div class="h2h-bar"><div style="width:${(pa*100).toFixed(1)}%;"><span>A ${(pa*100).toFixed(1)}%</span></div><div><span>B ${((1-pa)*100).toFixed(1)}%</span></div></div>
+   <div class="h2h-verdict">${verdict}</div>
+   <table class="bd-table h2h-tab"><thead><tr><th>Side A</th><th style="text-align:center !important;">Metric</th><th>Side B</th></tr></thead><tbody>${rows.map(([l,x,y,dir,fm])=>{ const better=dir>0?(x>y?"a":y>x?"b":""):(x<y?"a":y<x?"b":""); return `<tr><td class="${better==="a"?"h2h-w":""}">${fm(x,sa)}</td><td class="h2h-m">${l}</td><td class="${better==="b"?"h2h-w":""}">${fm(y,sb)}</td></tr>`; }).join("")}</tbody></table>
+   <div class="h2h-mems"><div><div class="h2h-mh" style="color:#5aa9e6;">Side A</div>${mem(sa,"#5aa9e6")}</div><div><div class="h2h-mh" style="color:#ff6b6b;">Side B</div>${mem(sb,"#ff6b6b")}</div></div>
+   <div class="wk-note" style="margin:10px 0 0;">${H.saved?"Uses each unit's saved build (level, trait, buffs, abilities).":"Standard build: max upgrade, level 100, no trait, always-on abilities only."}${H.size>1?" Team DPS counts every placement. Leader buffs hit members in the leader's category; category buffers multiply members with their tag.":""} Utility mode weighs DPS 40, range 20, crowd control 20, cost efficiency 10, support 10.</div></div>`;
+ }
  function draw(){
-  const box=wrap.querySelector("#tlGroups");
-  const lb=unitLeaderboard().filter(({u,s})=>{
-   if(tf.text && !u.name.toLowerCase().includes(tf.text.toLowerCase())) return false;
-   if(tf.rarity && u.rarity!==tf.rarity) return false;
-   if(tf.tier && s.tier.key!==tf.tier) return false;
-   if(tf.element && !(u.elements||[]).includes(tf.element)) return false;
-   return true;
-  });
-  const hiddenN=state.units.length-state.units.filter(isRated).length;
-  const note=hiddenN?`<div class="card" style="margin-bottom:14px;font-size:12.5px;color:var(--text-dim);">${hiddenN} unrated units are hidden from the tiers. <a href="#" id="tlGoRate" style="color:var(--accent);">Rate them \u2192</a></div>`:"";
-  if(!lb.length){ box.innerHTML=note+`<div class="card"><div class="empty">${state.units.some(isRated)?"No units match.":"No rated units yet \u2014 head to Rate Units to start."}</div></div>`; const g0=box.querySelector("#tlGoRate"); if(g0) g0.addEventListener("click",ev=>{ev.preventDefault();state.tab="rate";renderNav();renderTop();renderContent(true);}); return; }
-  const tiersDesc=[...state.tiers].reverse();
-  box.innerHTML=note+tiersDesc.map(t=>{
-   const members=lb.filter(({s})=>s.tier.key===t.key);
-   if(!members.length) return "";
-   return `<div class="card" style="margin-bottom:14px;border-left:3px solid ${t.color};">
-    <div class="row" style="justify-content:space-between;margin-bottom:10px;">
-     <h3 style="margin:0;color:${t.color};">${esc(t.label)}</h3>
-     <span style="font-size:11px;color:var(--text-dim);">${members.length} unit${members.length!==1?"s":""}</span>
-    </div>
-    <div style="display:flex;flex-direction:column;gap:8px;">
-     ${members.map(({u,s})=>{ const ues=(u.elements||[]).map(elementOf).filter(Boolean); return `
-      <div class="unit-card" data-tlunit="${u.id}">
-       <div class="unit-thumb">${unitIconInner(u,"tl-img","tl-glyph")}</div>
-       <div style="flex:1;min-width:0;">
-        <div class="row" style="gap:6px;">
-         ${ues.map(ue=>`<span class="element-dot" style="background:${ue.color};flex-shrink:0;"></span>`).join("")}
-         <span style="font-size:13px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(u.name||"Unnamed")}</span>
-        </div>
-        <div style="font-size:11px;color:var(--text-dim);">${esc(u.rarity||"-")} · Grade ${esc(s.overall.label)}${u.ratingSource==="suggested"?" · \u2248 suggested":""}</div>
-       </div>
-       <div class="score-orb" style="background:${rgbaFromHex(t.color,25)};border:1px solid ${t.color};color:${t.color};font-size:13px;">${s.total}</div>
-      </div>`;}).join("")}
-    </div>
-   </div>`;
-  }).join("");
-  const g1=box.querySelector("#tlGoRate"); if(g1) g1.addEventListener("click",ev=>{ev.preventDefault();state.tab="rate";renderNav();renderTop();renderContent(true);});
-  box.querySelectorAll("[data-tlunit]").forEach(el=>el.addEventListener("click",()=>{
-   state.activeUnitId=el.dataset.tlunit; state.tab="stats"; renderNav(); renderTop(); renderContent(true);
-  }));
+  wrap.innerHTML=`<div class="card tl2-head"><div class="tl2-title"><div><h3 style="margin:0;">Head to Head</h3><div class="wk-note" style="margin:2px 0 0;">Pit units or teams against each other, Showdown-style.</div></div>
+   <div class="row" style="gap:6px;flex-wrap:wrap;">
+    <div class="seg"><button class="${H.mode==="dps"?"on":""}" data-mode="dps" type="button">DPS</button><button class="${H.mode==="util"?"on":""}" data-mode="util" type="button">Utility</button></div>
+    <div class="seg">${[1,2,3,4,5,6].map(n=>`<button class="${H.size===n?"on":""}" data-size="${n}" type="button">${n}v${n}</button>`).join("")}</div>
+   </div></div>
+   <div class="row" style="gap:12px;flex-wrap:wrap;margin-top:10px;align-items:flex-end;">
+    <label class="h2h-chk"><input type="checkbox" id="h2hSaved" ${H.saved?"checked":""}> Use each unit's saved build</label>
+    <label class="field" style="width:170px;">Enemy HP (time to kill)<input type="number" id="h2hHp" min="1" step="any" value="${H.hp}"></label>
+    <button class="btn" id="h2hSwap" type="button">⇄ Swap sides</button>
+   </div></div>
+   <div class="h2h-grid">${sideHTML("a")}${sideHTML("b")}</div>
+   <div id="h2hRes">${resultHTML()}</div>
+   <datalist id="h2hDl">${units.map(u=>`<option value="${esc(u.name)}"></option>`).join("")}</datalist>`;
+  bind();
+ }
+ const save=()=>{ persistSoon(); draw(); };
+ function bind(){
+  const q=s=>wrap.querySelector(s);
+  wrap.querySelectorAll("[data-mode]").forEach(b=>b.addEventListener("click",()=>{ H.mode=b.dataset.mode; save(); }));
+  wrap.querySelectorAll("[data-size]").forEach(b=>b.addEventListener("click",()=>{ H.size=+b.dataset.size; if(H.leadA!=null&&H.leadA>=H.size) H.leadA=null; if(H.leadB!=null&&H.leadB>=H.size) H.leadB=null; save(); }));
+  q("#h2hSaved").addEventListener("change",e=>{ H.saved=e.target.checked; save(); });
+  q("#h2hHp").addEventListener("change",e=>{ H.hp=Math.max(1,Number(e.target.value)||1e9); save(); });
+  q("#h2hSwap").addEventListener("click",()=>{ [H.a,H.b]=[H.b,H.a]; [H.leadA,H.leadB]=[H.leadB,H.leadA]; [H.abyssA,H.abyssB]=[H.abyssB,H.abyssA]; save(); });
+  wrap.querySelectorAll("[data-pick]").forEach(el=>el.addEventListener("change",()=>{ const k=el.closest("[data-side]").dataset.side, i=+el.dataset.pick; const u=units.find(x=>x.name===el.value.trim()); if(!u) return; const arr=H[k]; while(arr.length<i) arr.push(null); arr[i]=u.id; save(); }));
+  wrap.querySelectorAll("[data-clr]").forEach(el=>el.addEventListener("click",()=>{ const k=el.closest("[data-side]").dataset.side; H[k][+el.dataset.clr]=null; const lk=k==="a"?"leadA":"leadB"; if(H[lk]===+el.dataset.clr) H[lk]=null; save(); }));
+  wrap.querySelectorAll("[data-lead]").forEach(el=>el.addEventListener("click",()=>{ const k=el.closest("[data-side]").dataset.side, lk=k==="a"?"leadA":"leadB", i=+el.dataset.lead; H[lk]=H[lk]===i?null:i; save(); }));
+  wrap.querySelectorAll("[data-abyss]").forEach(el=>el.addEventListener("change",()=>{ H[el.dataset.abyss==="a"?"abyssA":"abyssB"]=el.checked; save(); }));
+  wrap.querySelectorAll("[data-clrall]").forEach(el=>el.addEventListener("click",()=>{ const k=el.dataset.clrall; H[k]=[]; H[k==="a"?"leadA":"leadB"]=null; save(); }));
+  wrap.querySelectorAll("[data-best]").forEach(el=>el.addEventListener("change",()=>{ if(!el.value) return; const k=el.dataset.best; const best=h2hBestTeam(el.value,{place:true});
+   if(!best){ showToast("No units with stats in "+el.value); return; } H.size=Math.max(H.size,Math.min(6,best.team.length)); H[k]=best.team.map(u=>u.id); H[k==="a"?"leadA":"leadB"]=best.lead; showToast("Best "+el.value+" team loaded"); save(); }));
+  wrap.querySelectorAll(".h2h-mem, .h2h-slot .h2h-ico").forEach(()=>{});
  }
  draw();
- wrap.querySelector("#tlSearch").addEventListener("input",e=>{ tf.text=e.target.value; draw(); });
+ return wrap;
+}
+
+function buildTierList(){
+ const wrap=document.createElement("div");
+ const tf=uiFilters.tierlist; tf.view=tf.view||"units";
+ const catName={}; state.categories.forEach(c=>catName[c.id]=c);
+ function unitRows(){
+  const lb=unitLeaderboard().filter(({u,s})=>{
+   if(tf.text&&!u.name.toLowerCase().includes(tf.text.toLowerCase())) return false;
+   if(tf.rarity&&u.rarity!==tf.rarity) return false;
+   if(tf.element&&!(u.elements||[]).includes(tf.element)) return false;
+   if(tf.cat&&!(u.catIds||[]).includes(tf.cat)) return false;
+   return true; });
+  return [...state.tiers].reverse().map(t=>({t:t,m:lb.filter(({s})=>s.tier.key===t.key)})).filter(r=>r.m.length);
+ }
+ function catRows(){
+  const lb=unitLeaderboard(), by={};
+  lb.forEach(({u,s})=>(u.catIds||[]).forEach(id=>{ (by[id]=by[id]||[]).push({u,s}); }));
+  const list=state.categories.map(c=>{ const m=(by[c.id]||[]).slice(0,6); const str=m.length?m.reduce((a,x)=>a+x.s.total,0)/6:0; return {c,m,all:(by[c.id]||[]).length,str}; }).filter(x=>x.all>0&&(!tf.text||x.c.name.toLowerCase().includes(tf.text.toLowerCase())));
+  list.sort((a,b)=>b.str-a.str);
+  const bands=[["S","#ff6b6b",.1],["A","#ffb020",.3],["B","#8bd450",.6],["C","#5aa9e6",.85],["D","#7d8a97",1]];
+  const N=list.length; return bands.map(([l,col,cut],bi)=>{ const lo=bi?Math.round(N*bands[bi-1][2]):0, hi=Math.round(N*cut); return {l,col,items:list.slice(lo,hi)}; }).filter(b=>b.items.length);
+ }
+ function draw(){
+  const objective=objectiveOn();
+  wrap.innerHTML=`<div class="card tl2-head">
+   <div class="tl2-title"><div><h3 style="margin:0;">${tf.view==="cats"?"Category Tier List":"Unit Tier List"}</h3><div class="wk-note" style="margin:2px 0 0;">${tf.view==="cats"?"Categories ranked by the average score of their best 6 units (a full team).":(objective?"Live objective scores: DPS, range, field DPS, cost efficiency, utility, support and categories.":"Live legacy star scores.")}</div></div>
+    <div class="row" style="gap:6px;flex-wrap:wrap;">
+     <div class="seg"><button class="${tf.view==="units"?"on":""}" data-v="units" type="button">Units</button><button class="${tf.view==="cats"?"on":""}" data-v="cats" type="button">Categories</button></div>
+     <button class="btn" id="tlPng" type="button">⬇ Download image</button>
+    </div></div>
+   <div class="tl2-filters">
+    <input id="tlSearch" placeholder="Search ${tf.view==="cats"?"categories":"units"}..." value="${esc(tf.text||"")}">
+    ${tf.view==="units"?`<select id="tlRar"><option value="">All rarities</option>${state.rarities.map(r=>`<option value="${esc(r.key)}"${tf.rarity===r.key?" selected":""}>${esc(r.label)}</option>`).join("")}</select>
+    <select id="tlEle"><option value="">All elements</option>${ELEMENTS.map(e=>`<option value="${e.key}"${tf.element===e.key?" selected":""}>${e.label}</option>`).join("")}</select>
+    <select id="tlCat"><option value="">All categories</option>${[...state.categories].sort((a,b)=>a.name.localeCompare(b.name)).map(c=>`<option value="${c.id}"${tf.cat===c.id?" selected":""}>${esc(c.name)}</option>`).join("")}</select>`:""}
+   </div></div>
+  <div id="tlBody"></div>`;
+  const body=wrap.querySelector("#tlBody");
+  if(tf.view==="units"){
+   const rows=unitRows(), hidden=state.units.filter(u=>!isRated(u)).length;
+   body.innerHTML=(hidden?`<div class="wk-note" style="margin:0 0 10px;">${hidden} units ${objective?"have no stats yet":"aren't rated yet"} and are left out.</div>`:"")+(rows.length?rows.map(({t,m})=>`<div class="tl2-row" style="--tc:${t.color};">
+    <div class="tl2-lab"><span>${esc(t.label)}</span><small class="tl2-cnt">${m.length}</small></div>
+    <div class="tl2-items">${m.map(({u,s})=>`<div class="tl2-unit" data-tlunit="${u.id}" title="${esc(u.name)} · ${s.total}"><div class="tl2-ico">${unitIconInner(u,"ot-img","ot-glyph")}<span class="ot-pos tl2-score">${s.total}</span></div><span class="tl2-name">${esc(u.name)}</span></div>`).join("")}</div></div>`).join(""):`<div class="card"><div class="empty">No units match.</div></div>`);
+   body.querySelectorAll("[data-tlunit]").forEach(el=>el.addEventListener("click",()=>openWikiUnit(el.dataset.tlunit)));
+  } else {
+   const bands=catRows();
+   body.innerHTML=bands.length?bands.map(b=>`<div class="tl2-row" style="--tc:${b.col};">
+    <div class="tl2-lab tl2-lab-big"><span>${b.l}</span><small class="tl2-cnt">${b.items.length}</small></div>
+    <div class="tl2-items">${b.items.map(x=>`<div class="tl2-cat" data-catv="${x.c.id}" title="${esc(x.c.name)}">
+      <div class="tl2-cat-top"><b>${esc(x.c.name)}</b><span>${x.str.toFixed(1)}</span></div>
+      <div class="tl2-cat-icons">${x.m.slice(0,5).map(({u})=>`<div class="tl2-mini-ico" title="${esc(u.name)}">${unitIconInner(u,"ot-img","ot-glyph")}</div>`).join("")}</div>
+      <div class="tl2-cat-meta">${x.all} unit${x.all===1?"":"s"}${catIsAbyssBuffed(x.c.id)?" · Abyss buffed":""}</div></div>`).join("")}</div></div>`).join(""):`<div class="card"><div class="empty">No categories with scored units.</div></div>`;
+   body.querySelectorAll("[data-catv]").forEach(el=>el.addEventListener("click",()=>{ tf.view="units"; tf.cat=el.dataset.catv; draw(); }));
+  }
+  const q=s=>wrap.querySelector(s);
+  wrap.querySelectorAll("[data-v]").forEach(b=>b.addEventListener("click",()=>{ tf.view=b.dataset.v; tf.text=""; draw(); }));
+  q("#tlSearch").addEventListener("input",e=>{ tf.text=e.target.value; const pos=e.target.selectionStart; draw(); const n=q("#tlSearch"); n.focus(); try{ n.setSelectionRange(pos,pos); }catch(_){} });
+  [["#tlRar","rarity"],["#tlEle","element"],["#tlCat","cat"]].forEach(([id,k])=>{ const el=q(id); if(el) el.addEventListener("change",()=>{ tf[k]=el.value; draw(); }); });
+  q("#tlPng").addEventListener("click",async e=>{ const btn=e.currentTarget; btn.disabled=true; btn.textContent="Rendering…";
+   try{
+    const spec=tf.view==="units"?{title:"AWTD Unit Tier List",subtitle:(objective?"Objective score":"Legacy score")+(tf.cat&&catName[tf.cat]?" · "+catName[tf.cat].name:""),rows:unitRows().map(({t,m})=>({label:t.label,color:t.color,items:m.map(({u,s})=>({name:u.name,img:tierImgFor(u),badge:s.total}))}))}
+     :{title:"AWTD Category Tier List",subtitle:"Average score of each category's best 6 units",rows:catRows().map(b=>({label:b.l+" tier",color:b.col,items:b.items.map(x=>({name:x.c.name,img:x.m[0]?tierImgFor(x.m[0].u):null,badge:x.str.toFixed(0)}))}))};
+    await downloadTierPNG(spec,tf.view==="units"?"awtd-unit-tier-list.png":"awtd-category-tier-list.png");
+   } finally { btn.disabled=false; btn.textContent="⬇ Download image"; } });
+ }
+ draw();
  return wrap;
 }
 
@@ -6344,11 +6600,17 @@ function buildSettings(opts){
  const showBar=opts.standalone!==false;
  const wrap=document.createElement("div");
  const th=state.theme;
+ setTimeout(()=>wrap.querySelectorAll("[data-scm]").forEach(b=>b.addEventListener("click",()=>{ state.scoreMode=b.dataset.scm; _lbCache=null; persist(); renderContent(); showToast(b.dataset.scm==="legacy"?"Using the old star scores":"Using objective scores"); })),0);
  wrap.innerHTML=`
   ${showBar?`<div class="row" style="justify-content:flex-end;margin-bottom:14px;gap:8px;">
    <button class="btn btn-accent" id="settingsTopSave">✓ Save</button>
    <button class="btn" id="settingsTopClose" title="Close">✕</button>
   </div>`:""}
+  <div class="card" style="margin-bottom:14px;">
+   <h3>Scoring</h3>
+   <div style="font-size:11.5px;color:var(--text-dim);margin-bottom:10px;max-width:720px;">Objective scores units on what they actually do (DPS, range, field DPS, cost efficiency, utility, support and your category ratings). Legacy is the old star system with meta checks, world ratings and penalties.</div>
+   <div class="row" style="gap:8px;flex-wrap:wrap;"><button class="btn ${objectiveOn()?"btn-accent":""}" data-scm="objective" type="button">Objective (stats)</button><button class="btn ${objectiveOn()?"":"btn-accent"}" data-scm="legacy" type="button">Legacy (stars)</button></div>
+  </div>
   <div class="card" style="margin-bottom:14px;">
    <h3>Base Themes</h3>
    <div style="font-size:11.5px;color:var(--text-dim);margin-bottom:12px;">
@@ -6966,7 +7228,7 @@ function buildWikiUnit(){
    <div class="wk-gallery">${evoImgs.map(f=>`<a href="${wikiRemoteUrl(f)}" target="_blank" rel="noopener"><img src="${wikiImgUrl(f)}" alt="" loading="lazy" onerror="this.parentNode.classList.add('wk-missing');this.replaceWith(document.createTextNode('Open image on wiki \u2197'))"></a>`).join("")}</div></div>`:""}
  `:`<div class="card wk-sec"><h3>Overview</h3><div class="wk-note">This unit isn't on the wiki roster (custom or renamed), so there's no wiki data to show. Use Edit to change it.</div></div>`;
  const ri=roleInfoFor(u);
- const statsCard=statsCardHTML(u)+buffCardHTML(u)+gameCardHTML(u);
+ const statsCard=objCardHTML(u)+statsCardHTML(u)+buffCardHTML(u)+gameCardHTML(u);
  const roleCard=ri?`<div class="card wk-sec"><h3>Official Tier List</h3><div class="wk-role">${ri.place.map(p=>`<span class="wk-chip" style="color:${ROLE_ROW_COLORS[p.row]};border-color:${rgbaFromHex(ROLE_ROW_COLORS[p.row],55)};background:${rgbaFromHex(ROLE_ROW_COLORS[p.row],12)};">${esc(p.label)} #${p.pos} of ${p.len}</span>`).join("")}${ri.place.length?"":`<span class="wk-chip">High-tier DPS (override)</span>`}<span class="wk-chip" style="font-weight:800;">Role score ${ri.score}/10</span></div>${ri.note?`<div class="wk-note">${esc(ri.note)}</div>`:`<div class="wk-note">Placements are the community's official January 2026 list, ordered best to worst within each role.</div>`}</div>`:"";
  wrap.innerHTML=`
   <div class="wk-top">
@@ -7051,6 +7313,7 @@ const ROLE_DATA={"rows":[["early_fire","Early Fire","dps"],["late_fire","Late Fi
 /* ================= OFFICIAL ROLES + RATING SYSTEM (v2.22.0) ================= */
 function isRated(u){
  if(!u) return false;
+ if(objectiveOn()) return !!objAll()[u.id];
  const sr=u.starRatings||{};
  return !!(u.worldRatingsSet || (sr.progressive||0)>0 || (sr.infinite||0)>0 || (sr.support||0)>0 || (u.scoreHistory&&u.scoreHistory.length));
 }
@@ -7257,30 +7520,124 @@ function buildRate(){
  draw();
  return wrap;
 }
+// ===== Tier list images + editable tier lists (v2.34) =====
+function tierImgFor(u){ const w=u&&wikiInfoFor(u); return w&&w.i&&WIKI_ICONS[w.i]?WIKI_ICONS[w.i]:null; }
+function loadImg(src){ return new Promise(res=>{ if(!src) return res(null); const im=new Image(); im.onload=()=>res(im); im.onerror=()=>res(null); im.src=src; }); }
+function roundRectPath(ctx,x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
+// spec: {title, subtitle, rows:[{label, color, items:[{name, img, badge}]}]}
+async function renderTierPNG(spec){
+ const W=1600, pad=40, labW=200, tile=88, gap=14, nameH=30, cols=Math.floor((W-pad*2-labW-24+gap)/(tile+gap));
+ const rows=spec.rows.filter(r=>r.items.length);
+ const heights=rows.map(r=>Math.max(1,Math.ceil(r.items.length/cols))*(tile+nameH+gap)+gap);
+ const H=pad+96+heights.reduce((a,b)=>a+b+12,0)+pad+20;
+ const cv=document.createElement("canvas"); cv.width=W; cv.height=H; const ctx=cv.getContext("2d");
+ const bg=ctx.createLinearGradient(0,0,W,H); bg.addColorStop(0,"#0b0f17"); bg.addColorStop(1,"#141a29"); ctx.fillStyle=bg; ctx.fillRect(0,0,W,H);
+ ctx.fillStyle="#f3f4f6"; ctx.font="800 40px Inter,Segoe UI,system-ui,sans-serif"; ctx.textBaseline="top"; ctx.fillText(spec.title||"Tier List",pad,pad);
+ ctx.fillStyle="#9ca3af"; ctx.font="500 18px Inter,Segoe UI,system-ui,sans-serif"; ctx.fillText(spec.subtitle||"",pad,pad+52);
+ const imgs=await Promise.all(rows.map(r=>Promise.all(r.items.map(it=>loadImg(it.img)))));
+ let y=pad+96;
+ rows.forEach((r,ri)=>{
+  const h=heights[ri], col=r.color||"#9ca3af";
+  roundRectPath(ctx,pad,y,W-pad*2,h,16); ctx.fillStyle="rgba(255,255,255,0.035)"; ctx.fill(); ctx.strokeStyle="rgba(255,255,255,0.07)"; ctx.lineWidth=1; ctx.stroke();
+  ctx.save(); roundRectPath(ctx,pad,y,labW,h,16); ctx.clip(); const lg=ctx.createLinearGradient(pad,0,pad+labW,0); lg.addColorStop(0,col); lg.addColorStop(1,col+"55"); ctx.fillStyle=lg; ctx.fillRect(pad,y,labW,h); ctx.restore();
+  ctx.fillStyle="#0b0f17"; ctx.font="800 22px Inter,Segoe UI,system-ui,sans-serif"; ctx.textBaseline="middle";
+  const words=String(r.label).split(" "), lines=[]; let cur=""; words.forEach(wd=>{ const t=cur?cur+" "+wd:wd; if(ctx.measureText(t).width>labW-28&&cur){ lines.push(cur); cur=wd; } else cur=t; }); if(cur) lines.push(cur);
+  lines.forEach((ln,i)=>ctx.fillText(ln,pad+16,y+h/2+(i-(lines.length-1)/2)*26));
+  r.items.forEach((it,i)=>{
+   const cx=pad+labW+24+(i%cols)*(tile+gap), cy=y+gap+Math.floor(i/cols)*(tile+nameH+gap);
+   ctx.save(); roundRectPath(ctx,cx,cy,tile,tile,14); ctx.fillStyle="#1f2937"; ctx.fill(); ctx.clip();
+   const im=imgs[ri][i]; if(im) ctx.drawImage(im,cx,cy,tile,tile); else { ctx.fillStyle="#6b7280"; ctx.font="700 34px system-ui"; ctx.textAlign="center"; ctx.fillText("⬡",cx+tile/2,cy+tile/2); ctx.textAlign="left"; }
+   ctx.restore(); roundRectPath(ctx,cx,cy,tile,tile,14); ctx.strokeStyle=col; ctx.lineWidth=2.5; ctx.stroke();
+   if(it.badge!=null&&it.badge!==""){ ctx.font="800 14px Inter,system-ui"; const bw=Math.max(24,ctx.measureText(String(it.badge)).width+12); roundRectPath(ctx,cx+4,cy+tile-26,bw,22,7); ctx.fillStyle="rgba(0,0,0,.75)"; ctx.fill(); ctx.fillStyle="#fff"; ctx.textBaseline="middle"; ctx.fillText(String(it.badge),cx+10,cy+tile-15); }
+   ctx.fillStyle="#d1d5db"; ctx.font="600 12.5px Inter,system-ui"; ctx.textBaseline="top"; ctx.textAlign="center";
+   let nm=String(it.name); while(ctx.measureText(nm).width>tile+10&&nm.length>3) nm=nm.slice(0,-2); if(nm!==String(it.name)) nm=nm.slice(0,-1)+"…";
+   ctx.fillText(nm,cx+tile/2,cy+tile+6); ctx.textAlign="left";
+  });
+  y+=h+12;
+ });
+ ctx.fillStyle="#6b7280"; ctx.font="500 14px Inter,system-ui"; ctx.textBaseline="bottom"; ctx.fillText("AWTD Meta Calculator · "+new Date().toLocaleDateString(),pad,H-pad/2);
+ return cv;
+}
+async function downloadTierPNG(spec,file){
+ const cv=await renderTierPNG(spec);
+ cv.toBlob(bl=>{ if(!bl) return; const a=document.createElement("a"); a.href=URL.createObjectURL(bl); a.download=file||"tier-list.png"; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },3000); },"image/png");
+}
+// ---- Editable tier lists (same format as the official one: role rows, ranked left to right) ----
+function tlOfficialBase(){
+ const items={}; ROLE_DATA.rows.forEach(r=>items[r[0]]=[]);
+ Object.keys(ROLE_DATA.place).forEach(name=>ROLE_DATA.place[name].forEach(p=>{ (items[p[0]]=items[p[0]]||[]).push([p[1],name]); }));
+ Object.keys(items).forEach(k=>items[k]=items[k].sort((a,b)=>a[0]-b[0]).map(x=>x[1]));
+ return {id:"official",name:"Official Tier List",sub:"Community official list (January 2026, 4+ testers)",rows:ROLE_DATA.rows.map(r=>({id:r[0],label:r[1],color:ROLE_ROW_COLORS[r[0]]||"#9ca3af"})),items:items,builtIn:true};
+}
+function tlAll(){ const own=state.tierLists||[]; const off=own.find(t=>t.id==="official"); return [off||tlOfficialBase()].concat(own.filter(t=>t.id!=="official")); }
+function tlGet(id){ return tlAll().find(t=>t.id===id)||tlAll()[0]; }
+function tlSave(t){ state.tierLists=state.tierLists||[]; const i=state.tierLists.findIndex(x=>x.id===t.id); t=JSON.parse(JSON.stringify(t)); delete t.builtIn; if(i>=0) state.tierLists[i]=t; else state.tierLists.push(t); persistSoon(); }
+function tlSpec(t,byName){ return {title:t.name,subtitle:(t.sub||"")+(t.id==="official"&&(state.tierLists||[]).some(x=>x.id==="official")?" · edited":""),rows:t.rows.map(r=>({label:r.label,color:r.color,items:(t.items[r.id]||[]).map((n,i)=>({name:n,img:tierImgFor(byName[n]),badge:i+1}))}))}; }
 function buildOfficialTiers(){
  const wrap=document.createElement("div");
- const byRow={};
- Object.keys(ROLE_DATA.place).forEach(name=>{
-  ROLE_DATA.place[name].forEach(p=>{ (byRow[p[0]]=byRow[p[0]]||[]).push({name:name,pos:p[1]}); });
- });
- const idByName={}; state.units.forEach(u=>{ idByName[u.name]=u; });
- wrap.innerHTML=`
-  <div class="card" style="margin-bottom:14px;">
-   <h3 style="margin:0 0 4px;">Official Tier List</h3>
-   <div style="font-size:12px;color:var(--text-dim);line-height:1.5;max-width:720px;">The community's official tier list (January 2026, judged by 4+ testers), ordered left to right, best to worst. Rows are <b>roles</b>, not one ladder — a unit can top Overall and be absent from the others because it simply does a different job. Click any unit for its page; the number is its Role Score out of 10.</div>
+ const byName={}; state.units.forEach(u=>{ byName[u.name]=u; });
+ let edit=false, sel=null;
+ function draw(){
+  const t=tlGet(state.activeTierList||"official"), lists=tlAll();
+  const editedOfficial=(state.tierLists||[]).some(x=>x.id==="official");
+  wrap.innerHTML=`<div class="card tl2-head">
+   <div class="tl2-title"><div><h3 style="margin:0;">${esc(t.name)}</h3><div class="wk-note" style="margin:2px 0 0;">${esc(t.sub||"")}${t.id==="official"&&editedOfficial?" · <b style='color:#ffb020;'>edited</b>":""}. Rows are roles, ranked left to right (best first).</div></div>
+    <div class="row" style="gap:6px;flex-wrap:wrap;">
+     <select id="tlPick">${lists.map(x=>`<option value="${esc(x.id)}"${x.id===t.id?" selected":""}>${esc(x.name)}</option>`).join("")}</select>
+     <button class="btn" id="tlPng" type="button">⬇ Download image</button>
+     <button class="btn ${edit?"btn-accent":""}" id="tlEdit" type="button">${edit?"✓ Done":"✎ Edit"}</button>
+     <button class="btn" id="tlNew" type="button">+ New tier list</button>
+    </div></div>
+   ${edit?`<div class="row tl2-tools" style="gap:6px;flex-wrap:wrap;margin-top:10px;">
+     <input id="tlName" value="${esc(t.name)}" placeholder="Name" style="width:200px;"><input id="tlSub" value="${esc(t.sub||"")}" placeholder="Subtitle" style="flex:1;min-width:160px;">
+     <button class="btn" id="tlAddRow" type="button">+ Row</button>
+     ${t.id==="official"?(editedOfficial?`<button class="btn" id="tlReset" type="button">Reset to official</button>`:""):`<button class="btn" id="tlDel" type="button">Delete list</button>`}
+    </div><div class="wk-note" style="margin:8px 0 0;">Tap a unit to select it, then use ◀ ▶ to move it, ▲ ▼ to change row, or ✕ to remove. "+ Add" puts a unit at the end of a row.</div>`:""}
   </div>
-  ${ROLE_DATA.rows.map(r=>{
-   const items=(byRow[r[0]]||[]).sort((a,b)=>a.pos-b.pos);
-   if(!items.length) return "";
-   const col=ROLE_ROW_COLORS[r[0]]||"#9ca3af";
-   return `<div class="card ot-row" style="border-left:3px solid ${col};">
-    <div class="ot-label" style="color:${col};">${esc(r[1])}</div>
-    <div class="ot-items">${items.map(it=>{ const u=idByName[it.name]; if(!u) return ""; const info=roleInfoFor(u);
-     return `<div class="ot-unit" data-otu="${u.id}" title="${esc(u.name)} · Role ${info?info.score:"-"}/10"><div class="ot-ico" style="--medal-ring:${col};">${unitIconInner(u,"ot-img","ot-glyph")}<span class="ot-pos">${it.pos}</span></div><span class="ot-name">${esc(u.name.replace(/\[.*\]/,"").trim())}</span></div>`; }).join("")}</div>
-   </div>`; }).join("")}`;
- wrap.querySelectorAll("[data-otu]").forEach(el=>el.addEventListener("click",()=>openWikiUnit(el.dataset.otu)));
+  ${t.rows.map((r,ri)=>{ const its=t.items[r.id]||[];
+   if(!edit&&!its.length) return "";
+   return `<div class="tl2-row" data-row="${esc(r.id)}" style="--tc:${r.color};">
+    <div class="tl2-lab">${edit?`<input class="tl2-labin" data-rl="${esc(r.id)}" value="${esc(r.label)}"><input type="color" data-rc="${esc(r.id)}" value="${r.color}"><div class="row" style="gap:4px;"><button class="btn tl2-mini" data-rmv="${ri}" data-dir="-1" type="button">▲</button><button class="btn tl2-mini" data-rmv="${ri}" data-dir="1" type="button">▼</button><button class="btn tl2-mini" data-rdel="${esc(r.id)}" type="button">✕</button></div>`:`<span>${esc(r.label)}</span>`}</div>
+    <div class="tl2-items">${its.map((n,i)=>{ const u=byName[n]; const s=sel&&sel.row===r.id&&sel.i===i;
+     return `<div class="tl2-unit${s?" sel":""}" data-u="${esc(n)}" data-i="${i}" title="${esc(n)}"><div class="tl2-ico">${u?unitIconInner(u,"ot-img","ot-glyph"):'<span class="ot-glyph">⬡</span>'}<span class="ot-pos">${i+1}</span></div><span class="tl2-name">${esc(n)}</span>
+      ${s?`<div class="tl2-ctl"><button data-mv="-1" type="button">◀</button><button data-mv="1" type="button">▶</button><button data-rw="-1" type="button">▲</button><button data-rw="1" type="button">▼</button><button data-rm type="button">✕</button></div>`:""}</div>`; }).join("")}
+     ${edit?`<div class="tl2-add"><input list="tlUnitsDl" placeholder="+ Add unit" data-add="${esc(r.id)}"></div>`:""}</div>
+   </div>`; }).join("")}
+  ${edit?`<datalist id="tlUnitsDl">${state.units.map(u=>`<option value="${esc(u.name)}"></option>`).join("")}</datalist>`:""}`;
+  bind(t);
+ }
+ function mut(fn){ const t=JSON.parse(JSON.stringify(tlGet(state.activeTierList||"official"))); fn(t); tlSave(t); draw(); }
+ function bind(t){
+  const q=s=>wrap.querySelector(s);
+  q("#tlPick").addEventListener("change",e=>{ state.activeTierList=e.target.value; sel=null; persistSoon(); draw(); });
+  q("#tlPng").addEventListener("click",async e=>{ const b=e.currentTarget; b.disabled=true; b.textContent="Rendering…"; try{ await downloadTierPNG(tlSpec(tlGet(state.activeTierList||"official"),byName),(t.name||"tier-list").replace(/[^a-z0-9]+/gi,"-").toLowerCase()+".png"); }finally{ b.disabled=false; b.textContent="⬇ Download image"; } });
+  q("#tlEdit").addEventListener("click",()=>{ edit=!edit; sel=null; draw(); });
+  q("#tlNew").addEventListener("click",()=>{ const name=(prompt("Name for the new tier list:","My Tier List")||"").trim(); if(!name) return; const copy=confirm("Start from a copy of the current list? (Cancel = empty rows in the same format)"); const base=tlGet(state.activeTierList||"official");
+   const nt={id:"tl_"+Date.now().toString(36),name:name,sub:copy?"Based on "+base.name:"Custom tier list",rows:JSON.parse(JSON.stringify(base.rows)),items:{}}; base.rows.forEach(r=>nt.items[r.id]=copy?(base.items[r.id]||[]).slice():[]);
+   tlSave(nt); state.activeTierList=nt.id; edit=true; sel=null; draw(); });
+  if(!edit) { wrap.querySelectorAll("[data-u]").forEach(el=>el.addEventListener("click",()=>{ const u=byName[el.dataset.u]; if(u) openWikiUnit(u.id); })); return; }
+  q("#tlName").addEventListener("change",e=>mut(x=>x.name=e.target.value||x.name));
+  q("#tlSub").addEventListener("change",e=>mut(x=>x.sub=e.target.value));
+  q("#tlAddRow").addEventListener("click",()=>{ const l=(prompt("Row name:")||"").trim(); if(!l) return; mut(x=>{ const id="r_"+Date.now().toString(36); x.rows.push({id:id,label:l,color:"#9ca3af"}); x.items[id]=[]; }); });
+  const rs=q("#tlReset"); if(rs) rs.addEventListener("click",()=>{ if(!confirm("Throw away your edits and go back to the official list?")) return; state.tierLists=(state.tierLists||[]).filter(x=>x.id!=="official"); persistSoon(); draw(); });
+  const dl=q("#tlDel"); if(dl) dl.addEventListener("click",()=>{ if(!confirm("Delete this tier list?")) return; state.tierLists=(state.tierLists||[]).filter(x=>x.id!==t.id); state.activeTierList="official"; edit=false; persistSoon(); draw(); });
+  wrap.querySelectorAll("[data-rl]").forEach(el=>el.addEventListener("change",()=>mut(x=>{ const r=x.rows.find(r=>r.id===el.dataset.rl); if(r) r.label=el.value||r.label; })));
+  wrap.querySelectorAll("[data-rc]").forEach(el=>el.addEventListener("change",()=>mut(x=>{ const r=x.rows.find(r=>r.id===el.dataset.rc); if(r) r.color=el.value; })));
+  wrap.querySelectorAll("[data-rmv]").forEach(el=>el.addEventListener("click",()=>mut(x=>{ const i=+el.dataset.rmv, j=i+(+el.dataset.dir); if(j<0||j>=x.rows.length) return; const tmp=x.rows[i]; x.rows[i]=x.rows[j]; x.rows[j]=tmp; })));
+  wrap.querySelectorAll("[data-rdel]").forEach(el=>el.addEventListener("click",()=>{ if(!confirm("Remove this row and its units?")) return; mut(x=>{ x.rows=x.rows.filter(r=>r.id!==el.dataset.rdel); delete x.items[el.dataset.rdel]; }); }));
+  wrap.querySelectorAll("[data-add]").forEach(el=>el.addEventListener("change",()=>{ const n=el.value.trim(); if(!n) return; if(!byName[n]&&!confirm(n+" isn't in your units. Add it anyway?")) return; mut(x=>{ const a=x.items[el.dataset.add]=x.items[el.dataset.add]||[]; if(!a.includes(n)) a.push(n); }); }));
+  wrap.querySelectorAll("[data-u]").forEach(el=>el.addEventListener("click",e=>{ const row=el.closest("[data-row]").dataset.row, i=+el.dataset.i;
+   const bt=e.target.closest("button");
+   if(bt&&sel){ mut(x=>{ const arr=x.items[sel.row]; const n=arr[sel.i];
+     if(bt.dataset.mv){ const j=sel.i+(+bt.dataset.mv); if(j>=0&&j<arr.length){ arr.splice(sel.i,1); arr.splice(j,0,n); sel.i=j; } }
+     else if(bt.dataset.rw){ const ri=x.rows.findIndex(r=>r.id===sel.row), rj=ri+(+bt.dataset.rw); if(rj>=0&&rj<x.rows.length){ const to=x.items[x.rows[rj].id]=x.items[x.rows[rj].id]||[]; arr.splice(sel.i,1); if(!to.includes(n)) to.push(n); sel={row:x.rows[rj].id,i:to.indexOf(n)}; } }
+     else if(bt.hasAttribute("data-rm")){ arr.splice(sel.i,1); sel=null; } }); return; }
+   sel=(sel&&sel.row===row&&sel.i===i)?null:{row:row,i:i}; draw(); }));
+ }
+ draw();
  return wrap;
 }
+
 function seedTiersV(){
  if((state.tiersV||0)>=1) return false;
  state.tiers=JSON.parse(JSON.stringify(DEFAULT_TIERS));
@@ -7341,7 +7698,7 @@ function bestTraitFrom(text){
 function bdDefaults(u){
  const w=wikiInfoFor(u)||{};
  return {up:999,lvl:LEVEL_MAX,mod:true,trait:bestTraitFrom(w.n)||"none",tOn:false,pl:Math.max(1,parseInt(w.pl)||1),
-  lOn:false,lAtk:0,lSpa:0,lRng:0,lCost:0,cOn:false,cMult:1.45,sOn:false,sMult:1,rOn:false,rMax:2,rPer:0,rWave:0};
+  lOn:false,lAtk:0,lSpa:0,lRng:0,lCost:0,cOn:false,cMult:1.45,sOn:false,sMult:1,rOn:false,rMax:2,rPer:0,rWave:0,aOn:false,aPct:50};
 }
 function bdState(u){
  if(!u.build) u.build=bdDefaults(u);
@@ -7378,6 +7735,7 @@ function bdCalc(row,b){
  if(b.cOn) atkM*=Math.max(0,Number(b.cMult)||1);
  if(b.sOn) atkM*=Math.max(0,Number(b.sMult)||1);
  const rz=bdRaiseMult(b); atkM*=rz;
+ if(b.aOn) atkM*=1+(Number(b.aPct)||0)/100;
  const atk=atkL*atkM, spaBase=Number(row.spa)||0, spa=spaBase>0?Math.max(spaBase*Math.max(spaM,0.01),0.01):0;
  const team=(tOn&&(T.honored||T.plim1))?1:P;
  return {atk:atk,atkLvl:atkL,rng:(Number(row.rng)||0)*rngM,spa:spa,cost:(Number(row.cost)||0)*costM,dps:spa>0?atk/spa:0,team:team,dpsTeam:spa>0?atk/spa*team:0,lf:lf,raise:rz,atkM:atkM};
@@ -7419,6 +7777,7 @@ function statsCardHTML(u){
    <button type="button" class="bd-chip" data-tg="cOn">Category buff</button>
    <button type="button" class="bd-chip" data-tg="sOn">Support ×</button>
    <button type="button" class="bd-chip" data-tg="rOn">Raise Attack</button>
+   <button type="button" class="bd-chip" data-tg="aOn" title="Abyss gives a damage buff to the categories picked on the Abyss tab">Abyss buff</button>
   </div>
   <div class="bd-sec">
    <div class="row" style="justify-content:space-between;align-items:center;"><b style="font-size:13px;">Level <span id="bdLvlNum">${b.lvl}</span></b>
@@ -7463,6 +7822,12 @@ function statsCardHTML(u){
     <label class="field">From passive<select id="bdRPass"><option value="">— equipped —</option>${(u.passiveIds||[]).map(id=>state.passives.find(p=>p.id===id)).filter(Boolean).map(p=>`<option value="${p.id}"${b.rPass===p.id?" selected":""}>${esc(p.name)}</option>`).join("")}</select></label>
    </div>
    <div class="wk-note" style="margin:6px 0 0;">Raise Attack (e.g. "[Raise ATK] every wave") grows ATK over time. With a % per wave, ATK is ×(1 + % × wave) up to the max; with 0 it applies the max straight away. It is applied to every upgrade row below. Equip a "Raise Attack" passive in the Passives tab and pick it here to read its max from the passive.</div>
+  </div>
+  <div class="bd-sec" data-sec="aOn">
+   <div class="st-grid" style="grid-template-columns:1fr 2fr;">
+    <label class="field">Abyss ATK buff %<input type="number" step="1" min="0" data-bd="aPct" value="${b.aPct}"></label>
+    <div class="wk-note" style="margin:0;align-self:end;">${unitGetsAbyssBuff(u)?"This unit is in one of this Abyss's buffed categories, so it gets the buff there.":"This unit isn't in a buffed category on the Abyss tab: turn this on to see what it would deal if it were."} Only used for Abyss DPS; it doesn't change the unit's score.</div>
+   </div>
   </div>
   <div class="st-res" id="bdOut" style="grid-template-columns:repeat(4,1fr);"></div>
   <div class="bd-tablewrap"><table class="bd-table" id="bdTable"></table></div>
@@ -7604,23 +7969,24 @@ function buffValue(b){ return (Number(b.base)||0)+(Number(b.per)||0)*(Number(b.s
 // Conditional buffs on top of the Build card result for the selected upgrade.
 function calcBuffed(u,opts){
  opts=opts||{};
- const b=bdState(u), rows=bdRows(u); if(!rows.length) return null;
+ const b=opts.std?Object.assign(bdDefaults(u),{up:999}):bdState(u), rows=bdRows(u); if(!rows.length) return null;
  const row=rows.find(r=>r.n===b.up)||rows[rows.length-1];
  const c=bdCalc(row,b);
  const T=TRAIT_BY_ID[b.trait]||TRAIT_BY_ID.none, tOn=b.tOn!==false&&T.id!=="none";
  const dotMul=1+((tOn?(Number(T.dot)||0):0))/100;
  const summon=(u.dmgType==="Summon"&&tOn)?(1+(Number(T.sumAtk)||0)/100):1;
- const boss=(u.vsBoss&&tOn)?(1+(Number(T.boss)||0)/100):1;
+ const boss=(!opts.std&&u.vsBoss&&tOn)?(1+(Number(T.boss)||0)/100):1;
  let pct=0,mult=1,dotPct=0;
- (opts.buffs||u.buffs||[]).forEach(x=>{ if(!x.on||x.status==="removed") return; const v=(opts.override&&opts.override.id===x.id)?opts.override.val:buffValue(x);
+ (opts.std?[]:(opts.buffs||u.buffs||[])).forEach(x=>{ if(!x.on||x.status==="removed") return; const v=(opts.override&&opts.override.id===x.id)?opts.override.val:buffValue(x);
   if(x.kind==="mult") mult*=(Number(v)||1); else if(x.kind==="dot") dotPct+=v; else pct+=v; });
- const list=opts.noUq?[]:uqList(u).filter(a=>a.on);
+ const list=opts.noUq?[]:uqList(u,!!opts.std).filter(a=>a.on);
  const perm=list.filter(a=>!(Number(a.up)<100)), temp=list.filter(a=>Number(a.up)<100&&Number(a.up)>0);
  const one=set=>{
   const m=uqMods(set);
-  const atk=c.atk*summon*boss*(1+(pct+m.aP)/100)*mult*m.aX;
-  let spa=m.sS>0?m.sS:c.spa*Math.max(0,1-m.sP/100); spa=Math.max(spa,m.sM||0.05);
-  const rng=m.rS>0?m.rS:(Number(c.rng)||0)*m.rX, dm=dotMul*(1+m.dP/100);
+  const ex=opts.ext||{};
+  const atk=c.atk*summon*boss*(1+(pct+m.aP)/100)*mult*m.aX*(ex.atkX||1);
+  let spa=m.sS>0?m.sS:(Number(c.spa)||0)*Math.max(0,1-m.sP/100); spa=spa>0?Math.max(spa*(ex.spaX||1),m.sM||0.05):0;
+  const rng=(m.rS>0?m.rS:(Number(c.rng)||0)*m.rX)*(ex.rngX||1), dm=dotMul*(1+m.dP/100);
   const dot=atk*dotPct/100*dm+atk*m.xD/100*dm;
   const pnames=uqPassiveNames(u,m), prules=uqRules(u,pnames,m,opts.ruleOv);
   const active=pnames.filter(n=>!(u.pctl&&u.pctl[n]&&u.pctl[n].off));
@@ -7872,6 +8238,7 @@ function init(){
  resizeCanvas(); initParticles(); loop();
  renderLock();
  initEvents();
+ window.__awtd={objAll:()=>objAll(),units:()=>state.units,calc:(u,o)=>calcBuffed(u,o)};
 }
 init();
 })();
