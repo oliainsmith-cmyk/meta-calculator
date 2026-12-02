@@ -1,5 +1,5 @@
 // AWTD Meta Calculator service worker: works offline once opened, picks up updates when online.
-const CACHE="awtd-meta-v2.63.1";
+const CACHE="awtd-meta-v2.64.0";
 const CORE=["./","./index.html","./manifest.webmanifest","./icon.svg","./icons/icon-192.png","./icons/icon-512.png","./icons/icon-180.png"];
 self.addEventListener("install",e=>{ e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())); });
 self.addEventListener("activate",e=>{ e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())); });
