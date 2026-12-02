@@ -9065,7 +9065,7 @@ function init(){
  resizeCanvas(); initParticles(); loop();
  renderLock();
  initEvents();
- window.__awtd={objAll:()=>objAll(),units:()=>state.units,calc:(u,o)=>calcBuffed(u,o)};
+ window.__awtd={objAll:()=>objAll(),units:()=>state.units,calc:(u,o)=>calcBuffed(u,o),pre:n=>EVO_PRE.some(x=>normUnitName(x)===normUnitName(n)),role:u=>roleInfoFor(u)};
 }
 init();
 })();
