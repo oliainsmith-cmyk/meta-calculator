@@ -993,6 +993,26 @@ html,body{max-width:100%;overflow-x:hidden;}
 .obj-rub{margin:10px 0;padding:10px;border:1px solid var(--border,#2a2d38);border-radius:12px}.obj-rubrow{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(60px,1fr) auto auto;gap:8px;align-items:center;padding:5px 0;border-top:1px solid rgba(255,255,255,.04)}.obj-rubl{min-width:0}.obj-rubl b{font-size:12.5px}.obj-rubl small{display:block;color:var(--muted,#9aa3b2);font-size:11px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.obj-rubbar{height:7px;border-radius:9px;background:rgba(255,255,255,.07);overflow:hidden}.obj-rubbar i{display:block;height:100%;background:linear-gradient(90deg,var(--accent,#f5a524),#fde68a);border-radius:9px}.obj-rubpts{font-weight:800;font-size:13px;min-width:44px;text-align:right}.obj-rubpts small{color:var(--muted,#9aa3b2);font-weight:600}.obj-rubrow select{font-size:11px;padding:3px 4px}
 @media(max-width:560px){.obj-rubrow{grid-template-columns:minmax(0,1fr) auto auto}.obj-rubbar{grid-column:1/-1;order:5}}
 .obj-rubsum{border-top:1px solid var(--border,#2a2d38)!important;margin-top:4px}
+
+.cat2-hero{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);gap:16px;align-items:center;margin-bottom:16px;padding:18px;border-radius:20px;background:radial-gradient(120% 140% at 0% 0%,rgba(168,85,247,.22),transparent 55%),radial-gradient(120% 140% at 100% 100%,rgba(77,217,236,.18),transparent 55%),linear-gradient(160deg,#17121f,#0e1016);border:1px solid rgba(168,85,247,.28);position:relative;overflow:hidden}
+.cat2-hero-t small{letter-spacing:.3em;font-size:10px;color:#c4b5fd;font-weight:800}.cat2-hero-t h2{margin:4px 0 6px;font-size:24px;background:linear-gradient(90deg,#fff,#e9d5ff 60%,#a5f3fc);-webkit-background-clip:text;background-clip:text;color:transparent}.cat2-hero-t p{font-size:12.5px;color:var(--text-dim);margin:0 0 10px}
+.cat2-pod{display:grid;grid-template-columns:1fr 1.15fr 1fr;gap:10px;align-items:end}.cat2-pc{position:relative;border:1px solid color-mix(in srgb,var(--cc) 55%,transparent);border-radius:16px;background:linear-gradient(180deg,color-mix(in srgb,var(--cc) 18%,transparent),rgba(0,0,0,.25));padding:10px 8px 10px;color:inherit;font:inherit;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;transition:transform .2s}
+.cat2-pc:hover{transform:translateY(-3px)}.cat2-pc.r1{order:2;box-shadow:0 0 28px color-mix(in srgb,var(--cc) 45%,transparent)}.cat2-pc.r2{order:1}.cat2-pc.r3{order:3}
+.cat2-pr{position:absolute;top:6px;left:8px;font-weight:900;font-size:12px;color:var(--cc)}.cat2-pimg{position:relative;width:78%;aspect-ratio:1;border-radius:14px;overflow:hidden;background:rgba(255,255,255,.04)}.cat2-pc.r1 .cat2-pimg{width:88%}
+.cat2-pimg img{width:100%;height:100%;object-fit:cover}.cat2-pimg i{position:absolute;inset:0;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.55) 48%,transparent 62%);transform:translateX(-120%);animation:clShine 3.2s ease-in-out infinite}
+.cat2-pc b{font-size:12.5px;line-height:1.2}.cat2-pc small{font-size:10.5px;color:var(--text-dim)}
+.cat2-page .cat-row{background:linear-gradient(90deg,rgba(168,85,247,.07),transparent 60%),var(--card,#14161c);border-radius:14px;align-items:center}
+.cat2-lead{width:34px;height:34px;border-radius:50%;overflow:hidden;flex:none;display:grid;place-items:center;background:rgba(255,255,255,.05);border:2px solid rgba(253,224,71,.55);box-shadow:0 0 10px rgba(253,224,71,.25);cursor:pointer}.cat2-lead img{width:100%;height:100%;object-fit:cover}.cat2-lead span{color:var(--text-dim);font-weight:800}
+.cat2-sub{display:block;font-size:10.5px;color:var(--text-dim);font-weight:500;margin-top:1px}
+.cl-banner{position:relative;display:grid;grid-template-columns:120px minmax(0,1fr) auto;gap:14px;align-items:center;margin:-4px 0 16px;padding:12px;border-radius:16px;background:radial-gradient(140% 160% at 0% 50%,color-mix(in srgb,var(--cc) 30%,transparent),transparent 60%),linear-gradient(135deg,#1a1626,#0f1117);border:1px solid color-mix(in srgb,var(--cc) 50%,transparent);overflow:hidden}
+.cl-banner.none{grid-template-columns:minmax(0,1fr) auto}.cl-art{position:relative;width:120px;height:120px;border-radius:14px;overflow:hidden;background:#0b0c10;box-shadow:0 0 0 2px rgba(253,224,71,.6),0 0 26px rgba(253,224,71,.35)}
+.cl-art img{position:relative;z-index:1;width:100%;height:100%;object-fit:cover;animation:clFloat 4s ease-in-out infinite}.cl-rays{position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent 0 10%,rgba(253,224,71,.35) 12%,transparent 16% 34%,rgba(253,224,71,.3) 36%,transparent 40% 60%,rgba(253,224,71,.35) 62%,transparent 66% 84%,rgba(253,224,71,.3) 86%,transparent 90%);animation:clSpin 9s linear infinite}
+.cl-shine{position:absolute;inset:0;z-index:2;background:linear-gradient(115deg,transparent 30%,rgba(255,255,255,.65) 47%,transparent 60%);transform:translateX(-130%);animation:clShine 2.8s ease-in-out infinite}
+.cl-txt small{display:block;font-size:9.5px;letter-spacing:.22em;color:#fde68a;font-weight:800}.cl-txt b{display:block;font-size:18px;margin:3px 0;background:linear-gradient(90deg,#fff,#fde68a);-webkit-background-clip:text;background-clip:text;color:transparent}.cl-txt span{font-size:11.5px;color:var(--text-dim)}
+.cl-pow{text-align:center;padding:8px 12px;border-radius:12px;background:rgba(0,0,0,.3);border:1px solid color-mix(in srgb,var(--cc) 50%,transparent)}.cl-pow b{display:block;font-size:22px;color:var(--cc)}.cl-pow small{font-size:10px;color:var(--text-dim)}
+@keyframes clShine{0%,55%{transform:translateX(-130%)}85%,100%{transform:translateX(130%)}}@keyframes clSpin{to{transform:rotate(360deg)}}@keyframes clFloat{50%{transform:scale(1.04)}}
+@media(max-width:640px){.cat2-hero{grid-template-columns:1fr}.cl-banner{grid-template-columns:84px minmax(0,1fr)}.cl-art{width:84px;height:84px}.cl-pow{grid-column:1/-1;display:flex;gap:8px;align-items:baseline;justify-content:center}}
+@media (prefers-reduced-motion:reduce){.cl-shine,.cat2-pimg i,.cl-rays,.cl-art img{animation:none}}
 </style>
 </head>
 <body>
@@ -1070,10 +1090,15 @@ html,body{max-width:100%;overflow-x:hidden;}
 // LZString (compressToBase64 / decompressFromBase64) — public domain. Used only to read
 // export codes generated by the earlier Meta Calculator, for the legacy import feature.
 var LZString=function(){function o(o,r){if(!t[o]){t[o]={};for(var n=0;n<o.length;n++)t[o][o.charAt(n)]=n}return t[o][r]}var r=String.fromCharCode,n="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=",t={},i={compressToBase64:function(o){if(null==o)return"";var r=i._compress(o,6,function(o){return n.charAt(o)});switch(r.length%4){default:case 0:return r;case 1:return r+"===";case 2:return r+"==";case 3:return r+"="}},decompressFromBase64:function(r){return null==r?"":""==r?null:i._decompress(r.length,32,function(e){return o(n,r.charAt(e))})},_compress:function(o,r,n){if(null==o)return"";var e,t,i,s={},p={},u="",c="",a="",l=2,f=3,h=2,d=[],m=0,v=0;for(i=0;i<o.length;i+=1)if(u=o.charAt(i),Object.prototype.hasOwnProperty.call(s,u)||(s[u]=f++,p[u]=!0),c=a+u,Object.prototype.hasOwnProperty.call(s,c))a=c;else{if(Object.prototype.hasOwnProperty.call(p,a)){if(a.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==r-1?(v=0,d.push(n(m)),m=0):v++;for(t=a.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=a.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}l--,0==l&&(l=Math.pow(2,h),h++),delete p[a]}else for(t=s[a],e=0;e<h;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;l--,0==l&&(l=Math.pow(2,h),h++),s[c]=f++,a=String(u)}if(""!==a){if(Object.prototype.hasOwnProperty.call(p,a)){if(a.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==r-1?(v=0,d.push(n(m)),m=0):v++;for(t=a.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=a.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}l--,0==l&&(l=Math.pow(2,h),h++),delete p[a]}else for(t=s[a],e=0;e<h;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;l--,0==l&&(l=Math.pow(2,h),h++)}for(t=2,e=0;e<h;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;for(;;){if(m<<=1,v==r-1){d.push(n(m));break}v++}return d.join("")},_decompress:function(o,n,e){var t,i,s,p,u,c,a,l=[],f=4,h=4,d=3,m="",v=[],g={val:e(0),position:n,index:1};for(t=0;t<3;t+=1)l[t]=t;for(s=0,u=Math.pow(2,2),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;switch(s){case 0:for(s=0,u=Math.pow(2,8),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;a=r(s);break;case 1:for(s=0,u=Math.pow(2,16),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;a=r(s);break;case 2:return""}for(l[3]=a,i=a,v.push(a);;){if(g.index>o)return"";for(s=0,u=Math.pow(2,d),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;switch(a=s){case 0:for(s=0,u=Math.pow(2,8),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;l[h++]=r(s),a=h-1,f--;break;case 1:for(s=0,u=Math.pow(2,16),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;l[h++]=r(s),a=h-1,f--;break;case 2:return v.join("")}if(0==f&&(f=Math.pow(2,d),d++),l[a])m=l[a];else{if(a!==h)return null;m=i+i.charAt(0)}v.push(m),l[h++]=i+m.charAt(0),f--,i=m,0==f&&(f=Math.pow(2,d),d++)}}};return i}();
-const APP_VERSION="2.69.0";
+const APP_VERSION="2.70.0";
 const STORE_KEY="awtd_meta_calc_v1";
 
 const CHANGELOG=[
+ {v:"2.70.0",title:"Category Leaders",date:"2026-12-05",notes:[
+  "Rubric is now out of 90: Flexibility, Categories and Lead are each out of 10 and graded more leniently. Tier cut-offs moved to match (Ascendant 85+, Broken 82+, Top Tier 73+, Meta 68+, Sub Meta 56+, High 46+, Mid 35+, Low 23+).",
+  "A category is only as good as its leader: category power is half your weight, half the best leader for that tag (lead % and how good the leader is). Categories were re-sorted by power once, so tags with weak leads (Anti Hero, Mage) drop. 'Re-sort by power' redoes it any time.",
+  "The Categories page has its own look: a podium of the top 3 tags with their leaders, a leader avatar and power on every row, and a shining banner of the best lead when you open a category.",
+  "Purify Guardian is locked at Ascendant."]},
  {v:"2.69.0",title:"Scores Out of 75",date:"2026-12-05",notes:["The rubric adds up to 75, so scores are now shown out of 75 everywhere (score card, tier list, placement, leaderboards, calculator) instead of being converted to /10.","Tier cut-offs are set on the 75-point scale: Ascendant 71+ (and 3 pillars), Broken 68+, Top Tier 61+, Meta 57+, Sub Meta 47+, High 38+, Mid 29+, Low 19+."]},
  {v:"2.68.0",title:"Rubric v2",date:"2026-12-05",notes:[
   "New rubric (75 points, shown out of 100): DPS 20, Utility 20, Cost 10, Categories 5, Flexibility 5, Manuals 10, Lead 5. Range and Versatility are gone as separate parts.",
@@ -3060,7 +3085,7 @@ function persist(){
  try{
   const data={v:APP_VERSION,theme:state.theme,savedThemes:state.savedThemes,rarities:state.rarities,tiers:state.tiers,
    grades:state.grades,overallGrades:state.overallGrades,categories:state.categories,passives:state.passives,units:state.units,lastSeenVersion:state.lastSeenVersion,
-   abyssBuffCategoryIds:state.abyssBuffCategoryIds,passRules:state.passRules||{},peFight:state.peFight||30,passView:state.passView||"mech",scoreMode:state.scoreMode||"objective",tierLists:state.tierLists||null,activeTierList:state.activeTierList||"official",h2h:state.h2h||null,wikiRosterSeeded:!!state.wikiRosterSeeded,wikiRosterSeeded2:!!state.wikiRosterSeeded2,wikiRosterPurged:!!state.wikiRosterPurged,wikiCatSeedV:state.wikiCatSeedV||0,wikiPassiveSeedV:state.wikiPassiveSeedV||0,extraUnitsV:state.extraUnitsV||0,rolesSeedV:state.rolesSeedV||0,v30:state.v30||0,v33:state.v33||0,v40:state.v40||0,v44:!!state.v44,v53:!!state.v53,synergies:state.synergies||null,stdDr:!!state.stdDr,stdAm:!!state.stdAm,pruneEvoV:state.pruneEvoV||0,tiersV:state.tiersV||0,upgradesV:state.upgradesV||0,seriesRemovedV1:!!state.seriesRemovedV1};
+   abyssBuffCategoryIds:state.abyssBuffCategoryIds,passRules:state.passRules||{},peFight:state.peFight||30,passView:state.passView||"mech",scoreMode:state.scoreMode||"objective",tierLists:state.tierLists||null,activeTierList:state.activeTierList||"official",h2h:state.h2h||null,wikiRosterSeeded:!!state.wikiRosterSeeded,wikiRosterSeeded2:!!state.wikiRosterSeeded2,wikiRosterPurged:!!state.wikiRosterPurged,wikiCatSeedV:state.wikiCatSeedV||0,wikiPassiveSeedV:state.wikiPassiveSeedV||0,extraUnitsV:state.extraUnitsV||0,rolesSeedV:state.rolesSeedV||0,v30:state.v30||0,v33:state.v33||0,v40:state.v40||0,v44:!!state.v44,v53:!!state.v53,synergies:state.synergies||null,stdDr:!!state.stdDr,stdAm:!!state.stdAm,catSortV70:state.catSortV70||0,pruneEvoV:state.pruneEvoV||0,tiersV:state.tiersV||0,upgradesV:state.upgradesV||0,seriesRemovedV1:!!state.seriesRemovedV1};
   localStorage.setItem(STORE_KEY,JSON.stringify(data));
  }catch(e){ showToast("Save failed — storage may be full."); }
 }
@@ -3174,7 +3199,7 @@ function load(){
    state.wikiPassiveSeedV=d.wikiPassiveSeedV||0;
    state.extraUnitsV=d.extraUnitsV||0;
    state.rolesSeedV=d.rolesSeedV||0;
-   state.v30=d.v30||0; state.v33=d.v33||0; state.v40=d.v40||0; state.v44=!!d.v44; state.v53=!!d.v53; state.synergies=Array.isArray(d.synergies)?d.synergies:null; state.stdDr=!!d.stdDr; state.stdAm=!!d.stdAm;
+   state.v30=d.v30||0; state.v33=d.v33||0; state.v40=d.v40||0; state.v44=!!d.v44; state.v53=!!d.v53; state.synergies=Array.isArray(d.synergies)?d.synergies:null; state.stdDr=!!d.stdDr; state.stdAm=!!d.stdAm; state.catSortV70=d.catSortV70||0;
    state.pruneEvoV=d.pruneEvoV||0;
    state.tiersV=d.tiersV||0;
    state.upgradesV=d.upgradesV||0;
@@ -3977,9 +4002,10 @@ const _rel=p=>(p.pos-1)/Math.max(1,p.len-1);
 function elemLowFor(ri){ if(!ri||!ri.place) return false; const el=ri.place.filter(p=>ROLE_ROW_META[p.row]&&ROLE_ROW_META[p.row].cls==="dps");
  if(!el.length) return false; const top=ph=>el.some(p=>(p.phase===ph||p.phase==="both")&&_rel(p)<0.5); return !top("early")&&!top("late"); }
 function supCovers(ri,kitScore){ if(kitScore>=60) return true; return !!(ri&&ri.place&&ri.place.some(p=>ROLE_ROW_META[p.row]&&/^(support|buffers|catbuff)$/.test(ROLE_ROW_META[p.row].cls)&&_rel(p)<0.5)); }
-const OBJ_TIER_MINS2={unusable:0,low:19/0.75,mid:29/0.75,high:38/0.75,submeta:47/0.75,meta:57/0.75,toptier:61/0.75,broken:68/0.75,ascendant:71/0.75}; // v2.69: cut-offs set on the 75-point scale
+const PTS_MAX=90, PTS_K=PTS_MAX/100; // v2.70: scores shown as points out of 90 (the rubric max)
+const OBJ_TIER_MINS2={unusable:0,low:23/PTS_K,mid:35/PTS_K,high:46/PTS_K,submeta:56/PTS_K,meta:68/PTS_K,toptier:73/PTS_K,broken:82/PTS_K,ascendant:85/PTS_K};
 function objTierFor(total,pc){ let t=state.tiers[0]; state.tiers.forEach(x=>{ const m=OBJ_TIER_MINS2[x.key]; if((m!=null?m:x.min*100/30)<=total&&(x.key!=="ascendant"||(pc||0)>=3)) t=x; }); return t; }
-function score75(total){ return String(Math.round(total*0.75)); } // v2.69: totals shown as points out of 75 (the rubric max)
+function score75(total){ return String(Math.round(total*PTS_K)); } // points out of PTS_MAX (name kept from v2.69)
 function score10(total){ return (Math.round(total)/10).toFixed(1); }
 const CAL_DEFAULT={}; // v2.61: Bunny calibration removed (it came from the old model and inflated her to 280M)
 function calTarget(u,model){ if(u.calT!=null&&u.calT!=="") return Number(u.calT)>0?Number(u.calT)*1e6:null; const k=Object.keys(CAL_DEFAULT).find(n=>normUnitName(n)===normUnitName(u.name)); const c=k?CAL_DEFAULT[k]:null; return c?(c.old?c.old*STD_SCALE:c.ratio*model):null; }
@@ -4051,6 +4077,11 @@ function bindSynCard(wrap,u){
    synList().push({id:"s"+Date.now().toString(36),units:all,lvl:c.querySelector("[data-synnewlvl]").value,note:""}); redo(); } });
  c.addEventListener("change",e=>{ const l=e.target.closest("[data-synlvl]"); if(l){ const t=synList().find(t=>t.id===l.dataset.synlvl); if(t){ t.lvl=l.value; redo(); } } });
 }
+const _catLead={q:{},u:{}};
+function catLeadQ(name){ const k=String(name||"").toLowerCase(); return k in _catLead.q?_catLead.q[k]:null; }
+function catLeaderId(name){ return _catLead.u[String(name||"").toLowerCase()]||null; }
+// Category power 0-10: half how good its units are (your weight), half how good its best leader is. No leader = weak lead.
+function catPower(c){ if(!c) return 0; const w=Number(c.weight)||0, q=catLeadQ(c.name); return Math.round((0.5*w+0.5*10*(q==null?0.2:q))*10)/10; }
 function objAll(){
  const now=performance.now(); if(_objCache.map&&now-(_objCache.at||0)<800) return _objCache.map;
  const sig=objSig(); if(_objCache.sig===sig&&_objCache.map){ _objCache.at=now; return _objCache.map; }
@@ -4069,7 +4100,13 @@ function objAll(){
    const ctx={ratioPct:rs.length>1?lo/(rs.length-1):0.5,bestRank:0,bestCat:"",teams:0,leadTeam:0};
    unitCatNames(u).forEach(c=>{ const l=byCat[c]; if(!l||l.length<3) return; const rk=l.indexOf(id)+1; if(rk&&(!ctx.bestRank||rk<ctx.bestRank)){ ctx.bestRank=rk; ctx.bestCat=c; } if(rk&&rk<=6) ctx.teams++; });
    const lcs=leadCatsFor(u); if(lcs.length){ let best=0; lcs.forEach(n=>{ const l=byCat[n]||byCat[Object.keys(byCat).find(c=>c.toLowerCase()===n.toLowerCase())]; if(!l) return; const top=l.slice(0,3).map(i=>pctOf[i].field||0); const q=top.length?top.reduce((a,b)=>a+b,0)/3:0; if(q>best) best=q; }); ctx.leadTeam=best; }
-   raw[id].rctx=ctx; }); }
+   raw[id].rctx=ctx; });
+  // v2.70: a category is only as good as its leader. Best lead per category: lead % (35%) and how good the leader is (65%).
+  const lq={}, lu={}; ids.forEach(id=>{ const u=state.units.find(z=>z.id===id); if(!u) return; const F=featFor(u), lb=F.lb||0; if(!lb) return;
+   const ri0=roleInfoFor(u), rv=ri0&&ri0.score!=null?Number(ri0.score)/10:0; // the leader has to be worth fielding, so its own value counts most
+   const q=0.35*Math.max(0,Math.min(1,(lb-100)/65))+0.65*Math.max(pctOf[id].field||0,Math.min(1,(raw[id].util||0)/100),Math.min(1,(raw[id].sup||0)/100),rv);
+   leadCatsFor(u).forEach(n=>{ const k=n.toLowerCase(); if(!(k in lq)||q>lq[k]){ lq[k]=q; lu[k]=id; } }); });
+  _catLead.q=lq; _catLead.u=lu; }
  const map={};
  ids.forEach(id=>{ const x=raw[id], p=Object.assign({},pctOf[id],{util:x.util,sup:x.sup,cat:x.cat});
   x.placePct=pctOf[id].place||0; x.lateG=gradeOf(LATE_GRADES,x.field); x.earlyG=x.earlyUnknown?"Unknown (early upgrades missing)":gradeOf(EARLY_GRADES,x.place);
@@ -4104,8 +4141,9 @@ function objAll(){
   let total=role!=null?Math.round(RUB_OWN*rub.adj+(1-RUB_OWN)*role*10):Math.min(75,rub.adj); // off the official list: at most 7.5 (below Meta) rub.blend=role!=null;
   const inc=incompleteNote(u); x.capWhy=null;
   if(!inc&&elemLowFor(ri)&&!supCovers(ri,kit.score)&&total>ELEM_CAP){ total=ELEM_CAP; x.capWhy="Low on both the early and late official element lists with no support to cover it, so capped at 7.5 (below Meta)."; }
-  total=Math.round(total*0.75)/0.75; // snap to whole points out of 75 so the shown score and the tier cut-offs always agree
-  let tierO=objTierFor(total,pil.count); if(inc) tierO=Object.assign({},tierO,{color:"#9ca3af",label:tierO.label+" (incomplete)"}); x.incomplete=inc;
+  if(nameIn(u,ASCENDANT_LOCK)) total=Math.max(total,OBJ_TIER_MINS2.ascendant); // standing rule: never below Ascendant
+  total=Math.round(total*PTS_K)/PTS_K; // snap to whole points so the shown score and the tier cut-offs always agree
+  let tierO=objTierFor(total,nameIn(u,ASCENDANT_LOCK)?Math.max(3,pil.count):pil.count); if(inc) tierO=Object.assign({},tierO,{color:"#9ca3af",label:tierO.label+" (incomplete)"}); x.incomplete=inc;
   map[id]={raw:x,parts:parts,sup:Math.round(sup),base:Math.round(base),dmg:Math.round(dmgBase),kit:kit,mp:mp,mpi:mpi,pil:pil,model:model,role:role,total:total,tier:tierO}; });
  _objCache={sig:sig,map:map,at:performance.now()}; return map;
 }
@@ -4115,15 +4153,16 @@ const RUBRIC=[
  {k:"dmg",l:"DPS",w:20,d:"Early and late damage. Bad early costs points, but a monstrous late game makes that gap shrink to nothing. Farms are graded on money."},
  {k:"util",l:"Utility",w:20,d:"Element changing, debuffs (nullify included), bleed, overpower, resist, nukes, rewinds, shambles and timestops (quick, frequent ones are worth more), buffs, heals, cleanse, protect."},
  {k:"cost",l:"Cost",w:10,d:"How cheap to max and the DPS:cost ratio, scaled against every other unit."},
- {k:"cat",l:"Categories",w:5,d:"How good its categories are, and how likely it is to make the main team for them."},
- {k:"flex",l:"Flexibility",w:5,d:"How many teams it makes (categories where it's a top pick) and whether it fills a niche: crit, DOT, bleed, buffs..."},
+ {k:"cat",l:"Categories",w:10,d:"How good its categories are, and how likely it is to make the main team for them."},
+ {k:"flex",l:"Flexibility",w:10,d:"How many teams it makes (categories where it's a top pick) and whether it fills a niche: crit, DOT, bleed, buffs..."},
  {k:"man",l:"Manuals",w:10,d:"How useful the manuals are. Timestops and shambles score high even on weak units; self-buffs only matter if the unit is good."},
- {k:"lead",l:"Lead",w:5,d:"How strong the team it leads is. Quality over quantity."}];
-const RUB_MAX=RUBRIC.reduce((a,r)=>a+r.w,0); // 75
+ {k:"lead",l:"Lead",w:10,d:"How strong the team it leads is. Quality over quantity: a category is only as good as its leader."}];
+const RUB_MAX=RUBRIC.reduce((a,r)=>a+r.w,0); // 90 (v2.70)
 const RUB_FEAT={"Ado [Dream Knight]":{"man":1,"sum":1,"lb":125.0},"Angelic Dragon":{"man":3,"ts":1,"rw":1,"buf":1,"lb":120.0},"Another One+":{"man":1,"buf":1,"lb":125.0},"Aqua Magica":{"lb":120.0},"Arter [Half Demon]":{"lb":95.0},"Arter [TS]":{"lb":100.0},"Assassin Spirit [Death Perception]":{"man":2,"lb":125.0},"Atarante [Alter]":{"man":1,"buf":1,"lb":120.0},"Barust+":{"lb":135.0},"Beauty Upper Moon":{"lb":120.0},"Berserk Mecha+":{"man":3,"heal":1,"lb":145.0},"Besto Friendo++":{"man":1,"lb":130.0},"Binding Mage+":{"lb":105.0},"Black Leg [Lobby]":{"lb":95.0},"Blood Queen+":{"man":2,"buf":1,"lb":135.0},"Bloody Brother [Supernova]":{"man":2,"buf":1,"lb":135.0},"Blue Flames [Truth]":{"man":3,"nuke":1,"heal":1,"lb":135.0},"Bomb Devil":{"lb":120.0},"Bones Spade [55%]":{"lb":125.0},"Boost":{"sum":1,"lb":100.0},"Brute Captain [Bankai]":{"lb":140.0},"Bullets Phantom+":{"lb":105.0},"Bunny [Full Moon]":{"lb":130.0},"Butterfly Guard+":{"man":1,"buf":1,"lb":125.0},"Card Fighter Yui":{"sum":1,"lb":120.0},"Casual Hero [Serious]":{"man":3,"lb":135.0},"Cat Burglar+":{"lb":105.0},"Cat of Destruction":{"man":1,"buf":1,"lb":130.0},"Chaos Symbol":{"buf":1,"lb":120.0},"Charuto [Ninetails Mode]":{"man":1,"buf":1,"lb":115.0},"Chaser Dracula [Zero]":{"man":1,"sum":1,"lb":135.0},"Closeted Librarian+":{"lb":105.0},"Clown Phantom+":{"lb":115.0},"Colo [Fused]":{"lb":105.0},"Control Devil":{"man":1,"nuke":1,"heal":1,"sum":1,"lb":140.0},"Copycat Assassin [Techniques]":{"lb":125.0},"Cotaro [Awaken]":{"man":1,"ts":1,"lb":105.0},"Cube Ventriloquist":{"lb":120.0},"Cursed Katana":{"man":1,"lb":120.0},"Dark Beard":{"sum":1,"lb":100.0},"Dark Flame Lover [Banishment]":{"buf":1,"lb":145.0},"Dark Flame Master":{"lb":80.0},"Dark Flower[Salter]":{"res":1,"sum":1,"lb":125.0},"Dark Kongkun [SSJR]":{"sum":1,"lb":115.0},"Dark Swordsman [Berserk]":{"cln":1,"lb":145.0},"DarkHollow [Segunda]":{"buf":1,"lb":135.0},"Death Servant":{"man":5,"buf":1,"heal":1,"sum":1,"lb":130.0},"Death Surgeon":{"man":1,"sham":1,"lb":120.0},"Death Twin Guns":{"lb":90.0},"Demon King":{"lb":120.0},"Demon Sword [Madness]":{"lb":140.0},"Denis++":{"lb":130.0},"Dimensional Hitman [Awoken]":{"man":3,"ts":1,"lb":135.0},"Doctor Droid [Brain]":{"lb":105.0},"Dog Captain++":{"man":1,"prot":1,"lb":130.0},"Dr Dream":{"man":5,"ts":1,"rw":1,"buf":1,"heal":1,"cln":1,"elc":1,"res":1,"lb":130.0},"Dragon Emperor":{"man":2,"lb":130.0},"Dragon Eyes [Dual]":{"man":1,"res":1,"sum":1,"lb":130.0},"Dragon Maid":{"man":1,"lb":120.0},"Dragon Slayer[Red]++":{"lb":110.0},"Dragon Swordsman":{"sum":1,"lb":100.0},"Dune Beast":{"sum":1,"lb":100.0},"Elder Leader, Saru":{"rw":1,"lb":120.0},"Evil Kai":{"lb":120.0},"Expert Leader Rama":{"lb":120.0},"Fairy Gawain":{"lb":120.0},"Fairy Queen":{"man":2,"buf":1,"sum":1,"lb":130.0},"Fairy Tristan+":{"man":2,"lb":125.0},"FalconEye+":{"lb":135.0},"Father":{"lb":120.0},"Father of Humanity":{"man":1,"lb":120.0},"Fear Symbol [Awaken]":{"buf":1,"lb":130.0},"Firefighter Shun [Grace]":{"man":1,"lb":120.0},"Flame Alchemist [Revenger]":{"lb":135.0},"Flame Emperor++":{"lb":130.0},"Flame Exorcist [Limit]":{"man":1,"lb":130.0},"Flower Magica":{"buf":1,"lb":120.0},"Flower Magician":{"lb":120.0},"Flying Shadow [Flames]":{"lb":115.0},"Franken Lady+":{"lb":105.0},"Frozen Night Queen":{"lb":130.0},"Future Thanks [Super]":{"man":1,"buf":1,"lb":120.0},"Gambling Sorcerer+":{"man":1,"lb":125.0},"Gap [Beyond]":{"man":3,"rw":1,"heal":1,"lb":130.0},"Gem Girl":{"lb":90.0},"Gentle-Jo+":{"lb":95.0},"Ghost Speech+":{"man":1,"lb":105.0},"God Shinobi":{"lb":130.0},"God Sopp":{"lb":80.0},"Golden Kriezer":{"man":1,"lb":130.0},"Golden Spinner+":{"lb":105.0},"Golden Wind++":{"man":2,"ts":1,"rw":1,"lb":130.0},"Gonpachiro [Mark]":{"lb":130.0},"Grand Reaper":{"lb":130.0},"Gravity Admiral":{"lb":120.0},"Gravity Hero":{"lb":90.0},"Green Jewel+":{"lb":105.0},"Grey Witch":{"man":1,"rw":1,"lb":120.0},"Gun Sorcerer+":{"lb":105.0},"Guns Magica":{"lb":120.0},"Half Elf+":{"man":1,"ts":1,"lb":95.0},"Heavens Chain":{"lb":120.0},"Hellman":{"lb":120.0},"Hero Hunter":{"man":1,"nuke":1,"buf":1,"lb":100.0},"Hero of Hell":{"man":1,"lb":130.0},"Hero Slayer [Savage]":{"man":2,"ts":1,"lb":125.0},"Himo [Sacrifice]":{"man":2,"heal":1,"sum":1,"lb":115.0},"Hoka+":{"lb":105.0},"Hoku [Inf]":{"lb":130.0},"Hunter Kid":{"lb":90.0},"Hunter Kid [End]":{"lb":120.0},"Ice Buster":{"lb":120.0},"Ice Fairy+":{"lb":105.0},"Ice Shinigami++":{"man":1,"ts":1,"lb":120.0},"Ichiro [Zombie]+":{"lb":125.0},"Illusion Ninja [Susanoo]":{"man":1,"rw":1,"lb":125.0},"Immortal King Kes":{"man":2,"rw":1,"heal":1,"lb":130.0},"Insect Fighter [Perfect]":{"man":1,"sum":1,"lb":140.0},"Jonos++":{"lb":130.0},"Jose":{"lb":120.0},"Judge Sorcerer[Awaken]":{"man":2,"lb":125.0},"Junsa":{"res":1,"lb":120.0},"Kasuke [Susanoo]+":{"lb":115.0},"Kid King":{"lb":80.0},"Killer [Sister]":{"man":4,"prot":1,"farm":1,"lb":120.0},"Killer Queen":{"man":2,"sum":1,"lb":120.0},"King Colo+":{"lb":95.0},"King of Bunnies+":{"buf":1,"lb":125.0},"King of Heroes [Treasures]":{"man":1,"ts":1,"prot":1,"lb":150.0},"King of Knights [Alter]":{"lb":135.0},"King of Snipers":{"res":1,"lb":130.0},"Koji":{"sum":1,"lb":80.0},"Koji [Curse King]":{"man":1,"nuke":1,"lb":110.0},"Koji [Serious]++":{"lb":130.0},"Konghan [SSJ2]":{"lb":130.0},"Kongkun [Everlasting Legend]":{"lb":110.0},"Kongkun [GT]++":{"lb":130.0},"Kongkun [Kid]":{"lb":80.0},"Kongkun [SSJBK]":{"man":1,"lb":130.0},"Kongkun[SSJ3]":{"man":1,"buf":1,"lb":105.0},"Kongshita [Angel]":{"lb":130.0},"Kroly [LSSJ]":{"cln":1,"lb":135.0},"Kujaku Demon [Third Eye]":{"lb":140.0},"Last Master+":{"man":1,"lb":95.0},"Leader[Mastermind]":{"buf":1,"farm":1,"lb":135.0},"Legendary Kroly [SSJ]":{"lb":135.0},"Light Admiral":{"lb":120.0},"Lightning Amber":{"lb":120.0},"Ling+":{"lb":105.0},"Lord Sombra [Knight]":{"man":6,"heal":1,"res":1,"lb":145.0},"Los":{"lb":90.0},"Madness Warrior":{"man":1,"lb":100.0},"Mage Child++":{"sum":1,"lb":125.0},"Magical Ribbon":{"man":2,"lb":120.0},"Magnetic Mage":{"man":1,"ts":1,"lb":120.0},"Manala [Perfect Susanoo]":{"man":4,"lb":150.0},"Meli [Assault]":{"lb":120.0},"Metal Alchemist+":{"buf":1,"lb":105.0},"Mika [Heavenly]":{"lb":130.0},"Mini Kongkun":{"lb":100.0},"Mist Pillar Mui":{"lb":120.0},"Misuko [Rage]":{"lb":95.0},"Monako Osho":{"man":1,"lb":130.0},"Moon Guardian":{"lb":120.0},"Moon Princess":{"man":2,"ts":1,"buf":1,"lb":125.0},"Moss King":{"man":1,"lb":135.0},"Muda Boy [Ultimate]":{"sum":1,"lb":95.0},"Naw":{"lb":80.0},"Night Blade Samurai [Moon]":{"lb":135.0},"Nightmare":{"man":6,"ts":1,"rw":1,"heal":1,"prot":1,"res":1,"sum":1,"lb":130.0},"Nineteen [Infinity]":{"lb":105.0},"One Eye Monster [Mad]":{"lb":100.0},"One Eye Reaper":{"lb":120.0},"Oni Princess [Revealed]":{"res":1,"lb":125.0},"Ozy":{"lb":100.0},"Padoru [Alter]":{"rw":1,"lb":135.0},"Pane++":{"sum":1,"lb":120.0},"Paradis Devil":{"man":1,"nuke":1,"sum":1,"lb":145.0},"Paw Pirate+":{"lb":115.0},"Peace Symbol [United]":{"man":3,"nuke":1,"buf":1,"lb":135.0},"Peem [Honored]":{"man":2,"heal":1,"cln":1,"res":1,"lb":135.0},"Perfect Hero":{"man":6,"sum":1,"lb":130.0},"Pillarman Kazel":{"lb":120.0},"Pink Maid":{"lb":90.0},"PinkHairBoy+":{"lb":135.0},"Poseidon":{"lb":120.0},"Power Reaper":{"man":1,"rw":1,"lb":130.0},"Pride of Lion [The One]":{"lb":135.0},"Princess+":{"man":2,"lb":115.0},"Psychic Boy+":{"lb":95.0},"Puppet Phantom":{"sum":1,"lb":120.0},"Pure Archer [Letzt Stil]":{"lb":120.0},"Purgatory [Ablaze]":{"lb":135.0},"Purify Guardian":{"man":1,"lb":130.0},"Quincy King":{"man":1,"buf":1,"lb":120.0},"Rabbit Heroine":{"cln":1,"lb":120.0},"Radious [Proud]":{"lb":105.0},"Reaper Child":{"lb":90.0},"Reaper Girl Milla [Blood]":{"lb":120.0},"Reaper Gunslinger":{"lb":130.0},"Red Gem [Scarlet]":{"lb":125.0},"RedArcher":{"man":1,"lb":120.0},"Redhair+":{"man":2,"ts":1,"buf":1,"lb":135.0},"Renegade Cultist":{"man":1,"buf":1,"prot":1,"lb":120.0},"Reverse Captain [BW]":{"man":1,"rw":1,"heal":1,"sum":1,"lb":130.0},"Rock Girl":{"man":1,"lb":120.0},"Royal Girl[Water Armor]":{"lb":120.0},"Ruffy [Emperor]":{"lb":130.0},"Ruffy [Snakeman]":{"buf":1,"lb":120.0},"Ruffy+":{"lb":95.0},"Ruler":{"man":2,"heal":1,"cln":1,"prot":1,"lb":120.0},"Sagittarius Knight":{"lb":130.0},"Sakura Captain":{"man":1,"lb":120.0},"Salo [TS]+":{"lb":105.0},"Salo+":{"lb":95.0},"Sand Mage":{"lb":120.0},"Sanjiro++":{"lb":120.0},"Scarlet Knight [Arsenal]":{"man":6,"res":1,"lb":135.0},"Scythe Boy":{"lb":80.0},"Sea Curse+":{"man":1,"sum":1,"lb":125.0},"Sea Princess":{"lb":120.0},"Seventeen [Super]":{"man":1,"rw":1,"prot":1,"lb":120.0},"Seventh Angel":{"man":2,"rw":1,"heal":1,"lb":120.0},"Seventh Fire Captain":{"man":4,"lb":130.0},"Shadow Collector":{"lb":120.0},"Shadow Monarch":{"man":1,"sum":1,"lb":130.0},"Shadow\u2606Star":{"lb":120.0},"Shark Mermaid+":{"lb":105.0},"Shark Renegade [Prison]":{"lb":130.0},"Shielder":{"man":1,"heal":1,"prot":1,"lb":120.0},"Shizaku [Monster]":{"lb":135.0},"Silver Hunter":{"lb":120.0},"Silver Princess":{"buf":1,"lb":120.0},"Silver Soul":{"man":6,"ts":1,"rw":1,"lb":130.0},"Sixteen":{"lb":120.0},"Sleepy Thunder+":{"lb":105.0},"Smiley String+":{"sum":1,"lb":125.0},"Snake Shinigami+":{"lb":90.0},"Sombra Rose+":{"man":1,"nuke":1,"sum":1,"lb":105.0},"Sombra Sister [Calamity]":{"man":1,"nuke":1,"lb":105.0},"Sorcerer Killer [Revived]":{"res":1,"lb":140.0},"Soul God":{"man":1,"lb":130.0},"Soul Traitor [TYBW]":{"rw":1,"lb":135.0},"Sound Pillar":{"lb":120.0},"Spear Magica":{"lb":120.0},"Spiral Driller":{"lb":130.0},"Spirit God":{"lb":95.0},"Spiritual Detective+":{"lb":105.0},"Star King":{"man":1,"lb":145.0},"Star Knight Almer":{"lb":120.0},"Star Sorceress":{"man":2,"lb":130.0},"Steel Bat+":{"lb":105.0},"String Mage++":{"lb":110.0},"Sword Controller [Feel]":{"man":1,"prot":1,"res":1,"lb":130.0},"Sword Controller++":{"man":2,"prot":1,"sum":1,"lb":120.0},"Takashi+":{"man":1,"lb":105.0},"Tamer Suguro [Evil]":{"man":3,"sum":1,"lb":135.0},"Terrible Tornado":{"lb":120.0},"The Ashen Reaper":{"lb":130.0},"The Fallen":{"man":3,"prot":1,"res":1,"sum":1,"lb":130.0},"The Fear [Tatarforas]":{"lb":130.0},"The Fool++":{"man":1,"lb":140.0},"The Frozen Moon":{"man":1,"lb":120.0},"The Glutton [Volt]":{"man":1,"buf":1,"lb":105.0},"The Misfit Demon King":{"man":6,"ts":1,"rw":1,"buf":1,"heal":1,"cln":1,"prot":1,"lb":130.0},"The Owl [Monster]":{"lb":125.0},"The Pirate King":{"farm":1,"lb":130.0},"The Power [Volt]":{"lb":105.0},"The Thunderbolt [Volt]":{"lb":105.0},"The World [Highest]":{"man":3,"ts":1,"lb":135.0},"Thorn Princess":{"lb":110.0},"Thunder Boy+":{"lb":105.0},"Time Magica [Time Traveler]":{"man":1,"ts":1,"lb":125.0},"Tobara+":{"man":1,"nuke":1,"lb":80.0},"Trash Raider":{"lb":120.0},"True Saint":{"lb":120.0},"Tyran Eye++":{"lb":110.0},"Uchigo [Awaken]":{"lb":95.0},"Uchigo [Bankai]":{"lb":90.0},"Uchigo [Dangai]":{"man":1,"nuke":1,"lb":130.0},"Uchigo [FB]++":{"lb":110.0},"Uchigo [Mad]++":{"lb":130.0},"Ugly Upper Moon":{"lb":120.0},"Ultimate Soldier":{"lb":120.0},"Ultimis [Avalon]":{"man":1,"heal":1,"prot":1,"lb":130.0},"Umu [Bride]":{"man":4,"ts":1,"buf":1,"lb":135.0},"Uncrowned Lioness":{"man":3,"lb":120.0},"Undead Conqueror [Memories]":{"sum":1,"lb":125.0},"Unlimited [Final]":{"man":1,"ts":1,"res":1,"sum":1,"lb":150.0},"Unlimited Esper":{"lb":120.0},"Unluck":{"lb":100.0},"Uno [Bankai]":{"man":1,"heal":1,"cln":1,"lb":130.0},"Urara [Bankai]":{"man":1,"buf":1,"heal":1,"lb":135.0},"Useless Goddess [Purifier]":{"buf":1,"heal":1,"cln":1,"lb":135.0},"Vampire Lancer+":{"lb":105.0},"Vatican Paladin":{"man":1,"lb":120.0},"Vending Machine":{"farm":1,"lb":120.0},"Venom Assassin":{"lb":105.0},"Veshikun+":{"man":1,"lb":145.0},"Veshita":{"lb":80.0},"Veshita [Majin]+":{"man":1,"nuke":1,"lb":105.0},"Veshita [SSJBE]":{"man":1,"nuke":1,"lb":130.0},"Virtual Swordgirl [Angel]":{"lb":105.0},"Virtual Swordsman [Dual Sword]":{"lb":95.0},"Void Captain":{"lb":120.0},"Vuno [TS]":{"lb":100.0},"Vuno[Spirit]":{"lb":95.0},"Wami [Focus]":{"lb":105.0},"War Devil":{"man":4,"lb":120.0},"Water Magician":{"lb":100.0},"Weakest Hunter [Bloodlust]":{"man":1,"ts":1,"lb":105.0},"White Mustache":{"prot":1,"lb":130.0},"White Reaper [Abyssal Limb]":{"lb":135.0},"White Uchigo":{"lb":125.0},"Witch Knight":{"man":1,"heal":1,"sum":1,"lb":110.0},"Witch of Rain":{"man":5,"res":1,"lb":120.0},"Wolf Fang Fighter [Saga]":{"lb":90.0},"Wonder of Calamity":{"man":3,"rw":1,"res":1,"sum":1,"lb":130.0},"Wukong+":{"lb":125.0},"Youth Obi+":{"lb":105.0},"Yukka":{"sum":1,"lb":130.0},"Yunaw":{"lb":80.0},"Zanto":{"man":1,"sum":1,"lb":120.0},"Zero Mortal":{"lb":130.0},"Zombie Pledge [March]":{"lb":135.0},"Seventeen [Abyss]":{"lb":90.0},"Bubble Master [Final Act]":{"lb":105.0},"Charuto":{"lb":50.0},"Kira":{"man":2,"nuke":1,"lb":130.0},"All Seeing Coward":{"man":1,"lb":120.0}}; // read from each unit's awtd-wiki.fyi page
 function featFor(u){ const k=Object.keys(RUB_FEAT).find(n=>normUnitName(n)===normUnitName(u.name)); return k?RUB_FEAT[k]:{}; }
 const RUB_SHAMBLES=["Death Surgeon","Dr Dream","Railgun [Electric]","Esper Rival [Final]","Portal Stallion"];
 const RUB_QUICK_TS=["Redhair+","Time Magica [Time Traveler]"]; // short, spammable timestops beat long ones
+const ASCENDANT_LOCK=["Purify Guardian"]; // Nathan: she makes every team she's on and leads one of the best tags. Never take her below Ascendant.
 const RUB_OWN=0.65; // share of the final score from the rubric for units on the official list (the rest is the official score)
 const RUB_STRETCH=1.0;
 const COST_CURVE=[[0,100],[150e3,90],[350e3,70],[700e3,45],[1.2e6,25],[2.5e6,5]];
@@ -4172,12 +4211,13 @@ function rubricFor(u,x,kit,dk,ri,pil){
   v.cost=dmgUnit&&rp!=null?0.55*rp+0.45*cheap:cheap;
   why.cost=(x.cost>0?`${fmtNum(x.cost)} to max`:"Cost unknown")+(dmgUnit&&rp!=null?` · DPS per cost better than ${Math.round(rp*100)}% of units`:""); }
  // Categories: quality + making the main team
- { const q=Math.max(0,Math.min(1,x.cat||0)), mt=ctx.bestRank?(ctx.bestRank<=2?1:ctx.bestRank<=4?0.8:ctx.bestRank<=6?0.6:ctx.bestRank<=10?0.35:0.15):0.15;
+ { const cps=unitCatNames(u).map(n=>catPower(state.categories.find(c=>!c.archived&&c.name===n))).filter(v=>v>0);
+  const q=cps.length?Math.min(1,cps.sort((a,b)=>b-a).slice(0,4).reduce((a,b)=>a+b,0)/Math.min(4,cps.length)/10):Math.max(0,Math.min(1,x.cat||0)), mt=ctx.bestRank?(ctx.bestRank<=2?1:ctx.bestRank<=4?0.8:ctx.bestRank<=6?0.6:ctx.bestRank<=10?0.35:0.15):0.15;
   const mtS=(v.util>=0.6)?Math.max(mt,0.7):mt; // supports make the main team on what they do, not damage
-  v.cat=0.5*q+0.5*mtS; why.cat=`Category average ${(10*q).toFixed(1)}/10`+(ctx.bestCat?` · #${ctx.bestRank} in ${ctx.bestCat}`:"")+(mtS>mt?" · main-team support":""); }
+  v.cat=Math.sqrt(0.5*q+0.5*mtS); why.cat=`Best categories ${(10*q).toFixed(1)}/10 (lead-adjusted)`+(ctx.bestCat?` · #${ctx.bestRank} in ${ctx.bestCat}`:"")+(mtS>mt?" · main-team support":""); }
  // Flexibility: how many teams + a niche
  { let teams=ctx.teams||0; const niche=[]; if(v.util>=0.6) teams=Math.max(teams,on("ubuff")||F.buf?4:3); // supports slot into most teams if(/crit/.test(pn)) niche.push("crit"); if(/burn|poison|bleed|drown|decay|discharge|dot/.test(pn)) niche.push("DOT"); if(v.util>=0.5) niche.push("utility");
-  v.flex=Math.min(1,Math.min(1,teams/4)*0.7+(niche.length?0.3:0)+((u.elements||[]).length>1?0.1:0)); why.flex=`Top pick on ${teams} team${teams===1?"":"s"}`+(niche.length?` · fills ${niche.join(", ")}`:""); }
+  v.flex=Math.sqrt(Math.min(1,Math.min(1,teams/4)*0.7+(niche.length?0.3:0)+((u.elements||[]).length>1?0.1:0))); why.flex=`Top pick on ${teams} team${teams===1?"":"s"}`+(niche.length?` · fills ${niche.join(", ")}`:""); }
  // Manuals: usefulness
  { const uq=uqFor(u), nm=Math.max((uq&&uq.a||[]).filter(a=>/manual/i.test(a.k||"")).length,F.man||0); let m=0; const got=[];
   if(on("tstop")||F.ts){ m=Math.max(m,nameIn(u,RUB_QUICK_TS)?1:0.85); got.push("timestop"); }
@@ -4193,7 +4233,8 @@ function rubricFor(u,x,kit,dk,ri,pil){
  // Lead: team quality over quantity
  { const lb=F.lb||(w.lb?Object.values(w.lb).reduce((a,b)=>a+Math.abs(Number(b)||0),0):0), st=Math.max(0,Math.min(1,(lb-100)/65));
   const lc=leadCatsFor(u).map(n=>{ const c=state.categories.find(z=>!z.archived&&z.name.toLowerCase()===n.toLowerCase()); return {n,w:c?Number(c.weight)||0:3}; }), bestW=lc.length?Math.max(...lc.map(c=>c.w))/10:0, tq=ctx.leadTeam||0;
-  v.lead=lb>0?0.3*st+0.3*bestW+0.4*tq:0; why.lead=lb>0?`${Math.round(lb)}% lead`+(lc.length?" · leads "+lc.map(c=>c.n).join(", "):"")+(tq?` · led team quality ${Math.round(tq*10)}/10`:""):"No leader skill"; }
+  const bestP=lc.length?Math.max(...lc.map(c=>catPower(state.categories.find(z=>!z.archived&&z.name.toLowerCase()===c.n.toLowerCase()))))/10:0;
+  v.lead=lb>0?Math.sqrt(0.35*st+0.35*Math.max(bestP,bestW*0.8)+0.3*tq):0; why.lead=lb>0?`${Math.round(lb)}% lead`+(lc.length?" · leads "+lc.map(c=>c.n).join(", "):"")+(tq?` · led team quality ${Math.round(tq*10)}/10`:""):"No leader skill"; }
  const ov=u.rub||{}; const rows=RUBRIC.map(r=>{ const o=ov[r.k]; const val=(o!=null&&o!=="")?Math.max(0,Math.min(10,Number(o)))/10:v[r.k]; return Object.assign({},r,{v:val,auto:v[r.k],you:o!=null&&o!=="",why:why[r.k],pts:r.w*val}); });
  const raw=rows.reduce((a,r)=>a+r.pts,0)/RUB_MAX*100;
  return {rows,raw:Math.round(raw),pts:Math.round(rows.reduce((a,r)=>a+r.pts,0)),total:Math.min(100,Math.round(raw*RUB_STRETCH))};
@@ -4231,15 +4272,15 @@ function objCardHTML(u){
  if(!o) return `<div class="card wk-sec"><h3>Objective Score</h3><div class="wk-note">No stats yet, so this unit uses its old star score. Add upgrade rows to score it on DPS, range and passives.</div></div>`;
  const t=o.tier, x=o.raw, pil=o.pil, ov=u.pil||{};
  return `<div class="card wk-sec obj-card"><h3>Score</h3>
-  <div class="obj-top"><div class="obj-num" style="color:${t.color};border-color:${t.color};">${score75(o.total)}<small>/75</small></div>
-   <div><div style="font-weight:800;color:${t.color};font-size:15px;">${esc(t.label)}</div><div class="obj-src">Rubric ${x.rub?x.rub.pts:"?"}/75${x.rub&&x.rub.pilB?` + ${Math.round(x.rub.pilB*0.75)} pillars`:""}${x.rub&&x.rub.blend?` · ${Math.round(RUB_OWN*100)}% rubric + ${Math.round((1-RUB_OWN)*100)}% official (${o.role}/10 = ${Math.round(o.role*7.5)}/75)`:""} → ${score75(o.total)}/75${o.role!=null?` · official role score ${o.role}/10`:""}</div><div class="wk-note" style="margin:2px 0 0;">Max potential (lvl 100, +130% leader, ${x.sb.buf}x buffer, ${(+x.sb.cat.toFixed(2))}x category${x.sb.ex>1?`, ${x.sb.ex}x extra`:""}, 1.15x mods, ${esc(x.trait)}${x.uqOn&&x.uqOn.length?", abilities at full uptime":""}): ${fmtNum(x.dps)} DPS${x.pl>1?` × ${x.pl} placements`:""} · ${fmtNum(x.atk)} ATK · ${fmtNum(x.rng)} range · ${fmtNum(x.spa)}s SPA${x.baseSpa&&Math.abs(x.baseSpa-x.spa)>0.01?` (${fmtNum(x.baseSpa)}s base, after ${esc(x.trait)})`:""}${x.pnames.length?" · "+esc(x.pnames.join(" & ")):""}</div></div></div>
-  ${x.rub?`<div class="obj-rub"><div class="obj-pil-h"><b>Rating breakdown: ${score75(o.total)}/75</b><span>pick a grade to override Auto</span></div>
+  <div class="obj-top"><div class="obj-num" style="color:${t.color};border-color:${t.color};">${score75(o.total)}<small>/${PTS_MAX}</small></div>
+   <div><div style="font-weight:800;color:${t.color};font-size:15px;">${esc(t.label)}</div><div class="obj-src">Rubric ${x.rub?x.rub.pts:"?"}/${PTS_MAX}${x.rub&&x.rub.pilB?` + ${Math.round(x.rub.pilB*PTS_K)} pillars`:""}${x.rub&&x.rub.blend?` · ${Math.round(RUB_OWN*100)}% rubric + ${Math.round((1-RUB_OWN)*100)}% official (${o.role}/10 = ${Math.round(o.role*PTS_MAX/10)}/${PTS_MAX})`:""} → ${score75(o.total)}/${PTS_MAX}${o.role!=null?` · official role score ${o.role}/10`:""}</div><div class="wk-note" style="margin:2px 0 0;">Max potential (lvl 100, +130% leader, ${x.sb.buf}x buffer, ${(+x.sb.cat.toFixed(2))}x category${x.sb.ex>1?`, ${x.sb.ex}x extra`:""}, 1.15x mods, ${esc(x.trait)}${x.uqOn&&x.uqOn.length?", abilities at full uptime":""}): ${fmtNum(x.dps)} DPS${x.pl>1?` × ${x.pl} placements`:""} · ${fmtNum(x.atk)} ATK · ${fmtNum(x.rng)} range · ${fmtNum(x.spa)}s SPA${x.baseSpa&&Math.abs(x.baseSpa-x.spa)>0.01?` (${fmtNum(x.baseSpa)}s base, after ${esc(x.trait)})`:""}${x.pnames.length?" · "+esc(x.pnames.join(" & ")):""}</div></div></div>
+  ${x.rub?`<div class="obj-rub"><div class="obj-pil-h"><b>Rating breakdown: ${score75(o.total)}/${PTS_MAX}</b><span>pick a grade to override Auto</span></div>
    ${x.rub.rows.map(r=>`<div class="obj-rubrow"><div class="obj-rubl"><b>${esc(r.l)}</b><small>${esc(r.why||r.d)}</small></div><div class="obj-rubbar" title="${esc(r.d)}"><i style="width:${Math.round(r.v*100)}%"></i></div><span class="obj-rubpts">${(Math.round(r.pts*10)/10)}<small>/${r.w}</small></span>
     <select data-rub="${r.k}" title="${esc(r.d)}"><option value=""${r.you?"":" selected"}>Auto (${Math.round(r.auto*10)})</option>${[10,9,8,7,6,5,4,3,2,1,0].map(g=>`<option value="${g}"${r.you&&Math.round(r.v*10)===g?" selected":""}>${g}/10</option>`).join("")}</select></div>`).join("")}
-   ${(()=>{ const fin=Math.round(o.total*0.75), pb=x.rub.pilB?Math.min(Math.round(x.rub.pilB*0.75),Math.max(0,Math.round(x.rub.adj*0.75)-x.rub.pts)):0, rest=fin-x.rub.pts-pb;
-    return `<div class="obj-rubrow obj-rubsum"><div class="obj-rubl"><b>Rubric total</b><small>the 7 parts above</small></div><div></div><span class="obj-rubpts">${x.rub.pts}<small>/75</small></span><span></span></div>`
+   ${(()=>{ const fin=Math.round(o.total*PTS_K), pb=x.rub.pilB?Math.min(Math.round(x.rub.pilB*PTS_K),Math.max(0,Math.round(x.rub.adj*PTS_K)-x.rub.pts)):0, rest=fin-x.rub.pts-pb;
+    return `<div class="obj-rubrow obj-rubsum"><div class="obj-rubl"><b>Rubric total</b><small>the 7 parts above</small></div><div></div><span class="obj-rubpts">${x.rub.pts}<small>/${PTS_MAX}</small></span><span></span></div>`
      +(pb?`<div class="obj-rubrow"><div class="obj-rubl"><b>Ascendant pillars</b><small>${o.pil.count} pillar${o.pil.count===1?"":"s"}${o.pil.p5&&o.pil.p5.on?" incl. Game-changer":""}</small></div><div></div><span class="obj-rubpts">+${pb}</span><span></span></div>`:"")
-     +(rest?`<div class="obj-rubrow"><div class="obj-rubl"><b>${rest>0?"Official score pull":"Cap"}</b><small>${rest>0||x.rub.blend?`${Math.round((1-RUB_OWN)*100)}% of the official ${o.role}/10 (${Math.round(o.role*7.5)}/75)`:esc(x.capWhy||"off the official list: capped at 56/75")}</small></div><div></div><span class="obj-rubpts">${rest>0?"+":""}${rest}</span><span></span></div>`:""); })()}
+     +(rest?`<div class="obj-rubrow"><div class="obj-rubl"><b>${rest>0?"Official score pull":"Cap"}</b><small>${rest>0||x.rub.blend?`${Math.round((1-RUB_OWN)*100)}% of the official ${o.role}/10 (${Math.round(o.role*7.5)}/${PTS_MAX})`:esc(x.capWhy||"off the official list: capped below Meta")}</small></div><div></div><span class="obj-rubpts">${rest>0?"+":""}${rest}</span><span></span></div>`:""); })()}
   </div>`:""}
   <div class="obj-pils"><div class="obj-pil-h"><b>Ascendant pillars: ${pil.count}/5</b><span>${pil.count>=3?"meets the bar (3+)":"needs 3 of 5 for Ascendant"}</span></div>
    ${PILLARS.map(p=>{ const q=pil[p.k], o2=ov[p.k]||""; return `<div class="obj-pil${q.on?" on":""}"><span class="obj-pil-dot">${q.on?"✓":"·"}</span><div style="flex:1;min-width:0;"><b>${esc(p.l)}</b><small>${esc(q.why||p.d)}</small></div>
@@ -4255,7 +4296,7 @@ function objCardHTML(u){
   <div class="obj-mp2"><div class="obj-pil-h"><b>Multi-purpose: ${o.mpi.row?esc(o.mpi.row.l)+" · "+o.mpi.v+"/10":"not multi-purpose"}</b><span>${o.mpi.row?"weighs 65% of the score":"needs Mid or better on both sides"}</span></div>
    <div class="obj-mp-sel">${[["d","Damage",`Outstanding 160M+, Good 107M+, Mid 86M+ DPS at max potential (now ${fmtNum(x.field)})`],["s","Support",`From the support kit and the Buffer / Support / Game-changer pillars (now ${o.mpi.auto.sp} pts: Outstanding 75+, Good 55+, Mid 35+)`]].map(([k,l,tt])=>{ const cur=(u.mpG||{})[k]||"", a=o.mpi.src[k]==="you"?"":MP_GRADES[o.mpi[k]]; return `<label class="field" title="${esc(tt)}">${l}<select data-mpg="${k}"><option value=""${cur===""?" selected":""}>${esc(a||MP_GRADES[o.mpi.auto[k]])} (${o.mpi.src[k]==="preset"?"preset":"auto"})</option>${["o","g","m","n"].map(g=>`<option value="${g}"${cur===g?" selected":""}>${MP_GRADES[g]}</option>`).join("")}</select></label>`; }).join("")}</div>
    <div class="obj-mp-ladder">${MP_TABLE.map(r=>`<span class="${o.mpi.row===r?"on":""}" title="${esc(r.l)}">${r.v}</span>`).join("")}</div>
-   <div class="wk-note" style="margin:6px 0 0;">Stats score ${score10(o.base)}/10 (damage ${score10(o.dmg)}, support ${score10(o.sup)}${x.supFloor?` as ${esc(x.supFloor)} support`:""})${o.mp!=null?` · multi-purpose ${o.mp}/10 (65%)`:""} ${x.syn&&x.syn.pts?` · +${x.syn.pts/10} synergy`:""}${x.singleRole?" · single role ×0.88":""} · +${(2*pil.count)/10} from pillars → model ${score10(o.model)}${o.role!=null?` · <b>score uses the role score ${o.role}</b>`:""} → <b style="color:${t.color};">${score75(o.total)}/75</b></div></div>
+   <div class="wk-note" style="margin:6px 0 0;">Stats score ${score10(o.base)}/10 (damage ${score10(o.dmg)}, support ${score10(o.sup)}${x.supFloor?` as ${esc(x.supFloor)} support`:""})${o.mp!=null?` · multi-purpose ${o.mp}/10 (65%)`:""} ${x.syn&&x.syn.pts?` · +${x.syn.pts/10} synergy`:""}${x.singleRole?" · single role ×0.88":""} · +${(2*pil.count)/10} from pillars → model ${score10(o.model)}${o.role!=null?` · <b>score uses the role score ${o.role}</b>`:""} → <b style="color:${t.color};">${score75(o.total)}/${PTS_MAX}</b></div></div>
   <div class="obj-kit"><div class="obj-pil-h"><b>DPS kit: ${x.dkit.adj>=0?"+":""}${(x.dkit.adj/10).toFixed(1)}</b><span>added to the damage score · red chips are penalties</span></div>
    <div class="obj-kit-chips">${DKIT.map(it=>{ const q=x.dkit.items[it.k]; return `<button type="button" class="obj-kchip${q.on?" on":""}${it.neg?" neg":""}" data-dkit="${it.k}" title="${esc(it.d)} (${it.p>0?"+":""}${it.p/20}). Tap to cycle Auto → Yes → No. Now: ${q.src==="you"?(q.on?"Yes":"No"):"Auto"}">${q.on?(it.neg?"✕ ":"✓ "):""}${esc(it.l)}${q.src==="you"?" •":""}</button>`; }).join("")}</div>
   </div>
@@ -4266,7 +4307,7 @@ function objCardHTML(u){
   <div class="obj-mp-sel" style="margin:4px 0 8px;"><label class="field" title="If you know the real late-game DPS in game, enter it and the score uses that instead of the model (${fmtNum(x.modelField)} modelled)">In-game late DPS (millions)<input type="number" min="0" step="1" data-calt value="${u.calT!=null&&u.calT!==""?u.calT:(x.cal!==1?Math.round(x.field/1e6):"")}" placeholder="model: ${Math.round(x.modelField/1e6)}M"></label></div>
   <div class="obj-bars">${o.parts.map(p=>`<div class="obj-bar" title="${esc((OBJ_WEIGHTS.find(w=>w.k===p.k)||{}).d||"")}"><span>${esc(p.l)}</span><div class="obj-track"><div style="width:${Math.round(p.v*100)}%;background:${t.color};"></div></div><b>${p.pts.toFixed(1)}<small>/${p.w}</small></b></div>`).join("")}</div>
   ${x.incomplete?`<div class="wk-note" style="margin:8px 0 0;border-left:3px solid #9ca3af;color:#d1d5db;"><b>⚠ ${esc(x.incomplete)}</b></div>`:""}${x.capWhy?`<div class="wk-note" style="margin:8px 0 0;border-left:3px solid #f59e0b;">${esc(x.capWhy)}</div>`:""}
-  <div class="wk-note" style="margin:8px 0 0;">Tiers out of 75: Ascendant 71+ and 3 pillars, Broken 68+, Top Tier 61+, Meta 57+, Sub Meta 47+, High 38+, Mid 29+, Low 19+.</div>
+  <div class="wk-note" style="margin:8px 0 0;">Tiers out of 90: Ascendant 85+ and 3 pillars, Broken 82+, Top Tier 73+, Meta 68+, Sub Meta 56+, High 46+, Mid 35+, Low 23+.</div>
  </div>`;
 }
 
@@ -4970,7 +5011,7 @@ function buildScoreCardHTML(unit,s){
     <button class="btn sc-download-btn" id="downloadCardBtn" title="Download card as image">⬇</button>
    </div>
    <div class="sc-total-row">
-    <div class="sc-total">${s.score75}<span>/75</span></div>
+    <div class="sc-total">${s.score75}<span>/${PTS_MAX}</span></div>
     <div class="sc-tier-pill" style="background:${rgbaFromHex(s.tier.color,18)};color:${s.tier.color};border:1px solid ${s.tier.color};">${esc(s.tier.label)}</div>
    </div>
    <div class="sc-progress"><div class="sc-progress-fill" style="width:${Math.min(100,s.total/SCORE_DISPLAY_MAX*100).toFixed(1)}%;background:linear-gradient(90deg,${s.tier.color},${s.overall.color});"></div></div>
@@ -4985,7 +5026,7 @@ function buildScoreCardHTML(unit,s){
    <div class="hr"></div>
    <div class="row" style="justify-content:space-between;">
     <span style="font-size:13px;color:var(--text-dim);font-weight:700;">TOTAL SCORE</span>
-    <span style="font-size:20px;font-weight:800;font-family:var(--font-display);">${s.score75}<span style="font-size:13px;opacity:.6;"> / 75</span></span>
+    <span style="font-size:20px;font-weight:800;font-family:var(--font-display);">${s.score75}<span style="font-size:13px;opacity:.6;"> / ${PTS_MAX}</span></span>
    </div>
 
    <div class="sc-stat-row">
@@ -5822,9 +5863,25 @@ function buildAbyss(){
 
 function memberCountOf(catId){ return state.units.reduce((n,u)=>n+((u.catIds||[]).includes(catId)?1:0),0); }
 function catIsAbyssBuffed(catId){ return (state.abyssBuffCategoryIds||[]).includes(catId); }
+
+// ===== v2.70: category leaders (a category is only as good as its leader) =====
+function catLeaderUnit(c){ try{ objAll(); }catch(e){} const id=c&&catLeaderId(c.name); return id?state.units.find(u=>u.id===id):null; }
+function unitHeroImg(u){ if(!u) return ""; const k=Object.keys(ABOUT_AUTO).find(n=>normUnitName(n)===normUnitName(u.name)); return (k&&ABOUT_AUTO[k].forms[0].img)||tierImgFor(u)||""; }
+function leadPctOf(u){ const F=u?featFor(u):{}; return F.lb||0; }
+function catLeaderBannerHTML(c){
+ const L=catLeaderUnit(c), color=(c&&c.color)||"#4dd9ec"; const p=catPower(c), q=catLeadQ(c&&c.name);
+ if(!L) return `<div class="cl-banner none" style="--cc:${color};"><div class="cl-txt"><small>BEST LEAD</small><b>No leader for this tag</b><span>A category is only as good as its leader, so this one's power is held back.</span></div><div class="cl-pow"><b>${p.toFixed(1)}</b><small>power</small></div></div>`;
+ const img=unitHeroImg(L), fb=tierImgFor(L)||"";
+ return `<div class="cl-banner" style="--cc:${color};"><div class="cl-art"><div class="cl-rays"></div><img src="${img}" alt="" referrerpolicy="no-referrer" data-fb="${esc(fb)}" onerror="if(this.dataset.fb&&this.src!==this.dataset.fb)this.src=this.dataset.fb;else this.style.visibility='hidden'"><div class="cl-shine"></div></div>
+  <div class="cl-txt"><small>BEST LEAD FOR ${esc(String(c.name).toUpperCase())}</small><b>${esc(L.name)}</b><span>${leadPctOf(L)?`+${Math.round(leadPctOf(L))}% lead · `:""}lead quality ${Math.round((q||0)*10)}/10</span></div>
+  <div class="cl-pow"><b>${p.toFixed(1)}</b><small>power</small></div></div>`;
+}
+function sortCatsByPower(){ const list=state.categories.filter(c=>!c.archived).slice().sort((a,b)=>catPower(b)-catPower(a)||(b.weight||0)-(a.weight||0)); list.forEach((c,i)=>c.rank=i+1); }
 function buildCategories(){
- const wrap=document.createElement("div");
+ const wrap=document.createElement("div"); wrap.className="cat2-page";
  const cf=uiFilters.categories;
+ try{ objAll(); }catch(e){}
+ if(!state.catSortV70&&Object.keys(_catLead.q).length){ sortCatsByPower(); state.catSortV70=1; persist(); }
  const totalAssignments=state.units.reduce((n,u)=>n+((u.catIds||[]).length),0);
  const withCounts=state.categories.map(c=>({c,n:memberCountOf(c.id)}));
  const largest=withCounts.reduce((best,x)=>x.n>(best?best.n:-1)?x:best,null);
@@ -5832,6 +5889,9 @@ function buildCategories(){
  const buffedCount=state.categories.filter(c=>catIsAbyssBuffed(c.id)).length;
  const avgWeight=state.categories.length? (state.categories.reduce((s,c)=>s+(c.weight||0),0)/state.categories.length) : 0;
  wrap.innerHTML=`
+  ${(()=>{ const top=[...state.categories].filter(c=>!c.archived).sort((a,b)=>(a.rank||0)-(b.rank||0)).slice(0,3);
+   return `<div class="cat2-hero"><div class="cat2-hero-t"><small>CATEGORIES</small><h2>Ranked by power</h2><p>Half how good the units are, half how good the best leader is. A tag with a bad lead can't sit at #1.</p><button class="btn" id="catSortPower" type="button">Re-sort by power</button></div>
+    <div class="cat2-pod">${top.map((c,i)=>{ const L=catLeaderUnit(c), img=L?unitHeroImg(L):""; return `<button class="cat2-pc r${i+1}" data-editcat="${c.id}" type="button" style="--cc:${c.color||"#4dd9ec"};"><span class="cat2-pr">#${i+1}</span><div class="cat2-pimg">${img?`<img src="${img}" alt="" referrerpolicy="no-referrer" data-fb="${esc(tierImgFor(L)||"")}" onerror="if(this.dataset.fb&&this.src!==this.dataset.fb)this.src=this.dataset.fb;else this.remove()">`:""}<i></i></div><b>${esc(c.name)}</b><small>${L?esc(L.name):"no leader"} · ${catPower(c).toFixed(1)}</small></button>`; }).join("")}</div></div>`; })()}
   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(150px,1fr));margin-bottom:14px;gap:10px;">
    <div class="card"><h3>Categories</h3><div style="font-size:24px;font-weight:800;" class="disp">${state.categories.length}</div></div>
    <div class="card"><h3>Assignments</h3><div style="font-size:24px;font-weight:800;" class="disp">${totalAssignments}</div>
@@ -5904,7 +5964,8 @@ function buildCategories(){
    <div class="cat-row${aura.pulse?' cat-row-top1':''}" data-catid="${c.id}" style="${catRowStyle(c)}">
     <div class="cat-draghandle" data-drag="${c.id}" style="${filtering||cf.emptyOnly||cf.buffedOnly?'opacity:.25;pointer-events:none;':''}" title="Drag to reorder">⠿</div>
     <div class="cat-rank" style="color:${color};font-weight:700;">${aura.medal?aura.medal+" ":""}#${rank}</div>
-    <div class="cat-name" data-editcat="${c.id}">${esc(c.name)}${buffed?` <span title="Abyss buff: +50% ATK, auto-grants the Platinum Star" style="color:#e5e4e2;">\u2b50</span>`:""}</div>
+    ${(()=>{ const L=catLeaderUnit(c); return `<div class="cat2-lead" data-editcat="${c.id}" title="${L?"Best lead: "+esc(L.name):"No leader"}">${L?unitIconInner(L,"ot-img","ot-glyph"):"<span>?</span>"}</div>`; })()}
+    <div class="cat-name" data-editcat="${c.id}">${esc(c.name)}<small class="cat2-sub">${(()=>{ const L=catLeaderUnit(c); return (L?"Led by "+esc(L.name):"No leader")+" · power "+catPower(c).toFixed(1); })()}</small>${buffed?` <span title="Abyss buff: +50% ATK, auto-grants the Platinum Star" style="color:#e5e4e2;">\u2b50</span>`:""}</div>
     <div class="cat-row-meta">
      <button class="pillbtn" data-viewmembers="${c.id}" style="${n===0?'color:var(--accent2);border-color:rgba(255,176,32,.35);':''}" title="View / edit members">${n} unit${n===1?"":"s"}</button>
      <div class="cat-bartrack"><div class="cat-barfill" style="width:${weight*10}%;background:${color};"></div></div>
@@ -6050,6 +6111,8 @@ function buildCategories(){
 
  renderRows(cf.search);
  wrap.querySelector("#catSearch").addEventListener("input",e=>{ cf.search=e.target.value; renderRows(cf.search); });
+ wrap.querySelector("#catSortPower").addEventListener("click",()=>{ sortCatsByPower(); persist(); renderContent(true); showToast("Categories re-sorted by power"); });
+ wrap.querySelectorAll(".cat2-pc[data-editcat]").forEach(el=>el.addEventListener("click",()=>openCategoryModal(el.dataset.editcat)));
  wrap.querySelector("#addCatBtn").addEventListener("click",()=>openCategoryModal(null));
  wrap.querySelector("#catFilterEmpty").addEventListener("click",()=>{
   cf.emptyOnly=!cf.emptyOnly;
@@ -6072,6 +6135,7 @@ function openCategoryModal(id,opts){
  const layer=document.getElementById("modalLayer");
  layer.innerHTML=`<div class="modal-bg"><div class="modal" style="position:relative;">
   <span class="close-x" id="closeCatModal">✕</span>
+  ${existing?catLeaderBannerHTML(existing):""}
   <h3 style="font-size:16px;margin-bottom:14px;">${existing?"Edit Category":"New Category"}</h3>
   <div style="font-size:11px;color:var(--text-dim);margin-bottom:10px;">Current Rank: <b style="color:var(--text);">#${c.rank}</b> ${existing?"— drag it in the list to reposition, or change Weight below and it'll move to match.":""}</div>
   <div class="grid" style="grid-template-columns:1fr 1fr;gap:10px;">
@@ -7949,7 +8013,7 @@ function placementText(u,o){
 function placementCardHTML(u){
  const o=objAll()[u.id], ri=roleInfoFor(u), t=o?o.tier:null, txt=placementText(u,o); if(!txt&&!ri) return "";
  return `<div class="card wk-sec plc-card"><h3>Placement</h3>
-  ${t?`<div class="plc-h"><span class="plc-tier" style="color:${t.color};border-color:${t.color};">${esc(t.label)}</span><b>${score75(o.total)}/75</b>${ri?`<label class="plc-ov" title="Override this unit's role score (blank = default)">Role score <input type="number" min="0" max="10" step="0.1" data-roleov value="${u.roleOv!=null?u.roleOv:""}" placeholder="${ROLE_DATA.score[u.name]!=null?ROLE_DATA.score[u.name]:""}"></label>`:""}</div>`:""}
+  ${t?`<div class="plc-h"><span class="plc-tier" style="color:${t.color};border-color:${t.color};">${esc(t.label)}</span><b>${score75(o.total)}/${PTS_MAX}</b>${ri?`<label class="plc-ov" title="Override this unit's role score (blank = default)">Role score <input type="number" min="0" max="10" step="0.1" data-roleov value="${u.roleOv!=null?u.roleOv:""}" placeholder="${ROLE_DATA.score[u.name]!=null?ROLE_DATA.score[u.name]:""}"></label>`:""}</div>`:""}
   <p class="plc-t">${esc(txt)}</p></div>`;
 }
 function buildWikiUnit(opts){
@@ -9101,7 +9165,7 @@ function init(){
  resizeCanvas(); initParticles(); loop();
  renderLock();
  initEvents();
- window.__awtd={objAll:()=>objAll(),units:()=>state.units,calc:(u,o)=>calcBuffed(u,o),pre:n=>EVO_PRE.some(x=>normUnitName(x)===normUnitName(n)),role:u=>roleInfoFor(u),wiki:u=>wikiInfoFor(u),about:u=>aboutFor(u)};
+ window.__awtd={objAll:()=>objAll(),units:()=>state.units,calc:(u,o)=>calcBuffed(u,o),pre:n=>EVO_PRE.some(x=>normUnitName(x)===normUnitName(n)),role:u=>roleInfoFor(u),wiki:u=>wikiInfoFor(u),about:u=>aboutFor(u)};window.__awtdCats=()=>state.categories.filter(c=>!c.archived).map(c=>({n:c.name,w:c.weight,p:catPower(c),l:(state.units.find(u=>u.id===catLeaderId(c.name))||{}).name})).sort((a,b)=>b.p-a.p).map((c,i)=>"#"+(i+1)+" "+c.n+" "+c.p+" (w"+c.w+", "+(c.l||"no lead")+")").join(" ; ");
 }
 init();
 })();
