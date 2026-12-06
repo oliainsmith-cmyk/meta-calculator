@@ -1013,6 +1013,92 @@ html,body{max-width:100%;overflow-x:hidden;}
 @keyframes clShine{0%,55%{transform:translateX(-130%)}85%,100%{transform:translateX(130%)}}@keyframes clSpin{to{transform:rotate(360deg)}}@keyframes clFloat{50%{transform:scale(1.04)}}
 @media(max-width:640px){.cat2-hero{grid-template-columns:1fr}.cl-banner{grid-template-columns:84px minmax(0,1fr)}.cl-art{width:84px;height:84px}.cl-pow{grid-column:1/-1;display:flex;gap:8px;align-items:baseline;justify-content:center}}
 @media (prefers-reduced-motion:reduce){.cl-shine,.cat2-pimg i,.cl-rays,.cl-art img{animation:none}}
+
+/* ===================== v2.73 REFRESH: "Aurora" ===================== */
+:root{--bg:#070910;--bg2:#0b0e17;--panel:rgba(255,255,255,.042);--panel-brd:rgba(255,255,255,.075);--panel-brd-hi:rgba(255,255,255,.15);--violet:#8b7bff;--rose:#ff6fae;--radius:18px;
+ --shadow-1:0 6px 20px -10px rgba(0,0,0,.6);--shadow-2:0 18px 40px -18px rgba(0,0,0,.7);}
+body{background:radial-gradient(1200px 700px at 8% -10%,rgba(0,224,198,.10),transparent 60%),radial-gradient(1000px 700px at 105% 0%,rgba(139,123,255,.13),transparent 60%),radial-gradient(900px 600px at 50% 120%,rgba(255,111,174,.07),transparent 60%),var(--bg)!important;}
+body::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;opacity:.035;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");}
+.shell{position:relative;z-index:1}
+/* cards: layered glass with a soft top highlight */
+.card{border-radius:var(--radius)!important;background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.025))!important;border:1px solid var(--panel-brd)!important;box-shadow:inset 0 1px 0 rgba(255,255,255,.06),var(--shadow-1)!important;transition:border-color var(--dur) var(--ease),transform var(--dur) var(--ease),box-shadow var(--dur) var(--ease);}
+.card:hover{border-color:rgba(255,255,255,.12)!important;}
+.card h3{letter-spacing:.01em}
+/* sidebar */
+.sidebar{background:linear-gradient(180deg,rgba(14,17,28,.92),rgba(9,11,18,.95))!important;border-right:1px solid rgba(255,255,255,.06)!important;backdrop-filter:blur(22px);}
+.sb-brand{border-radius:16px!important;background:linear-gradient(135deg,rgba(0,224,198,.10),rgba(139,123,255,.10))!important;border:1px solid rgba(255,255,255,.07)!important;}
+.sb-gh{letter-spacing:.22em!important;font-size:9.5px!important;opacity:.6}
+.nav-item{border-radius:12px!important;transition:background var(--dur) var(--ease),color var(--dur) var(--ease),transform var(--dur-fast) var(--ease)!important;}
+.nav-item.on{background:linear-gradient(90deg,rgba(0,224,198,.18),rgba(139,123,255,.12) 70%,transparent)!important;color:#fff!important;box-shadow:inset 2px 0 0 var(--accent),0 6px 18px -10px rgba(0,224,198,.6)!important;}
+.nav-item.on .ic{background:linear-gradient(135deg,var(--accent),var(--violet))!important;color:#06100f!important;box-shadow:0 4px 14px -4px rgba(0,224,198,.7)}
+/* topbar */
+.topbar{background:linear-gradient(180deg,rgba(9,11,18,.85),rgba(9,11,18,.55))!important;backdrop-filter:blur(18px) saturate(1.2);border-bottom:1px solid rgba(255,255,255,.06)!important;}
+.searchwrap input,#globalSearch{border-radius:999px!important;background:rgba(255,255,255,.05)!important;border:1px solid rgba(255,255,255,.08)!important;padding-left:16px!important;transition:border-color var(--dur),background var(--dur),box-shadow var(--dur)}
+#globalSearch:focus{background:rgba(255,255,255,.08)!important;border-color:rgba(0,224,198,.5)!important;box-shadow:0 0 0 4px rgba(0,224,198,.12)!important}
+/* buttons */
+.btn{border-radius:11px!important;border:1px solid rgba(255,255,255,.1)!important;background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.035))!important;transition:transform var(--dur-fast) var(--ease),border-color var(--dur),background var(--dur),box-shadow var(--dur)!important;}
+.btn:hover{border-color:rgba(255,255,255,.2)!important;transform:translateY(-1px);box-shadow:0 8px 18px -10px rgba(0,0,0,.7)}
+.btn:active{transform:translateY(0) scale(.98)}
+.btn-accent{background:linear-gradient(135deg,var(--accent),#3fb8ff 55%,var(--violet))!important;color:#05110f!important;border-color:transparent!important;font-weight:700!important;box-shadow:0 8px 22px -10px rgba(0,224,198,.75)!important}
+.btn-accent:hover{filter:brightness(1.08)}
+/* inputs */
+input[type=number],input[type=text],input:not([type]),select,textarea{border-radius:10px!important;border:1px solid rgba(255,255,255,.09)!important;background-color:rgba(255,255,255,.045)!important;transition:border-color var(--dur),box-shadow var(--dur),background-color var(--dur)}
+input:focus,select:focus,textarea:focus{outline:none!important;border-color:rgba(0,224,198,.55)!important;box-shadow:0 0 0 3px rgba(0,224,198,.13)!important}
+/* content entrance */
+.content>*{animation:rfIn calc(.42s*var(--anim-inv)) var(--ease) both}
+@keyframes rfIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+/* lock screen */
+.lock{background:radial-gradient(900px 600px at 15% 20%,rgba(0,224,198,.16),transparent 60%),radial-gradient(800px 600px at 85% 30%,rgba(139,123,255,.20),transparent 60%),radial-gradient(700px 500px at 60% 110%,rgba(255,111,174,.14),transparent 60%),#06070d!important;overflow:hidden}
+.lock::before{content:"";position:absolute;inset:-20%;background:conic-gradient(from 180deg at 50% 50%,transparent,rgba(0,224,198,.06),transparent 30%,rgba(139,123,255,.07),transparent 60%,rgba(255,111,174,.05),transparent);animation:rfSpin 60s linear infinite;pointer-events:none}
+@keyframes rfSpin{to{transform:rotate(360deg)}}
+.lk-t1{background:linear-gradient(100deg,#fff 10%,#b9fff3 45%,#c9c2ff 80%)!important;-webkit-background-clip:text!important;background-clip:text!important;color:transparent!important;filter:drop-shadow(0 6px 30px rgba(0,224,198,.25))}
+.lk-enter{background:linear-gradient(110deg,var(--accent),#3fb8ff 45%,var(--violet) 75%,var(--rose))!important;background-size:200% 100%!important;animation:rfFlow 6s ease-in-out infinite;color:#06100f!important;border-radius:16px!important;box-shadow:0 14px 40px -14px rgba(139,123,255,.8)!important}
+@keyframes rfFlow{50%{background-position:100% 0}}
+.lk-ghost{border-radius:12px!important;background:rgba(255,255,255,.05)!important;border:1px solid rgba(255,255,255,.09)!important}
+.lk-right{border-radius:22px!important;background:linear-gradient(180deg,rgba(255,255,255,.06),rgba(255,255,255,.02))!important;border:1px solid rgba(255,255,255,.09)!important;box-shadow:0 30px 70px -30px rgba(0,0,0,.8),inset 0 1px 0 rgba(255,255,255,.07)!important;backdrop-filter:blur(16px)}
+.lk-stats>*{border-radius:14px!important;background:rgba(255,255,255,.045)!important;border:1px solid rgba(255,255,255,.08)!important}
+/* scrollbar */
+*::-webkit-scrollbar{width:10px;height:10px}*::-webkit-scrollbar-thumb{background:linear-gradient(180deg,rgba(0,224,198,.35),rgba(139,123,255,.35));border-radius:10px;border:3px solid transparent;background-clip:padding-box}*::-webkit-scrollbar-track{background:transparent}
+@media (prefers-reduced-motion:reduce){.lock::before,.lk-enter,.content>*{animation:none!important}}
+
+/* ===================== Upgrade Lab ===================== */
+.ul-lab{margin-top:14px;padding:16px;border-radius:18px;background:radial-gradient(120% 120% at 0% 0%,rgba(139,123,255,.12),transparent 55%),radial-gradient(120% 120% at 100% 0%,rgba(0,224,198,.10),transparent 55%),rgba(8,10,17,.55);border:1px solid rgba(139,123,255,.22)}
+.ul-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;flex-wrap:wrap}
+.ul-head small{font-size:9.5px;letter-spacing:.28em;color:#b7adff;font-weight:800}.ul-head h4{margin:3px 0 4px;font-size:19px;background:linear-gradient(90deg,#fff,#cfc8ff 60%,#a8fff2);-webkit-background-clip:text;background-clip:text;color:transparent}.ul-head p{margin:0;font-size:12px;color:var(--text-dim);max-width:520px}
+.ul-dl{display:flex;gap:8px}
+.ul-scen{margin:14px 0 12px;display:flex;flex-direction:column;gap:10px}
+.ul-seg{display:inline-flex;padding:3px;border-radius:12px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);width:max-content;max-width:100%;overflow-x:auto}
+.ul-seg button{border:0;background:transparent;color:var(--text-dim);font:inherit;font-size:12px;font-weight:600;padding:6px 12px;border-radius:9px;cursor:pointer;white-space:nowrap}
+.ul-seg button.on{background:linear-gradient(135deg,rgba(0,224,198,.25),rgba(139,123,255,.25));color:#fff;box-shadow:inset 0 0 0 1px rgba(255,255,255,.12)}
+.ul-chips{display:flex;gap:6px;flex-wrap:wrap}
+.ul-chip{border:1px solid rgba(255,255,255,.1);background:rgba(255,255,255,.04);color:var(--text-dim);font:inherit;font-size:12px;font-weight:600;padding:6px 12px;border-radius:999px;cursor:pointer;transition:all var(--dur) var(--ease)}
+.ul-chip::before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;margin-right:7px;background:rgba(255,255,255,.2);vertical-align:1px;transition:background var(--dur)}
+.ul-chip.on{color:#fff;border-color:rgba(0,224,198,.55);background:rgba(0,224,198,.12)}.ul-chip.on::before{background:var(--accent);box-shadow:0 0 8px var(--accent)}
+.ul-nums{display:grid;grid-template-columns:repeat(auto-fill,minmax(118px,1fr));gap:8px}
+.ul-f{display:flex;flex-direction:column;gap:4px;font-size:10.5px;color:var(--text-dim);font-weight:700;letter-spacing:.04em;text-transform:uppercase}
+.ul-f div{position:relative;display:flex;align-items:center}.ul-f input{width:100%;padding:7px 26px 7px 10px!important;font-size:13px!important;font-weight:600;text-transform:none}.ul-f i{position:absolute;right:10px;font-style:normal;color:var(--text-dim);font-size:12px;pointer-events:none}
+.ul-act{display:flex;flex-wrap:wrap;gap:6px;align-items:center;font-size:11.5px;padding:8px 10px;border-radius:12px;background:rgba(255,176,32,.07);border:1px dashed rgba(255,176,32,.35)}
+.ul-act span{color:#ffc75a;font-weight:700}.ul-act em{font-style:normal;padding:3px 8px;border-radius:999px;background:rgba(255,176,32,.12);color:#ffe2a6}
+.ul-reset{margin-left:auto;border:0;background:transparent;color:#ffc75a;font:inherit;font-weight:700;cursor:pointer;text-decoration:underline}
+.ul-sum{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px;margin-bottom:12px}
+.ul-sum>div{padding:10px 12px;border-radius:14px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07)}
+.ul-sum small{display:block;font-size:10px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.06em;font-weight:700}.ul-sum b{display:block;font-size:18px;font-variant-numeric:tabular-nums;margin:2px 0}.ul-sum span{font-size:11px;color:var(--text-dim)}
+.ul-sum .up,.ul-t .up{color:#4ade80}.ul-sum .dn,.ul-t .dn{color:#fb7185}
+.ul-tw{overflow:auto;max-height:520px;border-radius:14px;border:1px solid rgba(255,255,255,.07);-webkit-overflow-scrolling:touch}
+.ul-t{width:100%;border-collapse:separate;border-spacing:0;font-size:12px;min-width:880px;font-variant-numeric:tabular-nums}
+.ul-t thead th{position:sticky;top:0;z-index:2;background:#121522;color:#a9a3d6;font-size:10px;letter-spacing:.07em;text-transform:uppercase;font-weight:800;text-align:right;padding:9px 10px;border-bottom:1px solid rgba(139,123,255,.3);white-space:nowrap}
+.ul-t th:first-child,.ul-t td:first-child{text-align:left;position:sticky;left:0;z-index:1;background:#0e1019}.ul-t thead th:first-child{z-index:3;background:#121522}
+.ul-t td{text-align:right;padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.045);white-space:nowrap}
+.ul-t tbody tr{cursor:pointer;transition:background var(--dur-fast)}.ul-t tbody tr:nth-child(even) td{background:rgba(255,255,255,.015)}.ul-t tbody tr:nth-child(even) td:first-child{background:#10121c}
+.ul-t tbody tr:hover td{background:rgba(139,123,255,.09)}
+.ul-t tr.sel td{background:rgba(0,224,198,.10)!important}.ul-t tr.sel td:first-child{box-shadow:inset 3px 0 0 var(--accent)}
+.ul-t .ul-dps{font-weight:800;color:#fff}
+.ul-badge{display:inline-block;margin-left:6px;font-size:9px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:2px 6px;border-radius:999px;background:linear-gradient(135deg,#fde68a,#f59e0b);color:#1a1205;vertical-align:1px}
+.ul-t tr.best td{background:rgba(253,224,71,.06)}
+.ul-bar{min-width:120px}.ul-bar i{display:inline-block;height:6px;border-radius:6px;background:linear-gradient(90deg,var(--accent),var(--violet));vertical-align:middle;max-width:80px}.ul-bar span{display:inline-block;width:36px;font-size:11px;color:var(--text-dim)}
+.ul-barh{text-align:left!important}
+.ul-foot{font-size:11px;color:var(--text-dim);margin-top:8px}
+@media(max-width:640px){.ul-sum{grid-template-columns:repeat(2,minmax(0,1fr))}.ul-lab{padding:12px}.ul-tw{max-height:440px}}
 </style>
 </head>
 <body>
@@ -1090,10 +1176,15 @@ html,body{max-width:100%;overflow-x:hidden;}
 // LZString (compressToBase64 / decompressFromBase64) — public domain. Used only to read
 // export codes generated by the earlier Meta Calculator, for the legacy import feature.
 var LZString=function(){function o(o,r){if(!t[o]){t[o]={};for(var n=0;n<o.length;n++)t[o][o.charAt(n)]=n}return t[o][r]}var r=String.fromCharCode,n="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=",t={},i={compressToBase64:function(o){if(null==o)return"";var r=i._compress(o,6,function(o){return n.charAt(o)});switch(r.length%4){default:case 0:return r;case 1:return r+"===";case 2:return r+"==";case 3:return r+"="}},decompressFromBase64:function(r){return null==r?"":""==r?null:i._decompress(r.length,32,function(e){return o(n,r.charAt(e))})},_compress:function(o,r,n){if(null==o)return"";var e,t,i,s={},p={},u="",c="",a="",l=2,f=3,h=2,d=[],m=0,v=0;for(i=0;i<o.length;i+=1)if(u=o.charAt(i),Object.prototype.hasOwnProperty.call(s,u)||(s[u]=f++,p[u]=!0),c=a+u,Object.prototype.hasOwnProperty.call(s,c))a=c;else{if(Object.prototype.hasOwnProperty.call(p,a)){if(a.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==r-1?(v=0,d.push(n(m)),m=0):v++;for(t=a.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=a.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}l--,0==l&&(l=Math.pow(2,h),h++),delete p[a]}else for(t=s[a],e=0;e<h;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;l--,0==l&&(l=Math.pow(2,h),h++),s[c]=f++,a=String(u)}if(""!==a){if(Object.prototype.hasOwnProperty.call(p,a)){if(a.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==r-1?(v=0,d.push(n(m)),m=0):v++;for(t=a.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=a.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}l--,0==l&&(l=Math.pow(2,h),h++),delete p[a]}else for(t=s[a],e=0;e<h;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;l--,0==l&&(l=Math.pow(2,h),h++)}for(t=2,e=0;e<h;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;for(;;){if(m<<=1,v==r-1){d.push(n(m));break}v++}return d.join("")},_decompress:function(o,n,e){var t,i,s,p,u,c,a,l=[],f=4,h=4,d=3,m="",v=[],g={val:e(0),position:n,index:1};for(t=0;t<3;t+=1)l[t]=t;for(s=0,u=Math.pow(2,2),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;switch(s){case 0:for(s=0,u=Math.pow(2,8),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;a=r(s);break;case 1:for(s=0,u=Math.pow(2,16),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;a=r(s);break;case 2:return""}for(l[3]=a,i=a,v.push(a);;){if(g.index>o)return"";for(s=0,u=Math.pow(2,d),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;switch(a=s){case 0:for(s=0,u=Math.pow(2,8),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;l[h++]=r(s),a=h-1,f--;break;case 1:for(s=0,u=Math.pow(2,16),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;l[h++]=r(s),a=h-1,f--;break;case 2:return v.join("")}if(0==f&&(f=Math.pow(2,d),d++),l[a])m=l[a];else{if(a!==h)return null;m=i+i.charAt(0)}v.push(m),l[h++]=i+m.charAt(0),f--,i=m,0==f&&(f=Math.pow(2,d),d++)}}};return i}();
-const APP_VERSION="2.72.0";
+const APP_VERSION="2.73.0";
 const STORE_KEY="awtd_meta_calc_v1";
 
 const CHANGELOG=[
+ {v:"2.73.0",title:"Upgrade Lab + Aurora Refresh",date:"2026-12-06",notes:[
+  "Upgrade Lab replaces the old upgrade table: every upgrade with cost, total spent, ATK, SPA, range, hit DPS, DOT DPS, total DPS, all placements, DPS gained and DPS per 1k cost, with the best-value upgrade flagged.",
+  "What-ifs: your build / max potential / no buffs; abilities active from placement; physical passives (Overpower, Critical...) multiplying DOT; base damage %; SPA % or a new base SPA; range %; placements; enemies hit; an extra multiplier. With any on, a baseline column and % change appear.",
+  "Download as Excel (.xlsx) or CSV. The file lists the build and every hypothetical applied, with a frozen, filterable header.",
+  "Fresh look across the app: aurora background, softer glass cards, new sidebar and top bar, gradient buttons, focus rings, and a livelier lock screen."]},
  {v:"2.72.0",title:"Rubric v3 + Correct Traits",date:"2026-12-06",notes:[
   "Max potential now uses the trait each unit's wiki page names as best (e.g. The Fallen One for Flame Alchemist and Misfit), instead of whichever trait the model scored highest. 435 units have a wiki best trait; the rest still pick the best one automatically.",
   "Rubric: Manuals removed. Parts are now DPS 20, DPS kit 15, Utility 15, Cost 10, Categories 10, Flexibility 10, Lead 10 (out of 90).",
@@ -4696,7 +4787,7 @@ function unitRow(u,scoreObj){
    <div style="font-size:13px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;">${esc(u.name||"Unnamed")}</div>
    <div style="font-size:11px;color:var(--text-dim);">${esc(u.rarity||"-")} · ${esc(s.tier.label)}</div>
   </div>
-  <div class="score-orb" style="background:${rgbaFromHex(s.tier.color,30)};border:1px solid ${s.tier.color};color:${s.tier.color};font-size:13px;">${s.total}</div>
+  <div class="score-orb" style="background:${rgbaFromHex(s.tier.color,30)};border:1px solid ${s.tier.color};color:${s.tier.color};font-size:13px;">${s.score75}</div>
  </div>`;
 }
 
@@ -4845,10 +4936,10 @@ function renderScoreCardCanvas(unit,s){
 
  // Total score row
  ctx.fillStyle="#f5f7fa"; ctx.font="800 42px 'JetBrains Mono', monospace";
- ctx.fillText(String(s.total),PAD,y+38);
- const totalW=ctx.measureText(String(s.total)).width;
+ ctx.fillText(String(s.score75),PAD,y+38);
+ const totalW=ctx.measureText(String(s.score75)).width;
  ctx.fillStyle="rgba(255,255,255,.55)"; ctx.font="700 17px Inter, sans-serif";
- ctx.fillText(" pts",PAD+totalW+6,y+38);
+ ctx.fillText("/"+PTS_MAX,PAD+totalW+6,y+38);
  // tier pill (right aligned)
  ctx.font="800 13px Inter, sans-serif";
  const pillText=s.tier.label.toUpperCase();
@@ -4891,7 +4982,7 @@ function renderScoreCardCanvas(unit,s){
  ctx.fillStyle="rgba(255,255,255,.6)"; ctx.font="700 13px Inter, sans-serif";
  ctx.fillText("TOTAL SCORE",PAD,y);
  ctx.textAlign="right"; ctx.font="800 20px 'JetBrains Mono', monospace"; ctx.fillStyle="#f5f7fa";
- ctx.fillText(s.total+" pts",W-PAD,y+2);
+ ctx.fillText(s.score75+"/"+PTS_MAX,W-PAD,y+2);
  ctx.textAlign="left";
  y+=40;
 
@@ -5645,7 +5736,7 @@ function buildUnits(){
       <div class="uc2-tier" style="color:${s.rated?s.tier.color:'var(--text-dim)'};">${s.rated?esc(s.tier.label)+(u.ratingSource==="suggested"?" \u2248":""):"Unrated"}</div>
       <div class="uc2-scorewrap">
        <div class="uc2-scoretrack"><div class="uc2-scorefill" style="width:${s.rated?s.pct:0}%;background:linear-gradient(90deg,${s.tier.color},${rgbaFromHex(s.tier.color,70)});"></div></div>
-       <div class="uc2-scorenum" style="color:${s.rated?s.tier.color:'var(--text-dim)'};">${s.rated?s.total:"\u2014"}</div>
+       <div class="uc2-scorenum" style="color:${s.rated?s.tier.color:'var(--text-dim)'};">${s.rated?s.score75:"\u2014"}</div>
       </div>
      </div>
     </div>
@@ -8360,7 +8451,7 @@ function buildRate(){
    <div class="rt-ico" style="--medal-ring:${s.rarity.color};">${unitIconInner(u,"rt-img","rt-glyph")}</div>
    <div class="rt-name"><span class="rt-n" data-rwiki="${u.id}">${ri?"★ ":""}${esc(u.name)}</span><small>${esc(u.rarity||"-")}${ri?` · Role ${ri.score}/10`:""}${!ri&&(wikiInfoFor(u)||{}).p?" · "+esc(wikiInfoFor(u).p):""}</small></div>
    ${WORLD_MODES.map(m=>`<div class="rt-stars" data-mode="${m.key}">${[1,2,3,4,5].map(n=>`<button type="button" class="star-btn ${n<=(wr[m.key]||0)&&u.worldRatingsSet?"on":""}" data-n="${n}">★</button>`).join("")}</div>`).join("")}
-   <div class="rt-act"><span class="rt-score" ${isRated(u)?"":'style="color:var(--text-dim)"'}>${isRated(u)?s.total:"—"}</span><button type="button" class="btn rt-sg" title="${ri?"Apply official placement":"Not on the official list"}" data-sg="${u.id}" ${ri?"":"disabled"}>✨</button></div>
+   <div class="rt-act"><span class="rt-score" ${isRated(u)?"":'style="color:var(--text-dim)"'}>${isRated(u)?s.score75:"—"}</span><button type="button" class="btn rt-sg" title="${ri?"Apply official placement":"Not on the official list"}" data-sg="${u.id}" ${ri?"":"disabled"}>✨</button></div>
   </div>`;
  }
  function refreshRow(u){
@@ -8742,9 +8833,135 @@ function statsCardHTML(u){
    </div>
   </div>
   <div class="st-res" id="bdOut" style="grid-template-columns:repeat(4,1fr);"></div>
-  <div class="bd-tablewrap"><table class="bd-table" id="bdTable"></table></div>
+  <div class="ul-lab" id="ulLab"></div>
+  <table class="bd-table" id="bdTable" hidden></table>
  </div>`;
 }
+
+/* ===== v2.73: Upgrade Lab — DPS per upgrade with what-if scenarios, downloadable ===== */
+const UL_DEF={uqPlace:false,physDot:false,atkPct:0,spaPct:0,spaSet:"",pl:"",rngPct:0,targets:1,extraX:1,profile:"build"};
+function ulScen(u){ u.ulab=Object.assign({},UL_DEF,u.ulab||{}); return u.ulab; }
+function ulActive(S){ return Object.keys(UL_DEF).filter(k=>JSON.stringify(S[k])!==JSON.stringify(UL_DEF[k])); }
+function ulScenLines(u,S){ const L=[];
+ if(S.profile==="max") L.push("Buffs: max potential (best trait, 130% lead, best buffer & category)"); else if(S.profile==="bare") L.push("Buffs: none (bare unit, level and stat mods only)");
+ if(S.uqPlace) L.push("Passives & manuals active from placement at full uptime");
+ if(S.physDot) L.push("Physical passives (Overpower, Critical...) multiply DOT instead of adding");
+ if(Number(S.atkPct)) L.push(`Base damage ${S.atkPct>0?"+":""}${S.atkPct}%`);
+ if(S.spaSet!==""&&Number(S.spaSet)>0) L.push(`Base SPA set to ${S.spaSet}s`); else if(Number(S.spaPct)) L.push(`SPA ${S.spaPct>0?"+":""}${S.spaPct}%`);
+ if(Number(S.rngPct)) L.push(`Range ${S.rngPct>0?"+":""}${S.rngPct}%`);
+ if(S.pl!==""&&Number(S.pl)>0) L.push(`Placements set to ${S.pl}`);
+ if(Number(S.targets)>1) L.push(`Hits ${S.targets} enemies at once (AoE output)`);
+ if(Number(S.extraX)&&Number(S.extraX)!==1) L.push(`Extra multiplier ×${S.extraX}`);
+ return L; }
+function ulBuild(u,S){ const b0=bdState(u);
+ if(S.profile==="max"){ const sc=stdScoreCalc(u); if(sc) return {b:Object.assign({},sc.b),set:sc.set,pl:sc.pl}; }
+ if(S.profile==="bare") return {b:Object.assign({},b0,{tOn:false,trait:"none",lOn:false,cOn:false,sOn:false,rOn:false,aOn:false,amOn:false,bqOn:false,drOn:false}),set:null,pl:Number(b0.pl)||1};
+ return {b:Object.assign({},b0),set:null,pl:Number(b0.pl)||1}; }
+function ulRows(u,S,base){
+ const rows=bdRows(u); if(!rows.length) return [];
+ const B=ulBuild(u,base?Object.assign({},UL_DEF,{profile:S.profile}):S), maxBaseSpa=Number(rows[rows.length-1].spa)||0;
+ const pl=(!base&&S.pl!==""&&Number(S.pl)>0)?Number(S.pl):B.pl;
+ let set=B.set; if(!base&&S.uqPlace){ set=(set||uqList(u,S.profile==="max").filter(a=>a.on)).map(a=>Object.assign({},a,{up:100})); }
+ let spent=0, prev=null; const out=[];
+ rows.forEach(r=>{ const has=Number(r.atk)>0; spent+=Number(r.cost)||0;
+  const ext={}; if(!base){ if(Number(S.atkPct)) ext.atkX=1+Number(S.atkPct)/100; if(Number(S.rngPct)) ext.rngX=1+Number(S.rngPct)/100;
+   if(S.spaSet!==""&&Number(S.spaSet)>0&&maxBaseSpa>0) ext.spaX=Number(S.spaSet)/maxBaseSpa; else if(Number(S.spaPct)) ext.spaX=1+Number(S.spaPct)/100; }
+  const c=has?calcBuffed(u,{build:Object.assign({},B.b,{up:r.n}),uqSet:set||undefined,ext}):null;
+  let hit=0,dot=0,dps=0; if(c&&c.spa>0){ hit=c.hit; dot=c.pdot+c.dot; const hm=(c.pe&&c.pe.hitM)||1; if(!base&&S.physDot&&hm>1) dot*=hm; dps=hit+dot; }
+  let mx=1; if(!base){ if(Number(S.targets)>1) mx*=Number(S.targets); if(Number(S.extraX)>0) mx*=Number(S.extraX); }
+  hit*=mx; dot*=mx; dps*=mx;
+  const row={n:r.n,cost:Number(r.cost)||0,spent,atkShown:Number(r.atk)||0,atk:c?c.atk:0,spa:c?c.spa:0,rng:c?c.rng:0,hit,dot,dps,team:dps*pl,pl,gain:prev?dps-prev.dps:dps,has};
+  row.eff=row.cost>0?row.gain/row.cost*1000:0; out.push(row); prev=row; });
+ return out; }
+function ulHTML(u){
+ const S=ulScen(u), rows=ulRows(u,S,false); if(!rows.length) return "";
+ const act=ulActive(S), base=act.length?ulRows(u,S,true):null, top=rows[rows.length-1], maxD=Math.max(1,...rows.map(r=>r.dps));
+ const valued=rows.filter(r=>r.n>0&&r.cost>0&&r.gain>0); const best=valued.sort((a,b)=>b.eff-a.eff)[0];
+ const bt=base?base[base.length-1]:null, delta=bt&&bt.dps>0?(top.dps/bt.dps-1)*100:null, F=v=>fmtNum(Math.round(v));
+ const b=bdState(u), lines=ulScenLines(u,S);
+ const chip=(k,l,t)=>`<button type="button" class="ul-chip${S[k]?" on":""}" data-ulc="${k}" title="${esc(t)}">${l}</button>`;
+ const num=(k,l,step,ph,suf)=>`<label class="ul-f"><span>${l}</span><div><input type="number" step="${step}" data-uln="${k}" value="${S[k]===""?"":S[k]}" placeholder="${ph}">${suf?`<i>${suf}</i>`:""}</div></label>`;
+ return `<div class="ul-head"><div><small>UPGRADE LAB</small><h4>DPS per upgrade</h4><p>Every upgrade with cost, damage split and value for money. Try what-ifs below; the download keeps them.</p></div>
+  <div class="ul-dl"><button type="button" class="btn btn-accent" data-uldl="xlsx">⬇ Excel</button><button type="button" class="btn" data-uldl="csv">CSV</button></div></div>
+ <div class="ul-scen">
+  <div class="ul-seg" role="group" aria-label="Buff profile">${[["build","Your build"],["max","Max potential"],["bare","No buffs"]].map(([k,l])=>`<button type="button" data-ulp="${k}" class="${S.profile===k?"on":""}">${l}</button>`).join("")}</div>
+  <div class="ul-chips">${chip("uqPlace","Abilities from placement","Passives and manuals active from placement at full uptime")}${chip("physDot","Physical × DOT","Overpower / Critical / other physical multipliers also multiply DOT, instead of only hits")}</div>
+  <div class="ul-nums">${num("atkPct","Base damage","5","0","%")}${num("spaPct","SPA change","5","0","%")}${num("spaSet","Set base SPA","0.05","—","s")}${num("rngPct","Range","5","0","%")}${num("pl","Placements","1",String(b.pl||1),"")}${num("targets","Enemies hit","1","1","")}${num("extraX","Extra ×","0.05","1","")}</div>
+  ${act.length?`<div class="ul-act"><span>What-ifs on:</span>${lines.map(l=>`<em>${esc(l)}</em>`).join("")}<button type="button" class="ul-reset" data-ulreset>Reset</button></div>`:""}
+ </div>
+ <div class="ul-sum">
+  <div><small>Max upgrade DPS</small><b>${F(top.dps)}</b>${delta!=null?`<span class="${delta>=0?"up":"dn"}">${delta>=0?"+":""}${delta.toFixed(1)}% vs baseline</span>`:""}</div>
+  <div><small>All placements (×${top.pl})</small><b>${F(top.team)}</b></div>
+  <div><small>Cost to max</small><b>${F(top.spent)}</b></div>
+  <div><small>Best value upgrade</small><b>${best?(best.n===0?"Place":"Upg "+best.n):"—"}</b>${best?`<span>${F(best.eff)} DPS per 1k</span>`:""}</div>
+ </div>
+ <div class="ul-tw"><table class="ul-t"><thead><tr><th>Upg</th><th>Cost</th><th>Spent</th><th>ATK</th><th>SPA</th><th>RNG</th><th>Hit DPS</th><th>DOT DPS</th><th>DPS</th>${base?"<th>Baseline</th><th>Δ</th>":""}<th>×${top.pl} units</th><th>Gain</th><th>Per 1k</th><th class="ul-barh">vs max</th></tr></thead><tbody>
+ ${rows.map((r,i)=>{ const bs=base&&base[i], d=bs&&bs.dps>0?(r.dps/bs.dps-1)*100:null;
+  return `<tr class="${r.n===b.up?"sel":""}${best&&r.n===best.n?" best":""}" data-up="${r.n}"><td>${r.n===0?"Place":r.n}${best&&r.n===best.n?'<span class="ul-badge">best value</span>':""}</td><td>${r.cost?F(r.cost):"—"}</td><td>${F(r.spent)}</td><td>${r.has?F(r.atk):"—"}</td><td>${r.spa?r.spa.toFixed(r.spa<1?3:2):"—"}</td><td>${r.rng?Math.round(r.rng):"—"}</td><td>${r.has?F(r.hit):"—"}</td><td>${r.has?F(r.dot):"—"}</td><td class="ul-dps">${r.has?F(r.dps):"—"}</td>${base?`<td>${bs&&bs.has?F(bs.dps):"—"}</td><td class="${d==null?"":d>=0?"up":"dn"}">${d==null?"—":(d>=0?"+":"")+d.toFixed(1)+"%"}</td>`:""}<td>${r.has?F(r.team):"—"}</td><td class="up">${r.n===0?"—":(r.gain>=0?"+":"")+F(r.gain)}</td><td>${r.eff?F(r.eff):"—"}</td><td class="ul-bar"><i style="width:${Math.max(2,Math.round(r.dps/maxD*100))}%"></i><span>${Math.round(r.dps/maxD*100)}%</span></td></tr>`; }).join("")}
+ </tbody></table></div>
+ <div class="ul-foot">Tap a row to set that upgrade for the rest of the page. Level ${b.lvl}${b.mod!==false?", stat mods on":""}. Gain = DPS added by that upgrade; Per 1k = DPS added per 1,000 cost.</div>`;
+}
+function ulBind(root,u,onPick){
+ const S=ulScen(u), re=()=>{ persistSoon(); onPick&&onPick(null); };
+ root.querySelectorAll("[data-ulc]").forEach(el=>el.addEventListener("click",()=>{ S[el.dataset.ulc]=!S[el.dataset.ulc]; re(); }));
+ root.querySelectorAll("[data-ulp]").forEach(el=>el.addEventListener("click",()=>{ S.profile=el.dataset.ulp; re(); }));
+ root.querySelectorAll("[data-uln]").forEach(el=>el.addEventListener("change",()=>{ const k=el.dataset.uln; S[k]=el.value===""?(k==="spaSet"||k==="pl"?"":UL_DEF[k]):Number(el.value); re(); }));
+ const rs=root.querySelector("[data-ulreset]"); if(rs) rs.addEventListener("click",()=>{ u.ulab=Object.assign({},UL_DEF); re(); });
+ root.querySelectorAll("tr[data-up]").forEach(tr=>tr.addEventListener("click",()=>onPick&&onPick(parseInt(tr.dataset.up))));
+ root.querySelectorAll("[data-uldl]").forEach(el=>el.addEventListener("click",()=>ulDownload(u,el.dataset.uldl)));
+}
+function ulTable(u){ const S=ulScen(u), act=ulActive(S), rows=ulRows(u,S,false), base=act.length?ulRows(u,S,true):null, b=bdState(u);
+ const head=["Upgrade","Cost","Total spent","ATK","SPA (s)","Range","Hit DPS","DOT DPS","DPS"].concat(base?["Baseline DPS","Change %"]:[]).concat([`DPS ×${rows.length?rows[rows.length-1].pl:1} placements`,"DPS gained","DPS per 1k cost"]);
+ const body=rows.map((r,i)=>{ const bs=base&&base[i]; return [r.n===0?"Place":r.n,r.cost,r.spent,Math.round(r.atk),r.spa?Number(r.spa.toFixed(3)):"",r.rng?Math.round(r.rng):"",Math.round(r.hit),Math.round(r.dot),Math.round(r.dps)].concat(base?[bs?Math.round(bs.dps):"",bs&&bs.dps>0?Number(((r.dps/bs.dps-1)*100).toFixed(1)):""]:[]).concat([Math.round(r.team),r.n===0?"":Math.round(r.gain),r.eff?Math.round(r.eff):""]); });
+ const T=TRAIT_BY_ID[b.trait]||TRAIT_BY_ID.none;
+ const info=[["Unit",u.name],["Generated",new Date().toLocaleString()+" · AWTD Meta Calculator v"+APP_VERSION],["Build",S.profile==="max"?"Max potential":S.profile==="bare"?"No buffs":`Level ${b.lvl}${b.mod!==false?", stat mods":""}, trait ${b.tOn!==false&&T.id!=="none"?T.name:"none"}${b.lOn?`, lead +${b.lAtk}%`:""}${b.cOn?`, buffer ×${b.cMult}`:""}${b.sOn?`, category ×${b.sMult}`:""}`]];
+ const hyp=ulScenLines(u,S).filter(l=>!/^Buffs:/.test(l));
+ return {head,body,info,hyp,hasBase:!!base}; }
+function ulDownload(u,kind){
+ const t=ulTable(u), safe=String(u.name).replace(/[^\w\-\[\] ]+/g,"").trim()||"unit";
+ if(kind==="csv"){ const q=v=>{ const s2=String(v??""); return /[",\n]/.test(s2)?`"${s2.replace(/"/g,'""')}"`:s2; };
+  const L=t.info.map(r=>r.map(q).join(",")); L.push("Hypotheticals,"+q(t.hyp.length?t.hyp.join(" | "):"None (baseline)")); L.push(""); L.push(t.head.map(q).join(",")); t.body.forEach(r=>L.push(r.map(q).join(",")));
+  return dlBlob(new Blob(["﻿"+L.join("\r\n")],{type:"text/csv"}),`${safe} - DPS per upgrade.csv`); }
+ dlBlob(xlsxBlob(t,u.name),`${safe} - DPS per upgrade.xlsx`); }
+function dlBlob(blob,name){ const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },1500); try{ showToast("Downloaded "+name); }catch(e){} }
+// Minimal .xlsx writer (stored zip, inline strings, a few styles) so the download opens cleanly in Excel / Sheets / Numbers.
+const _crcT=(()=>{ const t=new Uint32Array(256); for(let n=0;n<256;n++){ let c=n; for(let k=0;k<8;k++) c=c&1?0xEDB88320^(c>>>1):c>>>1; t[n]=c>>>0; } return t; })();
+function _crc(d){ let c=0xFFFFFFFF; for(let i=0;i<d.length;i++) c=_crcT[(c^d[i])&255]^(c>>>8); return (c^0xFFFFFFFF)>>>0; }
+function zipStore(files){ const enc=new TextEncoder(), parts=[], cen=[]; let off=0;
+ files.forEach(f=>{ const name=enc.encode(f.name), data=typeof f.data==="string"?enc.encode(f.data):f.data, crc=_crc(data);
+  const h=new DataView(new ArrayBuffer(30)); h.setUint32(0,0x04034b50,true); h.setUint16(4,20,true); h.setUint16(8,0,true); h.setUint32(14,crc,true); h.setUint32(18,data.length,true); h.setUint32(22,data.length,true); h.setUint16(26,name.length,true);
+  parts.push(new Uint8Array(h.buffer),name,data);
+  const c=new DataView(new ArrayBuffer(46)); c.setUint32(0,0x02014b50,true); c.setUint16(4,20,true); c.setUint16(6,20,true); c.setUint32(16,crc,true); c.setUint32(20,data.length,true); c.setUint32(24,data.length,true); c.setUint16(28,name.length,true); c.setUint32(42,off,true);
+  cen.push(new Uint8Array(c.buffer),name); off+=30+name.length+data.length; });
+ const cs=cen.reduce((a,p)=>a+p.length,0), e=new DataView(new ArrayBuffer(22)); e.setUint32(0,0x06054b50,true); e.setUint16(8,files.length,true); e.setUint16(10,files.length,true); e.setUint32(12,cs,true); e.setUint32(16,off,true);
+ return new Blob(parts.concat(cen,[new Uint8Array(e.buffer)]),{type:"application/vnd.openxmlformats-officedocument.spreadsheetml.sheet"}); }
+function xlsxBlob(t,title){
+ const x=v=>String(v).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/>/g,"&gt;").replace(/"/g,"&quot;");
+ const col=i=>{ let s2=""; i++; while(i){ const m=(i-1)%26; s2=String.fromCharCode(65+m)+s2; i=Math.floor((i-1)/26); } return s2; };
+ const rows=[]; let r=1; const cell=(c,v,st)=>typeof v==="number"&&isFinite(v)?`<c r="${col(c)}${r}" s="${st}"><v>${v}</v></c>`:`<c r="${col(c)}${r}" s="${st}" t="inlineStr"><is><t xml:space="preserve">${x(v??"")}</t></is></c>`;
+ rows.push(`<row r="${r}" ht="26" customHeight="1">${cell(0,`${title} — DPS per upgrade`,1)}</row>`); r++;
+ t.info.forEach(([k,v])=>{ rows.push(`<row r="${r}">${cell(0,k,2)}${cell(1,v,3)}</row>`); r++; });
+ rows.push(`<row r="${r}">${cell(0,"Hypotheticals",2)}${cell(1,t.hyp.length?t.hyp.length+" applied":"None — baseline numbers",t.hyp.length?6:3)}</row>`); r++;
+ t.hyp.forEach(h=>{ rows.push(`<row r="${r}">${cell(1,"• "+h,6)}</row>`); r++; });
+ r++; const hr=r; rows.push(`<row r="${r}" ht="20" customHeight="1">${t.head.map((h,i)=>cell(i,h,4)).join("")}</row>`); r++;
+ t.body.forEach((row,ri)=>{ rows.push(`<row r="${r}">${row.map((v,i)=>cell(i,v,i===0?(ri%2?8:7):(t.head[i]==="SPA (s)"?(ri%2?10:9):/Change/.test(t.head[i])?(ri%2?12:11):(ri%2?14:13)))).join("")}</row>`); r++; });
+ const widths=t.head.map((h,i)=>i===0?12:Math.max(12,Math.min(22,h.length+4)));
+ const sheet=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheetViews><sheetView workbookViewId="0" showGridLines="0"><pane ySplit="${hr}" topLeftCell="A${hr+1}" activePane="bottomLeft" state="frozen"/></sheetView></sheetViews><cols>${widths.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${i===1?Math.max(w,40):w}" customWidth="1"/>`).join("")}</cols><sheetData>${rows.join("")}</sheetData><autoFilter ref="A${hr}:${col(t.head.length-1)}${r-1}"/></worksheet>`;
+ const styles=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main"><numFmts count="3"><numFmt numFmtId="164" formatCode="#,##0"/><numFmt numFmtId="165" formatCode="0.000"/><numFmt numFmtId="166" formatCode="+0.0&quot;%&quot;;-0.0&quot;%&quot;;0.0&quot;%&quot;"/></numFmts>
+<fonts count="6"><font><sz val="11"/><name val="Calibri"/></font><font><b/><sz val="16"/><color rgb="FF4C1D95"/><name val="Calibri"/></font><font><b/><sz val="10"/><color rgb="FF6B7280"/><name val="Calibri"/></font><font><b/><sz val="11"/><color rgb="FFFFFFFF"/><name val="Calibri"/></font><font><sz val="10"/><color rgb="FF374151"/><name val="Calibri"/></font><font><i/><sz val="10"/><color rgb="FFB45309"/><name val="Calibri"/></font></fonts>
+<fills count="5"><fill><patternFill patternType="none"/></fill><fill><patternFill patternType="gray125"/></fill><fill><patternFill patternType="solid"><fgColor rgb="FF6D28D9"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFF5F3FF"/></patternFill></fill><fill><patternFill patternType="solid"><fgColor rgb="FFFFFBEB"/></patternFill></fill></fills>
+<borders count="2"><border/><border><bottom style="thin"><color rgb="FFE5E7EB"/></bottom></border></borders><cellStyleXfs count="1"><xf/></cellStyleXfs>
+<cellXfs count="15"><xf/><xf fontId="1" applyFont="1"/><xf fontId="2" applyFont="1"/><xf fontId="4" applyFont="1"/><xf fontId="3" fillId="2" applyFont="1" applyFill="1" applyAlignment="1"><alignment horizontal="center" vertical="center" wrapText="1"/></xf><xf/><xf fontId="5" fillId="4" applyFont="1" applyFill="1"/>
+<xf borderId="1" applyBorder="1"><alignment horizontal="left"/></xf><xf fillId="3" borderId="1" applyFill="1" applyBorder="1"><alignment horizontal="left"/></xf>
+<xf numFmtId="165" borderId="1" applyNumberFormat="1" applyBorder="1"/><xf numFmtId="165" fillId="3" borderId="1" applyNumberFormat="1" applyFill="1" applyBorder="1"/>
+<xf numFmtId="166" borderId="1" applyNumberFormat="1" applyBorder="1"/><xf numFmtId="166" fillId="3" borderId="1" applyNumberFormat="1" applyFill="1" applyBorder="1"/>
+<xf numFmtId="164" borderId="1" applyNumberFormat="1" applyBorder="1"/><xf numFmtId="164" fillId="3" borderId="1" applyNumberFormat="1" applyFill="1" applyBorder="1"/></cellXfs><cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`;
+ const files=[{name:"[Content_Types].xml",data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`},
+  {name:"_rels/.rels",data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`},
+  {name:"xl/workbook.xml",data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="DPS per upgrade" sheetId="1" r:id="rId1"/></sheets><definedNames><definedName name="_xlnm._FilterDatabase" localSheetId="0" hidden="1">'DPS per upgrade'!$A$${hr}:$${col(t.head.length-1)}$${r-1}</definedName></definedNames></workbook>`},
+  {name:"xl/_rels/workbook.xml.rels",data:`<?xml version="1.0" encoding="UTF-8" standalone="yes"?><Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`},
+  {name:"xl/styles.xml",data:styles},{name:"xl/worksheets/sheet1.xml",data:sheet}];
+ return zipStore(files); }
 function bindStatsCard(wrap,u){
  const card=wrap.querySelector("#wkStats"), bc=wrap.querySelector("#wkBuild"); if(!card||!bc) return;
  const b=bdState(u);
@@ -8772,6 +8989,7 @@ function bindStatsCard(wrap,u){
   const gain=c0.dps>0?c.dps/c0.dps:0;
   out.innerHTML=`<div><small>ATK (built)</small><b>${fmt(c.atk)}</b></div><div><small>SPA</small><b>${c.spa?fmt(c.spa)+"s":"—"}</b></div><div><small>DPS${c.team>1?` · ×${c.team} units ${fmt(c.dpsTeam)}`:""}</small><b>${c.spa?fmt(c.dps):"—"}</b></div><div><small>Range · cost</small><b>${fmt(c.rng)} · ${fmt(c.cost)}</b></div>`
    +`<div style="grid-column:1/-1;background:none;border:0;padding:0;"><small>Level ${b.lvl} base DPS ${c0.spa?fmt(c0.dps):"—"} → with buffs ${c.spa?fmt(c.dps):"—"}${gain?` (×${gain.toFixed(2)})`:""}</small></div>`;
+  { const lab=card.querySelector("#ulLab")||bc.querySelector("#ulLab"); if(lab){ lab.innerHTML=ulHTML(u); ulBind(lab,u,n=>{ if(n!=null) b.up=n; save(); render(); }); } }
   const trs=rows.map(r=>{
    const rc=bdCalc(r,b), has=Number(r.atk)>0;
    return `<tr class="${r.n===b.up?"sel":""}" data-up="${r.n}"><td>${r.n===0?"Place":r.n}</td><td>${r.cost!==""&&r.cost!=null?fmt(r.cost):"—"}</td><td>${has?fmt(r.atk):"—"}</td><td>${has?fmt(rc.atk):"—"}</td><td>${r.rng?fmt(rc.rng):"—"}</td><td>${r.spa?fmt(rc.spa):"—"}</td><td>${has&&rc.spa?fmt(rc.dps):"—"}</td></tr>`;
