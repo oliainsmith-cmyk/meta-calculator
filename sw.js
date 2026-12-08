@@ -1,5 +1,5 @@
 // AWTD Meta Calculator service worker: works offline once opened, picks up updates when online.
-const CACHE="awtd-meta-v3.1.2";
+const CACHE="awtd-meta-v3.2.0";
 const CORE=["./","./index.html","./manifest.webmanifest","./icon.svg","./icons/icon-192.png","./icons/icon-512.png","./icons/icon-180.png","./keyart/00.webp","./keyart/00-s.webp","./keyart/01.webp","./keyart/01-s.webp","./keyart/02.webp","./keyart/02-s.webp","./keyart/03.webp","./keyart/03-s.webp","./keyart/04.webp","./keyart/04-s.webp","./keyart/05.webp","./keyart/05-s.webp","./keyart/06.webp","./keyart/06-s.webp","./keyart/07.webp","./keyart/07-s.webp","./keyart/08.webp","./keyart/08-s.webp","./keyart/09.webp","./keyart/09-s.webp","./keyart/10.webp","./keyart/10-s.webp","./keyart/11.webp","./keyart/11-s.webp","./keyart/12.webp","./keyart/12-s.webp","./keyart/13.webp","./keyart/13-s.webp","./keyart/14.webp","./keyart/14-s.webp","./keyart/15.webp","./keyart/15-s.webp","./keyart/16.webp","./keyart/16-s.webp","./keyart/17.webp","./keyart/17-s.webp"];
 self.addEventListener("install",e=>{ e.waitUntil(caches.open(CACHE).then(c=>c.addAll(CORE)).then(()=>self.skipWaiting())); });
 self.addEventListener("activate",e=>{ e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>k!==CACHE).map(k=>caches.delete(k)))).then(()=>self.clients.claim())); });
