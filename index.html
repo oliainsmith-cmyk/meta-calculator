@@ -1364,6 +1364,78 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent-60)!important;
 .ka-it span{position:absolute;left:0;right:0;bottom:0;padding:16px 8px 7px;font-size:10.5px;font-weight:700;text-align:left;background:linear-gradient(0deg,rgba(0,0,0,.9),transparent)}
 .ka-it i{position:absolute;top:7px;right:7px;width:22px;height:8px;border-radius:9px;background:linear-gradient(90deg,var(--ka),var(--kb));box-shadow:0 0 8px var(--ka)}
 .ka-it.on{border-color:var(--ka);box-shadow:0 0 0 2px var(--ka),0 0 24px -6px var(--ka);transform:translateY(-2px)}
+.sx{display:flex;flex-direction:column;gap:14px}
+.sx .card{margin:0}
+.sx-hero{background:radial-gradient(120% 140% at 0% 0%,rgba(0,224,198,.16),transparent 55%),radial-gradient(120% 140% at 100% 100%,rgba(244,114,182,.12),transparent 55%),var(--panel,rgba(16,22,32,.7))}
+.sx-ht{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap;align-items:flex-start}
+.sx-ht h2{margin:0 0 4px;font-family:var(--font-display);font-size:26px;letter-spacing:.02em;background:linear-gradient(90deg,#00e0c6,#f472b6);-webkit-background-clip:text;background-clip:text;color:transparent}
+.sx-ht p{margin:0;color:var(--text-dim);font-size:13px;max-width:640px;line-height:1.5}
+.sx-kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:10px;margin-top:14px}
+.sx-kpis>div{background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:10px 12px;min-width:0}
+.sx-kpis small{display:block;font-size:10px;text-transform:uppercase;letter-spacing:.06em;color:var(--text-dim)}
+.sx-kpis b{display:block;font-size:20px;font-family:var(--font-display);margin-top:2px}
+.sx-kpis em{display:block;font-style:normal;font-size:11.5px;color:var(--accent);cursor:pointer;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sx-pick{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.sx-main{display:grid;grid-template-columns:1.55fr 1fr;gap:14px}
+.sx-two{display:grid;grid-template-columns:1fr;gap:14px}
+.sx-card h3{display:flex;justify-content:space-between;align-items:baseline;gap:8px;flex-wrap:wrap}
+.sx-card h3 small{font-weight:500;color:var(--text-dim);font-size:11.5px}
+.sx-fh{display:flex;gap:14px;align-items:center;margin-bottom:12px}
+.sx-fn{font-family:var(--font-display);font-size:22px;font-weight:800;line-height:1.15}
+.sx-fs{font-size:12px;color:var(--text-dim);margin-top:4px}
+.sx-ic{display:inline-flex;align-items:center;justify-content:center;border-radius:12px;overflow:hidden;border:2px solid;background:rgba(0,0,0,.35);flex-shrink:0;vertical-align:middle}
+.sx-ic .sx-ic-img{width:100%;height:100%;object-fit:cover}
+.sx-ic .sx-ic-g{font-size:60%}
+.sx-tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.sx-tile{background:linear-gradient(180deg,color-mix(in srgb,var(--c) 10%,transparent),rgba(255,255,255,.02));border:1px solid color-mix(in srgb,var(--c) 28%,transparent);border-radius:12px;padding:10px 12px;min-width:0}
+.sx-tl{display:flex;flex-direction:column}
+.sx-tl span{font-weight:800;color:var(--c);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+.sx-tl small{font-size:10.5px;color:var(--text-dim)}
+.sx-tv{font-family:var(--font-display);font-size:22px;font-weight:800;margin:4px 0 6px;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.sx-tvb{font-size:12px;color:#f472b6;font-weight:700}
+.sx-bar{position:relative;height:7px;border-radius:5px;background:rgba(255,255,255,.08)}
+.sx-bar i{position:absolute;left:0;top:0;bottom:0;border-radius:5px}
+.sx-bar em{position:absolute;top:-3px;width:2px;height:13px;background:rgba(255,255,255,.6)}
+.sx-bar b{position:absolute;top:-4px;width:4px;height:15px;margin-left:-2px;border-radius:2px;background:#f472b6;box-shadow:0 0 6px #f472b6}
+.sx-tf{display:flex;justify-content:space-between;gap:6px;font-size:10.5px;color:var(--text-dim);margin-top:6px;flex-wrap:wrap}
+.sx-tf span:first-child{font-weight:800}
+.sx-radar{width:100%;max-width:380px;display:block;margin:0 auto}
+.sx-ax{font-size:11px;font-weight:800}
+.sx-tiny{font-size:10px;fill:var(--text-dim)}
+.sx-q{font-size:10px;fill:rgba(255,255,255,.28);font-weight:700;text-transform:uppercase;letter-spacing:.06em}
+.sx-lbl{font-size:11px;font-weight:800;paint-order:stroke;stroke:rgba(0,0,0,.75);stroke-width:3px}
+.sx-leg{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;font-size:11.5px;color:var(--text-dim)}
+.sx-leg i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.sx-curve,.sx-scatter,.sx-hist{width:100%;display:block}
+.sx-dot{cursor:pointer;transition:r .12s}
+.sx-dot:hover{fill-opacity:1;r:6}
+.sx-quart{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:10px}
+.sx-quart>div{background:rgba(255,255,255,.04);border-radius:10px;padding:8px 10px}
+.sx-quart small{display:block;font-size:10px;color:var(--text-dim);text-transform:uppercase}
+.sx-quart b{font-family:var(--font-display);font-size:16px}
+.sx-vh{display:flex;justify-content:space-between;font-weight:800;margin-bottom:8px;gap:8px}
+.sx-vh span{display:flex;align-items:center;gap:8px}
+.sx-vr{display:grid;grid-template-columns:1fr 1.4fr 1fr;align-items:center;gap:8px;padding:8px 0;border-top:1px solid rgba(255,255,255,.06)}
+.sx-vn{font-family:var(--font-display);font-weight:800;font-size:17px;color:var(--text-dim)}
+.sx-vn.b{text-align:right}
+.sx-vn.win{color:#00e0c6;text-shadow:0 0 12px rgba(0,224,198,.35)}
+.sx-vn.b.win{color:#f472b6;text-shadow:0 0 12px rgba(244,114,182,.35)}
+.sx-vk{text-align:center;font-weight:800;font-size:12px;text-transform:uppercase;letter-spacing:.04em;display:flex;flex-direction:column}
+.sx-vk small{font-weight:600;text-transform:none;letter-spacing:0;color:var(--text-dim);font-size:11px}
+.sx-tabs{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:10px}
+.sx-tabs .bd-chip.on{border-color:var(--c);color:var(--c);box-shadow:0 0 10px color-mix(in srgb,var(--c) 35%,transparent)}
+.sx-board{display:flex;flex-direction:column;gap:4px}
+.sx-br{display:grid;grid-template-columns:38px 30px minmax(0,1.3fr) 2fr 72px;align-items:center;gap:8px;padding:5px 8px;border-radius:10px;cursor:pointer;transition:background .12s}
+.sx-br:hover{background:rgba(255,255,255,.05)}
+.sx-br.me{background:rgba(0,224,198,.12);outline:1px solid rgba(0,224,198,.4)}
+.sx-br.them{background:rgba(244,114,182,.12);outline:1px solid rgba(244,114,182,.4)}
+.sx-bn{font-weight:800;font-size:12.5px;text-align:center}
+.sx-bnm{font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.sx-bb{height:8px;border-radius:5px;background:rgba(255,255,255,.06);position:relative;overflow:hidden}
+.sx-bb i{position:absolute;inset:0 auto 0 0;border-radius:5px;opacity:.85}
+.sx-bv{text-align:right;font-family:var(--font-display);font-weight:800;font-size:13px}
+@media(max-width:900px){.sx-main,.sx-two{grid-template-columns:1fr}.sx-kpis{grid-template-columns:repeat(2,1fr)}.sx-kpis>div:first-child{grid-column:1/-1}}
+@media(max-width:560px){.sx-tiles{grid-template-columns:1fr 1fr}.sx-pick{grid-template-columns:1fr}.sx-br{grid-template-columns:30px 26px minmax(0,1fr) 64px}.sx-bb{display:none}.sx-quart{grid-template-columns:1fr 1fr}.sx-tv{font-size:18px}}
 </style>
 </head>
 <body>
@@ -1443,10 +1515,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent-60)!important;
 // LZString (compressToBase64 / decompressFromBase64) — public domain. Used only to read
 // export codes generated by the earlier Meta Calculator, for the legacy import feature.
 var LZString=function(){function o(o,r){if(!t[o]){t[o]={};for(var n=0;n<o.length;n++)t[o][o.charAt(n)]=n}return t[o][r]}var r=String.fromCharCode,n="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=",t={},i={compressToBase64:function(o){if(null==o)return"";var r=i._compress(o,6,function(o){return n.charAt(o)});switch(r.length%4){default:case 0:return r;case 1:return r+"===";case 2:return r+"==";case 3:return r+"="}},decompressFromBase64:function(r){return null==r?"":""==r?null:i._decompress(r.length,32,function(e){return o(n,r.charAt(e))})},_compress:function(o,r,n){if(null==o)return"";var e,t,i,s={},p={},u="",c="",a="",l=2,f=3,h=2,d=[],m=0,v=0;for(i=0;i<o.length;i+=1)if(u=o.charAt(i),Object.prototype.hasOwnProperty.call(s,u)||(s[u]=f++,p[u]=!0),c=a+u,Object.prototype.hasOwnProperty.call(s,c))a=c;else{if(Object.prototype.hasOwnProperty.call(p,a)){if(a.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==r-1?(v=0,d.push(n(m)),m=0):v++;for(t=a.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=a.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}l--,0==l&&(l=Math.pow(2,h),h++),delete p[a]}else for(t=s[a],e=0;e<h;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;l--,0==l&&(l=Math.pow(2,h),h++),s[c]=f++,a=String(u)}if(""!==a){if(Object.prototype.hasOwnProperty.call(p,a)){if(a.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==r-1?(v=0,d.push(n(m)),m=0):v++;for(t=a.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=a.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}l--,0==l&&(l=Math.pow(2,h),h++),delete p[a]}else for(t=s[a],e=0;e<h;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;l--,0==l&&(l=Math.pow(2,h),h++)}for(t=2,e=0;e<h;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;for(;;){if(m<<=1,v==r-1){d.push(n(m));break}v++}return d.join("")},_decompress:function(o,n,e){var t,i,s,p,u,c,a,l=[],f=4,h=4,d=3,m="",v=[],g={val:e(0),position:n,index:1};for(t=0;t<3;t+=1)l[t]=t;for(s=0,u=Math.pow(2,2),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;switch(s){case 0:for(s=0,u=Math.pow(2,8),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;a=r(s);break;case 1:for(s=0,u=Math.pow(2,16),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;a=r(s);break;case 2:return""}for(l[3]=a,i=a,v.push(a);;){if(g.index>o)return"";for(s=0,u=Math.pow(2,d),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;switch(a=s){case 0:for(s=0,u=Math.pow(2,8),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;l[h++]=r(s),a=h-1,f--;break;case 1:for(s=0,u=Math.pow(2,16),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;l[h++]=r(s),a=h-1,f--;break;case 2:return v.join("")}if(0==f&&(f=Math.pow(2,d),d++),l[a])m=l[a];else{if(a!==h)return null;m=i+i.charAt(0)}v.push(m),l[h++]=i+m.charAt(0),f--,i=m,0==f&&(f=Math.pow(2,d),d++)}}};return i}();
-const APP_VERSION="3.8.7";
+const APP_VERSION="3.9.0";
 const STORE_KEY="awtd_meta_calc_v1";
 
 const CHANGELOG=[
+ {v:"3.9.0",title:"Statistics, Rebuilt",date:"2026-12-09",notes:["The Statistics page is rebuilt around real in-game numbers only: DPS, range, SPA and categories, plus cost efficiency (DPS per 1,000$) and early game (DPS at upgrade 3). Only the 369 units with recorded stats are included.", "Every stat shows the value, its rank out of all units, its percentile bar (with a median tick) and how it compares to the median, e.g. 57x the median.", "Shape radar: percentile on all six axes against a median ring, so strengths and gaps are visible at a glance.", "Compare any two units: a head-to-head with a winner per stat and by how much, both on the radar, and both DPS curves across every upgrade.", "DPS vs range scatter of every unit (click a dot to open it), a DPS distribution with quartiles, and leaderboards for each stat.", "Bare stats or Max setup toggle; DPS uses the same engine as the Upgrade Lab. Shift-click a leaderboard row or dot to set it as the comparison."]},
  {v:"3.8.7",title:"Ascendant Locks",date:"2026-12-09",notes:["Every version of Dragon Eye (incl. Dragon Eyes [Dual] and [Disaster]), The Misfit Demon King and The Pirate King is now locked at Ascendant. Purify Guardian stays #1."]},
  {v:"3.8.6",title:"Unique Passives Count Toward DPS",date:"2026-12-09",notes:["Sentences in a rework's unique passive box now change its DPS, for every unit.", "Timed attacks: \"deal 100% of their attack every 6s\" adds that hit on top of normal DPS, with buffs and passives included. \"To all enemies in range\" hits as many enemies as set in Enemies hit.", "Applied passives: \"apply [Cosmic]\" etc. counts as the unit applying it. Lasting effects (Space tag, Vulnerable, Slow) switch on things like Void's 5x; DOTs tick once per timed hit.", "Buffs: \"increase damage by 50%\", \"+50% damage\", \"2x damage\" and \"-10% SPA\" change the DPS.", "Under the passives, the editor lists what the unique passive is adding.", "Fixed: a swap like [Overpower] -> [Void + Overpower] dropped Overpower from the DPS display; it now keeps it."]},
  {v:"3.8.5",title:"Guaranteed Passives",date:"2026-12-09",notes:["\"Guaranteed\" is now a command word in reworks. \"Gain [Strongest] with guaranteed [Superpower]\" adds Strongest and makes its Superpower roll 100%. It is not counted as Strongest × Superpower. Misspellings like guarnteed and garunteed work too.", "Any chance-based passive (physical or DOT) can be guaranteed. The rework editor shows a tick box for each chance passive the unit has, including the ones inside Strongest. Ticking one writes \"Guaranteed [X]\" into the changes and the DPS updates. Tick as many as you like.", "\"Gain\" / \"add\" [passive] in a rework now adds that passive to the DPS without needing an arrow swap.", "Guaranteed passives written in the unique passive box count too."]},
@@ -7210,133 +7283,135 @@ function openPassiveModal(id){
  }
 }
 
-/* ---- STATISTICS (radar chart) ---- */
+/* ---- STATISTICS (v3.9): real in-game numbers only ---- */
+// Only units with recorded upgrade stats are included. Every figure is either a game stat (range, SPA, cost) or computed from them
+// by the same DPS engine as the Upgrade Lab, so comparisons are like-for-like. Percentiles are against the whole pool.
+const SX={a:null,b:null,mode:"bare",board:"dps",cache:null,ck:""};
+function sxPool(){ const mode=SX.mode, ck=mode+"|"+state.units.map(u=>u.id+":"+((u.upgrades||[]).length)).join(",");
+ if(SX.cache&&SX.ck===ck) return SX.cache;
+ const P=[]; state.units.forEach(u=>{ if(u.archived||!(u.upgrades||[]).length) return; let R=null;
+  try{ R=mode==="max"?ulRows(u,Object.assign({},UL_DEF,{profile:"max"}),false):ulRows(u,Object.assign({},UL_DEF,{profile:"bare"}),true); }catch(e){ R=null; }
+  if(!R||!R.length) return; const L=R[R.length-1]; if(!(L.dps>0)) return;
+  const early=R[Math.min(2,R.length-1)], ro=rosterInfo(u.name)||[];
+  P.push({u,id:u.id,name:u.name,rar:ro[1]||"",dps:L.dps,hit:L.hit||0,dot:L.dot||0,rng:Number(L.rng)||0,spa:Number(L.spa)||0,cats:unitCategories(u).length,spent:Number(L.spent)||0,
+   eff:L.spent>0?L.dps/L.spent*1000:0,early:early?early.dps:0,curve:R.map(r=>({n:r.n,dps:r.dps})),ups:R.length}); });
+ SX.cache=P; SX.ck=ck; return P; }
+const SX_STATS=[
+ {k:"dps",label:"DPS",sub:"final upgrade",fmt:v=>sxFmt(v),hi:true,col:"#ef4444",log:true},
+ {k:"rng",label:"Range",sub:"final upgrade",fmt:v=>String(+v.toFixed(1)),hi:true,col:"#facc15"},
+ {k:"spa",label:"SPA",sub:"seconds per attack",fmt:v=>String(+v.toFixed(2))+"s",hi:false,col:"#60a5fa"},
+ {k:"cats",label:"Categories",sub:"tags for buffs & leads",fmt:v=>String(v),hi:true,col:"#c084fc"},
+ {k:"eff",label:"Cost efficiency",sub:"DPS per 1,000$ spent",fmt:v=>sxFmt(v),hi:true,col:"#4ade80",log:true},
+ {k:"early",label:"Early game",sub:"DPS at upgrade 3",fmt:v=>sxFmt(v),hi:true,col:"#fb923c",log:true}];
+function sxFmt(v){ v=Number(v)||0; const a=Math.abs(v); return a>=1e9?(v/1e9).toFixed(2)+"B":a>=1e6?(v/1e6).toFixed(2)+"M":a>=1e4?(v/1e3).toFixed(1)+"K":a>=100?Math.round(v).toLocaleString():(+v.toFixed(1)).toString(); }
+function sxVals(P,s){ return P.map(p=>p[s.k]).filter(v=>s.k!=="spa"||v>0); }
+function sxRank(P,s,v){ const vals=sxVals(P,s); if(s.k==="spa"&&!(v>0)) return {rank:null,n:vals.length,pct:null};
+ const better=vals.filter(x=>s.hi?x>v:x<v).length, worse=vals.filter(x=>s.hi?x<v:x>v).length, eq=vals.length-better-worse;
+ return {rank:better+1,n:vals.length,pct:vals.length>1?(worse+(eq-1)/2)/(vals.length-1)*100:100}; }
+function sxMedian(arr){ const a=arr.slice().sort((x,y)=>x-y); if(!a.length) return 0; const m=a.length>>1; return a.length%2?a[m]:(a[m-1]+a[m])/2; }
+function sxIcon(p,sz){ return `<span class="sx-ic" style="width:${sz}px;height:${sz}px;border-color:${rarityColorFor(p.rar)}">${unitIconInner(p.u,"sx-ic-img","sx-ic-g")}</span>`; }
+function sxPctCol(p){ return p==null?"#6b7280":p>=90?"#00e0c6":p>=75?"#34d399":p>=50?"#a3e635":p>=25?"#fbbf24":"#f87171"; }
+function sxTopTxt(r){ if(!r||r.pct==null) return "—"; const t=Math.max(1,Math.round(100-r.pct)); return r.rank===1?"Top spot":t<=50?`Top ${t}%`:`Bottom ${Math.max(1,Math.round(r.pct))}%`; }
+
+function sxRadar(P,A,B){ const ax=SX_STATS, R=118, cx=170, cy=150, N=ax.length;
+ const pt=(i,f)=>{ const a=-Math.PI/2+i*2*Math.PI/N; return [cx+Math.cos(a)*R*f, cy+Math.sin(a)*R*f]; };
+ const poly=(p,col,fill,dash)=>{ const pts=ax.map((s,i)=>{ const r=sxRank(P,s,p[s.k]); return pt(i,Math.max(0.03,(r.pct==null?0:r.pct)/100)); });
+  return `<polygon points="${pts.map(q=>q.map(z=>z.toFixed(1)).join(",")).join(" ")}" fill="${fill}" stroke="${col}" stroke-width="2.2" ${dash?'stroke-dasharray="5 4"':""} stroke-linejoin="round"/>`+pts.map(q=>`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="3.4" fill="${col}"/>`).join(""); };
+ let g=""; [0.25,0.5,0.75,1].forEach(f=>{ g+=`<polygon points="${ax.map((s,i)=>pt(i,f).map(z=>z.toFixed(1)).join(",")).join(" ")}" fill="none" stroke="rgba(255,255,255,${f===0.5?.22:.08})" ${f===0.5?'stroke-dasharray="3 3"':""}/>`; });
+ ax.forEach((s,i)=>{ const e=pt(i,1), l=pt(i,1.2); g+=`<line x1="${cx}" y1="${cy}" x2="${e[0].toFixed(1)}" y2="${e[1].toFixed(1)}" stroke="rgba(255,255,255,.08)"/><text x="${l[0].toFixed(1)}" y="${(l[1]+4).toFixed(1)}" text-anchor="middle" class="sx-ax" fill="${s.col}">${esc(s.k==="spa"?"Speed":s.label==="Cost efficiency"?"Efficiency":s.label)}</text>`; });
+ return `<svg viewBox="0 0 340 300" class="sx-radar">${g}<text x="${cx+4}" y="${cy-R*0.5-3}" class="sx-tiny">median</text>${B?poly(B,"#f472b6","rgba(244,114,182,.14)",true):""}${poly(A,"#00e0c6","rgba(0,224,198,.18)")}</svg>`; }
+
+function sxCurve(A,B){ const W=640,H=230,pl=52,pr=14,pt=14,pb=28, S=[A,B].filter(Boolean), mx=Math.max(...S.map(p=>Math.max(...p.curve.map(c=>c.dps)))), mn=Math.max(1,Math.min(...S.map(p=>Math.min(...p.curve.map(c=>c.dps).filter(v=>v>0)))));
+ const n=Math.max(...S.map(p=>p.curve.length)), lg=v=>Math.log10(Math.max(v,mn)), y=v=>pt+(H-pt-pb)*(1-(lg(v)-lg(mn))/Math.max(1e-9,lg(mx)-lg(mn))), x=i=>pl+(W-pl-pr)*(n>1?i/(n-1):0.5);
+ let g=""; for(let e=Math.floor(Math.log10(mn));e<=Math.ceil(Math.log10(mx));e++){ const v=Math.pow(10,e); if(v<mn*0.999||v>mx*1.001) continue; g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" stroke="rgba(255,255,255,.07)"/><text x="${pl-6}" y="${(y(v)+4).toFixed(1)}" text-anchor="end" class="sx-tiny">${sxFmt(v)}</text>`; }
+ const LC=S.slice().sort((p,q)=>q.curve.length-p.curve.length)[0].curve; for(let i=0;i<n;i++) g+=`<text x="${x(i).toFixed(1)}" y="${H-8}" text-anchor="middle" class="sx-tiny">${i===0?"P":(LC[i]?LC[i].n:i)}</text>`;
+ const line=(p,col)=>{ const pts=p.curve.map((c,i)=>[x(i),y(c.dps)]); return `<path d="M${pts[0][0].toFixed(1)},${pts[0][1].toFixed(1)} ${pts.slice(1).map(q=>`L${q[0].toFixed(1)},${q[1].toFixed(1)}`).join(" ")} L${pts[pts.length-1][0].toFixed(1)},${H-pb} L${pts[0][0].toFixed(1)},${H-pb}Z" fill="${col}" opacity=".08"/><polyline points="${pts.map(q=>q.map(z=>z.toFixed(1)).join(",")).join(" ")}" fill="none" stroke="${col}" stroke-width="2.4" stroke-linejoin="round"/>`+pts.map((q,i)=>`<circle cx="${q[0].toFixed(1)}" cy="${q[1].toFixed(1)}" r="3" fill="${col}"><title>${esc(p.name)} · ${i===0?"Placement":"Upgrade "+p.curve[i].n}: ${sxFmt(p.curve[i].dps)} DPS</title></circle>`).join(""); };
+ return `<svg viewBox="0 0 ${W} ${H}" class="sx-curve">${g}${B?line(B,"#f472b6"):""}${line(A,"#00e0c6")}</svg>`; }
+
+function sxScatter(P,A,B){ const W=1000,H=400,pl=56,pr=18,pt=24,pb=36, ds=P.map(p=>p.dps), mn=Math.min(...ds), mx=Math.max(...ds), rs=P.map(p=>p.rng), rmn=0, rsS=rs.slice().sort((a,b)=>a-b), rmx=Math.max(50,Math.ceil(rsS[Math.floor(rsS.length*0.97)]*1.15/50)*50);
+ const x=r=>pl+(W-pl-pr)*(Math.min(r,rmx)-rmn)/(rmx-rmn), y=v=>pt+(H-pt-pb)*(1-(Math.log10(v)-Math.log10(mn))/Math.max(1e-9,Math.log10(mx)-Math.log10(mn)));
+ let g=""; for(let e=Math.ceil(Math.log10(mn));e<=Math.floor(Math.log10(mx));e++){ const v=Math.pow(10,e); g+=`<line x1="${pl}" x2="${W-pr}" y1="${y(v).toFixed(1)}" y2="${y(v).toFixed(1)}" stroke="rgba(255,255,255,.06)"/><text x="${pl-6}" y="${(y(v)+4).toFixed(1)}" text-anchor="end" class="sx-tiny">${sxFmt(v)}</text>`; }
+ for(let r=0;r<=rmx;r+=rmx>400?100:50){ g+=`<line y1="${pt}" y2="${H-pb}" x1="${x(r).toFixed(1)}" x2="${x(r).toFixed(1)}" stroke="rgba(255,255,255,.05)"/><text x="${x(r).toFixed(1)}" y="${H-pb+16}" text-anchor="middle" class="sx-tiny">${r}</text>`; }
+ const md=sxMedian(ds), mr=sxMedian(rs);
+ g+=`<line x1="${x(mr).toFixed(1)}" x2="${x(mr).toFixed(1)}" y1="${pt}" y2="${H-pb}" stroke="rgba(255,255,255,.25)" stroke-dasharray="4 4"/><line x1="${pl}" x2="${W-pr}" y1="${y(md).toFixed(1)}" y2="${y(md).toFixed(1)}" stroke="rgba(255,255,255,.25)" stroke-dasharray="4 4"/>`;
+ g+=`<text x="${W-pr-4}" y="${pt+12}" text-anchor="end" class="sx-q">Long range · high DPS</text><text x="${pl+6}" y="${H-pb-8}" class="sx-q">Short range · low DPS</text>`;
+ const dots=P.map(p=>{ const on=(A&&p.id===A.id)||(B&&p.id===B.id); if(on) return ""; return `<circle class="sx-dot" data-sxpick="${p.id}" cx="${x(p.rng).toFixed(1)}" cy="${y(p.dps).toFixed(1)}" r="4" fill="${rarityColorFor(p.rar)}" fill-opacity=".55"><title>${esc(p.name)} · ${sxFmt(p.dps)} DPS · ${p.rng} range</title></circle>`; }).join("");
+ const hl=(p,col)=>p?`<circle cx="${x(p.rng).toFixed(1)}" cy="${y(p.dps).toFixed(1)}" r="9" fill="none" stroke="${col}" stroke-width="2.5"/><circle cx="${x(p.rng).toFixed(1)}" cy="${y(p.dps).toFixed(1)}" r="5" fill="${col}"><title>${esc(p.name)}</title></circle><text x="${(x(p.rng)>W-220?x(p.rng)-12:x(p.rng)+12).toFixed(1)}" y="${(y(p.dps)-10).toFixed(1)}" class="sx-lbl" fill="${col}" ${x(p.rng)>W-220?'text-anchor="end"':""}>${esc(p.name)}</text>`:"";
+ return `<svg viewBox="0 0 ${W} ${H}" class="sx-scatter">${g}${dots}${hl(B,"#f472b6")}${hl(A,"#00e0c6")}<text x="${(pl+W-pr)/2}" y="${H-4}" text-anchor="middle" class="sx-tiny">Range → (units past ${rmx} sit on the right edge)</text><text x="12" y="${(pt+H-pb)/2}" transform="rotate(-90 12 ${(pt+H-pb)/2})" text-anchor="middle" class="sx-tiny">DPS (log) →</text></svg>`; }
+
+function sxHist(P,A,B){ const W=1000,H=210,pl=20,pr=40,pt=12,pb=26, L=P.map(p=>Math.log10(p.dps)), lo=Math.floor(Math.min(...L)*4)/4, hi=Math.ceil(Math.max(...L)*4)/4, nb=Math.max(1,Math.round((hi-lo)*4)), bins=new Array(nb).fill(0);
+ L.forEach(v=>bins[Math.min(nb-1,Math.floor((v-lo)/(hi-lo)*nb))]++); const mxB=Math.max(...bins), bw=(W-pl-pr)/nb, x=v=>pl+(W-pl-pr)*(Math.log10(v)-lo)/(hi-lo);
+ let g=bins.map((c,i)=>{ const h=(H-pt-pb)*c/mxB; return `<rect x="${(pl+i*bw+1).toFixed(1)}" y="${(H-pb-h).toFixed(1)}" width="${(bw-2).toFixed(1)}" height="${h.toFixed(1)}" rx="3" fill="url(#sxg)"><title>${sxFmt(Math.pow(10,lo+i*(hi-lo)/nb))}–${sxFmt(Math.pow(10,lo+(i+1)*(hi-lo)/nb))} DPS: ${c} unit${c===1?"":"s"}</title></rect>`; }).join("");
+ for(let e=Math.ceil(lo);e<=Math.floor(hi);e++) g+=`<text x="${x(Math.pow(10,e)).toFixed(1)}" y="${H-8}" text-anchor="middle" class="sx-tiny">${sxFmt(Math.pow(10,e))}</text>`;
+ const mk=(p,col,dy)=>p?`<line x1="${x(p.dps).toFixed(1)}" x2="${x(p.dps).toFixed(1)}" y1="${pt}" y2="${H-pb}" stroke="${col}" stroke-width="2.5"/><text x="${x(p.dps).toFixed(1)}" y="${pt+10+(dy||0)}" text-anchor="${x(p.dps)>W/2?"end":"start"}" dx="${x(p.dps)>W/2?-6:6}" class="sx-lbl" fill="${col}">${esc(p.name)}</text>`:"";
+ return `<svg viewBox="0 0 ${W} ${H}" class="sx-hist"><defs><linearGradient id="sxg" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#00e0c6" stop-opacity=".75"/><stop offset="1" stop-color="#00e0c6" stop-opacity=".15"/></linearGradient></defs>${g}${mk(B,"#f472b6",16)}${mk(A,"#00e0c6")}</svg>`; }
+
 function buildStats(){
- const wrap=document.createElement("div");
- const unit=state.units.find(u=>u.id===state.activeUnitId)||state.units[0];
- if(!unit){ wrap.innerHTML=`<div class="card"><div class="empty">Add a unit to see statistics.</div></div>`; return wrap; }
- const s=computeScore(unit);
- const cats=unitCategories(unit).sort((a,b)=>(a.rank||999)-(b.rank||999));
- const lbRank=leaderboardRankOf(unit.id);
- const unitEls=(unit.elements||[]).map(elementOf).filter(Boolean);
- const hist=unit.scoreHistory||[];
- const prevEntry=hist.length>=2?hist[hist.length-2]:null;
- const movement=prevEntry? s.total-prevEntry.total : null;
-
+ const wrap=document.createElement("div"); wrap.className="sx";
+ const P=sxPool();
+ if(!P.length){ wrap.innerHTML=`<div class="card"><div class="empty">No units have recorded upgrade stats yet.</div></div>`; return wrap; }
+ const byId=id=>P.find(p=>p.id===id);
+ let A=byId(SX.a)||byId(state.activeUnitId)||P.slice().sort((x,y)=>y.dps-x.dps)[0], B=SX.b&&SX.b!==A.id?byId(SX.b):null; SX.a=A.id;
+ const med={}; SX_STATS.forEach(s=>med[s.k]=sxMedian(sxVals(P,s)));
+ const top=k=>P.slice().sort((x,y)=>y[k]-x[k])[0];
+ const fastest=P.filter(p=>p.spa>0).sort((x,y)=>x.spa-y.spa)[0];
+ const tile=s=>{ const r=sxRank(P,s,A[s.k]), rb=B?sxRank(P,s,B[s.k]):null, col=sxPctCol(r.pct), vsMed=med[s.k]>0?A[s.k]/med[s.k]:null;
+  const medTxt=s.k==="spa"?(A.spa>0?(A.spa<med.spa?`${+(med.spa/A.spa).toFixed(2)}x faster than median`:A.spa>med.spa?`${+(A.spa/med.spa).toFixed(2)}x slower than median`:"at the median"):"no attacks (farm)"):vsMed==null?"":vsMed>=1.005?`${vsMed>=10?Math.round(vsMed):+vsMed.toFixed(2)}x the median`:vsMed<=0.995?`${+(vsMed*100).toFixed(0)}% of the median`:"at the median";
+  return `<div class="sx-tile" style="--c:${s.col}"><div class="sx-tl"><span>${esc(s.label)}</span><small>${esc(s.sub)}</small></div>
+   <div class="sx-tv">${s.k==="spa"&&!(A.spa>0)?"—":s.fmt(A[s.k])}${B?`<span class="sx-tvb">vs ${s.k==="spa"&&!(B.spa>0)?"—":s.fmt(B[s.k])}</span>`:""}</div>
+   <div class="sx-bar"><i style="width:${r.pct==null?0:Math.max(2,r.pct)}%;background:${col}"></i>${rb&&rb.pct!=null?`<b style="left:${rb.pct}%"></b>`:""}<em style="left:50%"></em></div>
+   <div class="sx-tf"><span style="color:${col}">${r.rank?`#${r.rank} of ${r.n}`:"not ranked"} · ${sxTopTxt(r)}</span><span>${esc(medTxt)}</span></div></div>`; };
+ const verdict=()=>{ if(!B) return ""; let wa=0,wb=0; const rows=SX_STATS.map(s=>{ const va=A[s.k], vb=B[s.k]; let w=0; if(s.k==="spa"){ if(va>0&&vb>0) w=va<vb?1:va>vb?-1:0; } else w=va>vb?1:va<vb?-1:0; if(w>0) wa++; else if(w<0) wb++;
+   const ratio=s.k==="spa"?(va>0&&vb>0?Math.max(va,vb)/Math.min(va,vb):null):(Math.min(va,vb)>0?Math.max(va,vb)/Math.min(va,vb):null);
+   const diff=s.k==="cats"?Math.abs(va-vb)+" more":ratio==null?"":ratio<1.005?"tied":(ratio>=10?Math.round(ratio):+ratio.toFixed(2))+"x "+(s.k==="spa"?"faster":"more");
+   return `<div class="sx-vr"><span class="sx-vn ${w>0?"win":""}" >${s.k==="spa"&&!(va>0)?"—":s.fmt(va)}</span><span class="sx-vk" style="color:${s.col}">${esc(s.label)}<small>${w===0?"tied":esc((w>0?A:B).name)+" · "+diff}</small></span><span class="sx-vn b ${w<0?"win":""}">${s.k==="spa"&&!(vb>0)?"—":s.fmt(vb)}</span></div>`; }).join("");
+  return `<div class="card sx-card"><h3>Head to head <small>${esc(A.name)} wins ${wa} · ${esc(B.name)} wins ${wb}</small></h3><div class="sx-vh"><span style="color:#00e0c6">${sxIcon(A,30)} ${esc(A.name)}</span><span style="color:#f472b6">${esc(B.name)} ${sxIcon(B,30)}</span></div>${rows}</div>`; };
+ const board=SX_STATS.find(s=>s.k===SX.board)||SX_STATS[0];
+ const ranked=sxVals(P,board).length?P.filter(p=>board.k!=="spa"||p.spa>0).sort((x,y)=>board.hi?y[board.k]-x[board.k]:x[board.k]-y[board.k]):[];
+ const bMax=ranked.length?(board.hi?ranked[0][board.k]:1/ranked[0][board.k]):1;
+ const bw=v=>{ const f=board.hi?v/bMax:(1/v)/bMax; return board.log?Math.max(2,100*Math.log10(1+9*f)):Math.max(2,f*100); };
+ const aPos=ranked.findIndex(p=>p.id===A.id);
+ const rows=ranked.slice(0,15).concat(aPos>=15?[ranked[aPos]]:[]);
+ const ro=rosterInfo(A.name)||[];
  wrap.innerHTML=`
-  <div class="card" style="margin-bottom:14px;">
-   <label class="field">Select Unit<div id="statSelCustom"></div></label>
+ <div class="sx-hero card">
+  <div class="sx-ht"><div><h2>Statistics</h2><p>${P.length} units with recorded in-game stats. Every number is a game stat or worked out from them with the same DPS engine as the Upgrade Lab, so units compare like for like. Percentiles are against all ${P.length}.</p></div>
+   <div class="seg sx-mode"><button type="button" data-sxmode="bare" class="${SX.mode==="bare"?"on":""}">Bare stats</button><button type="button" data-sxmode="max" class="${SX.mode==="max"?"on":""}">Max setup</button></div></div>
+  <div class="sx-kpis">
+   <div><small>Median DPS</small><b>${sxFmt(med.dps)}</b></div>
+   <div><small>Highest DPS</small><b>${sxFmt(top("dps").dps)}</b><em data-sxpick="${top("dps").id}">${esc(top("dps").name)}</em></div>
+   <div><small>Longest range</small><b>${top("rng").rng}</b><em data-sxpick="${top("rng").id}">${esc(top("rng").name)}</em></div>
+   <div><small>Fastest attack</small><b>${fastest?(+fastest.spa.toFixed(2))+"s":"—"}</b>${fastest?`<em data-sxpick="${fastest.id}">${esc(fastest.name)}</em>`:""}</div>
+   <div><small>Most categories</small><b>${top("cats").cats}</b><em data-sxpick="${top("cats").id}">${esc(top("cats").name)}</em></div></div>
+ </div>
+ <div class="card sx-pick"><label class="field">Unit<div id="sxSelA"></div></label><label class="field">Compare with<div id="sxSelB"></div></label></div>
+ <div class="sx-main">
+  <div class="card sx-card sx-focus">
+   <div class="sx-fh">${sxIcon(A,64)}<div><div class="sx-fn">${esc(A.name)}</div><div class="sx-fs"><span style="color:${rarityColorFor(A.rar)}">${esc(A.rar||"")}</span> · ${A.ups} stat rows · ${sxFmt(A.spent)}$ to max${A.dot>0?` · ${Math.round(A.dot/A.dps*100)}% of DPS from DOTs`:""}</div></div>
+    <button class="btn" data-sxprof="${A.id}" style="margin-left:auto;white-space:nowrap">Profile →</button></div>
+   <div class="sx-tiles">${SX_STATS.map(tile).join("")}</div>
+   <div class="wk-note" style="margin:6px 0 0">Bar = percentile among all ${P.length} units (white tick = median${B?", pink tick = "+esc(B.name):""}).</div>
   </div>
-
-  <div class="card" style="margin-bottom:14px;">
-   <div class="row" style="justify-content:space-between;align-items:flex-start;flex-wrap:wrap;gap:14px;">
-    <div style="flex-shrink:0;text-align:center;">
-     <div class="score-orb" style="width:88px;height:88px;font-size:24px;margin:0 auto;background:${rgbaFromHex(s.tier.color,25)};border:2px solid ${s.tier.color};color:${s.tier.color};">${s.score75}<span style="font-size:10px;opacity:.7;">/${PTS_MAX}</span></div>
-     <div style="margin-top:8px;font-weight:800;color:${s.tier.color};font-size:14px;" class="disp">${esc(s.tier.label)}</div>
-    </div>
-    <div style="flex:1;min-width:180px;">
-     <div style="font-size:12px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.05em;">Current Rank</div>
-     <div style="font-size:17px;font-weight:800;margin-bottom:10px;"><span style="color:${s.overall.color};">${esc(s.overall.label)} Tier</span> <span style="color:var(--text-dim);font-weight:600;">• ${lbRank.rank?`Rank #${lbRank.rank} of ${lbRank.total}`:"Unrated \u2014 not ranked yet"}</span></div>
-     <div class="row" style="gap:14px;flex-wrap:wrap;">
-      <div><div style="font-size:10px;color:var(--text-dim);text-transform:uppercase;">Overall Grade</div><div style="font-size:16px;font-weight:800;color:${s.overall.color};">${esc(s.overall.label)}</div></div>
-      <div><div style="font-size:10px;color:var(--text-dim);text-transform:uppercase;">Category Grade</div><div style="font-size:16px;font-weight:800;color:${s.grade.color};">${esc(s.grade.label)} (${s.catScore}%)</div></div>
-      <div><div style="font-size:10px;color:var(--text-dim);text-transform:uppercase;">Movement</div><div style="font-size:16px;font-weight:800;color:${movement==null?'var(--text-dim)':movement>0?'#34d399':movement<0?'#f87171':'var(--text-dim)'};">${movement==null?"No history yet":movement>0?`▲ +${movement}`:movement<0?`▼ ${movement}`:"No Change"}</div></div>
-      ${unitEls.length?`<div><div style="font-size:10px;color:var(--text-dim);text-transform:uppercase;">Element${unitEls.length>1?"s":""}</div><div class="row" style="gap:5px;margin-top:2px;flex-wrap:wrap;">${unitEls.map(ue=>`<div class="element-badge" style="border-color:${ue.color};color:${ue.color};background:${rgbaFromHex(ue.color,12)};"><span class="element-dot" style="background:${ue.color};"></span>${esc(ue.label)}</div>`).join("")}</div></div>`:""}
-     </div>
-    </div>
-   </div>
-   <div class="hr"></div>
-   <div style="font-size:13px;line-height:1.6;color:var(--text-dim);">${esc(metaSummary(unit,s))}</div>
-  </div>
-
-  <div class="card" style="margin-bottom:14px;">
-   <h3>📈 Ranking History</h3>
-   <div id="rankHistoryList"></div>
-  </div>
-
-  <div class="grid" style="grid-template-columns:1fr 1fr;margin-bottom:14px;">
-   <div class="card">
-    <h3>🌍 World Performance</h3>
-    <div id="worldPerfList"></div>
-   </div>
-   <div class="card">
-    <h3>⚖ Quick Comparison <span style="color:var(--text-dim);font-weight:400;">(vs. average unit)</span></h3>
-    <div id="quickCompareList"></div>
-   </div>
-  </div>
-
-  <div class="card">
-   <h3>Assigned Categories (${cats.length})</h3>
-   <div id="statCatBars" style="display:flex;flex-direction:column;gap:8px;max-height:360px;overflow-y:auto;"></div>
-  </div>`;
-
- renderCustomSelect(wrap.querySelector("#statSelCustom"),{
-  value:unit.id,
-  options:state.units.map(u=>({value:u.id,label:u.name})),
-  placeholder:"Select Unit",
-  onChange:(v)=>{ state.activeUnitId=v; renderContent(true); }
- });
-
- // Ranking History timeline
- const histBox=wrap.querySelector("#rankHistoryList");
- if(!hist.length){
-  histBox.innerHTML=`<div class="empty">No history yet — hit Save or Close in the Meta Calculator to record this unit's first evaluation.</div>`;
- } else {
-  const shown=[...hist].slice(-8);
-  histBox.innerHTML=`<div style="display:flex;flex-direction:column;gap:2px;">${shown.map((h,i)=>{
-   const d=new Date(h.date);
-   const dateStr=isNaN(d)?"":d.toLocaleDateString(undefined,{month:"short",day:"numeric",year:"numeric"});
-   return `<div class="row" style="gap:10px;padding:8px 4px;${i<shown.length-1?'border-bottom:1px solid var(--panel-brd);':''}">
-    <div style="font-size:11px;color:var(--text-dim);width:84px;flex-shrink:0;">${dateStr}</div>
-    <div style="font-weight:800;font-family:var(--font-display);">${h.total}<span style="font-size:10px;color:var(--text-dim);"> pts</span></div>
-    <div style="font-size:12px;color:var(--text-dim);">${esc(h.grade)} · ${esc(h.tier)}</div>
-   </div>`;
-  }).reverse().join("")}</div>`;
- }
-
- // World Performance — real per-mode stars once rated, estimated otherwise.
- const wp=worldPerformance(unit,s);
- const wm=s.worldMastery;
- wrap.querySelector("#worldPerfList").innerHTML=wp.map(m=>{
-  const goodness=clamp(m.pct/100,0,1);
-  const col=goodness>=0.8?"#34d399":goodness>=0.6?"#4dd9ec":goodness>=0.4?"#fbbf24":goodness>=0.2?"#fb923c":"#f87171";
-  const estBadge=m.estimated?' <span style="font-size:9px;color:var(--text-dim);font-weight:700;border:1px solid var(--panel-brd);padding:1px 6px;border-radius:20px;margin-left:4px;">ESTIMATED</span>':'';
-  const starTxt=m.stars!=null?` (${m.stars}★)`:'';
-  const platBadge=(m.key==="abyss"&&abyssPlatinumActive(unit))?` <span style="font-size:9px;color:#e5e4e2;font-weight:800;border:1px solid rgba(229,228,226,.4);background:rgba(229,228,226,.08);padding:1px 6px;border-radius:20px;margin-left:4px;">★ PLATINUM +3</span>`:'';
-  return `<div class="row" style="justify-content:space-between;padding:8px 0;border-bottom:1px solid var(--panel-brd);">
-   <span style="font-size:13px;font-weight:700;">${esc(m.label)}${estBadge}${platBadge}</span>
-   <span style="font-size:12.5px;font-weight:800;color:${col};">${esc(m.rating)}${starTxt}</span>
-  </div>`;
- }).join("") + (wm && wm.rated && (wm.versLabel || wm.neglectPenalty>0) ? `<div style="margin-top:10px;display:flex;gap:6px;flex-wrap:wrap;">${wm.versLabel?`<span class="sc-tag sc-tag-special">${esc(wm.versLabel)} +${wm.versBonus}</span>`:''}${wm.neglectPenalty>0?`<span class="sc-tag sc-tag-neg">Narrow Coverage −${wm.neglectPenalty}</span>`:''}</div>` : '');
-
- // Quick Comparison
- const dims=qualitativeDims(unit,s);
- const avg=averageDims();
- wrap.querySelector("#quickCompareList").innerHTML=Object.keys(dims).map(k=>{
-  const val=dims[k], av=avg?avg[k]:null;
-  const diff=av!=null?val-av:null;
-  return `<div style="margin-bottom:10px;">
-   <div class="row" style="justify-content:space-between;font-size:11.5px;margin-bottom:4px;">
-    <span style="color:var(--text-dim);">${esc(k)}</span>
-    <span style="font-weight:700;color:${diff==null?'var(--text-dim)':diff>3?'#34d399':diff<-3?'#f87171':'var(--text-dim)'};">${diff==null?"—":diff>0?`+${diff.toFixed(0)}%`:diff<0?`${diff.toFixed(0)}%`:"avg"}</span>
-   </div>
-   <div style="position:relative;height:7px;border-radius:4px;background:rgba(255,255,255,.08);">
-    <div style="position:absolute;inset:0;width:${val}%;background:var(--accent);border-radius:4px;"></div>
-    ${av!=null?`<div style="position:absolute;top:-3px;left:${av}%;width:2px;height:13px;background:rgba(255,255,255,.55);"></div>`:""}
-   </div>
-  </div>`;
- }).join("");
-
- const box=wrap.querySelector("#statCatBars");
- box.innerHTML = cats.length? cats.map(c=>{
-  const rank=c.rank||999, col=catColor(c), aura=rankAura(rank);
-  return `
-  <div class="cat-row${aura.pulse?' cat-row-top1':''}" style="${catRowStyle(c)}cursor:default;">
-   <div class="cat-rank" style="color:${col};font-weight:700;">${aura.medal?aura.medal+" ":""}#${c.rank||"—"}</div>
-   <div class="cat-name" style="flex:1;">${esc(c.name)}</div>
-   <div class="cat-badge" style="border-color:${col};color:${col};${aura.glow?`box-shadow:0 0 ${Math.round(aura.glow*.55)}px ${rgbaFromHex(col,30)};`:""}">${c.weight}</div>
-  </div>`;
- }).join("") : `<div class="empty">No categories assigned yet — add some from the Meta Calculator or Units tab.</div>`;
+  <div class="card sx-card sx-rad"><h3>Shape <small>percentile on every axis</small></h3>${sxRadar(P,A,B)}<div class="sx-leg"><span><i style="background:#00e0c6"></i>${esc(A.name)}</span>${B?`<span><i style="background:#f472b6"></i>${esc(B.name)}</span>`:""}<span><i style="background:rgba(255,255,255,.35)"></i>median ring</span></div></div>
+ </div>
+ ${verdict()}
+ <div class="card sx-card"><h3>DPS by upgrade <small>log scale · hover a point</small></h3>${sxCurve(A,B)}</div>
+ <div class="sx-two">
+  <div class="card sx-card"><h3>DPS vs range <small>every unit · click a dot · colour = rarity</small></h3>${sxScatter(P,A,B)}</div>
+  <div class="card sx-card"><h3>Where the DPS sits <small>how many units at each DPS level</small></h3>${sxHist(P,A,B)}
+   <div class="sx-quart">${[["Bottom 25%",0.25],["Median",0.5],["Top 25%",0.75],["Top 10%",0.9]].map(([l,q])=>{ const a=P.map(p=>p.dps).sort((x,y)=>x-y); return `<div><small>${l}</small><b>${sxFmt(a[Math.min(a.length-1,Math.floor(q*(a.length-1)))])}</b></div>`; }).join("")}</div></div>
+ </div>
+ <div class="card sx-card"><h3>Leaderboard</h3>
+  <div class="sx-tabs">${SX_STATS.map(s=>`<button type="button" class="bd-chip ${s.k===board.k?"on":""}" data-sxboard="${s.k}" style="--c:${s.col}">${esc(s.k==="spa"?"Fastest SPA":s.label)}</button>`).join("")}</div>
+  <div class="sx-board">${rows.map((p,i)=>{ const pos=i<15?i+1:aPos+1; return `<div class="sx-br ${p.id===A.id?"me":""} ${B&&p.id===B.id?"them":""}" data-sxpick="${p.id}"><span class="sx-bn">${pos<=3?["🥇","🥈","🥉"][pos-1]:"#"+pos}</span>${sxIcon(p,26)}<span class="sx-bnm">${esc(p.name)}</span><span class="sx-bb"><i style="width:${bw(p[board.k])}%;background:${board.col}"></i></span><span class="sx-bv">${board.fmt(p[board.k])}</span></div>`; }).join("")}</div>
+  <div class="wk-note" style="margin:8px 0 0">${board.k==="spa"?"Farms and units with no attack are left out.":board.log?"Bars use a log scale so lower entries stay visible.":""} ${SX.mode==="max"?"Max setup: best trait, buffers and leads the Upgrade Lab can apply.":"Bare: level 100 stats, no trait, buffers or leads."}</div></div>`;
+ const opts=P.slice().sort((x,y)=>x.name.localeCompare(y.name)).map(p=>({value:p.id,label:p.name}));
+ renderCustomSelect(wrap.querySelector("#sxSelA"),{value:A.id,options:opts,placeholder:"Select unit",onChange:v=>{ SX.a=v; state.activeUnitId=v; if(SX.b===v) SX.b=null; renderContent(true); }});
+ renderCustomSelect(wrap.querySelector("#sxSelB"),{value:B?B.id:"",options:[{value:"",label:"Nobody"}].concat(opts.filter(o=>o.value!==A.id)),placeholder:"Compare with…",onChange:v=>{ SX.b=v||null; renderContent(true); }});
+ wrap.addEventListener("click",e=>{ const m=e.target.closest("[data-sxmode]"); if(m){ SX.mode=m.dataset.sxmode; renderContent(true); return; }
+  const bd=e.target.closest("[data-sxboard]"); if(bd){ SX.board=bd.dataset.sxboard; renderContent(true); return; }
+  const pf=e.target.closest("[data-sxprof]"); if(pf){ const u=state.units.find(x=>x.id===pf.dataset.sxprof); if(u) openProfile(u); return; }
+  const pk=e.target.closest("[data-sxpick]"); if(pk){ const id=pk.dataset.sxpick; if(e.shiftKey||e.altKey){ if(id!==SX.a) SX.b=id; } else { SX.a=id; state.activeUnitId=id; if(SX.b===id) SX.b=null; } renderContent(true); window.scrollTo({top:0,behavior:"smooth"}); } });
  return wrap;
 }
 
