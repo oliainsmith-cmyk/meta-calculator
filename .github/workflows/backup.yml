@@ -1,0 +1,41 @@
+name: Backup shared admin data
+
+# Daily copy of the Supabase admin_changes table (buff notes, rework drafts, profile edits, meta tiers) into this repo,
+# so it survives the database being wiped, paused or deleted. Restore it from Settings → Admin → Restore backup (Glyph only).
+on:
+  schedule:
+    - cron: "17 3 * * *"   # every day at 03:17 UTC
+  workflow_dispatch: {}
+
+permissions:
+  contents: write
+
+jobs:
+  backup:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download admin_changes
+        env:
+          SB_URL: https://anpewkkpsgqoohpwddie.supabase.co
+          SB_KEY: sb_publishable_Q4p0vcBXcd_f4O92rjCHpQ_pc_ZSrf4
+        run: |
+          set -euo pipefail
+          mkdir -p backups
+          curl -sf "$SB_URL/rest/v1/admin_changes?select=*&order=created_at.asc" -H "apikey: $SB_KEY" -o /tmp/rows.json
+          # refuse to overwrite a good backup with an empty or broken download
+          python3 -c "import json,sys; d=json.load(open('/tmp/rows.json')); sys.exit(0 if isinstance(d,list) and len(d)>0 else 1)"
+          python3 -c "import json; d=json.load(open('/tmp/rows.json')); json.dump(d,open('/tmp/new.json','w'),indent=1,ensure_ascii=False)"
+          # only save (and commit) when the data actually changed
+          if [ -f backups/admin_changes-latest.json ] && cmp -s /tmp/new.json backups/admin_changes-latest.json; then echo "No changes since the last backup"; exit 0; fi
+          cp /tmp/new.json backups/admin_changes-latest.json
+          cp /tmp/new.json "backups/admin_changes-$(date -u +%F).json"
+          # keep the last 60 dated copies
+          ls -1 backups/admin_changes-20*.json | sort | head -n -60 | xargs -r rm -f
+      - name: Commit if changed
+        run: |
+          git config user.name "backup-bot"
+          git config user.email "backup-bot@users.noreply.github.com"
+          git add -A backups
+          git diff --cached --quiet || git commit -m "Backup admin data $(date -u +%F)"
+          git push
