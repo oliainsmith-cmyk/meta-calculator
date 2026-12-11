@@ -1,0 +1,132 @@
+[
+ {
+  "id": "a979faf8-1414-42c8-85a1-f2c8146fd8da",
+  "unit": "Oni Princess [Revealed]",
+  "kind": "rework",
+  "data": {
+   "by": "Glyph",
+   "ts": 1796746819649,
+   "atk": {
+    "0": 0
+   },
+   "spa": {}
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-08T16:20:11.025134+00:00",
+  "updated_at": "2026-12-11T05:44:52.18+00:00"
+ },
+ {
+  "id": "ad2ab054-7081-49b1-8870-7d7eeda09fec",
+  "unit": "Moon Princess",
+  "kind": "rework",
+  "data": {
+   "by": "Glyph",
+   "l1": false,
+   "ts": 1796774981243,
+   "atk": {
+    "0": 50,
+    "2": 50,
+    "3": 50,
+    "4": 50,
+    "5": 50,
+    "6": 50,
+    "7": 150,
+    "8": 150,
+    "9": 150,
+    "10": 290,
+    "11": 365,
+    "12": 440,
+    "13": 600
+   },
+   "spa": {},
+   "note": "- Minor damage increases in early upgrades\n- 600% damage increase on upgrade 13\n- 30% cost increase for upgrade 13\n- Passive change: Vulnerable -> [Fate]",
+   "uniq": "Deal 100% of her damage every 6s and apply [Vulnerable]",
+   "pcase": "best",
+   "setup": {
+    "buf": 3,
+    "cat": 1.54,
+    "lead": 130,
+    "trait": "honored_one"
+   },
+   "title": "Moon Princess Rework"
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-08T21:36:43.650561+00:00",
+  "updated_at": "2026-12-11T05:44:52.544+00:00"
+ },
+ {
+  "id": "c9c88ee3-438d-4e59-8835-0ed9c5a342b9",
+  "unit": "Unlimited [Final]",
+  "kind": "rework",
+  "data": {
+   "by": "Glyph",
+   "l1": false,
+   "ts": 1796776896098,
+   "atk": {},
+   "spa": {},
+   "note": "When [Big bang violet] Is used, change passives from [strongest] -> [void + overpower]\n and gain\nGuaranteed [Overpower]",
+   "uniq": "[LR++] Gojo Rework\nNew Effect: [Infinity] \nwhen within gojos range enemies are afflicted with the [Slowness] effect then when within gojos domain (Like [Uncrowned Lioness] )enemies are slowed by an extra 20%    (emphasis on getting slower the closer they're together)\n",
+   "pcase": "avg",
+   "setup": {
+    "buf": 2,
+    "cat": 1.54,
+    "lead": 130,
+    "trait": "honored_one"
+   },
+   "title": "LR++ Gojo rework"
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-09T00:12:27.784109+00:00",
+  "updated_at": "2026-12-11T05:44:52.839+00:00"
+ },
+ {
+  "id": "b205e3a5-a352-4ac0-8a22-0aadadf57f9f",
+  "unit": "Barust+",
+  "kind": "rework",
+  "data": {
+   "by": "Glyph",
+   "ts": 1796782244792,
+   "atk": {
+    "0": 130,
+    "2": 130,
+    "3": 180,
+    "4": 230,
+    "5": 380,
+    "6": 600,
+    "7": 800,
+    "8": 1100,
+    "9": 1400,
+    "10": 2000
+   },
+   "spa": {},
+   "note": "Increase damage of late upgrades by 600% \npassive change: [Overpower] -> [Void + overpower]\nincrease cost by 25% on Upgrades  [8,9 and 10]\n",
+   "uniq": "deal 100% of his attack and apply [Cosmic] every 6s to all enemies in range",
+   "pcase": "avg",
+   "setup": {
+    "buf": 2,
+    "cat": 1.54,
+    "lead": 130,
+    "trait": "honored_one"
+   },
+   "title": "LR+ Boros rework "
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-09T02:02:26.782825+00:00",
+  "updated_at": "2026-12-11T05:44:53.058+00:00"
+ },
+ {
+  "id": "93812659-d164-4d1e-9995-99b5b3c9cbd9",
+  "unit": "Soul Traitor [TYBW]",
+  "kind": "rework",
+  "data": {
+   "by": "Glyph",
+   "ts": 1796782415180,
+   "atk": {},
+   "spa": {},
+   "title": "Aizen LR+ Rework"
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-09T02:12:28.422964+00:00",
+  "updated_at": "2026-12-11T05:44:53.26+00:00"
+ }
+]
