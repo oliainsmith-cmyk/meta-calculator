@@ -128,5 +128,17 @@
   "author": "Glyph",
   "created_at": "2026-12-09T02:12:28.422964+00:00",
   "updated_at": "2026-12-11T05:44:53.26+00:00"
+ },
+ {
+  "id": "d2806173-6755-40f0-a067-1457d34dc03b",
+  "unit": "Useless Goddess [Purifier]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 85
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-13T06:29:05.872677+00:00",
+  "updated_at": "2026-12-13T06:29:05.872677+00:00"
  }
 ]
