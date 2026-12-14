@@ -1659,6 +1659,46 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent-60)!important;
 .tm-t.nonm .tbd{bottom:3px}
 .pf-trait{display:inline-flex;align-items:center;gap:8px}.pf-trait .tri{font-size:26px}
 
+/* Mahoraga (v4.6.0) */
+.sm-chip.sm-solo{--sc:#facc15}.sm-chip.sm-solo.on{background:linear-gradient(135deg,rgba(250,204,21,.22),rgba(255,255,255,.08))}
+.sm-lv{display:inline-flex;align-items:center;gap:6px;font-size:12px;color:var(--text-dim)}.sm-lv input{width:64px}
+.maho-mode{--accent:#facc15;--accent2:#fde68a;--accent-20:rgba(250,204,21,.22);--accent-18:rgba(250,204,21,.16);--accent2-15:rgba(253,230,138,.12);background:radial-gradient(900px 520px at 50% -8%,rgba(250,204,21,.08),transparent 70%),#08080a;border-radius:22px;padding:12px;margin:-12px}
+.maho-mode .wk-top .btn:not(.btn-accent),.maho-mode .wk-body .card:not(.sm-card),.maho-mode .wk-hero .wk-icon-img,.maho-mode .wk-hero .wk-title,.maho-mode .wk-sub>*{filter:grayscale(1) contrast(1.06)}
+.maho-mode .wk-hero{border-color:rgba(250,204,21,.5)!important;box-shadow:0 0 0 1px rgba(250,204,21,.3),0 0 50px -10px rgba(250,204,21,.45)!important}
+.maho-mode .sm-card{border-color:rgba(250,204,21,.4);box-shadow:0 0 30px -10px rgba(250,204,21,.5)}
+.maho-mode .sm-card img{filter:grayscale(1) contrast(1.08)}.maho-mode .sm-row,.maho-mode .sm-chip{--sc:#facc15}
+.maho-mode .sm-kpi b{color:#fde047}.maho-mode .sm-card h3{color:#fde047}
+.maho-mode .wk-icon-wrap{overflow:visible}.maho-mode .wk-icon{border-radius:50%;box-shadow:0 0 0 2px rgba(250,204,21,.7),0 0 34px rgba(250,204,21,.5)}
+.mh-halo-s{position:absolute;left:50%;top:-26px;width:150%;transform:translateX(-50%);color:#facc15;pointer-events:none;filter:drop-shadow(0 0 8px rgba(250,204,21,.7));z-index:2}
+.mh-halo-s .mh-wheel{width:100%;animation:mhSpin 16s linear infinite}
+.pf-ov.maho-mode{background:#08080a}.pf-ov.maho-mode .pf-wrap{filter:grayscale(1) contrast(1.05)}.pf-ov.maho-mode .pf-bg{filter:grayscale(1)}
+.mh-ov{position:fixed;inset:0;z-index:99999;background:#000;overflow:hidden;cursor:pointer;animation:mhIn .5s ease both}
+.mh-ov.out{animation:mhOut .45s ease forwards}
+@keyframes mhIn{from{opacity:0}to{opacity:1}}@keyframes mhOut{to{opacity:0}}
+.mh-cv{position:absolute;inset:0;width:100%;height:100%}
+.mh-flank{position:absolute;top:calc(46% - clamp(28px,8vw,75px));display:flex;gap:min(2.5vw,22px)}
+.mh-flank.l{left:4vw}.mh-flank.r{right:4vw;flex-direction:row-reverse}
+.mh-flank img{width:clamp(56px,16vw,150px);aspect-ratio:1;object-fit:cover;border-radius:50%;filter:grayscale(1) contrast(1.15) brightness(1.1);box-shadow:0 0 0 2px rgba(255,255,255,.75),0 0 28px rgba(255,255,255,.55);opacity:0;animation:mhSm .9s cubic-bezier(.2,.9,.2,1) forwards,mhBow .9s ease 1.9s forwards,mhGone .5s ease 3.45s forwards}
+.mh-flank.l img:nth-child(1){animation-delay:.35s,1.9s,3.45s}.mh-flank.l img:nth-child(2){animation-delay:.6s,1.9s,3.45s}.mh-flank.r img:nth-child(1){animation-delay:.5s,1.9s,3.45s}.mh-flank.r img:nth-child(2){animation-delay:.75s,1.9s,3.45s}
+@keyframes mhSm{from{opacity:0;transform:translateY(26px) scale(.7)}to{opacity:1;transform:none}}
+@keyframes mhBow{0%{transform:none}40%{transform:translateY(12px) scale(.94)}100%{transform:none}}
+@keyframes mhGone{to{opacity:0;transform:scale(1.35);filter:grayscale(1) blur(8px) brightness(2)}}
+.mh-core{position:absolute;left:50%;top:46%;width:min(46vh,70vw);aspect-ratio:3/4;transform:translate(-50%,-50%)}
+.mh-seal,.mh-awake{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;border-radius:50% 50% 10px 10px/38% 38% 10px 10px}
+.mh-seal{opacity:0;filter:grayscale(1) contrast(1.1);animation:mhSeal 1.8s ease 1.3s forwards,mhUnr 1.2s ease-in 3.1s forwards}
+@keyframes mhSeal{0%{opacity:0;transform:scale(.25)}35%{opacity:1;transform:scale(1)}50%{transform:translate(-3px,2px)}60%{transform:translate(3px,-2px)}70%{transform:translate(-2px,-2px)}100%{opacity:1;transform:translate(2px,2px)}}
+@keyframes mhUnr{from{clip-path:inset(0 0 0 0)}to{clip-path:inset(0 0 100% 0)}}
+.mh-awake{opacity:0;filter:grayscale(1) contrast(1.12) brightness(1.15);animation:mhAw 1.4s ease 3.2s forwards}
+@keyframes mhAw{from{opacity:0;transform:scale(.9);filter:grayscale(1) blur(10px) brightness(2)}to{opacity:1;transform:scale(1.04);filter:grayscale(1) contrast(1.12) brightness(1.15)}}
+.mh-halo{position:absolute;left:50%;top:-14%;width:80%;transform:translateX(-50%);color:#facc15;opacity:0;filter:drop-shadow(0 0 14px rgba(250,204,21,.8));animation:mhHalo 1.2s ease 3.5s forwards;z-index:2}
+.mh-wheel{display:block;width:100%;animation:mhSpin 12s linear infinite}
+@keyframes mhHalo{to{opacity:1}}@keyframes mhSpin{to{transform:rotate(360deg)}}
+.mh-flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;animation:mhFl .9s ease 3.3s both}
+@keyframes mhFl{0%{opacity:0}15%{opacity:1}100%{opacity:0}}
+.mh-name{position:absolute;left:0;right:0;bottom:5%;text-align:center;color:#fff;opacity:0;text-shadow:0 0 30px rgba(250,204,21,.7);animation:mhNm 1.2s ease 3.9s forwards}
+.mh-name span{display:block;font:800 clamp(30px,8vw,84px)/1 var(--font-display,sans-serif);letter-spacing:.16em}.mh-name small{display:block;margin-top:8px;color:#facc15;font:700 clamp(11px,2.2vw,16px) var(--font-body,sans-serif);letter-spacing:.5em;text-transform:uppercase}
+@keyframes mhNm{from{opacity:0;letter-spacing:.5em;transform:translateY(10px)}to{opacity:1;transform:none}}
+.mh-skip{position:absolute;right:14px;bottom:14px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.25);color:#ddd;border-radius:999px;padding:6px 14px;font:600 12px var(--font-body,sans-serif);cursor:pointer}
 .duo-sw{display:inline-flex;align-items:center;gap:6px;margin-top:12px;flex-wrap:wrap}
 .duo-p{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 12px 0 4px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);color:#d1d5db;font:700 13px/1 inherit;cursor:pointer;transition:background .15s,border-color .15s,box-shadow .2s,color .15s}
 .duo-p:hover{color:#fff;border-color:rgba(255,255,255,.3)}
@@ -1950,10 +1990,11 @@ body.v4-el .pf-box{box-shadow:0 0 0 1px color-mix(in srgb,var(--elc) 45%,transpa
 // LZString (compressToBase64 / decompressFromBase64) — public domain. Used only to read
 // export codes generated by the earlier Meta Calculator, for the legacy import feature.
 var LZString=function(){function o(o,r){if(!t[o]){t[o]={};for(var n=0;n<o.length;n++)t[o][o.charAt(n)]=n}return t[o][r]}var r=String.fromCharCode,n="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=",t={},i={compressToBase64:function(o){if(null==o)return"";var r=i._compress(o,6,function(o){return n.charAt(o)});switch(r.length%4){default:case 0:return r;case 1:return r+"===";case 2:return r+"==";case 3:return r+"="}},decompressFromBase64:function(r){return null==r?"":""==r?null:i._decompress(r.length,32,function(e){return o(n,r.charAt(e))})},_compress:function(o,r,n){if(null==o)return"";var e,t,i,s={},p={},u="",c="",a="",l=2,f=3,h=2,d=[],m=0,v=0;for(i=0;i<o.length;i+=1)if(u=o.charAt(i),Object.prototype.hasOwnProperty.call(s,u)||(s[u]=f++,p[u]=!0),c=a+u,Object.prototype.hasOwnProperty.call(s,c))a=c;else{if(Object.prototype.hasOwnProperty.call(p,a)){if(a.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==r-1?(v=0,d.push(n(m)),m=0):v++;for(t=a.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=a.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}l--,0==l&&(l=Math.pow(2,h),h++),delete p[a]}else for(t=s[a],e=0;e<h;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;l--,0==l&&(l=Math.pow(2,h),h++),s[c]=f++,a=String(u)}if(""!==a){if(Object.prototype.hasOwnProperty.call(p,a)){if(a.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==r-1?(v=0,d.push(n(m)),m=0):v++;for(t=a.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=a.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}l--,0==l&&(l=Math.pow(2,h),h++),delete p[a]}else for(t=s[a],e=0;e<h;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;l--,0==l&&(l=Math.pow(2,h),h++)}for(t=2,e=0;e<h;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;for(;;){if(m<<=1,v==r-1){d.push(n(m));break}v++}return d.join("")},_decompress:function(o,n,e){var t,i,s,p,u,c,a,l=[],f=4,h=4,d=3,m="",v=[],g={val:e(0),position:n,index:1};for(t=0;t<3;t+=1)l[t]=t;for(s=0,u=Math.pow(2,2),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;switch(s){case 0:for(s=0,u=Math.pow(2,8),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;a=r(s);break;case 1:for(s=0,u=Math.pow(2,16),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;a=r(s);break;case 2:return""}for(l[3]=a,i=a,v.push(a);;){if(g.index>o)return"";for(s=0,u=Math.pow(2,d),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;switch(a=s){case 0:for(s=0,u=Math.pow(2,8),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;l[h++]=r(s),a=h-1,f--;break;case 1:for(s=0,u=Math.pow(2,16),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;l[h++]=r(s),a=h-1,f--;break;case 2:return v.join("")}if(0==f&&(f=Math.pow(2,d),d++),l[a])m=l[a];else{if(a!==h)return null;m=i+i.charAt(0)}v.push(m),l[h++]=i+m.charAt(0),f--,i=m,0==f&&(f=Math.pow(2,d),d++)}}};return i}();
-const APP_VERSION="4.5.4";
+const APP_VERSION="4.6.0";
 const STORE_KEY="awtd_meta_calc_v1";
 
 const CHANGELOG=[
+ {v:"4.6.0",title:"Tamer Fuko and Mahoraga",date:"2026-12-14",notes:["Tamer Fuko [Divine] now has a Summons card: Frog, Nue, Max Elephant, Divine Dogs and Mahoraga with the UR++ patch damage. Fuko himself deals 0 damage, so his tier comes from his summons.","Mahoraga is calibrated to the in-game Lv 10 reading of 404.06M ATK and gains damage per level (wave) with no cap. Type the wave level on his row. Picking him removes every other summon.","Selecting Mahoraga plays the awakening: the shikigami line up, he is unravelled, the others vanish. His profile then turns monochrome with gold highlights and a turning wheel.","Fuko Shadow Domain (+30% summon ATK) can be ticked on Dark Flower."]},
  {v:"4.5.4",title:"Dark Flower Lead Fix",date:"2026-12-14",notes:["Dark Flower SCR+ own leader buff is back to the wiki +125%. The ×2.3 on her summons is the standard +130% lead that every unit gets in the max-potential maths, not her own leader skill."]},
  {v:"4.5.3",title:"Dark Flower Support Kit",date:"2026-12-14",notes:["Dark Flower SCR+ now gets credit for her support: Tamer is a 2x+ buff (×2.5 to summons), and her Dark Origami summon inflicts Despair, which is rated as a debuff. Her lead is +130% to match the ×2.3."]},
  {v:"4.5.2",title:"Summons Count Toward Tier",date:"2026-12-14",notes:["Dark Flower SCR+ leader buff is ×2.3, not ×2.","Her summons are always level 75 (×4.7) and their damage now counts toward her tier rating: all three, Tamer marked, no external buffers, added to her own DPS before her placements multiply it."]},
@@ -4074,7 +4115,7 @@ function persist(){
  try{
   const data={v:APP_VERSION,theme:state.theme,savedThemes:state.savedThemes,rarities:state.rarities,tiers:state.tiers,
    grades:state.grades,overallGrades:state.overallGrades,categories:state.categories,passives:state.passives,units:state.units,lastSeenVersion:state.lastSeenVersion,
-   abyssBuffCategoryIds:state.abyssBuffCategoryIds,passRules:state.passRules||{},peFight:state.peFight||30,passView:state.passView||"mech",scoreMode:state.scoreMode||"objective",scoreOverrides:state.scoreOverrides||{},tierLists:state.tierLists||null,activeTierList:state.activeTierList||"official",h2h:state.h2h||null,wikiRosterSeeded:!!state.wikiRosterSeeded,wikiRosterSeeded2:!!state.wikiRosterSeeded2,wikiRosterPurged:!!state.wikiRosterPurged,wikiCatSeedV:state.wikiCatSeedV||0,wikiPassiveSeedV:state.wikiPassiveSeedV||0,extraUnitsV:state.extraUnitsV||0,rolesSeedV:state.rolesSeedV||0,v30:state.v30||0,v33:state.v33||0,v40:state.v40||0,v44:!!state.v44,v53:!!state.v53,v381:!!state.v381,denisFarmV:state.denisFarmV||0,statsV434:state.statsV434||0,statsV435:state.statsV435||0,lvl3V:state.lvl3V,kaidoV:state.kaidoV||0,dfV:state.dfV||0,smCfg:state.smCfg||{},tmOverallTop:state.tmOverallTop||0,tmDenisFarm:state.tmDenisFarm||0,tmOpt:state.tmOpt||null,duoCfg:state.duoCfg||null,metaTierCfg:state.metaTierCfg||null,synergies:state.synergies||null,stdDr:!!state.stdDr,stdAm:!!state.stdAm,v3theme:state.v3theme||0,artMode:state.artMode||"cycle",profileEdits:state.profileEdits||{},buffNotes:state.buffNotes||{},reworks:state.reworks||{},catSortV70:state.catSortV70||0,pruneEvoV:state.pruneEvoV||0,tiersV:state.tiersV||0,upgradesV:state.upgradesV||0,seriesRemovedV1:!!state.seriesRemovedV1};
+   abyssBuffCategoryIds:state.abyssBuffCategoryIds,passRules:state.passRules||{},peFight:state.peFight||30,passView:state.passView||"mech",scoreMode:state.scoreMode||"objective",scoreOverrides:state.scoreOverrides||{},tierLists:state.tierLists||null,activeTierList:state.activeTierList||"official",h2h:state.h2h||null,wikiRosterSeeded:!!state.wikiRosterSeeded,wikiRosterSeeded2:!!state.wikiRosterSeeded2,wikiRosterPurged:!!state.wikiRosterPurged,wikiCatSeedV:state.wikiCatSeedV||0,wikiPassiveSeedV:state.wikiPassiveSeedV||0,extraUnitsV:state.extraUnitsV||0,rolesSeedV:state.rolesSeedV||0,v30:state.v30||0,v33:state.v33||0,v40:state.v40||0,v44:!!state.v44,v53:!!state.v53,v381:!!state.v381,denisFarmV:state.denisFarmV||0,statsV434:state.statsV434||0,statsV435:state.statsV435||0,lvl3V:state.lvl3V,kaidoV:state.kaidoV||0,dfV:state.dfV||0,fkV:state.fkV||0,smCfg:state.smCfg||{},tmOverallTop:state.tmOverallTop||0,tmDenisFarm:state.tmDenisFarm||0,tmOpt:state.tmOpt||null,duoCfg:state.duoCfg||null,metaTierCfg:state.metaTierCfg||null,synergies:state.synergies||null,stdDr:!!state.stdDr,stdAm:!!state.stdAm,v3theme:state.v3theme||0,artMode:state.artMode||"cycle",profileEdits:state.profileEdits||{},buffNotes:state.buffNotes||{},reworks:state.reworks||{},catSortV70:state.catSortV70||0,pruneEvoV:state.pruneEvoV||0,tiersV:state.tiersV||0,upgradesV:state.upgradesV||0,seriesRemovedV1:!!state.seriesRemovedV1};
   localStorage.setItem(STORE_KEY,JSON.stringify(data));
  }catch(e){ showToast("Save failed — storage may be full."); }
 }
@@ -4188,7 +4229,7 @@ function load(){
    state.wikiPassiveSeedV=d.wikiPassiveSeedV||0;
    state.extraUnitsV=d.extraUnitsV||0;
    state.rolesSeedV=d.rolesSeedV||0;
-   state.v30=d.v30||0; state.v33=d.v33||0; state.v40=d.v40||0; state.v44=!!d.v44; state.v53=!!d.v53; state.v381=!!d.v381; state.denisFarmV=d.denisFarmV||0; state.statsV434=d.statsV434||0; state.statsV435=d.statsV435||0; state.lvl3V=d.lvl3V||0; state.kaidoV=d.kaidoV||0; state.dfV=d.dfV||0; state.smCfg=d.smCfg||{}; state.tmOverallTop=d.tmOverallTop||0; state.tmDenisFarm=d.tmDenisFarm||0; state.tmOpt=d.tmOpt||null; state.duoCfg=d.duoCfg||null; state.metaTierCfg=d.metaTierCfg||null; state.synergies=Array.isArray(d.synergies)?d.synergies:null; state.stdDr=!!d.stdDr; state.stdAm=!!d.stdAm; state.v3theme=d.v3theme||0; state.artMode=d.artMode||"cycle"; state.profileEdits=(d.profileEdits&&typeof d.profileEdits==="object")?d.profileEdits:{}; state.buffNotes=(d.buffNotes&&typeof d.buffNotes==="object")?d.buffNotes:{}; state.reworks=(d.reworks&&typeof d.reworks==="object")?d.reworks:{}; state.catSortV70=d.catSortV70||0;
+   state.v30=d.v30||0; state.v33=d.v33||0; state.v40=d.v40||0; state.v44=!!d.v44; state.v53=!!d.v53; state.v381=!!d.v381; state.denisFarmV=d.denisFarmV||0; state.statsV434=d.statsV434||0; state.statsV435=d.statsV435||0; state.lvl3V=d.lvl3V||0; state.kaidoV=d.kaidoV||0; state.dfV=d.dfV||0; state.fkV=d.fkV||0; state.smCfg=d.smCfg||{}; state.tmOverallTop=d.tmOverallTop||0; state.tmDenisFarm=d.tmDenisFarm||0; state.tmOpt=d.tmOpt||null; state.duoCfg=d.duoCfg||null; state.metaTierCfg=d.metaTierCfg||null; state.synergies=Array.isArray(d.synergies)?d.synergies:null; state.stdDr=!!d.stdDr; state.stdAm=!!d.stdAm; state.v3theme=d.v3theme||0; state.artMode=d.artMode||"cycle"; state.profileEdits=(d.profileEdits&&typeof d.profileEdits==="object")?d.profileEdits:{}; state.buffNotes=(d.buffNotes&&typeof d.buffNotes==="object")?d.buffNotes:{}; state.reworks=(d.reworks&&typeof d.reworks==="object")?d.reworks:{}; state.catSortV70=d.catSortV70||0;
    state.pruneEvoV=d.pruneEvoV||0;
    state.tiersV=d.tiersV||0;
    state.upgradesV=d.upgradesV||0;
@@ -9793,7 +9834,7 @@ function openProfile(u){
  const DU=duoFor(u), dvw=DU?duoView(u):"a"; if(DU&&dvw==="b") return openDuoProfile(u,DU);
  const w=wikiInfoFor(u)||{}, A=aboutFor(u), o=objAll()[u.id], el=elementOf((u.element||"").toLowerCase()), pp=portraitFor(u), icon=tierImgFor(u);
  const sub=((A&&A.sub)||(ABOUT_AUTO[u.name]&&ABOUT_AUTO[u.name].sub)||"").replace(/\s*Currently Unobtainable/i,""), PE0=(state.profileEdits||{})[u.name]||{}, parts=sub.split(" · "), who=PE0.who||(parts.length>1?parts[0]:""), series=PE0.series||(parts.length>1?parts.slice(1).join(" · "):sub);
- const hero=pp||icon||(A&&A.forms[0]&&A.forms[0].img)||""; const PE=(state.profileEdits||{})[u.name]||{};
+ const MHP=mahoAwake(u); const hero=MHP?"portraits/mahoraga.webp":(pp||icon||(A&&A.forms[0]&&A.forms[0].img)||""); const PE=(state.profileEdits||{})[u.name]||{};
  const cats=unitCatNames(u), li=leaderInfo(u), pas=String(unitPassiveText(u)||"").split(/\s*&\s*/).filter(x=>x&&!/^[-*]+$/.test(x));
  const bt=unitBestTrait(u)||bestTraitFrom(w.n), T=bt&&TRAIT_BY_ID[bt];
  const facts=[["Character",who||u.name],["Series",series||u.anime||"—"],["Rarity",u.rarity||"—"],["Element",el?el.label:(u.element||"—")],
@@ -9806,7 +9847,7 @@ function openProfile(u){
  add(pp,"Portrait"); add(icon,"In game"); if(A) A.forms.forEach(f=>{ if(!/Requirements/.test(f.n)) add(f.img,f.n); }); ((w&&w.im)||[]).forEach(f=>{ if(!evoReqFor(f)) add(wikiImgUrl(f),"Wiki"); });
  const art=aboutAltIcons(u).slice(0,3);
  const col=(el&&el.color)||"#a78bfa";
- const ov=document.createElement("div"); ov.className="pf-ov"; ov.style.setProperty("--pc",col); document.body.appendChild(ov);
+ const ov=document.createElement("div"); ov.className="pf-ov"+(MHP?" maho-mode":""); ov.style.setProperty("--pc",MHP?"#facc15":col); document.body.appendChild(ov);
  ov.innerHTML=`<div class="pf-bg" style="background-image:url('${hero}')"></div>
  <div class="pf-wrap">
   <div class="pf-top"><button class="btn" data-pf="close">← Back</button><span class="sp"></span><button class="btn" data-pf="admin" title="${isAdmin()?"Signed in as "+adminUser():"Admin login"}">${isAdmin()?"◆ "+adminUser():"🔒"}</button>${A?`<button class="btn" data-pf="about">About ✦</button>`:""}<button class="btn" data-pf="unit">Unit page</button></div>
@@ -9938,7 +9979,7 @@ function buildWikiUnit(opts){
  const wrap=document.createElement("div"); const calc=!!(opts&&opts.calc);
  const u=calc?opts.unit:state.units.find(x=>x.id===state.wikiUnitId);
  if(!u){ state.tab="units"; setTimeout(()=>{renderNav();renderTop();renderContent(true);},0); return wrap; }
- const DUO=!calc&&duoFor(u), dv=DUO?duoView(u):"a";
+ const DUO=!calc&&duoFor(u), dv=DUO?duoView(u):"a", MH=!calc&&mahoAwake(u); if(MH) wrap.classList.add("maho-mode");
  if(DUO&&dv==="b"){ wrap.innerHTML=`<div class="wk-top"><button class="btn" id="wkBack">← ${esc(wikiBackLabel())}</button><span class="sp"></span><button class="btn" id="wkProfileBtn">Profile ◈</button><button class="btn" id="wkAboutBtn">About ✦</button></div>`+duoSummonPageHTML(u,DUO);
   wrap.querySelector("#wkBack").addEventListener("click",()=>wikiBack(false)); wrap.querySelector("#wkProfileBtn").addEventListener("click",()=>openProfile(u)); wrap.querySelector("#wkAboutBtn").addEventListener("click",()=>openAbout(u,0)); duoBindSwitch(wrap,u,()=>renderContent()); duoBindCfg(wrap,DUO,()=>renderContent()); return wrap; }
  const w=wikiInfoFor(u);
@@ -9999,7 +10040,7 @@ function buildWikiUnit(opts){
   </div>
   <div class="card">
    <div class="wk-hero${DUO&&dv==="both"?" duo-hero-both":""}" style="--medal-ring:${s.rarity.color};">
-    <div class="wk-icon-wrap"><div class="wk-icon">${unitIconInner(u,"wk-icon-img","wk-icon-glyph")}</div></div>
+    <div class="wk-icon-wrap">${MH?`<div class="mh-halo-s">${MH_WHEEL}</div>`:""}<div class="wk-icon">${MH?`<img class="wk-icon-img" src="portraits/mahoraga.webp" alt="Mahoraga">`:unitIconInner(u,"wk-icon-img","wk-icon-glyph")}</div></div>
     <div>
      <div class="wk-title">${esc(u.name)}</div>
      <div class="wk-sub">
@@ -10226,34 +10267,75 @@ function seedKaido(){
 // Summons are independent units. Buffs applied: leader x2, Divine Treasure +50% summon ATK, Tamer x2.5 on marked enemies.
 // Nothing else unless an external buffer is ticked. Summons level up +5% damage per level, capped at level 75.
 const SUMMON_SETS={"Dark Flower[Salter]":{lead:2.3,dt:1.5,tamer:2.5,lvlPer:5,lvlMax:75,
- ext:[["geto","Geto",1.39,"+39% summon ATK"],["ds","Death Servant",1.3,"+30% Summon & DOT ATK"]],
+ ext:[["geto","Geto",1.39,"+39% summon ATK"],["ds","Death Servant",1.3,"+30% Summon & DOT ATK"],["dom","Fuko Shadow Domain",1.3,"+30% Summon ATK, Tamer Fuko needs 150M total DMG"]],
  s:[{key:"berserker",name:"Madness Warrior [Alter]",short:"Berserker",base:550000,old:235000,spa:7,col:"#ef4444",img:"portraits/berserker.webp",pas:["Superpower"],pm:{lbl:"Superpower 50%",ch:50,mult:3}},
     {key:"saber",name:"King of Knights [Alter]",short:"Saber Alter",base:1666666,old:366666,spa:6,col:"#38bdf8",img:"portraits/saber-alter.webp",pas:["Critical"],pm:{lbl:"Critical 100%",ch:100,mult:2.5}},
-    {key:"origami",name:"Dark Origami",short:"Dark Origami",base:55000,old:20000,spa:6,rng:140,col:"#a78bfa",img:"portraits/dark-origami.webp",pas:["Despair (5s)"],pm:null}]}};
+    {key:"origami",name:"Dark Origami",short:"Dark Origami",base:55000,old:20000,spa:6,rng:140,col:"#a78bfa",img:"portraits/dark-origami.webp",pas:["Despair (5s)"],pm:null}]},
+ "Tamer Fuko [Divine]":{lead:2.3,dt:1.5,tamer:1,noMark:true,lvlPer:0,lvlMax:1,uscale:3*1.15,
+ ext:[["dom","Shadow Domain",1.3,"+30% Summon ATK, needs 150M total DMG",true],["geto","Geto",1.39,"+39% summon ATK"]],
+ foot:"Calibrated to the in-game Lv 10 reading of 404.06M ATK: 25M base x Mahoraga level gain (+0.5% per level, assumed) x unit level 3 x stat modifiers 1.15 x leader 2.3 x Divine Treasure 1.5 x Shadow Domain 1.3. Mahoraga gains a level every wave with no cap, so type the wave level. Level, SPA and range of the other four summons are not recorded. When Mahoraga is out every other summon disappears. Tamer Fuko himself deals no damage at any upgrade.",
+ s:[{key:"frog",name:"Frog",short:"Frog",base:9000,old:2500,col:"#84cc16",img:"portraits/fuko-frog.webp",pas:["No effect"],pm:null,upg:"Upgrade 1-3"},
+    {key:"nue",name:"Nue",short:"Nue",base:150000,old:25000,col:"#a78bfa",img:"portraits/fuko-nue.webp",pas:["Paralyze"],pm:null,upg:"Upgrade 4-5"},
+    {key:"elephant",name:"Max Elephant",short:"Max Elephant",base:500000,old:35000,col:"#f472b6",img:"portraits/fuko-elephant.webp",pas:["Drowning"],pm:null,upg:"Upgrade 6"},
+    {key:"gyokuken",name:"Divine Dogs (Gyokuken)",short:"Divine Dogs",base:600000,old:50000,col:"#e5e7eb",img:"portraits/fuko-gyokuken.webp",pas:["Bleed"],pm:null,upg:"Upgrade 7"},
+    {key:"mahoraga",name:"Mahoraga",short:"Mahoraga",base:25000000,old:350000,spa:6,rng:150,col:"#facc15",img:"portraits/mahoraga-sealed.webp",img2:"portraits/mahoraga.webp",pas:["Resist","Bypasses enemy types"],pm:null,upg:"Upgrade 8",solo:true,lv:{per:0.5,def:10}}]}};
 function smFor(u){ const k=u&&Object.keys(SUMMON_SETS).find(n=>normUnitName(n)===normUnitName(u.name)); return k?SUMMON_SETS[k]:null; }
 // Summon damage that counts toward the unit's tier rating: every summon at level 75, Tamer marked, no external buffers.
-function smTierDps(u){ const S=smFor(u); if(!S) return 0; const c={mark:true,lvl:{},ext:{},spa:{}}; return S.s.reduce((a,x)=>{ const r=smCalc(S,x,c); return a+(r.dps||0); },0); }
-function smCfg(u,S){ state.smCfg=state.smCfg||{}; const c=state.smCfg[u.name]=Object.assign({mark:true,sel:{},lvl:{},spa:{},ext:{}},state.smCfg[u.name]||{}); S.s.forEach(x=>{ if(c.sel[x.key]===undefined) c.sel[x.key]=true; if(!(c.lvl[x.key]>=1)) c.lvl[x.key]=1; }); return c; }
-function smCalc(S,x,c){ const lv=S.lvlMax, lm=1+S.lvlPer/100*(lv-1);
+function smTierDps(u){ const S=smFor(u); if(!S) return 0; const c={mark:true,lvl:{},ext:{},spa:{}}; S.ext.forEach(e=>{ if(e[4]) c.ext[e[0]]=true; });
+ let a=0,b=0; S.s.forEach(x=>{ const r=smCalc(S,x,c); if(x.solo) b=Math.max(b,r.dps||0); else a+=r.dps||0; }); return Math.max(a,b); }
+function smCfg(u,S){ state.smCfg=state.smCfg||{}; const c=state.smCfg[u.name]=Object.assign({mark:true,sel:{},lvl:{},spa:{},ext:{}},state.smCfg[u.name]||{}); S.s.forEach(x=>{ if(c.sel[x.key]===undefined) c.sel[x.key]=!x.solo; if(!(c.lvl[x.key]>=1)) c.lvl[x.key]=x.lv?x.lv.def:1; }); S.ext.forEach(e=>{ if(c.ext[e[0]]===undefined) c.ext[e[0]]=!!e[4]; }); return c; }
+function smCalc(S,x,c){ const lv=x.lv?Math.max(1,Math.floor(Number(c.lvl&&c.lvl[x.key])||x.lv.def)):S.lvlMax, lm=1+(x.lv?x.lv.per:S.lvlPer)/100*(lv-1);
  let ext=1; S.ext.forEach(e=>{ if(c.ext[e[0]]) ext*=e[2]; });
- const atk=x.base*lm*S.lead*S.dt*ext, hit=atk*(c.mark?S.tamer:1), ev=x.pm?1+x.pm.ch/100*(x.pm.mult-1):1, avg=hit*ev, spa=Number(c.spa[x.key])||x.spa||0;
+ const atk=x.base*lm*(S.uscale||1)*S.lead*S.dt*ext, hit=atk*(c.mark?S.tamer:1), ev=x.pm?1+x.pm.ch/100*(x.pm.mult-1):1, avg=hit*ev, spa=Number(c.spa[x.key])||x.spa||0;
  return {lv,lm,atk,hit,ev,avg,spa,dps:spa>0?avg/spa:null}; }
-function smCardHTML(u){ const S=smFor(u); if(!S) return ""; const c=smCfg(u,S), all=S.s.every(x=>c.sel[x.key]);
+function smCardHTML(u){ const S=smFor(u); if(!S) return ""; const c=smCfg(u,S), all=S.s.filter(x=>!x.solo).every(x=>c.sel[x.key])&&!S.s.some(x=>x.solo&&c.sel[x.key]);
  const R=S.s.map(x=>({x,r:smCalc(S,x,c)})), sel=R.filter(o=>c.sel[o.x.key]), tot=sel.reduce((a,o)=>a+o.r.avg,0), dtot=sel.every(o=>o.r.dps!=null)&&sel.length?sel.reduce((a,o)=>a+o.r.dps,0):null;
- return `<div class="card sm-card"><div class="sm-hd"><h3>Summons</h3><span class="wk-note" style="margin:0">Leader ×${S.lead} · Divine Treasure +50% · Tamer ×${S.tamer} on marked enemies. Nothing else unless ticked.</span></div>
- <div class="sm-chips">${R.map(o=>`<button type="button" class="sm-chip${c.sel[o.x.key]?" on":""}" data-sm="${o.x.key}" style="--sc:${o.x.col}"><img src="${o.x.img}" alt=""><span>${esc(o.x.short)}</span></button>`).join("")}<button type="button" class="sm-chip sm-all${all?" on":""}" data-small="1">All</button></div>
- <div class="sm-opts"><label class="sm-tg"><input type="checkbox" data-smmark ${c.mark?"checked":""}> Enemy marked by Tamer (×${S.tamer})</label>${S.ext.map(e=>`<label class="sm-tg"><input type="checkbox" data-smext="${e[0]}" ${c.ext[e[0]]?"checked":""}> ${esc(e[1])} ×${e[2]} <small>${esc(e[3])}</small></label>`).join("")}</div>
- <div class="sm-rows">${sel.length?sel.map(({x,r})=>`<div class="sm-row" style="--sc:${x.col}"><div class="sm-who"><img src="${x.img}" alt=""><div><b>${esc(x.name)}</b><small>${x.base.toLocaleString("en-GB")} ATK (was ${x.old.toLocaleString("en-GB")}) · ${esc(x.pas.join(" & "))}${x.rng?" · RNG "+x.rng:""}${x.pm?" · "+esc(x.pm.lbl):""}</small></div></div>
-  <div class="sm-ctl"><label>Level <b>${r.lv}</b> <small>(always max)</small></label><label>SPA<input type="number" step="0.1" min="0" placeholder="?" value="${c.spa[x.key]||x.spa||""}" data-smspa="${x.key}"></label></div>
-  <div class="sm-kpi"><div><small>Buffed ATK</small><b>${fmtBig(r.atk)}</b></div><div><small>Hit${c.mark?" (marked)":""}</small><b>${fmtBig(r.hit)}</b></div><div><small>Avg${x.pm?" + passive":""}</small><b>${fmtBig(r.avg)}</b></div><div><small>DPS</small><b>${r.dps!=null?fmtBig(r.dps):"—"}</b></div></div></div>`).join(""):`<div class="wk-note">Pick at least one summon.</div>`}</div>
+ return `<div class="card sm-card"><div class="sm-hd"><h3>Summons</h3><span class="wk-note" style="margin:0">Leader ×${S.lead} · Divine Treasure +50%${S.uscale>1?" · Unit level ×3 and stat ×1.15":""}${S.noMark?"":` · Tamer ×${S.tamer} on marked enemies`}. Nothing else unless ticked.</span></div>
+ <div class="sm-chips">${R.map(o=>`<button type="button" class="sm-chip${c.sel[o.x.key]?" on":""}${o.x.solo?" sm-solo":""}" data-sm="${o.x.key}" style="--sc:${o.x.col}"><img src="${c.sel[o.x.key]&&o.x.img2?o.x.img2:o.x.img}" alt=""><span>${esc(o.x.short)}</span></button>`).join("")}<button type="button" class="sm-chip sm-all${all?" on":""}" data-small="1">All</button></div>
+ <div class="sm-opts">${S.noMark?"":`<label class="sm-tg"><input type="checkbox" data-smmark ${c.mark?"checked":""}> Enemy marked by Tamer (×${S.tamer})</label>`}${S.ext.map(e=>`<label class="sm-tg"><input type="checkbox" data-smext="${e[0]}" ${c.ext[e[0]]?"checked":""}> ${esc(e[1])} ×${e[2]} <small>${esc(e[3])}</small></label>`).join("")}</div>
+ <div class="sm-rows">${sel.length?sel.map(({x,r})=>`<div class="sm-row" style="--sc:${x.col}"><div class="sm-who"><img src="${x.img}" alt=""><div><b>${esc(x.name)}</b><small>${x.base.toLocaleString("en-GB")} ATK (was ${x.old.toLocaleString("en-GB")}) · ${esc(x.pas.join(" & "))}${x.rng?" · RNG "+x.rng:""}${x.pm?" · "+esc(x.pm.lbl):""}${x.upg?" · "+esc(x.upg):""}</small></div></div>
+  <div class="sm-ctl">${x.lv?`<label class="sm-lv">Level (wave)<input type="number" min="1" step="1" value="${r.lv}" data-smlvl="${x.key}"></label>`:S.lvlPer>0?`<label>Level <b>${r.lv}</b> <small>(always max)</small></label>`:""}<label>SPA<input type="number" step="0.1" min="0" placeholder="?" value="${c.spa[x.key]||x.spa||""}" data-smspa="${x.key}"></label></div>
+  <div class="sm-kpi"><div><small>Buffed ATK</small><b>${fmtBig(r.atk)}</b></div><div><small>Hit${c.mark&&!S.noMark?" (marked)":""}</small><b>${fmtBig(r.hit)}</b></div><div><small>Avg${x.pm?" + passive":""}</small><b>${fmtBig(r.avg)}</b></div><div><small>DPS</small><b>${r.dps!=null?fmtBig(r.dps):"—"}</b></div></div></div>`).join(""):`<div class="wk-note">Pick at least one summon.</div>`}</div>
  ${sel.length>1?`<div class="sm-tot"><span>Selected together</span><b>${fmtBig(tot)}</b><small>per hit round${dtot!=null?` · ${fmtBig(dtot)} DPS`:" · set SPA on each for DPS"}</small></div>`:""}
- <div class="wk-note sm-fn">Summons are always counted at level ${S.lvlMax}: +${S.lvlPer}% per level from level 1, ×${(1+S.lvlPer/100*(S.lvlMax-1)).toFixed(2)}. Their damage also counts toward this unit\'s tier rating (Tamer marked, no external buffers). Critical and Superpower are shown as average hit multipliers. Geto and Death Servant multiply separately.</div></div>`; }
+ <div class="wk-note sm-fn">${S.foot?esc(S.foot):`Summons are always counted at level ${S.lvlMax}: +${S.lvlPer}% per level from level 1, ×${(1+S.lvlPer/100*(S.lvlMax-1)).toFixed(2)}. Their damage also counts toward this unit\'s tier rating (Tamer marked, no external buffers). Critical and Superpower are shown as average hit multipliers. Geto and Death Servant multiply separately.`}</div></div>`; }
 function smBind(root,u,redraw){ const S=smFor(u); if(!S) return; const c=smCfg(u,S), done=()=>{ try{ persistSoon(); }catch(e){} redraw(); };
- root.querySelectorAll("[data-sm]").forEach(b=>b.addEventListener("click",()=>{ c.sel[b.dataset.sm]=!c.sel[b.dataset.sm]; done(); }));
- root.querySelectorAll("[data-small]").forEach(b=>b.addEventListener("click",()=>{ const on=!S.s.every(x=>c.sel[x.key]); S.s.forEach(x=>c.sel[x.key]=on); done(); }));
+ root.querySelectorAll("[data-sm]").forEach(b=>b.addEventListener("click",()=>{ const k=b.dataset.sm, x=S.s.find(y=>y.key===k), was=!!c.sel[k], solo=S.s.some(y=>y.solo&&c.sel[y.key]);
+  if(x.solo){ if(was) S.s.forEach(y=>c.sel[y.key]=!y.solo); else { S.s.forEach(y=>c.sel[y.key]=(y.key===k)); done(); mahoPlay(u,S); return; } }
+  else if(solo){ S.s.forEach(y=>c.sel[y.key]=(y.key===k)); }
+  else c.sel[k]=!was;
+  done(); }));
+ root.querySelectorAll("[data-small]").forEach(b=>b.addEventListener("click",()=>{ const ns=S.s.filter(x=>!x.solo), on=!(ns.every(x=>c.sel[x.key])&&!S.s.some(x=>x.solo&&c.sel[x.key])); S.s.forEach(x=>c.sel[x.key]=x.solo?false:on); done(); }));
+ root.querySelectorAll("[data-smlvl]").forEach(i=>i.addEventListener("change",()=>{ c.lvl[i.dataset.smlvl]=Math.max(1,Math.floor(Number(i.value)||1)); done(); }));
  root.querySelectorAll("[data-smmark]").forEach(i=>i.addEventListener("change",()=>{ c.mark=i.checked; done(); }));
  root.querySelectorAll("[data-smext]").forEach(i=>i.addEventListener("change",()=>{ c.ext[i.dataset.smext]=i.checked; done(); }));
  root.querySelectorAll("[data-smspa]").forEach(i=>i.addEventListener("change",()=>{ c.spa[i.dataset.smspa]=i.value; done(); })); }
+/* ===== MAHORAGA (v4.6.0): Tamer Fuko [Divine] ===== */
+function mahoAwake(u){ const S=smFor(u); if(!S) return false; const c=smCfg(u,S); return S.s.some(x=>x.solo&&c.sel[x.key]); }
+const MH_WHEEL=`<svg class="mh-wheel" viewBox="-100 -100 200 200" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle r="62"/><circle r="22"/><circle r="92" stroke-width="1.5" stroke-dasharray="2 7"/>${[0,45,90,135,180,225,270,315].map(a=>`<g transform="rotate(${a})"><line x1="0" y1="-22" x2="0" y2="-62"/><line x1="0" y1="-62" x2="0" y2="-80" stroke-width="7"/><circle cy="-88" r="6" fill="currentColor"/></g>`).join("")}</g></svg>`;
+// The awakening: the shikigami line up either side, the figure is unravelled by white threads, the summons vanish and Mahoraga stands.
+function mahoPlay(u,S){
+ if(document.querySelector(".mh-ov")) return;
+ try{ if(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches) return; }catch(e){}
+ const g=k=>{ const x=S.s.find(y=>y.key===k); return x?`<img src="${x.img}" alt="">`:""; };
+ const mh=S.s.find(x=>x.solo)||{};
+ const ov=document.createElement("div"); ov.className="mh-ov";
+ ov.innerHTML=`<canvas class="mh-cv"></canvas><div class="mh-flank l">${g("frog")}${g("nue")}</div><div class="mh-flank r">${g("gyokuken")}${g("elephant")}</div>
+  <div class="mh-core"><div class="mh-halo">${MH_WHEEL}</div><img class="mh-awake" src="${mh.img2||mh.img}" alt=""><img class="mh-seal" src="${mh.img}" alt=""></div>
+  <div class="mh-name"><span>MAHORAGA</span><small>Divine General</small></div><div class="mh-flash"></div><button type="button" class="mh-skip">Skip</button>`;
+ document.body.appendChild(ov);
+ const cv=ov.querySelector("canvas"), cx=cv.getContext("2d"), dpr=Math.min(2,window.devicePixelRatio||1); let W=0,H=0,raf=0,dead=false; const t0=performance.now();
+ const fit=()=>{ W=innerWidth; H=innerHeight; cv.width=W*dpr; cv.height=H*dpr; cx.setTransform(dpr,0,0,dpr,0,0); }; fit();
+ const th=Array.from({length:46},()=>({a:Math.random()*Math.PI*2,l:.45+Math.random()*.8,w:.5+Math.random()*1.4,d:Math.random()*1.4,k:(Math.random()-.5)*.6}));
+ const sh=Array.from({length:70},()=>({a:Math.random()*Math.PI*2,v:120+Math.random()*420,s:2+Math.random()*5,r:Math.random()*6,y:Math.random()<.4}));
+ const finish=()=>{ if(dead) return; dead=true; cancelAnimationFrame(raf); window.removeEventListener("resize",fit); ov.classList.add("out"); setTimeout(()=>ov.remove(),450); };
+ const loop=now=>{ if(dead) return; const t=(now-t0)/1000; cx.clearRect(0,0,W,H); const x0=W/2, y0=H*.46, R=Math.hypot(W,H)/2;
+  if(t>1.5&&t<3.7){ const p=Math.min(1,(t-1.5)/1.4), fade=t>3.4?Math.max(0,1-(t-3.4)/.3):1; cx.lineCap="round";
+   th.forEach(h=>{ const L=R*h.l*Math.min(1,Math.max(0,p*1.4-h.d*.5)); if(L<=0) return; const ex=x0+Math.cos(h.a)*L, ey=y0+Math.sin(h.a)*L, mx=x0+Math.cos(h.a+h.k)*L*.5, my=y0+Math.sin(h.a+h.k)*L*.5;
+    cx.strokeStyle=`rgba(235,240,235,${(.15+.5*p)*fade})`; cx.lineWidth=h.w; cx.beginPath(); cx.moveTo(x0,y0); cx.quadraticCurveTo(mx,my,ex,ey); cx.stroke(); }); }
+  if(t>3.4){ const q=t-3.4; sh.forEach(s=>{ const d=s.v*q*(1-q*.12), al=Math.max(0,1-q/2.2); if(al<=0) return; cx.save(); cx.translate(x0+Math.cos(s.a)*d,y0+Math.sin(s.a)*d+q*q*40); cx.rotate(s.r+q*3); cx.fillStyle=s.y?`rgba(250,204,21,${al})`:`rgba(255,255,255,${al})`; cx.fillRect(-s.s/2,-s.s,s.s,s.s*2); cx.restore(); }); }
+  raf=requestAnimationFrame(loop); };
+ raf=requestAnimationFrame(loop); window.addEventListener("resize",fit);
+ ov.addEventListener("click",finish); setTimeout(finish,6300); }
 // v4.5.0: Dark Flower SCR+ patch: Tamer + Resist passives and the new upgrade costs.
 function seedDarkFlower(){
  if(state.dfV) return false; state.dfV=1;
@@ -10265,6 +10347,15 @@ function seedDarkFlower(){
  u.upNote=u.upNote||"Patch costs: 1,800 to 9,800 in steps of 1,000, then 60,000. Her own ATK is not recorded. Summons are on the Summons card.";
  return true; }
 
+// v4.6.0: Tamer Fuko [Divine]: he deals no damage at any upgrade, his summons do the work.
+function seedFuko(){
+ if(state.fkV) return false; state.fkV=1;
+ const u=state.units.find(x=>normUnitName(x.name)==="tamer fuko#divine#"); if(!u) return false;
+ if(!u.passOv) u.passOv="Resist & Domain";
+ if(!(u.upgrades&&u.upgrades.length)) setUnitUpgrades(u,[0,1,2,3,4,5,6,7,8].map(n=>({n,cost:"",atk:0,rng:"",spa:""})),"video");
+ u.upNote=u.upNote||"Tamer Fuko deals 0 damage at every upgrade. His five summons arrive one per upgrade: Frog 1-3, Nue 4-5, Max Elephant 6, Divine Dogs 7, Mahoraga 8. See the Summons card.";
+ try{ _objCache={}; _lbCache=null; }catch(e){}
+ return true; }
 /* ================= TRAITS PAGE (v4.5.0) ================= */
 const TRAIT_PAGE={
  honored_one:{lines:["+100% ATK","+25% Cost per original placement","+15% Range","Reduce placement limit to 1 and +100% ATK & Cost per placement lost"],f:"For DOT and DPS / None units"},
@@ -11848,6 +11939,7 @@ function init(){
  try{ if(seedLevel3()) persist(); }catch(e){ console.error(e); }
  try{ if(seedKaido()) persist(); }catch(e){ console.error(e); }
  try{ if(seedDarkFlower()) persist(); }catch(e){ console.error(e); }
+ try{ if(seedFuko()) persist(); }catch(e){ console.error(e); }
  try{ applyMetaTierCfg(); }catch(e){ console.error(e); }
  const seriesCleared=clearAllUnitSeries();
  if(seeded!==false || catSeeded || extraSeeded || passSeeded || pruned || rolesSeeded || tiersSeeded || upSeeded || v30 || seriesCleared) persist();
