@@ -544,6 +544,34 @@ input[type=range]:not(.slider)::-moz-range-track{background:transparent;}
 .axp-u{margin:0 0 42px}.axp-u h2{font-size:clamp(24px,4vw,40px);font-weight:400;margin:0 0 14px}.axp-u h2 small{font-size:.6em;color:#9ca3af}
 .axp-note{font-size:clamp(17px,2.6vw,28px);line-height:1.4;margin:0 0 14px}.axp-u .rw-block{font-size:clamp(16px,2.4vw,26px);padding:0;background:none}
 .axp-notes{font-size:17px;line-height:1.6;padding-left:20px}.axp-notes em{color:#9ca3af;font-size:.85em}.axp-pe{color:#9ca3af;font-size:14px;margin-top:8px}
+/* v4.2.1 in-app dialogs (replace the browser's prompt/confirm boxes) */
+.ui-ov{z-index:470}
+.ui-card{width:min(440px,100%);position:relative}
+.ui-card .ap-head b{font-size:17px}
+.ui-ic{width:30px;height:30px;flex-shrink:0;border-radius:9px;display:grid;place-items:center;font-size:15px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.16);box-shadow:0 0 16px -4px var(--ac)}
+.ui-bd{padding:16px 16px 4px;display:flex;flex-direction:column;gap:12px}
+.ui-msg{margin:0;font-size:14px;line-height:1.55;color:#e9ecf3}.ui-msg b{color:#fff}
+.ui-note{margin:0;font-size:12px;line-height:1.5;color:var(--text-dim)}
+.ui-f{display:flex;flex-direction:column;gap:6px;font-size:11px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--text-dim)}
+.ui-f input,.ui-f textarea{width:100%;font:600 15px/1.4 inherit;letter-spacing:0;text-transform:none;color:#fff;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);border-radius:11px;padding:11px 12px;outline:none;transition:border-color .15s,box-shadow .15s}
+.ui-f textarea{min-height:120px;resize:vertical;font:500 12.5px/1.45 ui-monospace,Menlo,monospace}
+.ui-f input:focus,.ui-f textarea:focus{border-color:var(--ac);box-shadow:0 0 0 3px color-mix(in srgb,var(--ac) 22%,transparent)}
+.ui-f small{font-size:11.5px;font-weight:500;letter-spacing:0;text-transform:none;color:var(--text-dim)}
+.ui-seg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}
+.ui-opt{display:flex;flex-direction:column;align-items:flex-start;gap:6px;text-align:left;padding:10px 12px;border-radius:12px;cursor:pointer;color:#fff;font:inherit;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.1);transition:border-color .15s,background .15s,transform .15s}
+.ui-opt b{font-size:13.5px}.ui-opt span{font-size:12px;color:var(--text-dim);line-height:1.4}
+.ui-opt:hover{transform:translateY(-1px)}
+.ui-opt.on{border-color:var(--ac);background:color-mix(in srgb,var(--ac) 13%,transparent);box-shadow:0 0 22px -10px var(--ac)}
+.ui-strip{display:flex;flex-direction:column;gap:3px;width:100%}.ui-strip i{display:block;height:6px;border-radius:3px;background:var(--c);opacity:.9}.ui-strip i.e{opacity:.25}
+.ui-sum{display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08)}
+.ui-sum .ui-strip{width:46px;flex-shrink:0}.ui-sum div{display:flex;flex-direction:column;gap:2px;min-width:0}.ui-sum b{font-size:14px;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ui-sum span{font-size:12px;color:var(--text-dim)}
+.ui-ft{display:flex;justify-content:flex-end;gap:8px;padding:14px 16px 16px}
+.ui-ft .btn{min-width:96px}
+.ui-ft .ui-go{background:linear-gradient(135deg,var(--ac),color-mix(in srgb,var(--ac) 60%,#fff))!important;color:#0b0c12!important;border-color:transparent!important;font-weight:800!important;box-shadow:0 10px 26px -12px var(--ac)!important}
+.ui-ft .ui-go.bad{background:linear-gradient(135deg,#ef4444,#f87171)!important;color:#fff!important;box-shadow:0 10px 26px -12px #ef4444!important}
+.ui-sw{display:flex;gap:6px;flex-wrap:wrap}.ui-sw button{width:26px;height:26px;border-radius:8px;border:2px solid rgba(255,255,255,.14);background:var(--c);cursor:pointer;padding:0}.ui-sw button.on{border-color:#fff;box-shadow:0 0 12px -2px var(--c)}
+@media(max-width:480px){.ap-ov.ui-ov{align-items:flex-end;padding:0}.ui-card{width:100%;border-radius:20px 20px 0 0;animation:uiUp .22s var(--ease)}.ui-ft{padding-bottom:calc(16px + env(safe-area-inset-bottom))}.ui-ft .btn{flex:1}}
+@keyframes uiUp{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
 .ap-ov{position:fixed;inset:0;z-index:400;background:rgba(3,4,8,.7);backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:18px;animation:pfIn .18s var(--ease)}
 .ap-card{width:min(520px,100%);border-radius:18px;overflow:hidden;background:linear-gradient(180deg,#14151f,#0b0c12);border:1px solid color-mix(in srgb,var(--ac) 45%,rgba(255,255,255,.12));box-shadow:0 30px 80px -20px #000,0 0 50px -14px var(--ac)}
 .ap-head{display:flex;align-items:center;gap:10px;padding:12px 16px;background:linear-gradient(90deg,color-mix(in srgb,var(--ac) 55%,#000),color-mix(in srgb,var(--ac) 18%,#0b0c12) 75%);border-bottom:1px solid rgba(255,255,255,.08)}
@@ -1766,10 +1794,11 @@ body.v4-el .pf-box{box-shadow:0 0 0 1px color-mix(in srgb,var(--elc) 45%,transpa
 // LZString (compressToBase64 / decompressFromBase64) — public domain. Used only to read
 // export codes generated by the earlier Meta Calculator, for the legacy import feature.
 var LZString=function(){function o(o,r){if(!t[o]){t[o]={};for(var n=0;n<o.length;n++)t[o][o.charAt(n)]=n}return t[o][r]}var r=String.fromCharCode,n="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=",t={},i={compressToBase64:function(o){if(null==o)return"";var r=i._compress(o,6,function(o){return n.charAt(o)});switch(r.length%4){default:case 0:return r;case 1:return r+"===";case 2:return r+"==";case 3:return r+"="}},decompressFromBase64:function(r){return null==r?"":""==r?null:i._decompress(r.length,32,function(e){return o(n,r.charAt(e))})},_compress:function(o,r,n){if(null==o)return"";var e,t,i,s={},p={},u="",c="",a="",l=2,f=3,h=2,d=[],m=0,v=0;for(i=0;i<o.length;i+=1)if(u=o.charAt(i),Object.prototype.hasOwnProperty.call(s,u)||(s[u]=f++,p[u]=!0),c=a+u,Object.prototype.hasOwnProperty.call(s,c))a=c;else{if(Object.prototype.hasOwnProperty.call(p,a)){if(a.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==r-1?(v=0,d.push(n(m)),m=0):v++;for(t=a.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=a.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}l--,0==l&&(l=Math.pow(2,h),h++),delete p[a]}else for(t=s[a],e=0;e<h;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;l--,0==l&&(l=Math.pow(2,h),h++),s[c]=f++,a=String(u)}if(""!==a){if(Object.prototype.hasOwnProperty.call(p,a)){if(a.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==r-1?(v=0,d.push(n(m)),m=0):v++;for(t=a.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=a.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}l--,0==l&&(l=Math.pow(2,h),h++),delete p[a]}else for(t=s[a],e=0;e<h;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;l--,0==l&&(l=Math.pow(2,h),h++)}for(t=2,e=0;e<h;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;for(;;){if(m<<=1,v==r-1){d.push(n(m));break}v++}return d.join("")},_decompress:function(o,n,e){var t,i,s,p,u,c,a,l=[],f=4,h=4,d=3,m="",v=[],g={val:e(0),position:n,index:1};for(t=0;t<3;t+=1)l[t]=t;for(s=0,u=Math.pow(2,2),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;switch(s){case 0:for(s=0,u=Math.pow(2,8),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;a=r(s);break;case 1:for(s=0,u=Math.pow(2,16),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;a=r(s);break;case 2:return""}for(l[3]=a,i=a,v.push(a);;){if(g.index>o)return"";for(s=0,u=Math.pow(2,d),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;switch(a=s){case 0:for(s=0,u=Math.pow(2,8),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;l[h++]=r(s),a=h-1,f--;break;case 1:for(s=0,u=Math.pow(2,16),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;l[h++]=r(s),a=h-1,f--;break;case 2:return v.join("")}if(0==f&&(f=Math.pow(2,d),d++),l[a])m=l[a];else{if(a!==h)return null;m=i+i.charAt(0)}v.push(m),l[h++]=i+m.charAt(0),f--,i=m,0==f&&(f=Math.pow(2,d),d++)}}};return i}();
-const APP_VERSION="4.2.0";
+const APP_VERSION="4.2.1";
 const STORE_KEY="awtd_meta_calc_v1";
 
 const CHANGELOG=[
+ {v:"4.2.1",title:"In-App Dialogs",date:"2026-12-14",notes:["Making, deleting and resetting tier lists, adding or removing rows and adding unknown units now use the app's own dialogs instead of the browser's plain pop-ups.","New tier list: name it and pick Copy or Empty rows in one go, with a colour preview of the rows. Delete shows the list's rows and unit count, in red. Add row lets you pick the row colour.","Passive editor, custom abilities, theme saving and rating resets use the same dialogs. On phones they slide up from the bottom."]},
  {v:"4.2.0",title:"Shared Tier Lists",date:"2026-12-14",notes:["Glyph and Ennqiii can now see every tier list anyone has made: Official Tiers → 👁 Everyone's lists, grouped by who made it, with search. Open one to view it, download it as an image or copy it into your own lists.","Everyone else still only sees the tier lists they made themselves. Making your first list asks for an optional name, and notes that admins can see your lists.","The audit log now records tier lists being created, edited and deleted, with a row-by-row before → after, plus a filter for tier lists only or admin changes only.","Lists are saved a couple of seconds after the last change, and any made before this update upload on the next visit."]},
  {v:"4.1.6",title:"Moon Princess Nuke",date:"2026-12-13",notes:["Moon Princess (Funny Vamp)'s Marble Phantasm now deals Total DMG across the whole map, graded as an uncapped instant nuke. It still timestops all enemies and buffs every unit's ATK."]},
  {v:"4.1.5",title:"Nuke Changes",date:"2026-12-13",notes:["Updated 27 units' nukes from the latest numbers and re-graded them. Total-damage nukes are uncapped: Full Bloom, Restart the World, Magical Splash Flare, Shattered Heaven (×10), Calidos Brachium Purgatory (×5), Final Explosion, Memory of Londinium, plus Lie Like Vortigern as an uncapped DOT. Enuma Elish keeps its damage requirement.", "ATK-based nukes are graded by their total multiplier: I'm Atomic ×1000, Maximum Black Hole ×26,800, Revitalize Soul ×300, Rain of Death ×300 over 30s and Ultimate Art ×200 are extremely high. Serious Punch, Sables Pesado, You're Next, Mugetsu, Hollow Purple (×100) and Meteor Volcano (×150 over 15s) are high. Malevolent Shrine (×50), Malevolent Kitchen (×40), Adolla Burst (×40), Road Roller (×27) and Roadless Camelot (1B flat) are moderate. Maximum Uzumaki (1M per takedown) is weak.", "The nuke's name now shows in each unit's Utility line. Funny Vamp and Veshita [SSJG] aren't in the app yet, so their nukes weren't added."]},
@@ -7303,7 +7332,7 @@ function bindUqEvents(out,u,refresh){
    if(cust){ cust.fx[k]=v; persistSoon(); } else { u.uq=u.uq||{}; const s=u.uq[n]=u.uq[n]||{}; s.fx=Object.assign({},s.fx||{}); if(v==null) delete s.fx[k]; else s.fx[k]=v; persistSoon(); } }
   refresh(); });
  out.addEventListener("click",e=>{ const rb=e.target.closest('[data-pc="ovreset"]'); if(rb){ pcChange(u,rb); refresh(); return; } const b=e.target.closest("[data-uq]"); if(!b) return; const uk=b.dataset.uq;
-  if(uk==="add"){ const name=(prompt("Ability name (e.g. Awaken x3 ATK):")||"").trim(); if(!name) return; u.uqCustom=u.uqCustom||[]; u.uqCustom.push({n:name,k:"Manual",fx:{aX:1,aP:0,sP:0,hX:1,xD:0},c:"Custom",up:100,on:true}); persistSoon(); refresh(); }
+  if(uk==="add"){ uiPrompt("Add an ability",{label:"Ability name",placeholder:"e.g. Awaken x3 ATK",max:60},{icon:"✦",ok:"Add"}).then(name=>{ if(!name) return; u.uqCustom=u.uqCustom||[]; u.uqCustom.push({n:name,k:"Manual",fx:{aX:1,aP:0,sP:0,hX:1,xD:0},c:"Custom",up:100,on:true}); persistSoon(); refresh(); }); }
   else if(uk==="del"){ const n=abil(b); u.uqCustom=(u.uqCustom||[]).filter(x=>x.n!==n); if(u.uq) delete u.uq[n]; persistSoon(); refresh(); } });
 }
 
@@ -7497,10 +7526,10 @@ function buildPassiveMechanics(wrap){
   if(PASSIVE_DEFAULTS[n]&&PASSIVE_DEFAULTS[n].model===el.value) delete state.passRules[n]; persistSoon(); draw(); });
  wrap.querySelector("#peSearch").addEventListener("input",draw);
  wrap.querySelector("#peFight").addEventListener("input",e=>{ state.peFight=Math.max(1,Number(e.target.value)||30); persistSoon(); clearTimeout(tm); tm=setTimeout(draw,200); });
- wrap.querySelector("#peResetAll").addEventListener("click",()=>{ if(!confirmSafe("Reset every passive to the wiki values?")) return; state.passRules={}; persistSoon(); draw(); });
- wrap.querySelector("#peExport").addEventListener("click",()=>{ const t=JSON.stringify({awtdPassiveRules:1,fight:peFight(),rules:state.passRules}); (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toastSafe("Passive changes copied"),()=>prompt("Copy this:",t)); });
- wrap.querySelector("#peImport").addEventListener("click",()=>{ const t=prompt("Paste passive changes:"); if(!t) return; try{ const j=JSON.parse(t); if(!j.rules) throw 0; state.passRules=Object.assign({},state.passRules,j.rules); if(j.fight) state.peFight=j.fight; persistSoon(); buildPassiveMechanics(wrap); toastSafe("Passive changes imported"); }catch(_){ alert("That isn't a passive changes export."); } });
- wrap.querySelector("#peNew").addEventListener("click",()=>{ const n=(prompt("Name of the new passive (e.g. Frostbite):")||"").trim(); if(!n) return; if(peRule(n)){ open=n; draw(); return; } state.passRules[n]=Object.assign({model:"dot",desc:""},defaultsFor("dot")); open=n; persistSoon(); draw(); });
+ wrap.querySelector("#peResetAll").addEventListener("click",async()=>{ if(!await uiConfirm("Reset all passives?","Every passive goes back to the wiki values. Your edits are lost.",{danger:true,icon:"↺",ok:"Reset all"})) return; state.passRules={}; persistSoon(); draw(); });
+ wrap.querySelector("#peExport").addEventListener("click",()=>{ const t=JSON.stringify({awtdPassiveRules:1,fight:peFight(),rules:state.passRules}); (navigator.clipboard?navigator.clipboard.writeText(t):Promise.reject()).then(()=>toastSafe("Passive changes copied"),()=>uiDialog({title:"Copy passive changes",icon:"⇧",fields:[{k:"v",label:"Select all and copy",area:true,value:t}],ok:"Done",cancel:false})); });
+ wrap.querySelector("#peImport").addEventListener("click",async()=>{ const t=await uiPrompt("Import passive changes",{label:"Paste the export",area:true,placeholder:'{"awtdPassiveRules":1,…}'},{icon:"⇩",ok:"Import"}); if(!t) return; try{ const j=JSON.parse(t); if(!j.rules) throw 0; state.passRules=Object.assign({},state.passRules,j.rules); if(j.fight) state.peFight=j.fight; persistSoon(); buildPassiveMechanics(wrap); toastSafe("Passive changes imported"); }catch(_){ uiAlert("Couldn't import","That isn't a passive changes export."); } });
+ wrap.querySelector("#peNew").addEventListener("click",async()=>{ const n=await uiPrompt("New passive",{label:"Passive name",placeholder:"e.g. Frostbite",max:40},{icon:"✦",ok:"Create"}); if(!n) return; if(peRule(n)){ open=n; draw(); return; } state.passRules[n]=Object.assign({model:"dot",desc:""},defaultsFor("dot")); open=n; persistSoon(); draw(); });
  draw();
 }
 function confirmSafe(m){ try{ return confirm(m); }catch(_){ return true; } }
@@ -8712,8 +8741,8 @@ function buildSettings(opts){
   }));
  }
  drawSavedThemes();
- wrap.querySelector("#saveThemeBtn").addEventListener("click",()=>{
-  const name=prompt_inline("Theme name?");
+ wrap.querySelector("#saveThemeBtn").addEventListener("click",async()=>{
+  const name=await uiPrompt("Save theme",{label:"Theme name",placeholder:"e.g. Midnight neon",max:40},{icon:"🎨",ok:"Save theme"});
   if(name){ state.savedThemes.push({name,theme:Object.assign({},state.theme)}); persist(); drawSavedThemes(); }
  });
 
@@ -10058,10 +10087,10 @@ function buildRate(){
   todo.forEach(applySuggestion);
   invalidateLeaderboard(); persist(); draw(); showToast(`Official placements applied to ${todo.length} units.`);
  });
- wrap.querySelector("#rtClearSugg").addEventListener("click",()=>{
+ wrap.querySelector("#rtClearSugg").addEventListener("click",async()=>{
   const sg=state.units.filter(u=>u.ratingSource==="official"&&!(u.scoreHistory&&u.scoreHistory.length));
   if(!sg.length){ showToast("No auto ratings to reset."); return; }
-  if(!confirm(`Reset ${sg.length} auto-applied ratings to Unrated? (Your own ratings stay.)`)) return;
+  if(!await uiConfirm("Reset auto ratings?",`<b>${sg.length}</b> auto-applied rating${sg.length===1?"":"s"} go back to Unrated. Your own ratings stay.`,{danger:true,icon:"↺",ok:"Reset"})) return;
   commit("Reset auto ratings");
   sg.forEach(resetAutoRatings);
   invalidateLeaderboard(); persist(); draw(); showToast("Auto ratings reset.");
@@ -10197,6 +10226,35 @@ revoke all on function save_tier_list(text,text,text,text,text,text,jsonb,jsonb,
 grant execute on function save_tier_list(text,text,text,text,text,text,jsonb,jsonb,boolean) to anon, authenticated;`;
 async function tlFetchAll(){ return (await sbREST("tier_lists?select=id,author,name,sub,data,created_at,updated_at&deleted=eq.false&order=updated_at.desc",{auth:true}))||[]; }
 function tlSpec(t,byName){ return {title:t.name,subtitle:(t.sub||"")+(t.id==="official"&&(state.tierLists||[]).some(x=>x.id==="official")?" · edited":""),rows:t.rows.map(r=>({label:r.label,color:r.color,items:(t.items[r.id]||[]).map((n,i)=>({name:n,img:tierImgFor(byName[n]),badge:i+1}))}))}; }
+// ===== In-app dialogs (v4.2.1): styled like the rest of the app instead of the browser's prompt()/confirm() boxes.
+// uiDialog({title, icon, accent, msg (HTML), note, fields:[{k,label,value,placeholder,hint,max,area}], body (HTML), ok, cancel, danger, onMount})
+// resolves to an object of field values (plus anything onMount puts in out), true for a plain confirm, or null when cancelled.
+function uiDialog(o){ return new Promise(res=>{ document.querySelectorAll(".ui-ov").forEach(e=>e.remove());
+ const ac=o.danger?"#ef4444":(o.accent||"var(--accent)"), ov=document.createElement("div"); ov.className="ap-ov ui-ov"; const out={};
+ const F=o.fields||[];
+ ov.innerHTML=`<form class="ap-card ui-card" style="--ac:${ac}" autocomplete="off" novalidate>
+  <div class="ap-head"><span class="ui-ic">${o.icon||(o.danger?"🗑":"✦")}</span><b>${esc(o.title||"")}</b><button type="button" class="ap-x2" data-uix aria-label="Close">✕</button></div>
+  <div class="ui-bd">${o.msg?`<p class="ui-msg">${o.msg}</p>`:""}
+   ${F.map((f,i)=>`<label class="ui-f">${esc(f.label||"")}${f.area?`<textarea data-uf="${i}" placeholder="${esc(f.placeholder||"")}">${esc(f.value||"")}</textarea>`:`<input data-uf="${i}" value="${esc(f.value||"")}" placeholder="${esc(f.placeholder||"")}" maxlength="${f.max||80}">`}${f.hint?`<small>${f.hint}</small>`:""}</label>`).join("")}${o.body||""}
+   ${o.note?`<p class="ui-note">${o.note}</p>`:""}</div>
+  <div class="ui-ft">${o.cancel===false?"":`<button type="button" class="btn" data-uix>${esc(o.cancel||"Cancel")}</button>`}<button type="submit" class="btn ui-go${o.danger?" bad":""}">${esc(o.ok||"OK")}</button></div></form>`;
+ const done=v=>{ document.removeEventListener("keydown",key,true); ov.remove(); res(v); };
+ const key=e=>{ if(e.key==="Escape"){ e.preventDefault(); e.stopPropagation(); done(null); } };
+ document.addEventListener("keydown",key,true);
+ let downOnBg=false; ov.addEventListener("pointerdown",e=>{ downOnBg=e.target===ov; }); ov.addEventListener("click",e=>{ if(e.target===ov&&downOnBg) done(null); else if(e.target.closest("[data-uix]")) done(null); });
+ const form=ov.querySelector("form");
+ form.addEventListener("submit",e=>{ e.preventDefault(); const v=Object.assign({},out); let bad=null;
+  F.forEach((f,i)=>{ const el=form.querySelector(`[data-uf="${i}"]`); v[f.k]=f.area?el.value:el.value.trim(); if(f.req&&!v[f.k]&&!bad) bad=el; });
+  if(bad){ bad.focus(); bad.animate&&bad.animate([{transform:"translateX(0)"},{transform:"translateX(-5px)"},{transform:"translateX(5px)"},{transform:"none"}],{duration:220}); return; }
+  done(F.length||Object.keys(out).length?v:true); });
+ document.body.appendChild(ov); if(o.onMount) o.onMount(ov,out);
+ const first=form.querySelector("[data-uf]")||form.querySelector(".ui-go"); setTimeout(()=>{ try{ first.focus(); if(first.select&&first.tagName==="INPUT") first.select(); }catch(e){} },30); }); }
+const uiConfirm=(title,msg,opt)=>uiDialog(Object.assign({title,msg,ok:"Confirm"},opt||{})).then(v=>!!v);
+const uiPrompt=(title,field,opt)=>uiDialog(Object.assign({title,fields:[Object.assign({k:"v",req:true},field)],ok:"Save"},opt||{})).then(v=>v?v.v:null);
+const uiAlert=(title,msg,opt)=>uiDialog(Object.assign({title,msg,ok:"OK",cancel:false,icon:"⚠"},opt||{}));
+// colour strip preview of a tier list's rows
+function tlStrip(t,empty){ return `<span class="ui-strip">${(t.rows||[]).slice(0,7).map(r=>`<i class="${empty||!((t.items||{})[r.id]||[]).length?"e":""}" style="--c:${esc(r.color||"#9ca3af")}"></i>`).join("")}</span>`; }
+function tlUnitCount(t){ return Object.values(t.items||{}).reduce((a,b)=>a+((b||[]).length),0); }
 function buildOfficialTiers(){
  const wrap=document.createElement("div");
  const byName={}; state.units.forEach(u=>{ byName[u.name]=u; });
@@ -10243,21 +10301,32 @@ function buildOfficialTiers(){
   q("#tlPick").addEventListener("change",e=>{ state.activeTierList=e.target.value; sel=null; persistSoon(); draw(); });
   q("#tlPng").addEventListener("click",async e=>{ const b=e.currentTarget; b.disabled=true; b.textContent="Rendering…"; try{ await downloadTierPNG(tlSpec(tlGet(state.activeTierList||"official"),byName),(t.name||"tier-list").replace(/[^a-z0-9]+/gi,"-").toLowerCase()+".png"); }finally{ b.disabled=false; b.textContent="⬇ Download image"; } });
   q("#tlEdit").addEventListener("click",()=>{ edit=!edit; sel=null; draw(); });
-  q("#tlNew").addEventListener("click",()=>{ const name=(prompt("Name for the new tier list:","My Tier List")||"").trim(); if(!name) return;
-   if(!isAdmin()&&!tlAuthor()){ const a=(prompt("Your name (optional). Your tier lists stay private to you, but the app's admins can see them with this name:","")||"").trim().slice(0,40); try{ localStorage.setItem("awtd_tlname",a||"-"); }catch(e){} } const copy=confirm("Start from a copy of the current list? (Cancel = empty rows in the same format)"); const base=tlGet(state.activeTierList||"official");
-   const nt={id:"tl_"+Date.now().toString(36),name:name,sub:copy?"Based on "+base.name:"Custom tier list",rows:JSON.parse(JSON.stringify(base.rows)),items:{}}; base.rows.forEach(r=>nt.items[r.id]=copy?(base.items[r.id]||[]).slice():[]);
-   tlSave(nt); state.activeTierList=nt.id; edit=true; sel=null; draw(); });
+  q("#tlNew").addEventListener("click",async()=>{ const base=tlGet(state.activeTierList||"official"), askName=!isAdmin()&&!tlAuthor();
+   const v=await uiDialog({title:"New tier list",icon:"🏆",ok:"Create list",
+    fields:[{k:"name",label:"List name",value:"My Tier List",placeholder:"e.g. Late game carries",req:true,max:60}].concat(askName?[{k:"who",label:"Your name (optional)",placeholder:"Shown next to your lists",max:40,hint:"Your tier lists stay private to you. The app's admins can see them, with this name."}]:[]),
+    body:`<div class="ui-f">Start from<div class="ui-seg"><button type="button" class="ui-opt on" data-src="copy">${tlStrip(base)}<b>Copy of ${esc(base.name)}</b><span>Same rows and units, ready to rearrange</span></button><button type="button" class="ui-opt" data-src="empty">${tlStrip(base,true)}<b>Empty rows</b><span>Same rows, no units yet</span></button></div></div>`,
+    onMount:(ov,out)=>{ out.src="copy"; ov.querySelectorAll("[data-src]").forEach(b=>b.addEventListener("click",()=>{ out.src=b.dataset.src; ov.querySelectorAll("[data-src]").forEach(x=>x.classList.toggle("on",x===b)); })); } });
+   if(!v) return; const copy=v.src!=="empty";
+   if(askName){ try{ localStorage.setItem("awtd_tlname",(v.who||"").slice(0,40)||"-"); }catch(e){} }
+   const nt={id:"tl_"+Date.now().toString(36),name:v.name,sub:copy?"Based on "+base.name:"Custom tier list",rows:JSON.parse(JSON.stringify(base.rows)),items:{}}; base.rows.forEach(r=>nt.items[r.id]=copy?(base.items[r.id]||[]).slice():[]);
+   tlSave(nt); state.activeTierList=nt.id; edit=true; sel=null; draw(); showToast("Created "+v.name); });
   if(!edit) { wrap.querySelectorAll("[data-u]").forEach(el=>el.addEventListener("click",()=>{ const u=byName[el.dataset.u]; if(u) openWikiUnit(u.id); })); return; }
   q("#tlName").addEventListener("change",e=>mut(x=>x.name=e.target.value||x.name));
   q("#tlSub").addEventListener("change",e=>mut(x=>x.sub=e.target.value));
-  q("#tlAddRow").addEventListener("click",()=>{ const l=(prompt("Row name:")||"").trim(); if(!l) return; mut(x=>{ const id="r_"+Date.now().toString(36); x.rows.push({id:id,label:l,color:"#9ca3af"}); x.items[id]=[]; }); });
-  const rs=q("#tlReset"); if(rs) rs.addEventListener("click",()=>{ if(!confirm("Throw away your edits and go back to the official list?")) return; state.tierLists=(state.tierLists||[]).filter(x=>x.id!=="official"); persistSoon(); tlDeleteSync("official"); draw(); });
-  const dl=q("#tlDel"); if(dl) dl.addEventListener("click",()=>{ if(!confirm("Delete this tier list?")) return; state.tierLists=(state.tierLists||[]).filter(x=>x.id!==t.id); tlDeleteSync(t.id); state.activeTierList="official"; edit=false; persistSoon(); draw(); });
+  q("#tlAddRow").addEventListener("click",async()=>{ const COLS=["#ef4444","#f97316","#facc15","#4ade80","#22d3ee","#60a5fa","#a78bfa","#f472b6","#9ca3af"];
+   const v=await uiDialog({title:"Add a row",icon:"➕",ok:"Add row",fields:[{k:"l",label:"Row name",placeholder:"e.g. S+ or Early Nature",req:true,max:40}],
+    body:`<div class="ui-f">Colour<div class="ui-sw">${COLS.map((c,i)=>`<button type="button" style="--c:${c}" data-col="${c}" class="${i===6?"on":""}" aria-label="${c}"></button>`).join("")}</div></div>`,
+    onMount:(ov,out)=>{ out.c=COLS[6]; ov.querySelectorAll("[data-col]").forEach(b=>b.addEventListener("click",()=>{ out.c=b.dataset.col; ov.querySelectorAll("[data-col]").forEach(x=>x.classList.toggle("on",x===b)); ov.querySelector(".ui-card").style.setProperty("--ac",out.c); })); } });
+   if(!v) return; mut(x=>{ const id="r_"+Date.now().toString(36); x.rows.push({id:id,label:v.l,color:v.c||"#9ca3af"}); x.items[id]=[]; }); });
+  const rs=q("#tlReset"); if(rs) rs.addEventListener("click",async()=>{ if(!await uiConfirm("Reset to official?",`Your edits to the <b>Official Tier List</b> will be thrown away and it goes back to the community version.`,{danger:true,icon:"↺",ok:"Reset"})) return; state.tierLists=(state.tierLists||[]).filter(x=>x.id!=="official"); persistSoon(); tlDeleteSync("official"); draw(); });
+  const dl=q("#tlDel"); if(dl) dl.addEventListener("click",async()=>{ const n=tlUnitCount(t);
+   if(!await uiDialog({title:"Delete tier list?",danger:true,ok:"Delete list",body:`<div class="ui-sum">${tlStrip(t)}<div><b>${esc(t.name)}</b><span>${t.rows.length} row${t.rows.length===1?"":"s"} · ${n} unit${n===1?"":"s"}</span></div></div>`,note:"This can't be undone."})) return; state.tierLists=(state.tierLists||[]).filter(x=>x.id!==t.id); tlDeleteSync(t.id); state.activeTierList="official"; edit=false; persistSoon(); draw(); });
   wrap.querySelectorAll("[data-rl]").forEach(el=>el.addEventListener("change",()=>mut(x=>{ const r=x.rows.find(r=>r.id===el.dataset.rl); if(r) r.label=el.value||r.label; })));
   wrap.querySelectorAll("[data-rc]").forEach(el=>el.addEventListener("change",()=>mut(x=>{ const r=x.rows.find(r=>r.id===el.dataset.rc); if(r) r.color=el.value; })));
   wrap.querySelectorAll("[data-rmv]").forEach(el=>el.addEventListener("click",()=>mut(x=>{ const i=+el.dataset.rmv, j=i+(+el.dataset.dir); if(j<0||j>=x.rows.length) return; const tmp=x.rows[i]; x.rows[i]=x.rows[j]; x.rows[j]=tmp; })));
-  wrap.querySelectorAll("[data-rdel]").forEach(el=>el.addEventListener("click",()=>{ if(!confirm("Remove this row and its units?")) return; mut(x=>{ x.rows=x.rows.filter(r=>r.id!==el.dataset.rdel); delete x.items[el.dataset.rdel]; }); }));
-  wrap.querySelectorAll("[data-add]").forEach(el=>el.addEventListener("change",()=>{ const n=el.value.trim(); if(!n) return; if(!byName[n]&&!confirm(n+" isn't in your units. Add it anyway?")) return; mut(x=>{ const a=x.items[el.dataset.add]=x.items[el.dataset.add]||[]; if(!a.includes(n)) a.push(n); }); }));
+  wrap.querySelectorAll("[data-rdel]").forEach(el=>el.addEventListener("click",async()=>{ const r=t.rows.find(x=>x.id===el.dataset.rdel)||{}, n=((t.items||{})[el.dataset.rdel]||[]).length;
+   if(!await uiConfirm("Remove row?",`<b>${esc(r.label||"This row")}</b>${n?` and its ${n} unit${n===1?"":"s"}`:""} will be removed from this list.`,{danger:true,ok:"Remove row"})) return; mut(x=>{ x.rows=x.rows.filter(r=>r.id!==el.dataset.rdel); delete x.items[el.dataset.rdel]; }); }));
+  wrap.querySelectorAll("[data-add]").forEach(el=>el.addEventListener("change",()=>{ const n=el.value.trim(); if(!n) return; const go=()=>mut(x=>{ const a=x.items[el.dataset.add]=x.items[el.dataset.add]||[]; if(!a.includes(n)) a.push(n); }); if(byName[n]) go(); else uiConfirm("Unknown unit",`<b>${esc(n)}</b> isn't in your units. Add it anyway?`,{icon:"❔",ok:"Add anyway"}).then(ok=>{ if(ok) go(); else el.value=""; }); }));
   wrap.querySelectorAll("[data-u]").forEach(el=>el.addEventListener("click",e=>{ const row=el.closest("[data-row]").dataset.row, i=+el.dataset.i;
    const bt=e.target.closest("button");
    if(bt&&sel){ mut(x=>{ const arr=x.items[sel.row]; const n=arr[sel.i];
