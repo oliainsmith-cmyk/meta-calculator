@@ -1533,6 +1533,80 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent-60)!important;
 .mt-row small{color:var(--text-dim);font-size:11px;text-align:right}
 @media(max-width:560px){.mt-row{grid-template-columns:12px minmax(0,1fr) 120px}.mt-row small{display:none}}
 .tl-swatches{display:inline-flex;gap:3px;margin-left:6px}.tl-swatches i{width:14px;height:14px;border-radius:4px;display:inline-block;box-shadow:0 0 6px rgba(0,0,0,.4)}
+/* ============ v4.3 Tier List Maker: sharp grid ============ */
+.tm{--ts:76px;--lw:150px;--hl:rgba(255,255,255,.08);--pn:#0d0f15;--pn2:#11141c;position:relative}
+.tm.sz-s{--ts:58px}.tm.sz-l{--ts:100px}
+@media(max-width:600px){.tm{--ts:60px;--lw:92px}.tm.sz-s{--ts:46px}.tm.sz-l{--ts:78px}}
+.tm *{border-radius:0}
+.tm-b{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;background:var(--pn2);color:#e5e7eb;border:1px solid var(--hl);font-weight:700;font-size:12.5px;line-height:1;letter-spacing:.04em;cursor:pointer;transition:background .12s,border-color .12s,color .12s;white-space:nowrap}
+.tm-b:hover{border-color:rgba(255,255,255,.28);color:#fff}.tm-b:disabled{opacity:.35;cursor:default}
+.tm-b.pri{background:var(--accent);border-color:var(--accent);color:var(--deep,#0b0c12)}
+.tm-ext{display:flex;align-items:center;gap:8px;flex-wrap:wrap;padding:10px 12px;margin-bottom:10px;background:rgba(167,139,250,.08);border:1px solid #a78bfa;border-left-width:4px;font-size:13px}.tm-ext .sp{flex:1}
+.tm-head{display:flex;justify-content:space-between;align-items:flex-end;gap:16px;flex-wrap:wrap;padding:18px 18px 16px 22px;background:linear-gradient(90deg,var(--pn2),var(--pn));border:1px solid var(--hl);border-left:4px solid var(--accent);margin-bottom:1px}
+.tm-ttl{min-width:0;flex:1 1 320px;display:flex;flex-direction:column;gap:4px}
+.tm-kick{font-weight:800;font-size:10.5px;line-height:1;letter-spacing:.22em;text-transform:uppercase;color:var(--accent)}.tm-kick i{color:#fbbf24;font-style:normal}
+.tm-ttl h2{margin:2px 0 0;font-family:var(--font-display);font-size:clamp(20px,3.2vw,30px);line-height:1.1;letter-spacing:-.01em;color:#fff;overflow-wrap:anywhere}
+.tm-ttl p{margin:0;font-size:13px;color:var(--text-dim)}
+.tm-tin,.tm-sin{background:#07080c;border:1px solid var(--hl);color:#fff;padding:8px 10px;font:800 20px/1.2 var(--font-display);width:100%;max-width:560px;outline:none}
+.tm-sin{font-weight:500;font-size:13px;line-height:1.3;color:#d1d5db}.tm-tin:focus,.tm-sin:focus{border-color:var(--accent)}
+.tm-stats{display:flex;flex-wrap:wrap;gap:0;margin-top:6px}.tm-stats span{font-size:11.5px;color:var(--text-dim);padding:3px 10px;border:1px solid var(--hl);margin:0 -1px -1px 0}.tm-stats b{color:#fff}
+.tm-bar{display:flex;gap:0;flex-wrap:wrap;align-items:stretch}.tm-bar>*{margin:0 -1px -1px 0}
+.tm-sel{height:36px;background:#07080c;color:#fff;border:1px solid var(--hl);padding:0 10px;font-weight:700;font-size:12.5px;max-width:220px}
+.tm-mw{position:relative}.tm-menu{position:absolute;right:0;top:calc(100% + 4px);z-index:60;min-width:220px;background:#0b0d13;border:1px solid rgba(255,255,255,.16);box-shadow:0 18px 40px -12px #000;display:flex;flex-direction:column}
+.tm-menu button{text-align:left;padding:11px 14px;background:none;border:0;border-bottom:1px solid var(--hl);color:#e5e7eb;font-weight:600;font-size:13px;cursor:pointer}.tm-menu button:last-child{border-bottom:0}.tm-menu button:hover{background:rgba(255,255,255,.05);color:#fff}.tm-menu .bad{color:#f87171}
+.tm-opts{display:flex;flex-wrap:wrap;gap:14px 18px;align-items:center;padding:10px 14px;background:var(--pn);border:1px solid var(--hl);margin-bottom:10px}
+.tm-og{display:flex;align-items:center;gap:8px}.tm-og>span{font-weight:800;font-size:10px;line-height:1;letter-spacing:.16em;text-transform:uppercase;color:var(--text-dim)}
+.tm-ur{margin-left:auto}.tm-ur .tm-b{height:30px}
+.tm-seg{display:flex;flex-wrap:wrap}.tm-seg button{height:28px;padding:0 10px;margin:0 -1px -1px 0;background:#07080c;border:1px solid var(--hl);color:#9ca3af;font-weight:700;font-size:11.5px;line-height:1;cursor:pointer}
+.tm-seg button:hover{color:#fff}.tm-seg button.on{background:var(--ec,var(--accent));border-color:var(--ec,var(--accent));color:#0b0c12;position:relative;z-index:1}
+.tm-tg{height:28px;padding:0 10px;background:#07080c;border:1px solid var(--hl);color:#9ca3af;font-weight:700;font-size:11.5px;cursor:pointer}.tm-tg.on{color:#0b0c12;background:#e5e7eb}
+.tm-hint{font-size:12px;color:var(--text-dim);padding:0 2px 8px}
+.tm-grid{display:flex;flex-direction:column;gap:2px;background:#000;border:1px solid var(--hl)}
+.tm-row{display:flex;min-height:calc(var(--ts) + 2px);background:var(--pn);position:relative}
+.tm-lab{width:var(--lw);flex-shrink:0;display:flex;align-items:center;justify-content:center;text-align:center;padding:8px 10px;background:var(--tc);color:var(--tk);position:relative;font-family:var(--font-display);font-weight:800;font-size:clamp(12px,1.6vw,17px);line-height:1.15;overflow-wrap:anywhere}
+.tm-lab em{position:absolute;top:4px;right:6px;font-weight:800;font-size:10px;line-height:1;font-style:normal;opacity:.55}
+.tm.lab-o .tm-lab{background:#0a0b10;color:var(--tc);box-shadow:inset 6px 0 0 var(--tc)}
+.tm-items{flex:1;min-width:0;display:flex;flex-wrap:wrap;align-content:flex-start;gap:2px;padding:1px}
+.tm-t{position:relative;width:var(--ts);height:var(--ts);background:#1a1d27;cursor:pointer;overflow:hidden;flex-shrink:0;outline:1px solid rgba(0,0,0,.5);transition:filter .12s,outline-color .12s}
+.tm-t:hover{filter:brightness(1.15)}
+.tm-im,.tm-im img{width:100%;height:100%;display:block;-webkit-user-drag:none;user-select:none}.tm-im img{object-fit:cover}
+.tm-gl{display:grid;place-items:center;width:100%;height:100%;font-size:calc(var(--ts)*.38);color:#6b7280}
+.tm-el{position:absolute;left:0;top:0;right:0;height:3px}
+.tm-no{position:absolute;left:0;top:3px;min-width:18px;height:16px;padding:0 4px;display:grid;place-items:center;background:rgba(0,0,0,.82);color:#fff;font-weight:800;font-size:10px;line-height:1}
+.tm-mt{position:absolute;right:0;top:3px;height:16px;padding:0 4px;display:grid;place-items:center;background:var(--mc);color:#0b0c12;font-weight:800;font-size:10px;line-height:1}
+.tm-nm{position:absolute;left:0;right:0;bottom:0;padding:12px 3px 3px;background:linear-gradient(transparent,rgba(0,0,0,.88));color:#fff;font-weight:700;font-size:calc(var(--ts)*.125 + 2px);line-height:1.1;text-align:center;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;pointer-events:none}
+.tm.sz-s .tm-nm{font-size:9px}
+.tm-t.unk{outline:1px dashed #6b7280}
+.tm-t.sel{outline:2px solid #fff;outline-offset:-2px;z-index:2;box-shadow:0 0 0 2px var(--accent)}
+.tm-empty{display:flex;align-items:center;padding:0 14px;min-height:var(--ts);font-size:12px;color:#4b5563;letter-spacing:.04em}
+.tm-none{padding:28px;text-align:center;color:var(--text-dim);background:var(--pn)}
+.tm.ed .tm-t{touch-action:none;user-select:none;-webkit-user-select:none}
+.tm.ed .tm-lab{cursor:pointer;flex-direction:column;gap:6px}
+.tm.ed .tm-row.act{box-shadow:inset 0 0 0 2px var(--tc)}.tm.ed .tm-row.act .tm-lab::after{content:"TARGET";position:absolute;bottom:4px;left:0;right:0;font-weight:800;font-size:8.5px;line-height:1;letter-spacing:.2em;opacity:.65}
+.tm-lin{width:100%;background:rgba(0,0,0,.22);border:1px solid rgba(0,0,0,.25);color:inherit;font:inherit;text-align:center;padding:5px 4px;outline:none}.tm.lab-o .tm-lin{background:rgba(255,255,255,.04);border-color:var(--hl)}
+.tm-lin:focus{background:rgba(0,0,0,.4);border-color:currentColor}
+.tm-col{width:22px;height:22px;border:2px solid rgba(0,0,0,.35);background:conic-gradient(#f87171,#fbbf24,#4ade80,#22d3ee,#818cf8,#f472b6,#f87171);cursor:pointer;position:relative;overflow:hidden}.tm-col input{position:absolute;inset:-6px;opacity:0;cursor:pointer}
+.tm-rt{display:grid;grid-template-columns:repeat(2,28px);align-content:center;gap:1px;padding:4px;background:#0a0b10;border-left:1px solid var(--hl)}
+.tm-rt button{width:28px;height:26px;background:var(--pn2);border:1px solid var(--hl);color:#cbd5e1;font-size:12px;cursor:pointer;padding:0}.tm-rt button:hover{color:#fff;border-color:rgba(255,255,255,.3)}.tm-rt button:disabled{opacity:.25;cursor:default}.tm-rt .bad:hover{color:#f87171;border-color:#f87171}
+.tm-addrow{width:100%;height:44px;margin-top:2px;background:transparent;border:1px dashed rgba(255,255,255,.18);color:var(--text-dim);font-weight:800;font-size:12px;letter-spacing:.12em;text-transform:uppercase;cursor:pointer}.tm-addrow:hover{color:#fff;border-color:var(--accent)}
+.tm-pool{margin-top:12px;background:var(--pn);border:1px solid var(--hl);border-top:3px solid var(--accent)}
+.tm-pool.tm-hot{box-shadow:inset 0 0 0 2px #f87171}.tm-pool.tm-hot .tm-ph b::after{content:" · drop to remove";color:#f87171}
+.tm-ph{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;padding:12px 14px 6px}.tm-ph b{font:800 13px/1 var(--font-display);letter-spacing:.04em;color:#fff}.tm-ph span{font-size:12px;color:var(--text-dim)}.tm-ph em{font-style:normal;color:var(--tc);font-weight:800}
+.tm-pf{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:6px 14px 12px}
+.tm-pq{flex:1 1 200px;height:32px;background:#07080c;border:1px solid var(--hl);color:#fff;padding:0 10px;font-weight:600;font-size:13px;outline:none}.tm-pq:focus{border-color:var(--accent)}
+.tm-pitems{padding:0 14px 14px;gap:2px;max-height:min(52vh,460px);overflow:auto}
+.tm-dock{position:sticky;bottom:10px;z-index:30;display:flex;align-items:center;gap:0;margin-top:10px;background:#0b0d13;border:1px solid rgba(255,255,255,.2);border-left:4px solid var(--accent);box-shadow:0 18px 40px -14px #000}
+.tm-dock b{padding:0 14px;font-size:13px;color:#fff;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}.tm-dock .sp{flex:1}
+.tm-dock button{height:44px;min-width:44px;padding:0 12px;background:none;border:0;border-left:1px solid var(--hl);color:#e5e7eb;font-weight:700;font-size:14px;cursor:pointer}.tm-dock button:hover{background:rgba(255,255,255,.06)}.tm-dock .bad{color:#f87171}
+.tm-ghost{position:fixed;left:0;top:0;z-index:600;pointer-events:none;opacity:.92;outline:2px solid #fff;box-shadow:0 20px 40px -10px #000;transition:none}
+.tm-src{opacity:.25}
+.tm-ins{display:block;width:4px;background:var(--accent);box-shadow:0 0 12px var(--accent);flex-shrink:0}
+.tm-row.tm-hot{box-shadow:inset 0 0 0 2px var(--tc)}
+.tm.dragging{cursor:grabbing}
+@media(max-width:600px){.tm-head{padding:14px 12px 12px 14px}.tm-bar{width:100%}.tm-sel{flex:1;max-width:none}.tm-opts{gap:10px;padding:10px}.tm-rt{grid-template-columns:28px}.tm-rt button{height:22px}.tm-lab{font-size:11px;padding:6px}.tm-ur{margin-left:0}}
+/* dialogs: sharp to match */
+.ui-card{border-radius:2px}.ui-card .ap-head{border-radius:0}.ui-f input,.ui-f textarea,.ui-opt,.ui-sum,.ui-sw button,.ui-ft .btn,.ui-ic{border-radius:2px!important}
+@media(max-width:480px){.ui-card{border-radius:0}}
 </style>
 <style id="v4css">
 
@@ -1794,10 +1868,11 @@ body.v4-el .pf-box{box-shadow:0 0 0 1px color-mix(in srgb,var(--elc) 45%,transpa
 // LZString (compressToBase64 / decompressFromBase64) — public domain. Used only to read
 // export codes generated by the earlier Meta Calculator, for the legacy import feature.
 var LZString=function(){function o(o,r){if(!t[o]){t[o]={};for(var n=0;n<o.length;n++)t[o][o.charAt(n)]=n}return t[o][r]}var r=String.fromCharCode,n="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=",t={},i={compressToBase64:function(o){if(null==o)return"";var r=i._compress(o,6,function(o){return n.charAt(o)});switch(r.length%4){default:case 0:return r;case 1:return r+"===";case 2:return r+"==";case 3:return r+"="}},decompressFromBase64:function(r){return null==r?"":""==r?null:i._decompress(r.length,32,function(e){return o(n,r.charAt(e))})},_compress:function(o,r,n){if(null==o)return"";var e,t,i,s={},p={},u="",c="",a="",l=2,f=3,h=2,d=[],m=0,v=0;for(i=0;i<o.length;i+=1)if(u=o.charAt(i),Object.prototype.hasOwnProperty.call(s,u)||(s[u]=f++,p[u]=!0),c=a+u,Object.prototype.hasOwnProperty.call(s,c))a=c;else{if(Object.prototype.hasOwnProperty.call(p,a)){if(a.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==r-1?(v=0,d.push(n(m)),m=0):v++;for(t=a.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=a.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}l--,0==l&&(l=Math.pow(2,h),h++),delete p[a]}else for(t=s[a],e=0;e<h;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;l--,0==l&&(l=Math.pow(2,h),h++),s[c]=f++,a=String(u)}if(""!==a){if(Object.prototype.hasOwnProperty.call(p,a)){if(a.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==r-1?(v=0,d.push(n(m)),m=0):v++;for(t=a.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=a.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}l--,0==l&&(l=Math.pow(2,h),h++),delete p[a]}else for(t=s[a],e=0;e<h;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;l--,0==l&&(l=Math.pow(2,h),h++)}for(t=2,e=0;e<h;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;for(;;){if(m<<=1,v==r-1){d.push(n(m));break}v++}return d.join("")},_decompress:function(o,n,e){var t,i,s,p,u,c,a,l=[],f=4,h=4,d=3,m="",v=[],g={val:e(0),position:n,index:1};for(t=0;t<3;t+=1)l[t]=t;for(s=0,u=Math.pow(2,2),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;switch(s){case 0:for(s=0,u=Math.pow(2,8),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;a=r(s);break;case 1:for(s=0,u=Math.pow(2,16),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;a=r(s);break;case 2:return""}for(l[3]=a,i=a,v.push(a);;){if(g.index>o)return"";for(s=0,u=Math.pow(2,d),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;switch(a=s){case 0:for(s=0,u=Math.pow(2,8),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;l[h++]=r(s),a=h-1,f--;break;case 1:for(s=0,u=Math.pow(2,16),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;l[h++]=r(s),a=h-1,f--;break;case 2:return v.join("")}if(0==f&&(f=Math.pow(2,d),d++),l[a])m=l[a];else{if(a!==h)return null;m=i+i.charAt(0)}v.push(m),l[h++]=i+m.charAt(0),f--,i=m,0==f&&(f=Math.pow(2,d),d++)}}};return i}();
-const APP_VERSION="4.2.1";
+const APP_VERSION="4.3.0";
 const STORE_KEY="awtd_meta_calc_v1";
 
 const CHANGELOG=[
+ {v:"4.3.0",title:"Tier List Maker",date:"2026-12-14",notes:["Official Tiers is now the Tier Maker, rebuilt with a sharp, square grid: solid colour labels, edge-to-edge tiles and a cleaner header.","Drag and drop units between rows and positions, on mouse or touch. Drag a unit into the pool to remove it.","Unit pool: every unit, sorted by meta rank, with search, element filters and Hide placed. Tap a row label to make it the target, then tap units to add them.","Data the original tier maker can't give you: Meta rank badges on every unit, ⚡ Fill a row with the top units by meta score (by element if the row is named after one), ⇅ Sort a row by meta score, and a new list template that auto-fills S–D from Meta Calc's scores.","Options: tile size S/M/L, show or hide names, rank numbers, meta rank and element bars, solid or outline labels, and a watermark toggle for the image.","Undo and redo (also Ctrl+Z / Ctrl+Y), a move dock for the selected unit, Delete to remove it, empty or delete rows, row colours, and templates for new lists: copy, element roles, classic S–F or auto-filled.","⋯ menu: duplicate a list, copy a share code, import someone's share code, reset or delete.","The downloaded image matches the new look: square tiles, solid label blocks, element bars and badges as you set them."]},
  {v:"4.2.1",title:"In-App Dialogs",date:"2026-12-14",notes:["Making, deleting and resetting tier lists, adding or removing rows and adding unknown units now use the app's own dialogs instead of the browser's plain pop-ups.","New tier list: name it and pick Copy or Empty rows in one go, with a colour preview of the rows. Delete shows the list's rows and unit count, in red. Add row lets you pick the row colour.","Passive editor, custom abilities, theme saving and rating resets use the same dialogs. On phones they slide up from the bottom."]},
  {v:"4.2.0",title:"Shared Tier Lists",date:"2026-12-14",notes:["Glyph and Ennqiii can now see every tier list anyone has made: Official Tiers → 👁 Everyone's lists, grouped by who made it, with search. Open one to view it, download it as an image or copy it into your own lists.","Everyone else still only sees the tier lists they made themselves. Making your first list asks for an optional name, and notes that admins can see your lists.","The audit log now records tier lists being created, edited and deleted, with a row-by-row before → after, plus a filter for tier lists only or admin changes only.","Lists are saved a couple of seconds after the last change, and any made before this update upload on the next visit."]},
  {v:"4.1.6",title:"Moon Princess Nuke",date:"2026-12-13",notes:["Moon Princess (Funny Vamp)'s Marble Phantasm now deals Total DMG across the whole map, graded as an uncapped instant nuke. It still timestops all enemies and buffs every unit's ATK."]},
@@ -5443,7 +5518,7 @@ const NAV=[
  {id:"passives",label:"Passives",g:"Explore"},
  {id:"profiles",label:"Profiles",g:"Explore"},
  {id:"tierlist",label:"Tier List",g:"Rankings"},
- {id:"roles",label:"Official Tiers",g:"Rankings"},
+ {id:"roles",label:"Tier Maker",g:"Rankings"},
  {id:"stats",label:"Statistics",g:"Rankings"},
  {id:"rate",label:"Rate Units",g:"Rankings"},
  {id:"calculator",label:"Meta Calculator",g:"Tools"},
@@ -5588,7 +5663,7 @@ function buildHome(){
  const tierCounts=[...state.tiers].reverse().map(t=>({t,n:lb.filter(({s})=>s.tier.key===t.key).length})).filter(x=>x.n);
  const maxN=Math.max(1,...tierCounts.map(x=>x.n));
  const ico=u=>{ const img=tierImgFor(u); return img?`<img src="${img}" alt="">`:"⬡"; };
- const actions=[["h2h","⚔","Head to Head","Pit units or teams"],["tierlist","🏆","Tier List","Units & categories"],["roles","🎖","Official Tiers","Edit & export"],["units","▣","Units","Browse the roster"],["passives","✦","Passives","Edit mechanics"],["abyss","🌌","Abyss","Buffed categories"]];
+ const actions=[["h2h","⚔","Head to Head","Pit units or teams"],["tierlist","🏆","Tier List","Units & categories"],["roles","🎖","Tier Maker","Make & export lists"],["units","▣","Units","Browse the roster"],["passives","✦","Passives","Edit mechanics"],["abyss","🌌","Abyss","Buffed categories"]];
  wrap.innerHTML=`
   <section class="hm-hero nx-hero">
    <div class="nx-hero-art" aria-hidden="true">${heroArtSrc()?`<img src="${heroArtSrc()}" alt="">`:""}</div>
@@ -8730,14 +8805,15 @@ function buildSettings(opts){
   el.innerHTML = state.savedThemes.length? state.savedThemes.map((t,i)=>
    `<div class="row" style="justify-content:space-between;background:rgba(255,255,255,.03);padding:6px 8px;border-radius:8px;">
      <span style="font-size:12px;">${esc(t.name)}</span>
-     <div class="row"><button class="btn" data-loadtheme="${i}">Load</button><button class="btn btn-danger" data-deltheme="${i}">✕</button></div>
+     <div class="row"><button class="btn" data-loadtheme="${i}">Load</button><button class="btn btn-danger" data-deltheme="${i}">🗑 Delete</button></div>
     </div>`).join("") : `<div class="empty" style="padding:8px;">No saved themes yet.</div>`;
   el.querySelectorAll("[data-loadtheme]").forEach(b=>b.addEventListener("click",()=>{
    state.theme=Object.assign({},state.savedThemes[+b.dataset.loadtheme].theme);
    applyTheme(); persist(); renderContent();
   }));
-  el.querySelectorAll("[data-deltheme]").forEach(b=>b.addEventListener("click",()=>{
-   state.savedThemes.splice(+b.dataset.deltheme,1); persist(); drawSavedThemes();
+  el.querySelectorAll("[data-deltheme]").forEach(b=>b.addEventListener("click",async()=>{ const i=+b.dataset.deltheme, th=state.savedThemes[i]; if(!th) return;
+   if(!await uiConfirm("Delete theme?",`<b>${esc(th.name)}</b> will be removed from your saved themes. Your current colours stay as they are.`,{danger:true,ok:"Delete theme"})) return;
+   state.savedThemes.splice(i,1); persist(); drawSavedThemes(); showToast("Theme deleted");
   }));
  }
  drawSavedThemes();
@@ -10256,89 +10332,258 @@ const uiAlert=(title,msg,opt)=>uiDialog(Object.assign({title,msg,ok:"OK",cancel:
 function tlStrip(t,empty){ return `<span class="ui-strip">${(t.rows||[]).slice(0,7).map(r=>`<i class="${empty||!((t.items||{})[r.id]||[]).length?"e":""}" style="--c:${esc(r.color||"#9ca3af")}"></i>`).join("")}</span>`; }
 function tlUnitCount(t){ return Object.values(t.items||{}).reduce((a,b)=>a+((b||[]).length),0); }
 function buildOfficialTiers(){
- const wrap=document.createElement("div");
+ // ===== Tier List Maker (v4.3): sharp grid, drag & drop, unit pool, meta ranks, undo/redo, share codes, sharp PNG export =====
+ const wrap=document.createElement("div"); wrap.className="tm";
  const byName={}; state.units.forEach(u=>{ byName[u.name]=u; });
- let edit=false, sel=null, ext=null;
+ const LB={}; try{ unitLeaderboard().forEach(({u,s},i)=>{ LB[u.name]={s,rank:i+1}; }); }catch(e){}
+ let edit=false, sel=null, ext=null, actRow=null, menu=false, noClick=0;
+ const pool={q:"",el:"",hide:true}, hist=[], redo=[];
+ const O=()=>{ state.tmOpt=Object.assign({size:"m",names:true,nums:true,meta:false,elem:true,label:"solid",mark:false},state.tmOpt||{}); return state.tmOpt; };
+ const setO=(k,v)=>{ O()[k]=v; persistSoon(); draw(); };
+ const cur=()=>ext?ext.t:tlGet(state.activeTierList||"official");
+ const snap=()=>JSON.stringify(cur());
+ function mut(fn){ const t=JSON.parse(snap()); hist.push(snap()); if(hist.length>80) hist.shift(); redo.length=0; fn(t); tlSave(t); draw(); }
+ function undo(){ if(!hist.length||ext) return; redo.push(snap()); tlSave(JSON.parse(hist.pop())); sel=null; draw(); }
+ function redoF(){ if(!redo.length||ext) return; hist.push(snap()); tlSave(JSON.parse(redo.pop())); sel=null; draw(); }
+ const ink=hex=>{ const m=/^#?([0-9a-f]{6})$/i.exec(String(hex||"").trim()); if(!m) return "#0b0c12"; const n=parseInt(m[1],16), r=n>>16&255, g=n>>8&255, b=n&255; return (0.299*r+0.587*g+0.114*b)>150?"#0b0c12":"#ffffff"; };
+ const elCols=u=>((u&&u.elements)||[]).map(k=>(elementOf(k)||{}).color).filter(Boolean);
+ const rowEl=r=>{ const l=String(r.label||"").toLowerCase(); const e=ELEMENTS.find(x=>l.includes(x.key)); return e?e.key:""; };
+ const placed=t=>{ const s=new Set(); Object.values(t.items||{}).forEach(a=>(a||[]).forEach(n=>s.add(n))); return s; };
+
+ function tile(n,i,r,inPool){ const u=byName[n], o=O(), L=LB[n], isSel=!inPool&&sel&&sel.row===r.id&&sel.i===i, ec=elCols(u);
+  return `<div class="tm-t${isSel?" sel":""}${u?"":" unk"}" data-n="${esc(n)}" ${inPool?'data-pool="1"':`data-i="${i}"`} title="${esc(n)}${L?` · Meta #${L.rank} · ${esc(L.s.tier.label)}`:""}">
+   <div class="tm-im">${u?unitIconInner(u,"tm-img","tm-gl"):'<span class="tm-gl">?</span>'}</div>
+   ${o.elem&&ec.length?`<i class="tm-el" style="background:${ec.length>1?`linear-gradient(90deg,${ec.join(",")})`:ec[0]}"></i>`:""}
+   ${o.nums&&!inPool?`<b class="tm-no">${i+1}</b>`:""}
+   ${o.meta&&L?`<b class="tm-mt" style="--mc:${esc(L.s.tier.color)}">#${L.rank}</b>`:""}
+   ${o.names?`<span class="tm-nm">${esc(n)}</span>`:""}</div>`; }
+
+ function poolHTML(t){ const on=placed(t), q=pool.q.toLowerCase();
+  let L=state.units.filter(u=>!(pool.hide&&on.has(u.name))&&(!pool.el||(u.elements||[]).includes(pool.el))&&(!q||u.name.toLowerCase().includes(q)||String(u.anime||"").toLowerCase().includes(q)));
+  L.sort((a,b)=>((LB[a.name]||{}).rank||9999)-((LB[b.name]||{}).rank||9999)||a.name.localeCompare(b.name));
+  const total=L.length; L=L.slice(0,150); const ar=t.rows.find(r=>r.id===actRow)||t.rows[0];
+  return `<section class="tm-pool" data-poolzone="1">
+   <div class="tm-ph"><b>Unit pool</b><span>${total} unit${total===1?"":"s"} · tap to add to <em style="--tc:${esc(ar?ar.color:"#888")}">${esc(ar?ar.label:"—")}</em>, or drag into any row. Drag a unit here to take it off the list.</span></div>
+   <div class="tm-pf"><input class="tm-pq" placeholder="Search units or anime" value="${esc(pool.q)}">
+    <div class="tm-seg">${[["","All"]].concat(ELEMENTS.map(e=>[e.key,e.label])).map(([k,l])=>`<button type="button" data-pel="${k}" class="${pool.el===k?"on":""}" ${k?`style="--ec:${elementOf(k).color}"`:""}>${l}</button>`).join("")}</div>
+    <button type="button" class="tm-tg${pool.hide?" on":""}" data-phide>Hide placed</button></div>
+   <div class="tm-items tm-pitems">${L.map(u=>tile(u.name,0,null,true)).join("")||`<span class="tm-empty">Nothing matches.</span>`}${total>150?`<span class="tm-empty">+${total-150} more, search to narrow down</span>`:""}</div></section>`; }
+
  function draw(){
   if(ext) edit=false;
-  const t=ext?ext.t:tlGet(state.activeTierList||"official"), lists=tlAll();
-  const editedOfficial=(state.tierLists||[]).some(x=>x.id==="official");
-  wrap.innerHTML=`${ext?`<div class="card tl-ext"><span>👁 Viewing <b>${esc(ext.author||"?")}</b>'s tier list · updated ${new Date(ext.at).toLocaleString("en-GB",{dateStyle:"medium",timeStyle:"short"})}</span><span class="sp"></span><button class="btn" id="tlCopy" type="button">Copy to my lists</button><button class="btn btn-accent" id="tlExtX" type="button">✕ Back to mine</button></div>`:""}<div class="card tl2-head">
-   <div class="tl2-title"><div><h3 style="margin:0;">${esc(t.name)}</h3><div class="wk-note" style="margin:2px 0 0;">${esc(t.sub||"")}${t.id==="official"&&editedOfficial?" · <b style='color:#ffb020;'>edited</b>":""}. Rows are roles, ranked left to right (best first).${!ext&&!tlCanSeeAll()?` Your tier lists are private to you (the app's admins can view them).`:""}</div></div>
-    <div class="row" style="gap:6px;flex-wrap:wrap;">
-     ${ext?"":`<select id="tlPick">${lists.map(x=>`<option value="${esc(x.id)}"${x.id===t.id?" selected":""}>${esc(x.name)}</option>`).join("")}</select>`}
-     <button class="btn" id="tlPng" type="button">⬇ Download image</button>
-     ${ext?"":`<button class="btn ${edit?"btn-accent":""}" id="tlEdit" type="button">${edit?"✓ Done":"✎ Edit"}</button>
-     <button class="btn" id="tlNew" type="button">+ New tier list</button>`}
-     ${tlCanSeeAll()?`<button class="btn" id="tlAll" type="button">👁 Everyone's lists</button>`:""}
-    </div></div>
-   ${edit?`<div class="row tl2-tools" style="gap:6px;flex-wrap:wrap;margin-top:10px;">
-     <input id="tlName" value="${esc(t.name)}" placeholder="Name" style="width:200px;"><input id="tlSub" value="${esc(t.sub||"")}" placeholder="Subtitle" style="flex:1;min-width:160px;">
-     <button class="btn" id="tlAddRow" type="button">+ Row</button>
-     ${t.id==="official"?(editedOfficial?`<button class="btn" id="tlReset" type="button">Reset to official</button>`:""):`<button class="btn" id="tlDel" type="button">Delete list</button>`}
-    </div><div class="wk-note" style="margin:8px 0 0;">Tap a unit to select it, then use ◀ ▶ to move it, ▲ ▼ to change row, or ✕ to remove. "+ Add" puts a unit at the end of a row.</div>`:""}
+  const t=cur(), lists=tlAll(), o=O(), editedOfficial=(state.tierLists||[]).some(x=>x.id==="official");
+  if(!actRow||!t.rows.some(r=>r.id===actRow)) actRow=(t.rows[0]||{}).id||null;
+  const nUnits=t.rows.reduce((a,r)=>a+((t.items[r.id]||[]).length),0);
+  wrap.className="tm sz-"+o.size+(edit?" ed":"")+(o.label==="outline"?" lab-o":"");
+  wrap.innerHTML=`${ext?`<div class="tm-ext"><span>👁 Viewing <b>${esc(ext.author||"?")}</b>'s list · updated ${new Date(ext.at).toLocaleString("en-GB",{dateStyle:"medium",timeStyle:"short"})}</span><span class="sp"></span><button type="button" class="tm-b" id="tlCopy">Copy to my lists</button><button type="button" class="tm-b pri" id="tlExtX">✕ Back to mine</button></div>`:""}
+  <header class="tm-head">
+   <div class="tm-ttl"><span class="tm-kick">Tier List Maker${t.id==="official"?" · Official":""}${t.id==="official"&&editedOfficial?' · <i>edited</i>':""}</span>
+    ${edit?`<input class="tm-tin" id="tlName" value="${esc(t.name)}" placeholder="List name" maxlength="60"><input class="tm-sin" id="tlSub" value="${esc(t.sub||"")}" placeholder="Subtitle" maxlength="120">`
+     :`<h2>${esc(t.name)}</h2><p>${esc(t.sub||"")}</p>`}
+    <div class="tm-stats"><span><b>${t.rows.length}</b> rows</span><span><b>${nUnits}</b> units</span>${!ext&&!tlCanSeeAll()?`<span>Private to you · admins can view</span>`:""}</div></div>
+   <div class="tm-bar">
+    ${ext?"":`<select id="tlPick" class="tm-sel">${lists.map(x=>`<option value="${esc(x.id)}"${x.id===t.id?" selected":""}>${esc(x.name)}</option>`).join("")}</select>`}
+    ${ext?"":`<button type="button" class="tm-b ${edit?"pri":""}" id="tlEdit">${edit?"✓ Done":"✎ Edit"}</button><button type="button" class="tm-b" id="tlNew">＋ New</button>`}
+    <button type="button" class="tm-b" id="tlPng">⬇ Image</button>
+    ${tlCanSeeAll()?`<button type="button" class="tm-b" id="tlAll">👁 Everyone's</button>`:""}
+    ${ext?"":`<div class="tm-mw"><button type="button" class="tm-b" id="tlMore" aria-label="More">⋯</button>${menu?`<div class="tm-menu">
+     <button type="button" data-m="dup">⧉ Duplicate list</button><button type="button" data-m="code">⇪ Copy share code</button><button type="button" data-m="imp">⇩ Import share code</button>
+     ${t.id==="official"?(editedOfficial?`<button type="button" data-m="reset" class="bad">↺ Reset to official</button>`:""):`<button type="button" data-m="del" class="bad">🗑 Delete list</button>`}</div>`:""}</div>`}
+   </div>
+  </header>
+  <div class="tm-opts">
+   <div class="tm-og"><span>Size</span><div class="tm-seg">${[["s","S"],["m","M"],["l","L"]].map(([k,l])=>`<button type="button" data-o="size" data-v="${k}" class="${o.size===k?"on":""}">${l}</button>`).join("")}</div></div>
+   <div class="tm-og"><span>Show</span><div class="tm-seg">${[["names","Names"],["nums","Rank #"],["meta","Meta rank"],["elem","Element"]].map(([k,l])=>`<button type="button" data-o="${k}" class="${o[k]?"on":""}">${l}</button>`).join("")}</div></div>
+   <div class="tm-og"><span>Labels</span><div class="tm-seg">${[["solid","Solid"],["outline","Outline"]].map(([k,l])=>`<button type="button" data-o="label" data-v="${k}" class="${o.label===k?"on":""}">${l}</button>`).join("")}</div></div>
+   <div class="tm-og"><span>Image</span><div class="tm-seg"><button type="button" data-o="mark" class="${o.mark?"on":""}">Watermark</button></div></div>
+   ${edit?`<div class="tm-og tm-ur"><button type="button" class="tm-b" id="tmUndo" ${hist.length?"":"disabled"}>↶ Undo</button><button type="button" class="tm-b" id="tmRedo" ${redo.length?"":"disabled"}>↷ Redo</button></div>`:""}
   </div>
-  ${t.rows.map((r,ri)=>{ const its=t.items[r.id]||[];
-   if(!edit&&!its.length) return "";
-   return `<div class="tl2-row" data-row="${esc(r.id)}" style="--tc:${r.color};">
-    <div class="tl2-lab">${edit?`<input class="tl2-labin" data-rl="${esc(r.id)}" value="${esc(r.label)}"><input type="color" data-rc="${esc(r.id)}" value="${r.color}"><div class="row" style="gap:4px;"><button class="btn tl2-mini" data-rmv="${ri}" data-dir="-1" type="button">▲</button><button class="btn tl2-mini" data-rmv="${ri}" data-dir="1" type="button">▼</button><button class="btn tl2-mini" data-rdel="${esc(r.id)}" type="button">✕</button></div>`:`<span>${esc(r.label)}</span>`}</div>
-    <div class="tl2-items">${its.map((n,i)=>{ const u=byName[n]; const s=sel&&sel.row===r.id&&sel.i===i;
-     return `<div class="tl2-unit${s?" sel":""}" data-u="${esc(n)}" data-i="${i}" title="${esc(n)}"><div class="tl2-ico">${u?unitIconInner(u,"ot-img","ot-glyph"):'<span class="ot-glyph">⬡</span>'}<span class="ot-pos">${i+1}</span></div><span class="tl2-name">${esc(n)}</span>
-      ${s?`<div class="tl2-ctl"><button data-mv="-1" type="button">◀</button><button data-mv="1" type="button">▶</button><button data-rw="-1" type="button">▲</button><button data-rw="1" type="button">▼</button><button data-rm type="button">✕</button></div>`:""}</div>`; }).join("")}
-     ${edit?`<div class="tl2-add"><input list="tlUnitsDl" placeholder="+ Add unit" data-add="${esc(r.id)}"></div>`:""}</div>
-   </div>`; }).join("")}
-  ${edit?`<datalist id="tlUnitsDl">${state.units.map(u=>`<option value="${esc(u.name)}"></option>`).join("")}</datalist>`:""}`;
+  ${edit?`<div class="tm-hint">Drag units between rows or into the pool. Tap a row's label to make it the target for the pool. Tap a unit for move buttons.</div>`:""}
+  <div class="tm-grid">${t.rows.map((r,ri)=>{ const its=t.items[r.id]||[]; if(!edit&&!its.length) return "";
+   const el=rowEl(r);
+   return `<section class="tm-row${edit&&actRow===r.id?" act":""}" data-row="${esc(r.id)}" style="--tc:${esc(r.color)};--tk:${ink(r.color)}">
+    <div class="tm-lab" data-act="${esc(r.id)}">${edit?`<input class="tm-lin" data-rl="${esc(r.id)}" value="${esc(r.label)}" maxlength="40"><label class="tm-col" title="Row colour"><input type="color" data-rc="${esc(r.id)}" value="${esc(r.color)}"></label>`:`<span>${esc(r.label)}</span>`}<em>${its.length}</em></div>
+    <div class="tm-items" data-drop="${esc(r.id)}">${its.map((n,i)=>tile(n,i,r,false)).join("")}${edit&&!its.length?`<span class="tm-empty">Drop units here</span>`:""}</div>
+    ${edit?`<div class="tm-rt">
+     <button type="button" data-ra="up" data-ri="${ri}" title="Move row up" ${ri?"":"disabled"}>▲</button><button type="button" data-ra="down" data-ri="${ri}" title="Move row down" ${ri<t.rows.length-1?"":"disabled"}>▼</button>
+     <button type="button" data-ra="fill" data-ri="${ri}" title="Fill with the top${el?" "+el:""} units by meta score">⚡</button><button type="button" data-ra="sort" data-ri="${ri}" title="Sort this row by meta score" ${its.length>1?"":"disabled"}>⇅</button>
+     <button type="button" data-ra="clear" data-ri="${ri}" title="Empty this row" ${its.length?"":"disabled"}>⌫</button><button type="button" data-ra="del" data-ri="${ri}" title="Delete row" class="bad">✕</button></div>`:""}
+   </section>`; }).join("")||`<div class="tm-none">This list is empty. Press ✎ Edit to add units.</div>`}</div>
+  ${edit?`<button type="button" class="tm-addrow" id="tlAddRow">＋ Add row</button>${poolHTML(t)}`:""}
+  ${edit&&sel?(()=>{ const n=(t.items[sel.row]||[])[sel.i]; if(n==null) return ""; return `<div class="tm-dock"><b>${esc(n)}</b><span class="sp"></span><button type="button" data-mv="-1" title="Left">◀</button><button type="button" data-mv="1" title="Right">▶</button><button type="button" data-rw="-1" title="Row up">▲</button><button type="button" data-rw="1" title="Row down">▼</button><button type="button" data-rm class="bad" title="Remove">✕</button><button type="button" data-unsel title="Close">Done</button></div>`; })():""}`;
   bind(t);
  }
- function mut(fn){ const t=JSON.parse(JSON.stringify(tlGet(state.activeTierList||"official"))); fn(t); tlSave(t); draw(); }
+
+ // ---- drag & drop (mouse and touch) ----
+ let drag=null;
+ function dropAt(x,y){ const el=document.elementFromPoint(x,y); if(!el) return null;
+  if(el.closest("[data-poolzone]")) return {pool:true,box:el.closest("[data-poolzone]")};
+  const box=el.closest("[data-drop]"); if(!box) return null;
+  const kids=[...box.querySelectorAll(":scope>.tm-t")].filter(k=>k!==drag.src); let idx=kids.length;
+  for(let i=0;i<kids.length;i++){ const r=kids[i].getBoundingClientRect(); if(y<r.top) { idx=i; break; } if(y<=r.bottom&&x<r.left+r.width/2){ idx=i; break; } }
+  return {row:box.dataset.drop,box,idx,before:kids[idx]||null}; }
+ function dragStart(e,src){ const r=src.getBoundingClientRect(), gh=src.cloneNode(true); gh.classList.add("tm-ghost"); gh.style.width=r.width+"px"; gh.style.height=r.height+"px"; document.body.appendChild(gh);
+  const mk=document.createElement("i"); mk.className="tm-ins"; mk.style.height=r.height+"px";
+  drag={src,gh,mk,ox:e.clientX-r.left,oy:e.clientY-r.top,tgt:null,from:src.dataset.pool?null:{row:src.closest("[data-drop]").dataset.drop,i:+src.dataset.i},n:src.dataset.n};
+  src.classList.add("tm-src"); wrap.classList.add("dragging"); }
+ function dragMove(e){ const d=drag; d.gh.style.transform=`translate(${e.clientX-d.ox}px,${e.clientY-d.oy}px)`;
+  const tg=dropAt(e.clientX,e.clientY); d.tgt=tg; wrap.querySelectorAll(".tm-hot").forEach(x=>x.classList.remove("tm-hot"));
+  if(tg&&tg.row){ if(tg.before) tg.box.insertBefore(d.mk,tg.before); else tg.box.appendChild(d.mk); tg.box.closest(".tm-row").classList.add("tm-hot"); }
+  else { d.mk.remove(); if(tg&&tg.pool) tg.box.classList.add("tm-hot"); }
+  const m=60, vh=innerHeight; if(e.clientY<m) scrollBy(0,-14); else if(e.clientY>vh-m) scrollBy(0,14); }
+ function dragEnd(){ const d=drag; drag=null; d.gh.remove(); d.mk.remove(); d.src.classList.remove("tm-src"); wrap.classList.remove("dragging"); wrap.querySelectorAll(".tm-hot").forEach(x=>x.classList.remove("tm-hot")); noClick=Date.now();
+  const tg=d.tgt; if(!tg) return;
+  if(tg.pool){ if(d.from) mut(x=>{ (x.items[d.from.row]||[]).splice(d.from.i,1); }); sel=null; return; }
+  mut(x=>{ const to=x.items[tg.row]=x.items[tg.row]||[]; let idx=tg.idx;
+   if(d.from){ const fr=x.items[d.from.row]||[]; fr.splice(d.from.i,1); }
+   const dup=to.indexOf(d.n); if(dup>=0){ to.splice(dup,1); if(dup<idx) idx--; }
+   to.splice(Math.max(0,Math.min(idx,to.length)),0,d.n); sel=null; actRow=tg.row; }); }
+ wrap.addEventListener("dragstart",e=>{ if(e.target.closest&&e.target.closest(".tm-t")) e.preventDefault(); });
+ wrap.addEventListener("pointerdown",e=>{ if(!edit||e.button>0) return; const src=e.target.closest(".tm-t"); if(!src||e.target.closest("button,input")) return;
+  const sx=e.clientX, sy=e.clientY, pid=e.pointerId; let on=false;
+  const mv=ev=>{ if(ev.pointerId!==pid) return; if(!on){ if(Math.hypot(ev.clientX-sx,ev.clientY-sy)<7) return; on=true; dragStart(e,src); } ev.preventDefault(); dragMove(ev); };
+  const up=ev=>{ if(ev.pointerId!==pid) return; removeEventListener("pointermove",mv); removeEventListener("pointerup",up); removeEventListener("pointercancel",up); if(on) dragEnd(); };
+  addEventListener("pointermove",mv,{passive:false}); addEventListener("pointerup",up); addEventListener("pointercancel",up); });
+
+ const keys=e=>{ if(!wrap.isConnected){ document.removeEventListener("keydown",keys); return; } if(!edit||e.target.closest("input,textarea,select")) return;
+  const k=e.key.toLowerCase(); if((e.ctrlKey||e.metaKey)&&k==="z"&&!e.shiftKey){ e.preventDefault(); undo(); } else if((e.ctrlKey||e.metaKey)&&(k==="y"||(k==="z"&&e.shiftKey))){ e.preventDefault(); redoF(); }
+  else if(sel&&(k==="delete"||k==="backspace")){ e.preventDefault(); const s=sel; sel=null; mut(x=>{ (x.items[s.row]||[]).splice(s.i,1); }); } else if(k==="escape"&&sel){ sel=null; draw(); } };
+ document.addEventListener("keydown",keys);
+
+ async function exportPNG(t,b){ b.disabled=true; const tx=b.textContent; b.textContent="Rendering…"; try{ await downloadTmPNG(t,O(),byName,LB); }finally{ b.disabled=false; b.textContent=tx; } }
+
  function bind(t){
-  const q=s=>wrap.querySelector(s);
-  const xb=q("#tlExtX"); if(xb) xb.addEventListener("click",()=>{ ext=null; sel=null; draw(); });
-  const cb=q("#tlCopy"); if(cb) cb.addEventListener("click",()=>{ const nt=JSON.parse(JSON.stringify(ext.t)); nt.id="tl_"+Date.now().toString(36); nt.name=nt.name+" ("+(ext.author||"copy")+")"; tlSave(nt); state.activeTierList=nt.id; ext=null; draw(); showToast("Copied to your tier lists"); });
-  const ab=q("#tlAll"); if(ab) ab.addEventListener("click",()=>openAllTierLists(r=>{ ext=r; sel=null; draw(); window.scrollTo({top:0,behavior:"smooth"}); }));
-  if(ext){ q("#tlPng").addEventListener("click",async e=>{ const b=e.currentTarget; b.disabled=true; b.textContent="Rendering…"; try{ await downloadTierPNG(tlSpec(ext.t,byName),(ext.t.name||"tier-list").replace(/[^a-z0-9]+/gi,"-").toLowerCase()+".png"); }finally{ b.disabled=false; b.textContent="⬇ Download image"; } });
-   wrap.querySelectorAll("[data-u]").forEach(el=>el.addEventListener("click",()=>{ const u=byName[el.dataset.u]; if(u) openWikiUnit(u.id); })); return; }
-  q("#tlPick").addEventListener("change",e=>{ state.activeTierList=e.target.value; sel=null; persistSoon(); draw(); });
-  q("#tlPng").addEventListener("click",async e=>{ const b=e.currentTarget; b.disabled=true; b.textContent="Rendering…"; try{ await downloadTierPNG(tlSpec(tlGet(state.activeTierList||"official"),byName),(t.name||"tier-list").replace(/[^a-z0-9]+/gi,"-").toLowerCase()+".png"); }finally{ b.disabled=false; b.textContent="⬇ Download image"; } });
-  q("#tlEdit").addEventListener("click",()=>{ edit=!edit; sel=null; draw(); });
-  q("#tlNew").addEventListener("click",async()=>{ const base=tlGet(state.activeTierList||"official"), askName=!isAdmin()&&!tlAuthor();
-   const v=await uiDialog({title:"New tier list",icon:"🏆",ok:"Create list",
-    fields:[{k:"name",label:"List name",value:"My Tier List",placeholder:"e.g. Late game carries",req:true,max:60}].concat(askName?[{k:"who",label:"Your name (optional)",placeholder:"Shown next to your lists",max:40,hint:"Your tier lists stay private to you. The app's admins can see them, with this name."}]:[]),
-    body:`<div class="ui-f">Start from<div class="ui-seg"><button type="button" class="ui-opt on" data-src="copy">${tlStrip(base)}<b>Copy of ${esc(base.name)}</b><span>Same rows and units, ready to rearrange</span></button><button type="button" class="ui-opt" data-src="empty">${tlStrip(base,true)}<b>Empty rows</b><span>Same rows, no units yet</span></button></div></div>`,
-    onMount:(ov,out)=>{ out.src="copy"; ov.querySelectorAll("[data-src]").forEach(b=>b.addEventListener("click",()=>{ out.src=b.dataset.src; ov.querySelectorAll("[data-src]").forEach(x=>x.classList.toggle("on",x===b)); })); } });
-   if(!v) return; const copy=v.src!=="empty";
-   if(askName){ try{ localStorage.setItem("awtd_tlname",(v.who||"").slice(0,40)||"-"); }catch(e){} }
-   const nt={id:"tl_"+Date.now().toString(36),name:v.name,sub:copy?"Based on "+base.name:"Custom tier list",rows:JSON.parse(JSON.stringify(base.rows)),items:{}}; base.rows.forEach(r=>nt.items[r.id]=copy?(base.items[r.id]||[]).slice():[]);
-   tlSave(nt); state.activeTierList=nt.id; edit=true; sel=null; draw(); showToast("Created "+v.name); });
-  if(!edit) { wrap.querySelectorAll("[data-u]").forEach(el=>el.addEventListener("click",()=>{ const u=byName[el.dataset.u]; if(u) openWikiUnit(u.id); })); return; }
-  q("#tlName").addEventListener("change",e=>mut(x=>x.name=e.target.value||x.name));
-  q("#tlSub").addEventListener("change",e=>mut(x=>x.sub=e.target.value));
-  q("#tlAddRow").addEventListener("click",async()=>{ const COLS=["#ef4444","#f97316","#facc15","#4ade80","#22d3ee","#60a5fa","#a78bfa","#f472b6","#9ca3af"];
-   const v=await uiDialog({title:"Add a row",icon:"➕",ok:"Add row",fields:[{k:"l",label:"Row name",placeholder:"e.g. S+ or Early Nature",req:true,max:40}],
-    body:`<div class="ui-f">Colour<div class="ui-sw">${COLS.map((c,i)=>`<button type="button" style="--c:${c}" data-col="${c}" class="${i===6?"on":""}" aria-label="${c}"></button>`).join("")}</div></div>`,
-    onMount:(ov,out)=>{ out.c=COLS[6]; ov.querySelectorAll("[data-col]").forEach(b=>b.addEventListener("click",()=>{ out.c=b.dataset.col; ov.querySelectorAll("[data-col]").forEach(x=>x.classList.toggle("on",x===b)); ov.querySelector(".ui-card").style.setProperty("--ac",out.c); })); } });
-   if(!v) return; mut(x=>{ const id="r_"+Date.now().toString(36); x.rows.push({id:id,label:v.l,color:v.c||"#9ca3af"}); x.items[id]=[]; }); });
-  const rs=q("#tlReset"); if(rs) rs.addEventListener("click",async()=>{ if(!await uiConfirm("Reset to official?",`Your edits to the <b>Official Tier List</b> will be thrown away and it goes back to the community version.`,{danger:true,icon:"↺",ok:"Reset"})) return; state.tierLists=(state.tierLists||[]).filter(x=>x.id!=="official"); persistSoon(); tlDeleteSync("official"); draw(); });
-  const dl=q("#tlDel"); if(dl) dl.addEventListener("click",async()=>{ const n=tlUnitCount(t);
-   if(!await uiDialog({title:"Delete tier list?",danger:true,ok:"Delete list",body:`<div class="ui-sum">${tlStrip(t)}<div><b>${esc(t.name)}</b><span>${t.rows.length} row${t.rows.length===1?"":"s"} · ${n} unit${n===1?"":"s"}</span></div></div>`,note:"This can't be undone."})) return; state.tierLists=(state.tierLists||[]).filter(x=>x.id!==t.id); tlDeleteSync(t.id); state.activeTierList="official"; edit=false; persistSoon(); draw(); });
-  wrap.querySelectorAll("[data-rl]").forEach(el=>el.addEventListener("change",()=>mut(x=>{ const r=x.rows.find(r=>r.id===el.dataset.rl); if(r) r.label=el.value||r.label; })));
-  wrap.querySelectorAll("[data-rc]").forEach(el=>el.addEventListener("change",()=>mut(x=>{ const r=x.rows.find(r=>r.id===el.dataset.rc); if(r) r.color=el.value; })));
-  wrap.querySelectorAll("[data-rmv]").forEach(el=>el.addEventListener("click",()=>mut(x=>{ const i=+el.dataset.rmv, j=i+(+el.dataset.dir); if(j<0||j>=x.rows.length) return; const tmp=x.rows[i]; x.rows[i]=x.rows[j]; x.rows[j]=tmp; })));
-  wrap.querySelectorAll("[data-rdel]").forEach(el=>el.addEventListener("click",async()=>{ const r=t.rows.find(x=>x.id===el.dataset.rdel)||{}, n=((t.items||{})[el.dataset.rdel]||[]).length;
-   if(!await uiConfirm("Remove row?",`<b>${esc(r.label||"This row")}</b>${n?` and its ${n} unit${n===1?"":"s"}`:""} will be removed from this list.`,{danger:true,ok:"Remove row"})) return; mut(x=>{ x.rows=x.rows.filter(r=>r.id!==el.dataset.rdel); delete x.items[el.dataset.rdel]; }); }));
-  wrap.querySelectorAll("[data-add]").forEach(el=>el.addEventListener("change",()=>{ const n=el.value.trim(); if(!n) return; const go=()=>mut(x=>{ const a=x.items[el.dataset.add]=x.items[el.dataset.add]||[]; if(!a.includes(n)) a.push(n); }); if(byName[n]) go(); else uiConfirm("Unknown unit",`<b>${esc(n)}</b> isn't in your units. Add it anyway?`,{icon:"❔",ok:"Add anyway"}).then(ok=>{ if(ok) go(); else el.value=""; }); }));
-  wrap.querySelectorAll("[data-u]").forEach(el=>el.addEventListener("click",e=>{ const row=el.closest("[data-row]").dataset.row, i=+el.dataset.i;
-   const bt=e.target.closest("button");
-   if(bt&&sel){ mut(x=>{ const arr=x.items[sel.row]; const n=arr[sel.i];
-     if(bt.dataset.mv){ const j=sel.i+(+bt.dataset.mv); if(j>=0&&j<arr.length){ arr.splice(sel.i,1); arr.splice(j,0,n); sel.i=j; } }
-     else if(bt.dataset.rw){ const ri=x.rows.findIndex(r=>r.id===sel.row), rj=ri+(+bt.dataset.rw); if(rj>=0&&rj<x.rows.length){ const to=x.items[x.rows[rj].id]=x.items[x.rows[rj].id]||[]; arr.splice(sel.i,1); if(!to.includes(n)) to.push(n); sel={row:x.rows[rj].id,i:to.indexOf(n)}; } }
-     else if(bt.hasAttribute("data-rm")){ arr.splice(sel.i,1); sel=null; } }); return; }
-   sel=(sel&&sel.row===row&&sel.i===i)?null:{row:row,i:i}; draw(); }));
+  const q=s=>wrap.querySelector(s), on=(s,ev,f)=>{ const el=q(s); if(el) el.addEventListener(ev,f); };
+  on("#tlExtX","click",()=>{ ext=null; sel=null; draw(); });
+  on("#tlCopy","click",()=>{ const nt=JSON.parse(JSON.stringify(ext.t)); nt.id="tl_"+Date.now().toString(36); nt.name=nt.name+" ("+(ext.author||"copy")+")"; tlSave(nt); state.activeTierList=nt.id; ext=null; draw(); showToast("Copied to your tier lists"); });
+  on("#tlAll","click",()=>openAllTierLists(r=>{ ext=r; sel=null; menu=false; draw(); window.scrollTo({top:0,behavior:"smooth"}); }));
+  on("#tlPng","click",e=>exportPNG(t,e.currentTarget));
+  wrap.querySelectorAll("[data-o]").forEach(b=>b.addEventListener("click",()=>{ const k=b.dataset.o; setO(k,b.dataset.v!=null?b.dataset.v:!O()[k]); }));
+  wrap.querySelectorAll(".tm-t").forEach(el=>el.addEventListener("click",()=>{ if(Date.now()-noClick<350) return;
+   if(!edit){ const u=byName[el.dataset.n]; if(u) openWikiUnit(u.id); return; }
+   if(el.dataset.pool){ const r=t.rows.find(x=>x.id===actRow)||t.rows[0]; if(!r){ showToast("Add a row first"); return; } const n=el.dataset.n; mut(x=>{ const a=x.items[r.id]=x.items[r.id]||[]; if(!a.includes(n)) a.push(n); }); showToast("Added to "+r.label); return; }
+   const row=el.closest("[data-drop]").dataset.drop, i=+el.dataset.i; sel=(sel&&sel.row===row&&sel.i===i)?null:{row,i}; actRow=row; draw(); }));
+  if(ext) return;
+  on("#tlPick","change",e=>{ state.activeTierList=e.target.value; sel=null; menu=false; hist.length=0; redo.length=0; persistSoon(); draw(); });
+  on("#tlEdit","click",()=>{ edit=!edit; sel=null; menu=false; draw(); });
+  on("#tlMore","click",e=>{ e.stopPropagation(); menu=!menu; draw(); });
+  if(menu){ const close=ev=>{ if(!ev.target.closest(".tm-mw")){ menu=false; document.removeEventListener("pointerdown",close,true); if(wrap.isConnected) draw(); } }; document.addEventListener("pointerdown",close,true); }
+  wrap.querySelectorAll("[data-m]").forEach(b=>b.addEventListener("click",()=>menuAct(b.dataset.m,t)));
+  on("#tlNew","click",newList);
+  on("#tmUndo","click",undo); on("#tmRedo","click",redoF);
+  if(!edit) return;
+  on("#tlName","change",e=>mut(x=>x.name=e.target.value.trim()||x.name));
+  on("#tlSub","change",e=>mut(x=>x.sub=e.target.value.trim()));
+  on("#tlAddRow","click",addRow);
+  wrap.querySelectorAll("[data-act]").forEach(el=>el.addEventListener("click",e=>{ if(e.target.closest("input")) return; actRow=el.dataset.act; draw(); }));
+  wrap.querySelectorAll("[data-rl]").forEach(el=>{ el.addEventListener("focus",()=>{ actRow=el.dataset.rl; wrap.querySelectorAll(".tm-row").forEach(r=>r.classList.toggle("act",r.dataset.row===actRow)); }); el.addEventListener("change",()=>mut(x=>{ const r=x.rows.find(r=>r.id===el.dataset.rl); if(r) r.label=el.value.trim()||r.label; })); });
+  wrap.querySelectorAll("[data-rc]").forEach(el=>{ el.addEventListener("input",()=>{ const row=el.closest(".tm-row"); row.style.setProperty("--tc",el.value); row.style.setProperty("--tk",ink(el.value)); }); el.addEventListener("change",()=>mut(x=>{ const r=x.rows.find(r=>r.id===el.dataset.rc); if(r) r.color=el.value; })); });
+  wrap.querySelectorAll("[data-ra]").forEach(b=>b.addEventListener("click",()=>rowAct(b.dataset.ra,+b.dataset.ri,t)));
+  const dock=q(".tm-dock"); if(dock) dock.addEventListener("click",e=>{ const bt=e.target.closest("button"); if(!bt||!sel) return;
+   if(bt.hasAttribute("data-unsel")){ sel=null; draw(); return; }
+   mut(x=>{ const arr=x.items[sel.row]||[], n=arr[sel.i];
+    if(bt.dataset.mv){ const j=sel.i+(+bt.dataset.mv); if(j>=0&&j<arr.length){ arr.splice(sel.i,1); arr.splice(j,0,n); sel.i=j; } }
+    else if(bt.dataset.rw){ const ri=x.rows.findIndex(r=>r.id===sel.row), rj=ri+(+bt.dataset.rw); if(rj>=0&&rj<x.rows.length){ const to=x.items[x.rows[rj].id]=x.items[x.rows[rj].id]||[]; arr.splice(sel.i,1); if(!to.includes(n)) to.push(n); sel={row:x.rows[rj].id,i:to.indexOf(n)}; } }
+    else if(bt.hasAttribute("data-rm")){ arr.splice(sel.i,1); sel=null; } }); });
+  const pq=q(".tm-pq"); if(pq) pq.addEventListener("input",()=>{ pool.q=pq.value; const p=pq.selectionStart; const sy=scrollY; draw(); const n=q(".tm-pq"); n.focus(); n.setSelectionRange(p,p); scrollTo(0,sy); });
+  wrap.querySelectorAll("[data-pel]").forEach(b=>b.addEventListener("click",()=>{ pool.el=b.dataset.pel; draw(); }));
+  on("[data-phide]","click",()=>{ pool.hide=!pool.hide; draw(); });
  }
+
+ async function rowAct(a,ri,t){ const r=t.rows[ri]; if(!r) return; const its=t.items[r.id]||[];
+  if(a==="up"||a==="down"){ const j=ri+(a==="up"?-1:1); mut(x=>{ const tmp=x.rows[ri]; x.rows[ri]=x.rows[j]; x.rows[j]=tmp; }); }
+  else if(a==="sort") mut(x=>{ (x.items[r.id]||[]).sort((p,q)=>((LB[p]||{}).rank||9999)-((LB[q]||{}).rank||9999)); });
+  else if(a==="fill"){ const el=rowEl(r); const v=await uiDialog({title:"Fill from meta",icon:"⚡",accent:r.color,ok:"Fill row",msg:`Adds the highest-scoring${el?` <b>${esc(elementOf(el).label)}</b>`:""} units by meta score to <b>${esc(r.label)}</b>, skipping any already in it.`,fields:[{k:"n",label:"How many",value:"8",max:2}],note:el?"The element comes from the row's name. Rename the row to change it.":"Name the row after an element (e.g. Early Fire) to fill it with that element only."});
+   if(!v) return; const n=Math.max(1,Math.min(40,parseInt(v.n,10)||8)); const have=new Set(its);
+   const add=Object.keys(LB).filter(nm=>!have.has(nm)&&(!el||((byName[nm]||{}).elements||[]).includes(el))).sort((p,q)=>LB[p].rank-LB[q].rank).slice(0,n);
+   if(!add.length){ showToast("No more units to add"); return; } mut(x=>{ x.items[r.id]=(x.items[r.id]||[]).concat(add); }); showToast(`Added ${add.length} to ${r.label}`); }
+  else if(a==="clear"){ if(await uiConfirm("Empty row?",`Take all <b>${its.length}</b> unit${its.length===1?"":"s"} out of <b>${esc(r.label)}</b>? You can undo this.`,{danger:true,icon:"⌫",ok:"Empty row"})) mut(x=>{ x.items[r.id]=[]; }); }
+  else if(a==="del"){ if(await uiConfirm("Delete row?",`<b>${esc(r.label)}</b>${its.length?` and its ${its.length} unit${its.length===1?"":"s"}`:""} will be removed. You can undo this.`,{danger:true,ok:"Delete row"})) mut(x=>{ x.rows=x.rows.filter(z=>z.id!==r.id); delete x.items[r.id]; }); } }
+
+ async function addRow(){ const COLS=["#ff7f7f","#ffbf7f","#ffdf7f","#ffff7f","#bfff7f","#7fff7f","#7fffff","#7fbfff","#7f7fff","#ff7fff","#bf7fbf","#e5e7eb"];
+  const v=await uiDialog({title:"Add a row",icon:"＋",ok:"Add row",fields:[{k:"l",label:"Row name",placeholder:"e.g. S+ or Early Nature",req:true,max:40}],
+   body:`<div class="ui-f">Colour<div class="ui-sw">${COLS.map((c,i)=>`<button type="button" style="--c:${c}" data-col="${c}" class="${i===7?"on":""}" aria-label="${c}"></button>`).join("")}</div></div>`,
+   onMount:(ov,out)=>{ out.c=COLS[7]; ov.querySelectorAll("[data-col]").forEach(b=>b.addEventListener("click",()=>{ out.c=b.dataset.col; ov.querySelectorAll("[data-col]").forEach(x=>x.classList.toggle("on",x===b)); ov.querySelector(".ui-card").style.setProperty("--ac",out.c); })); } });
+  if(!v) return; mut(x=>{ const id="r_"+Date.now().toString(36); x.rows.push({id,label:v.l,color:v.c||"#9ca3af"}); x.items[id]=[]; actRow=id; }); }
+
+ const TEMPLATES={
+  classic:{n:"Classic S–F",rows:[["S","#ff7f7f"],["A","#ffbf7f"],["B","#ffdf7f"],["C","#ffff7f"],["D","#bfff7f"],["F","#7fbfff"]]},
+  meta:{n:"Classic, auto-filled",rows:[["S","#ff7f7f"],["A","#ffbf7f"],["B","#ffdf7f"],["C","#ffff7f"],["D","#bfff7f"]],fill:true},
+  roles:{n:"Element roles",rows:null},
+  blank:{n:"Blank",rows:[["Tier 1","#7fbfff"]]} };
+ async function newList(){ const base=tlGet(state.activeTierList||"official"), askName=!isAdmin()&&!tlAuthor();
+  const strip=(rows,empty)=>`<span class="ui-strip">${rows.slice(0,7).map(c=>`<i class="${empty?"e":""}" style="--c:${esc(c)}"></i>`).join("")}</span>`;
+  const opts=[["copy",`Copy of ${base.name}`,"Same rows and units, ready to rearrange",strip(base.rows.map(r=>r.color))],
+   ["roles","Element roles","Early/Late rows for every element, empty",strip(base.rows.map(r=>r.color),true)],
+   ["classic","Classic S–F","Six ranked rows, empty",strip(TEMPLATES.classic.rows.map(r=>r[1]),true)],
+   ["meta","Auto-filled from meta","S–D filled from Meta Calc's scores",strip(TEMPLATES.meta.rows.map(r=>r[1]))]];
+  const v=await uiDialog({title:"New tier list",icon:"🏆",ok:"Create list",
+   fields:[{k:"name",label:"List name",value:"My Tier List",placeholder:"e.g. Late game carries",req:true,max:60}].concat(askName?[{k:"who",label:"Your name (optional)",placeholder:"Shown next to your lists",max:40,hint:"Your tier lists stay private to you. The app's admins can see them, with this name."}]:[]),
+   body:`<div class="ui-f">Start from<div class="ui-seg">${opts.map(([k,b,s,st],i)=>`<button type="button" class="ui-opt${i?"":" on"}" data-src="${k}">${st}<b>${esc(b)}</b><span>${esc(s)}</span></button>`).join("")}</div></div>`,
+   onMount:(ov,out)=>{ out.src="copy"; ov.querySelectorAll("[data-src]").forEach(b=>b.addEventListener("click",()=>{ out.src=b.dataset.src; ov.querySelectorAll("[data-src]").forEach(x=>x.classList.toggle("on",x===b)); })); } });
+  if(!v) return; if(askName){ try{ localStorage.setItem("awtd_tlname",(v.who||"").slice(0,40)||"-"); }catch(e){} }
+  const nt={id:"tl_"+Date.now().toString(36),name:v.name,sub:"",rows:[],items:{}};
+  if(v.src==="copy"||v.src==="roles"){ nt.rows=JSON.parse(JSON.stringify(base.rows)); base.rows.forEach(r=>nt.items[r.id]=v.src==="copy"?(base.items[r.id]||[]).slice():[]); nt.sub=v.src==="copy"?"Based on "+base.name:"Element roles"; }
+  else { const T=TEMPLATES[v.src]; T.rows.forEach(([l,c],i)=>{ const id="r"+i+"_"+Date.now().toString(36); nt.rows.push({id,label:l,color:c}); nt.items[id]=[]; }); nt.sub=T.n;
+   if(T.fill){ const all=Object.keys(LB).sort((p,q)=>LB[p].rank-LB[q].rank), cuts=[.06,.2,.45,.75,1]; let lo=0; nt.rows.forEach((r,i)=>{ const hi=Math.round(all.length*cuts[i]); nt.items[r.id]=all.slice(lo,hi); lo=hi; }); nt.sub="Auto-filled from Meta Calc scores"; } }
+  tlSave(nt); state.activeTierList=nt.id; edit=true; sel=null; hist.length=0; redo.length=0; draw(); showToast("Created "+v.name); }
+
+ async function menuAct(m,t){ menu=false;
+  if(m==="dup"){ const nt=JSON.parse(JSON.stringify(t)); nt.id="tl_"+Date.now().toString(36); nt.name=t.name+" (copy)"; delete nt.builtIn; tlSave(nt); state.activeTierList=nt.id; hist.length=0; draw(); showToast("Duplicated"); }
+  else if(m==="code"){ const code="AWTDTL1:"+btoa(unescape(encodeURIComponent(JSON.stringify({n:t.name,s:t.sub||"",r:t.rows.map(r=>[r.label,r.color,t.items[r.id]||[]])}))));
+   try{ await navigator.clipboard.writeText(code); showToast("Share code copied"); draw(); }catch(e){ draw(); uiDialog({title:"Share code",icon:"⇪",fields:[{k:"v",label:"Select all and copy",area:true,value:code}],ok:"Done",cancel:false}); } }
+  else if(m==="imp"){ draw(); const c=await uiPrompt("Import share code",{label:"Paste a share code",area:true,placeholder:"AWTDTL1:…"},{icon:"⇩",ok:"Import"}); if(!c) return;
+   try{ const j=JSON.parse(decodeURIComponent(escape(atob(c.trim().replace(/^AWTDTL1:/,""))))); if(!Array.isArray(j.r)) throw 0;
+    const nt={id:"tl_"+Date.now().toString(36),name:String(j.n||"Imported list").slice(0,60),sub:String(j.s||"Imported").slice(0,120),rows:[],items:{}};
+    j.r.slice(0,40).forEach((x,i)=>{ const id="r"+i+"_"+Date.now().toString(36); nt.rows.push({id,label:String(x[0]||"Row").slice(0,40),color:/^#[0-9a-f]{6}$/i.test(x[1])?x[1]:"#9ca3af"}); nt.items[id]=(Array.isArray(x[2])?x[2]:[]).map(String).slice(0,200); });
+    tlSave(nt); state.activeTierList=nt.id; hist.length=0; draw(); showToast("Imported "+nt.name); }catch(e){ uiAlert("Couldn't import","That isn't a valid tier list share code."); } }
+  else if(m==="reset"){ draw(); if(!await uiConfirm("Reset to official?","Your edits to the <b>Official Tier List</b> will be thrown away and it goes back to the community version.",{danger:true,icon:"↺",ok:"Reset"})) return; state.tierLists=(state.tierLists||[]).filter(x=>x.id!=="official"); persistSoon(); tlDeleteSync("official"); hist.length=0; draw(); }
+  else if(m==="del"){ draw(); const n=tlUnitCount(t);
+   if(!await uiDialog({title:"Delete tier list?",danger:true,ok:"Delete list",body:`<div class="ui-sum">${tlStrip(t)}<div><b>${esc(t.name)}</b><span>${t.rows.length} row${t.rows.length===1?"":"s"} · ${n} unit${n===1?"":"s"}</span></div></div>`,note:"This can't be undone."})) return;
+   state.tierLists=(state.tierLists||[]).filter(x=>x.id!==t.id); tlDeleteSync(t.id); state.activeTierList="official"; edit=false; hist.length=0; persistSoon(); draw(); } }
+
  draw();
  return wrap;
 }
-
+// Sharp PNG export for the Tier List Maker: square tiles, solid label blocks, hairline grid.
+async function downloadTmPNG(t,o,byName,LB){
+ const pad=48, labW=230, ts=o.size==="s"?92:o.size==="l"?138:112, gap=4, cols=o.size==="s"?14:o.size==="l"?9:11, W=pad*2+labW+gap+cols*(ts+gap);
+ const rows=t.rows.filter(r=>(t.items[r.id]||[]).length);
+ const hs=rows.map(r=>Math.max(1,Math.ceil((t.items[r.id]||[]).length/cols))*(ts+gap)+gap);
+ const headH=150, H=pad+headH+hs.reduce((a,b)=>a+b+2,0)+(o.mark?60:pad);
+ const cv=document.createElement("canvas"); cv.width=W; cv.height=H; const c=cv.getContext("2d");
+ const F=(w,s)=>`${w} ${s}px Unbounded,Inter,Segoe UI,system-ui,sans-serif`, G=(w,s)=>`${w} ${s}px Inter,Segoe UI,system-ui,sans-serif`;
+ c.fillStyle="#07080c"; c.fillRect(0,0,W,H);
+ c.fillStyle="rgba(255,255,255,.025)"; for(let x=0;x<W;x+=40) c.fillRect(x,0,1,H);
+ const acc=(rows[0]&&rows[0].color)||"#ff4d6d"; c.fillStyle=acc; c.fillRect(pad,pad,6,92);
+ c.textBaseline="top"; c.fillStyle="#9ca3af"; c.font=G("700",15); c.fillText("TIER LIST",pad+24,pad+2);
+ c.fillStyle="#fff"; c.font=F("800",46); let ttl=String(t.name||"Tier List"); while(c.measureText(ttl).width>W-pad*2-40&&ttl.length>4) ttl=ttl.slice(0,-2); c.fillText(ttl,pad+24,pad+24);
+ c.fillStyle="#9ca3af"; c.font=G("500",18); c.fillText(String(t.sub||""),pad+24,pad+82);
+ const imgs=await Promise.all(rows.map(r=>Promise.all((t.items[r.id]||[]).map(n=>{ const u=byName[n]; return loadImg(u?(tierImgFor(u)||portraitFor(u)):null); }))));
+ const ink=hex=>{ const m=/^#?([0-9a-f]{6})$/i.exec(hex||""); if(!m) return "#0b0c12"; const v=parseInt(m[1],16); return (0.299*(v>>16&255)+0.587*(v>>8&255)+0.114*(v&255))>150?"#0b0c12":"#ffffff"; };
+ let y=pad+headH;
+ rows.forEach((r,ri)=>{ const h=hs[ri], col=r.color||"#9ca3af", its=t.items[r.id]||[];
+  c.fillStyle="#0f1117"; c.fillRect(pad,y,W-pad*2,h); c.strokeStyle="rgba(255,255,255,.08)"; c.lineWidth=1; c.strokeRect(pad+.5,y+.5,W-pad*2-1,h-1);
+  if(o.label==="outline"){ c.fillStyle="#0b0c12"; c.fillRect(pad,y,labW,h); c.fillStyle=col; c.fillRect(pad,y,8,h); } else { c.fillStyle=col; c.fillRect(pad,y,labW,h); }
+  const tk=o.label==="outline"?col:ink(col); c.fillStyle=tk; c.font=F("800",24); c.textBaseline="middle";
+  const words=String(r.label).split(" "), lines=[]; let cur=""; words.forEach(wd=>{ const s=cur?cur+" "+wd:wd; if(c.measureText(s).width>labW-40&&cur){ lines.push(cur); cur=wd; } else cur=s; }); if(cur) lines.push(cur);
+  lines.forEach((ln,i)=>c.fillText(ln,pad+(o.label==="outline"?28:22),y+h/2+(i-(lines.length-1)/2)*30));
+  c.globalAlpha=.6; c.font=G("700",13); c.fillText(its.length+"",pad+labW-30,y+16); c.globalAlpha=1;
+  its.forEach((n,i)=>{ const x=pad+labW+gap+(i%cols)*(ts+gap), ty=y+gap+Math.floor(i/cols)*(ts+gap), u=byName[n], im=imgs[ri][i];
+   c.fillStyle="#1a1d27"; c.fillRect(x,ty,ts,ts);
+   if(im){ const s=Math.min(im.width,im.height); c.drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,x,ty,ts,ts); } else { c.fillStyle="#6b7280"; c.font=G("700",30); c.textAlign="center"; c.fillText("?",x+ts/2,ty+ts/2); c.textAlign="left"; }
+   if(o.elem&&u){ const ec=(u.elements||[]).map(k=>(elementOf(k)||{}).color).filter(Boolean); ec.forEach((cc,k)=>{ c.fillStyle=cc; c.fillRect(x+k*ts/ec.length,ty,ts/ec.length,4); }); }
+   if(o.names){ const g=c.createLinearGradient(0,ty+ts-34,0,ty+ts); g.addColorStop(0,"rgba(0,0,0,0)"); g.addColorStop(1,"rgba(0,0,0,.85)"); c.fillStyle=g; c.fillRect(x,ty+ts-34,ts,34);
+    c.fillStyle="#fff"; c.font=G("700",12); c.textAlign="center"; c.textBaseline="bottom"; let nm=String(n); while(c.measureText(nm).width>ts-8&&nm.length>3) nm=nm.slice(0,-2); if(nm!==String(n)) nm=nm.slice(0,-1)+"…"; c.fillText(nm,x+ts/2,ty+ts-5); c.textAlign="left"; }
+   c.textBaseline="middle";
+   if(o.nums){ c.fillStyle="rgba(0,0,0,.8)"; c.fillRect(x,ty+(o.elem?4:0),24,20); c.fillStyle="#fff"; c.font=G("800",12); c.textAlign="center"; c.fillText(String(i+1),x+12,ty+(o.elem?14:10)); c.textAlign="left"; }
+   const L=LB&&LB[n]; if(o.meta&&L){ c.font=G("800",12); const s="#"+L.rank, bw=c.measureText(s).width+10; c.fillStyle=L.s.tier.color||"#fff"; c.fillRect(x+ts-bw,ty+(o.elem?4:0),bw,20); c.fillStyle="#0b0c12"; c.fillText(s,x+ts-bw+5,ty+(o.elem?14:10)); }
+   c.strokeStyle="rgba(0,0,0,.6)"; c.strokeRect(x+.5,ty+.5,ts-1,ts-1); });
+  y+=h+2; });
+ if(o.mark){ c.fillStyle="#4b5563"; c.font=G("600",14); c.textBaseline="middle"; c.fillText("Made with AWTD Meta Calculator · "+new Date().toLocaleDateString("en-GB"),pad,H-30); }
+ cv.toBlob(bl=>{ if(!bl) return; const a=document.createElement("a"); a.href=URL.createObjectURL(bl); a.download=(t.name||"tier-list").replace(/[^a-z0-9]+/gi,"-").toLowerCase()+".png"; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },3000); },"image/png");
+ return cv;
+}
 function openAllTierLists(pick){ if(!tlCanSeeAll()){ showToast("Only Glyph and Ennqiii can see everyone's tier lists"); return; } document.querySelectorAll(".axp-ov").forEach(e=>e.remove());
  const ov=document.createElement("div"); ov.className="axp-ov"; let rows=[], q="";
  const count=t=>Object.values((t&&t.items)||{}).reduce((a,b)=>a+((b||[]).length),0);
