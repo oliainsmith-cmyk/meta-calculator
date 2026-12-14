@@ -1618,6 +1618,32 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent-60)!important;
 .tm-sec{display:flex;align-items:center;gap:12px;flex-wrap:wrap;padding:10px 12px 10px 14px;margin:14px 0 2px;background:linear-gradient(90deg,color-mix(in srgb,var(--sc) 14%,var(--pn)),var(--pn));border:1px solid var(--hl);border-left:4px solid var(--sc)}
 .tm-sec:first-of-type{margin-top:0}
 .tm-sec b{font-family:var(--font-display);font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:#fff}.tm-sec span{font-size:12px;color:var(--text-dim)}.tm-sec .sp{flex:1}.tm-sec .tm-b{height:32px}
+
+/* v4.4 duo profiles (Castorice + Pollux) */
+.duo-sw{display:inline-flex;align-items:center;gap:6px;margin-top:12px;flex-wrap:wrap}
+.duo-p{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 12px 0 4px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);color:#d1d5db;font:700 13px/1 inherit;cursor:pointer;transition:background .15s,border-color .15s,box-shadow .2s,color .15s}
+.duo-p:hover{color:#fff;border-color:rgba(255,255,255,.3)}
+.duo-ic{width:30px;height:30px;border-radius:9px;overflow:hidden;flex-shrink:0;background:#111;display:grid;place-items:center}.duo-img{width:100%;height:100%;object-fit:cover}.duo-gl{font-size:14px}
+.duo-p.on{background:linear-gradient(135deg,#4c1d95,#6d28d9);border-color:#8b5cf6;color:#fff;box-shadow:0 0 0 1px #7c3aed,0 0 22px -4px #7c3aed}
+.duo-p.both{color:#fff;border-color:var(--dc);background:color-mix(in srgb,var(--dc) 18%,transparent);box-shadow:0 0 0 1px var(--dc),0 0 20px -3px var(--dc)}
+.duo-x{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;background:#1a1030;border:1px solid #6d28d9;color:#c4b5fd;cursor:pointer;transition:transform .25s,color .15s,box-shadow .2s}
+.duo-x:hover{color:#fff;transform:rotate(180deg);box-shadow:0 0 16px -2px #7c3aed}
+.duo-both{height:30px;padding:0 10px;border-radius:9px;background:transparent;border:1px dashed rgba(255,255,255,.22);color:#9ca3af;font:700 11.5px inherit;cursor:pointer}.duo-both.on{border-style:solid;border-color:#f472b6;color:#fff;background:linear-gradient(90deg,rgba(244,114,182,.2),rgba(124,58,237,.25))}
+.duo-hero{border-color:color-mix(in srgb,var(--dc) 60%,transparent)!important;background:radial-gradient(520px 260px at 0% 0%,color-mix(in srgb,var(--dc) 30%,transparent),transparent 70%),linear-gradient(180deg,#120a22,#0b0812)!important;box-shadow:0 0 40px -14px var(--dc)}
+.duo-hero-both{box-shadow:-18px 0 40px -22px #f472b6,18px 0 40px -22px #7c3aed!important}
+.duo-card{border-color:color-mix(in srgb,var(--dc) 45%,transparent)!important;box-shadow:0 0 28px -16px var(--dc)}
+.duo-card h3{color:#ddd6fe}
+.duo-kpi{display:flex;flex-wrap:wrap;gap:10px;margin:8px 0 12px}.duo-kpi>div{flex:1 1 110px;padding:10px 12px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.08)}
+.duo-kpi small{display:block;font-size:11px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.08em}.duo-kpi b{font-size:20px;font-family:var(--font-display);color:#fff}.duo-kpi em{display:block;font-size:11px;color:#fbbf24;font-style:normal}
+.duo-chain{width:100%;border-collapse:collapse;font-size:12.5px}.duo-chain th,.duo-chain td{padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.06);text-align:left}.duo-chain th{color:var(--text-dim);font-weight:700;font-size:11px;text-transform:uppercase;letter-spacing:.06em}.duo-chain td:nth-child(2){color:#c4b5fd}.duo-chain td:last-child{text-align:right;font-weight:700;color:#fff}
+.duo-in{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-top:12px;font-size:12px;color:var(--text-dim)}.duo-in label{display:flex;align-items:center;gap:6px;color:#e5e7eb;font-weight:700}.duo-in input{width:90px}
+.duo-notes{margin:0;padding-left:18px;font-size:13px;line-height:1.6;color:#d1d5db}
+.duo-both-card h3 small{color:var(--text-dim);font-weight:500}
+.duo-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px}@media(max-width:600px){.duo-cols{grid-template-columns:1fr}}
+.duo-col{padding:12px;border-radius:14px;background:color-mix(in srgb,var(--dc) 8%,rgba(255,255,255,.02));border:1px solid var(--dc);box-shadow:0 0 0 1px color-mix(in srgb,var(--dc) 40%,transparent),0 0 26px -6px var(--dc)}
+.duo-ch{display:flex;align-items:center;gap:10px;margin-bottom:4px}.duo-ch b{font-family:var(--font-display);color:#fff}.duo-col .duo-kpi{margin:6px 0 0}.duo-miss{display:block;margin-top:6px;font-size:11.5px;color:#fbbf24;font-style:normal}
+.duo-tot{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;margin-top:12px;padding:12px 14px;border-radius:12px;background:linear-gradient(90deg,rgba(244,114,182,.12),rgba(124,58,237,.16));border:1px solid rgba(255,255,255,.1)}.duo-tot span{font-size:12px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.08em}.duo-tot b{font-size:22px;font-family:var(--font-display)}.duo-tot em{font-size:11.5px;color:var(--text-dim);font-style:normal}
+.duo-st-head{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin:12px 0}.duo-st-head .duo-sw{margin-top:0}.duo-st-head>div:first-child{font-size:13px;color:var(--text-dim)}.duo-st-head b{color:#fff}
 </style>
 <style id="v4css">
 
@@ -1879,10 +1905,11 @@ body.v4-el .pf-box{box-shadow:0 0 0 1px color-mix(in srgb,var(--elc) 45%,transpa
 // LZString (compressToBase64 / decompressFromBase64) — public domain. Used only to read
 // export codes generated by the earlier Meta Calculator, for the legacy import feature.
 var LZString=function(){function o(o,r){if(!t[o]){t[o]={};for(var n=0;n<o.length;n++)t[o][o.charAt(n)]=n}return t[o][r]}var r=String.fromCharCode,n="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=",t={},i={compressToBase64:function(o){if(null==o)return"";var r=i._compress(o,6,function(o){return n.charAt(o)});switch(r.length%4){default:case 0:return r;case 1:return r+"===";case 2:return r+"==";case 3:return r+"="}},decompressFromBase64:function(r){return null==r?"":""==r?null:i._decompress(r.length,32,function(e){return o(n,r.charAt(e))})},_compress:function(o,r,n){if(null==o)return"";var e,t,i,s={},p={},u="",c="",a="",l=2,f=3,h=2,d=[],m=0,v=0;for(i=0;i<o.length;i+=1)if(u=o.charAt(i),Object.prototype.hasOwnProperty.call(s,u)||(s[u]=f++,p[u]=!0),c=a+u,Object.prototype.hasOwnProperty.call(s,c))a=c;else{if(Object.prototype.hasOwnProperty.call(p,a)){if(a.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==r-1?(v=0,d.push(n(m)),m=0):v++;for(t=a.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=a.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}l--,0==l&&(l=Math.pow(2,h),h++),delete p[a]}else for(t=s[a],e=0;e<h;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;l--,0==l&&(l=Math.pow(2,h),h++),s[c]=f++,a=String(u)}if(""!==a){if(Object.prototype.hasOwnProperty.call(p,a)){if(a.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==r-1?(v=0,d.push(n(m)),m=0):v++;for(t=a.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=a.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}l--,0==l&&(l=Math.pow(2,h),h++),delete p[a]}else for(t=s[a],e=0;e<h;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;l--,0==l&&(l=Math.pow(2,h),h++)}for(t=2,e=0;e<h;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;for(;;){if(m<<=1,v==r-1){d.push(n(m));break}v++}return d.join("")},_decompress:function(o,n,e){var t,i,s,p,u,c,a,l=[],f=4,h=4,d=3,m="",v=[],g={val:e(0),position:n,index:1};for(t=0;t<3;t+=1)l[t]=t;for(s=0,u=Math.pow(2,2),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;switch(s){case 0:for(s=0,u=Math.pow(2,8),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;a=r(s);break;case 1:for(s=0,u=Math.pow(2,16),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;a=r(s);break;case 2:return""}for(l[3]=a,i=a,v.push(a);;){if(g.index>o)return"";for(s=0,u=Math.pow(2,d),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;switch(a=s){case 0:for(s=0,u=Math.pow(2,8),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;l[h++]=r(s),a=h-1,f--;break;case 1:for(s=0,u=Math.pow(2,16),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;l[h++]=r(s),a=h-1,f--;break;case 2:return v.join("")}if(0==f&&(f=Math.pow(2,d),d++),l[a])m=l[a];else{if(a!==h)return null;m=i+i.charAt(0)}v.push(m),l[h++]=i+m.charAt(0),f--,i=m,0==f&&(f=Math.pow(2,d),d++)}}};return i}();
-const APP_VERSION="4.3.5";
+const APP_VERSION="4.4.0";
 const STORE_KEY="awtd_meta_calc_v1";
 
 const CHANGELOG=[
+ {v:"4.4.0",title:"Castorice & Pollux",date:"2026-12-14",notes:["Death Servant (Castorice) now has a ⇄ switch on her unit page and in Statistics to flip between her and her dragon, Pollux. The one you're on is highlighted in deep purple.","Pollux has their own page: new art, Painful & Blue Flames, spawns at 350,000 ATK (level 1), and a step-by-step chain to max potential: lead ×2.3, Flower of AWTD ×1.54, level ×2.98, trait ×2, stat mods ×1.15 and an external buffer ×3 = 25.49M ATK.","Both: shows them side by side with combined DPS. Castorice glows pink, Pollux glows dark purple.","Castorice's +30% summon buff doesn't apply to Pollux (independent unit). Pollux's SPA and range aren't known yet: enter them on their page and their DPS fills in everywhere."]},
  {v:"4.3.5",title:"Knights Re-traced",date:"2026-12-14",notes:["Darkness Knight and Holy Knight re-traced with their own lead (+115% ATK, so ÷2.15, and +5% range) instead of ÷1.3: level 100 max-upgrade ATK is now 0.76M and 1.07M (about 222K and 312K at level 1), range 366 and 176."]},
  {v:"4.3.4",title:"Death Avatar & Knights Stats",date:"2026-12-14",notes:["Death Avatar: placed fully upgraded with no further upgrades: 2.82M ATK, 229 range, 6 SPA, $297,500.","Darkness Knight and Holy Knight: max-upgrade ATK traced back from in-match screenshots at 400% (÷4 sacrifice, ÷1.3 lead, ÷2 trait, ÷1.54 category, ÷2.5 buffer): 1.26M and 1.77M at level 100, about 367K and 516K at level 1. Range 384 and 185, SPA 6. Earlier upgrades and costs aren't recorded yet.","Both Knights get a Sacrifice: ATK up to 400% ability (off by default) for when they've eaten a 5,333,334+ base ATK Hero or Villain."]},
  {v:"4.3.3",title:"Denis Farm Profile",date:"2026-12-14",notes:["New profile for Denis (UR): their in-game card as the icon, new portrait art, and their Farm mode from the game: $149 a wave at placement up to $894 at upgrade 6 ($9,750 to max), Demon Hunter lead +100%, and their five categories.","The official tier list's Farms row now has UR Denis at #3 instead of Denis++, since the base form is the farm. Edited copies of the official list are updated once."]},
@@ -3988,7 +4015,7 @@ function persist(){
  try{
   const data={v:APP_VERSION,theme:state.theme,savedThemes:state.savedThemes,rarities:state.rarities,tiers:state.tiers,
    grades:state.grades,overallGrades:state.overallGrades,categories:state.categories,passives:state.passives,units:state.units,lastSeenVersion:state.lastSeenVersion,
-   abyssBuffCategoryIds:state.abyssBuffCategoryIds,passRules:state.passRules||{},peFight:state.peFight||30,passView:state.passView||"mech",scoreMode:state.scoreMode||"objective",scoreOverrides:state.scoreOverrides||{},tierLists:state.tierLists||null,activeTierList:state.activeTierList||"official",h2h:state.h2h||null,wikiRosterSeeded:!!state.wikiRosterSeeded,wikiRosterSeeded2:!!state.wikiRosterSeeded2,wikiRosterPurged:!!state.wikiRosterPurged,wikiCatSeedV:state.wikiCatSeedV||0,wikiPassiveSeedV:state.wikiPassiveSeedV||0,extraUnitsV:state.extraUnitsV||0,rolesSeedV:state.rolesSeedV||0,v30:state.v30||0,v33:state.v33||0,v40:state.v40||0,v44:!!state.v44,v53:!!state.v53,v381:!!state.v381,denisFarmV:state.denisFarmV||0,statsV434:state.statsV434||0,statsV435:state.statsV435||0,tmOverallTop:state.tmOverallTop||0,tmDenisFarm:state.tmDenisFarm||0,tmOpt:state.tmOpt||null,metaTierCfg:state.metaTierCfg||null,synergies:state.synergies||null,stdDr:!!state.stdDr,stdAm:!!state.stdAm,v3theme:state.v3theme||0,artMode:state.artMode||"cycle",profileEdits:state.profileEdits||{},buffNotes:state.buffNotes||{},reworks:state.reworks||{},catSortV70:state.catSortV70||0,pruneEvoV:state.pruneEvoV||0,tiersV:state.tiersV||0,upgradesV:state.upgradesV||0,seriesRemovedV1:!!state.seriesRemovedV1};
+   abyssBuffCategoryIds:state.abyssBuffCategoryIds,passRules:state.passRules||{},peFight:state.peFight||30,passView:state.passView||"mech",scoreMode:state.scoreMode||"objective",scoreOverrides:state.scoreOverrides||{},tierLists:state.tierLists||null,activeTierList:state.activeTierList||"official",h2h:state.h2h||null,wikiRosterSeeded:!!state.wikiRosterSeeded,wikiRosterSeeded2:!!state.wikiRosterSeeded2,wikiRosterPurged:!!state.wikiRosterPurged,wikiCatSeedV:state.wikiCatSeedV||0,wikiPassiveSeedV:state.wikiPassiveSeedV||0,extraUnitsV:state.extraUnitsV||0,rolesSeedV:state.rolesSeedV||0,v30:state.v30||0,v33:state.v33||0,v40:state.v40||0,v44:!!state.v44,v53:!!state.v53,v381:!!state.v381,denisFarmV:state.denisFarmV||0,statsV434:state.statsV434||0,statsV435:state.statsV435||0,tmOverallTop:state.tmOverallTop||0,tmDenisFarm:state.tmDenisFarm||0,tmOpt:state.tmOpt||null,duoCfg:state.duoCfg||null,metaTierCfg:state.metaTierCfg||null,synergies:state.synergies||null,stdDr:!!state.stdDr,stdAm:!!state.stdAm,v3theme:state.v3theme||0,artMode:state.artMode||"cycle",profileEdits:state.profileEdits||{},buffNotes:state.buffNotes||{},reworks:state.reworks||{},catSortV70:state.catSortV70||0,pruneEvoV:state.pruneEvoV||0,tiersV:state.tiersV||0,upgradesV:state.upgradesV||0,seriesRemovedV1:!!state.seriesRemovedV1};
   localStorage.setItem(STORE_KEY,JSON.stringify(data));
  }catch(e){ showToast("Save failed — storage may be full."); }
 }
@@ -4102,7 +4129,7 @@ function load(){
    state.wikiPassiveSeedV=d.wikiPassiveSeedV||0;
    state.extraUnitsV=d.extraUnitsV||0;
    state.rolesSeedV=d.rolesSeedV||0;
-   state.v30=d.v30||0; state.v33=d.v33||0; state.v40=d.v40||0; state.v44=!!d.v44; state.v53=!!d.v53; state.v381=!!d.v381; state.denisFarmV=d.denisFarmV||0; state.statsV434=d.statsV434||0; state.statsV435=d.statsV435||0; state.tmOverallTop=d.tmOverallTop||0; state.tmDenisFarm=d.tmDenisFarm||0; state.tmOpt=d.tmOpt||null; state.metaTierCfg=d.metaTierCfg||null; state.synergies=Array.isArray(d.synergies)?d.synergies:null; state.stdDr=!!d.stdDr; state.stdAm=!!d.stdAm; state.v3theme=d.v3theme||0; state.artMode=d.artMode||"cycle"; state.profileEdits=(d.profileEdits&&typeof d.profileEdits==="object")?d.profileEdits:{}; state.buffNotes=(d.buffNotes&&typeof d.buffNotes==="object")?d.buffNotes:{}; state.reworks=(d.reworks&&typeof d.reworks==="object")?d.reworks:{}; state.catSortV70=d.catSortV70||0;
+   state.v30=d.v30||0; state.v33=d.v33||0; state.v40=d.v40||0; state.v44=!!d.v44; state.v53=!!d.v53; state.v381=!!d.v381; state.denisFarmV=d.denisFarmV||0; state.statsV434=d.statsV434||0; state.statsV435=d.statsV435||0; state.tmOverallTop=d.tmOverallTop||0; state.tmDenisFarm=d.tmDenisFarm||0; state.tmOpt=d.tmOpt||null; state.duoCfg=d.duoCfg||null; state.metaTierCfg=d.metaTierCfg||null; state.synergies=Array.isArray(d.synergies)?d.synergies:null; state.stdDr=!!d.stdDr; state.stdAm=!!d.stdAm; state.v3theme=d.v3theme||0; state.artMode=d.artMode||"cycle"; state.profileEdits=(d.profileEdits&&typeof d.profileEdits==="object")?d.profileEdits:{}; state.buffNotes=(d.buffNotes&&typeof d.buffNotes==="object")?d.buffNotes:{}; state.reworks=(d.reworks&&typeof d.reworks==="object")?d.reworks:{}; state.catSortV70=d.catSortV70||0;
    state.pruneEvoV=d.pruneEvoV||0;
    state.tiersV=d.tiersV||0;
    state.upgradesV=d.upgradesV||0;
@@ -7953,6 +7980,7 @@ function buildStats(){
  const aPos=ranked.findIndex(p=>p.id===A.id);
  const rows=ranked.slice(0,15).concat(aPos>=15?[ranked[aPos]]:[]);
  const ro=rosterInfo(A.name)||[];
+ const AU=state.units.find(x=>x.id===A.id), AD=duoFor(AU);
  wrap.innerHTML=`
  <div class="sx-hero card">
   <div class="sx-ht"><div><h2>Statistics</h2><p>${P.length} units with recorded in-game stats. Every number is a game stat or worked out from them with the same DPS engine as the Upgrade Lab, so units compare like for like. Personal tweaks (edited passives, buffs, categories, hits per attack, hand-edited rows) are ignored here. Percentiles are against all ${P.length}.</p></div>
@@ -7992,6 +8020,10 @@ function buildStats(){
   const bd=e.target.closest("[data-sxboard]"); if(bd){ SX.board=bd.dataset.sxboard; renderContent(true); return; }
   const pf=e.target.closest("[data-sxprof]"); if(pf){ const u=state.units.find(x=>x.id===pf.dataset.sxprof); if(u) openProfile(u); return; }
   const pk=e.target.closest("[data-sxpick]"); if(pk){ const id=pk.dataset.sxpick; if(e.shiftKey||e.altKey){ if(id!==SX.a) SX.b=id; } else { SX.a=id; state.activeUnitId=id; if(SX.b===id) SX.b=null; } renderContent(true); window.scrollTo({top:0,behavior:"smooth"}); } });
+ if(AD){ const v=duoView(AU), host=document.createElement("div"); host.className="duo-st";
+  host.innerHTML=`<div class="card duo-st-head"><div><b>${esc(AU.name)}</b> has an independent summon. Switch to see it on its own, or both together.</div>${duoSwitchHTML(AU,v)}</div>${v==="b"?duoSumCardHTML(AD,SX.mode):v==="both"?duoBothHTML(AU,AD,SX.mode):""}`;
+  const hero=wrap.querySelector(".sx-hero"); hero.parentNode.insertBefore(host,hero.nextSibling);
+  duoBindSwitch(host,AU,()=>renderContent()); duoBindCfg(host,AD,()=>renderContent()); }
  wrap.insertBefore(nav,wrap.firstChild);
  return wrap;
 }
@@ -9812,6 +9844,9 @@ function buildWikiUnit(opts){
  const wrap=document.createElement("div"); const calc=!!(opts&&opts.calc);
  const u=calc?opts.unit:state.units.find(x=>x.id===state.wikiUnitId);
  if(!u){ state.tab="units"; setTimeout(()=>{renderNav();renderTop();renderContent(true);},0); return wrap; }
+ const DUO=!calc&&duoFor(u), dv=DUO?duoView(u):"a";
+ if(DUO&&dv==="b"){ wrap.innerHTML=`<div class="wk-top"><button class="btn" id="wkBack">← ${esc(wikiBackLabel())}</button><span class="sp"></span></div>`+duoSummonPageHTML(u,DUO);
+  wrap.querySelector("#wkBack").addEventListener("click",()=>wikiBack(false)); duoBindSwitch(wrap,u,()=>renderContent()); duoBindCfg(wrap,DUO,()=>renderContent()); return wrap; }
  const w=wikiInfoFor(u);
  const catMap=buildCatMap();
  const s=computeScore(u,catMap);
@@ -9869,7 +9904,7 @@ function buildWikiUnit(opts){
    ${calc?"":`<button class="btn btn-accent" id="wkCalc">Meta Calculator →</button>`}
   </div>
   <div class="card">
-   <div class="wk-hero" style="--medal-ring:${s.rarity.color};">
+   <div class="wk-hero${DUO&&dv==="both"?" duo-hero-both":""}" style="--medal-ring:${s.rarity.color};">
     <div class="wk-icon-wrap"><div class="wk-icon">${unitIconInner(u,"wk-icon-img","wk-icon-glyph")}</div></div>
     <div>
      <div class="wk-title">${esc(u.name)}</div>
@@ -9877,18 +9912,19 @@ function buildWikiUnit(opts){
       <span class="wk-pill" style="color:${s.rarity.color};border-color:${s.rarity.color};">${esc(u.rarity||"-")}</span>
       ${els.map(e=>`<span class="wk-pill" style="color:${e.color};border-color:${rgbaFromHex(e.color,50)};">${esc(e.label)}</span>`).join("")}
       ${passiveParts.map(n=>`<span class="wk-pill">${esc(n)}</span>`).join("")}${tagChipsHTML(u)}
-     </div>
+     </div>${DUO?duoSwitchHTML(u,dv):""}
      ${(()=>{ const pe=preEvoChain(u); return pe.length?`<div class="pe-line">${pe.map(n=>preEvoMiniHTML(n,true)).join('<span class="pe-arrow">→</span>')}<span class="pe-arrow">→</span><span class="pe-cur">${esc(u.name)}</span></div>`:""; })()}
     </div>
    </div>
   </div>
   <div class="wk-body">
-   <div>${calc?statsCard+placementCardHTML(u)+synCardHTML(u)+roleCard+aboutTeaserHTML(u)+article:aboutTeaserHTML(u)+placementCardHTML(u)+roleCard+statsCard+synCardHTML(u)+article}</div>
+   <div>${DUO&&dv==="both"?duoBothHTML(u,DUO,"max"):""}${calc?statsCard+placementCardHTML(u)+synCardHTML(u)+roleCard+aboutTeaserHTML(u)+article:aboutTeaserHTML(u)+placementCardHTML(u)+roleCard+statsCard+synCardHTML(u)+article}</div>
    <div class="card"><h3>Infobox</h3><table class="wk-info">${rows.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table></div>
   </div>
   <div id="ulLabHost"></div>`;
  if(calc) wrap.querySelector("#wkFull").addEventListener("click",()=>openWikiUnit(u.id)); else wrap.querySelector("#wkBack").addEventListener("click",()=>wikiBack(false));
  bindSynCard(wrap,u);
+ if(DUO){ duoBindSwitch(wrap,u,()=>renderContent()); duoBindCfg(wrap,DUO,()=>renderContent()); }
  { const ri=wrap.querySelector("[data-roleov]"); if(ri) ri.addEventListener("change",()=>{ if(ri.value==="") delete u.roleOv; else u.roleOv=Math.max(0,Math.min(10,Number(ri.value))); _objCache={sig:null,map:null}; _lbCache=null; persist(); renderContent(); }); }
  { const pb=wrap.querySelector("#wkProfileBtn"); if(pb) pb.addEventListener("click",()=>openProfile(u)); const ab=wrap.querySelector("#wkAboutBtn"); if(ab) ab.addEventListener("click",()=>openAbout(u,0)); const at=wrap.querySelector("#wkAbout"); if(at) at.addEventListener("click",e=>{ const im=e.target.closest("[data-abt]"); openAbout(u,im?+im.dataset.abt:0); }); }
  wrap.querySelector("#wkEdit").addEventListener("click",()=>openUnitModal(u.id));
@@ -10687,6 +10723,57 @@ function statsAtLevel(st,L,multOn){
  return {atk:atk,spa:spa,dps:spa>0?atk/spa:0,factor:f,mult:f*LEVEL_MAX_MULT};
 }
 const fmtNum=v=>(Math.round(v*100)/100).toLocaleString(undefined,{maximumFractionDigits:2});
+// ===== Duo profiles (v4.4): a unit and its independent summon, switchable with ⇄. Only Castorice (Death Servant) + Pollux for now.
+// The summon spawns at a fixed base ATK and is buffed like a separate unit: lead, category buffers, level, trait, stat mods and
+// external buffers all apply. Castorice's own +30% summon buff does not (the summon counts as an independent unit).
+const DUOS={"Death Servant":{a:{name:"Castorice",short:"Castorice",col:"#f472b6"},
+ b:{key:"pollux",name:"Pollux",sub:"Death Dragon · Castorice's summon",img:"portraits/pollux.webp",col:"#7c3aed",base:350000,passives:["Painful","Blue Flames"],element:"Dark",
+  spawn:"Summoned by Doomshriek (Manual) once Castorice has restored Base HP 5+ times with Counters.",
+  mult:[["Lead (+130%)",2.3],["Category buffer (Flower of AWTD)",1.54],["Level 100",LEVEL_MAX_MULT],["Trait",2],["Stat modifiers",STAT_MULT_ATK],["External buffer (Purify Guardian)",3]],
+  bare:[["Level 100",LEVEL_MAX_MULT],["Stat modifiers",STAT_MULT_ATK]],
+  notes:["Spawns at its max damage: 350,000 ATK at level 1 (changed from 525,000).","Passive changed from Painful & Explosion to Painful & Blue Flames.","Castorice's +30% Summon & DOT buff doesn't apply to Pollux, because summons like Pollux and Star Sorceress's are treated as independent units.","Assumes the summon scales with Castorice's level (x2.98 at level 100)."]}}};
+function duoFor(u){ return u?DUOS[Object.keys(DUOS).find(n=>normUnitName(n)===normUnitName(u.name))]||null:null; }
+const _duoView={};
+function duoView(u){ return _duoView[u.name]||"a"; }
+function duoSet(u,v){ _duoView[u.name]=v; }
+function duoSumCfg(D){ state.duoCfg=state.duoCfg||{}; return state.duoCfg[D.b.key]=Object.assign({spa:"",rng:""},state.duoCfg[D.b.key]||{}); }
+function duoSumAtk(D,mode){ return (mode==="max"?D.b.mult:D.b.bare).reduce((a,m)=>a*m[1],D.b.base); }
+function duoSumDps(D,mode){ const spa=Number(duoSumCfg(D).spa); return spa>0?duoSumAtk(D,mode)/spa:null; }
+// The main unit's own numbers from the same engine as Statistics.
+function duoMain(u,mode){ try{ const cu=sxClean(u), pr=state.passRules; state.passRules={}; let R; try{ R=mode==="max"?ulRows(cu,Object.assign({},UL_DEF,{profile:"max"}),false):ulRows(cu,Object.assign({},UL_DEF,{profile:"bare"}),true); } finally{ state.passRules=pr; } const L=R&&R[R.length-1]; return L?{atk:L.atk,dps:L.dps,rng:L.rng,spa:L.spa}:null; }catch(e){ return null; } }
+function duoSwitchHTML(u,v){ const D=duoFor(u); if(!D) return "";
+ return `<div class="duo-sw" role="group" aria-label="Switch profile">
+  <button type="button" class="duo-p${v==="a"?" on":""}${v==="both"?" both":""}" data-duo="a" style="--dc:${D.a.col}"><span class="duo-ic">${unitIconInner(u,"duo-img","duo-gl")}</span>${esc(D.a.short)}</button>
+  <button type="button" class="duo-x" data-duo="swap" title="Switch between ${esc(D.a.short)} and ${esc(D.b.name)}" aria-label="Switch">${DUO_SWAP_SVG}</button>
+  <button type="button" class="duo-p${v==="b"?" on":""}${v==="both"?" both":""}" data-duo="b" style="--dc:${D.b.col}"><span class="duo-ic"><img class="duo-img" src="${D.b.img}" alt=""></span>${esc(D.b.name)}</button>
+  <button type="button" class="duo-both${v==="both"?" on":""}" data-duo="both" title="Show both together">Both</button></div>`; }
+const DUO_SWAP_SVG=`<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9a7 7 0 0 1 12.5-3.5L19 8"/><path d="M19 3v5h-5"/><path d="M20 15a7 7 0 0 1-12.5 3.5L5 16"/><path d="M5 21v-5h5"/></svg>`;
+function duoBindSwitch(root,u,redraw){ root.querySelectorAll("[data-duo]").forEach(b=>b.addEventListener("click",()=>{ const v=duoView(u), k=b.dataset.duo;
+ duoSet(u,k==="swap"?(v==="b"?"a":"b"):k==="both"?(v==="both"?"a":"both"):k); redraw(); })); }
+const fmtBig=v=>v>=1e9?(v/1e9).toFixed(2)+"B":v>=1e6?(v/1e6).toFixed(2)+"M":v>=1e3?(v/1e3).toFixed(1)+"K":String(Math.round(v));
+function duoSumCardHTML(D,mode){ const c=duoSumCfg(D), atk=duoSumAtk(D,mode), dps=duoSumDps(D,mode); let run=D.b.base;
+ const chain=(mode==="max"?D.b.mult:D.b.bare).map(([l,m])=>{ run*=m; return `<tr><td>${esc(l)}</td><td>×${+m.toFixed(2)}</td><td>${fmtBig(run)}</td></tr>`; }).join("");
+ return `<div class="card duo-card" style="--dc:${D.b.col}"><h3>${esc(D.b.name)} · ${mode==="max"?"max potential":"bare stats"}</h3>
+  <div class="duo-kpi"><div><small>Spawn ATK (lvl 1)</small><b>${fmtBig(D.b.base)}</b></div><div><small>ATK</small><b>${fmtBig(atk)}</b></div><div><small>DPS</small><b>${dps!=null?fmtBig(dps):"—"}</b>${dps==null?`<em>set SPA below</em>`:""}</div></div>
+  <table class="duo-chain"><tr><th>Step</th><th>×</th><th>ATK</th></tr><tr><td>Spawns at</td><td></td><td>${fmtBig(D.b.base)}</td></tr>${chain}</table>
+  <div class="duo-in"><label>SPA <input type="number" step="0.05" min="0" data-duocfg="spa" value="${esc(c.spa)}" placeholder="unknown"></label><label>Range <input type="number" min="0" data-duocfg="rng" value="${esc(c.rng)}" placeholder="unknown"></label><span>Not shown in game yet. Fill these in to get ${esc(D.b.name)}'s DPS.</span></div></div>`; }
+function duoBindCfg(root,D,redraw){ root.querySelectorAll("[data-duocfg]").forEach(el=>el.addEventListener("change",()=>{ duoSumCfg(D)[el.dataset.duocfg]=el.value===""?"":Math.max(0,Number(el.value)); persistSoon(); redraw(); })); }
+function duoBothHTML(u,D,mode){ const m=duoMain(u,mode), sa=duoSumAtk(D,mode), sd=duoSumDps(D,mode), tot=(m&&m.dps||0)+(sd||0);
+ const col=(who,col,img,atk,dps,extra)=>`<div class="duo-col" style="--dc:${col}"><div class="duo-ch">${img}<b>${esc(who)}</b></div><div class="duo-kpi"><div><small>ATK</small><b>${atk!=null?fmtBig(atk):"—"}</b></div><div><small>DPS</small><b>${dps!=null?fmtBig(dps):"—"}</b></div></div>${extra||""}</div>`;
+ return `<div class="card duo-both-card"><h3>${esc(D.a.short)} + ${esc(D.b.name)} <small>${mode==="max"?"max potential":"bare stats"}</small></h3>
+  <div class="duo-cols">${col(D.a.short,D.a.col,`<span class="duo-ic">${unitIconInner(u,"duo-img","duo-gl")}</span>`,m&&m.atk,m&&m.dps)}${col(D.b.name,D.b.col,`<span class="duo-ic"><img class="duo-img" src="${D.b.img}" alt=""></span>`,sa,sd,sd==null?`<em class="duo-miss">SPA unknown, so not in the total</em>`:"")}</div>
+  <div class="duo-tot"><span>Combined DPS</span><b>${fmtBig(tot)}</b>${sd==null?`<em>${esc(D.a.short)} only until ${esc(D.b.name)}'s SPA is set</em>`:""}</div></div>`; }
+// Pollux's own page, shown in place of Castorice's when ⇄ is on the summon.
+function duoSummonPageHTML(u,D){ const b=D.b;
+ return `<div class="card"><div class="wk-hero duo-hero" style="--medal-ring:${b.col};--dc:${b.col}">
+   <div class="wk-icon-wrap"><div class="wk-icon"><img class="wk-icon-img" src="${b.img}" alt="" style="object-fit:cover"></div></div>
+   <div><div class="wk-title">${esc(b.name)}</div><div class="wk-sub"><span class="wk-pill" style="color:${b.col};border-color:${b.col}">Summon</span><span class="wk-pill" style="color:#a78bfa;border-color:rgba(167,139,250,.5)">${esc(b.element)}</span>${b.passives.map(p=>`<span class="wk-pill">${esc(p)}</span>`).join("")}</div>${duoSwitchHTML(u,"b")}</div></div></div>
+  <div class="wk-body"><div>${duoSumCardHTML(D,"max")}${duoSumCardHTML(D,"bare")}
+   <div class="card wk-sec"><h3>About ${esc(b.name)}</h3><p class="wk-note" style="margin:0 0 8px">${esc(b.spawn)}</p><ul class="duo-notes">${b.notes.map(n=>`<li>${esc(n)}</li>`).join("")}</ul></div></div>
+   <div class="card"><h3>Infobox</h3><table class="wk-info">
+    <tr><th>Type</th><td>Summon of ${esc(u.name)} (${esc(D.a.short)})</td></tr><tr><th>Element</th><td>${esc(b.element)}</td></tr><tr><th>Passive</th><td>${b.passives.map(esc).join(" & ")}</td></tr>
+    <tr><th>Spawn ATK</th><td>${b.base.toLocaleString("en-GB")} (level 1)</td></tr><tr><th>Max potential ATK</th><td>${fmtBig(duoSumAtk(D,"max"))}</td></tr>
+    <tr><th>SPA</th><td>${duoSumCfg(D).spa||"Unknown"}</td></tr><tr><th>Range</th><td>${duoSumCfg(D).rng||"Unknown"}</td></tr></table></div></div>`; }
 /* ================= TRAITS, BUFFS & BUILD CALCULATOR (v2.26.0) ================= */
 // Trait table = the wiki's Trait List page (awtd-wiki.fyi/w/trait-list); Honored One / Fallen One maths
 // follow the DPS helper (placement-scaled ATK + cost). TFO = The Fallen One.
