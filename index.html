@@ -1620,6 +1620,45 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent-60)!important;
 .tm-sec b{font-family:var(--font-display);font-size:14px;letter-spacing:.06em;text-transform:uppercase;color:#fff}.tm-sec span{font-size:12px;color:var(--text-dim)}.tm-sec .sp{flex:1}.tm-sec .tm-b{height:32px}
 
 /* v4.4 duo profiles (Castorice + Pollux) */
+/* v4.5.0: summons + traits */
+.sm-card{margin-bottom:12px}.sm-hd{display:flex;flex-wrap:wrap;align-items:baseline;gap:6px 12px;margin-bottom:10px}.sm-hd h3{margin:0}
+.sm-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}
+.sm-chip{display:inline-flex;align-items:center;gap:8px;height:40px;padding:0 14px 0 4px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.14);border-radius:0;color:#cbd5e1;font:600 13px inherit;cursor:pointer;transition:.15s}
+.sm-chip img{width:32px;height:32px;object-fit:cover;object-position:50% 25%;filter:grayscale(.8) brightness(.7);transition:.15s}
+.sm-chip.on{color:#fff;border-color:var(--sc,#f43f5e);background:color-mix(in srgb,var(--sc,#f43f5e) 18%,transparent);box-shadow:0 0 14px color-mix(in srgb,var(--sc,#f43f5e) 45%,transparent)}
+.sm-chip.on img{filter:none}.sm-all{padding:0 18px;--sc:#f43f5e}
+.sm-opts{display:flex;flex-wrap:wrap;gap:6px 18px;margin-bottom:10px;font-size:13px;color:#cbd5e1}.sm-tg{display:inline-flex;align-items:center;gap:6px;cursor:pointer}.sm-tg small{color:#8b93a7}
+.sm-rows{display:grid;gap:8px}.sm-row{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:10px 14px;align-items:center;padding:10px 12px;background:rgba(255,255,255,.03);border:1px solid color-mix(in srgb,var(--sc) 55%,transparent);border-left:4px solid var(--sc)}
+.sm-who{display:flex;gap:10px;align-items:center}.sm-who img{width:54px;height:54px;object-fit:cover;object-position:50% 25%;border:1px solid var(--sc);box-shadow:0 0 12px color-mix(in srgb,var(--sc) 50%,transparent)}.sm-who b{display:block;font-size:14px}.sm-who small{display:block;color:#8b93a7;font-size:11.5px;line-height:1.35}
+.sm-ctl{display:grid;gap:6px;font-size:12px;color:#aab2c5}.sm-ctl label{display:flex;align-items:center;gap:8px}.sm-ctl input[type=range]{flex:1;accent-color:var(--sc)}.sm-ctl input[type=number]{width:70px;background:#0e1018;border:1px solid rgba(255,255,255,.14);color:#fff;padding:4px 6px}
+.sm-kpi{grid-column:1/-1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px}.sm-kpi div{background:rgba(0,0,0,.25);padding:6px 8px}.sm-kpi small{display:block;color:#8b93a7;font-size:10.5px;text-transform:uppercase;letter-spacing:.04em}.sm-kpi b{font-size:15px}
+.sm-tot{display:flex;flex-wrap:wrap;align-items:baseline;gap:10px;margin-top:10px;padding:10px 12px;background:linear-gradient(90deg,rgba(244,63,94,.18),rgba(167,139,250,.12));border:1px solid rgba(244,63,94,.4)}.sm-tot span{color:#cbd5e1;font-size:12px;text-transform:uppercase;letter-spacing:.06em}.sm-tot b{font-size:22px}.sm-tot small{color:#8b93a7}
+.sm-fn{margin:10px 0 0}
+@media(max-width:560px){.sm-row{grid-template-columns:1fr}.sm-kpi{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.tri{position:relative;display:inline-block;width:1em;height:1em;font-size:22px;line-height:0;vertical-align:middle}.tri img{width:100%;height:100%;display:block;object-fit:contain;position:relative}
+.tri::after{content:"";position:absolute;inset:0;-webkit-mask:var(--src) center/contain no-repeat;mask:var(--src) center/contain no-repeat;background:linear-gradient(115deg,transparent 38%,rgba(255,255,255,.95) 50%,transparent 62%);background-size:260% 100%;background-position:130% 0;animation:triShine 3.4s ease-in-out infinite;pointer-events:none;mix-blend-mode:screen}
+.tri.rb img{animation:triHue 7s linear infinite,triFlick 2.6s ease-in-out infinite;filter:drop-shadow(0 0 5px rgba(255,255,255,.35))}
+.tri.nb img{filter:drop-shadow(0 0 4px rgba(255,255,255,.18))}.tri.nb::after{animation-duration:5.2s}
+.tri.st::after,.tri.st img{animation:none}
+@keyframes triShine{0%,55%{background-position:130% 0}100%{background-position:-30% 0}}
+@keyframes triHue{to{filter:hue-rotate(360deg) drop-shadow(0 0 5px rgba(255,255,255,.35)) saturate(1.15)}}
+@keyframes triFlick{0%,100%{opacity:1}42%{opacity:.82}46%{opacity:1}70%{opacity:.9}}
+.trx-head{margin-bottom:12px}.trx-sec{margin-bottom:18px}.trx-sh{font:800 12px Unbounded,Inter,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#8b93a7;margin:0 0 8px;padding-left:10px;border-left:3px solid #f43f5e}
+.trx-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:10px}
+.trx-c{padding:14px;border-radius:0;position:relative;overflow:hidden}.trx-c.lr{border-color:rgba(255,255,255,.22);background:linear-gradient(135deg,rgba(255,255,255,.05),rgba(255,255,255,.015))}
+.trx-c.lr::before{content:"";position:absolute;inset:0;background:linear-gradient(100deg,rgba(244,63,94,.10),rgba(250,204,21,.10),rgba(34,211,238,.10),rgba(167,139,250,.12),rgba(244,63,94,.10));background-size:200% 100%;animation:trxBg 10s linear infinite;pointer-events:none}
+@keyframes trxBg{to{background-position:-200% 0}}
+.trx-top{display:flex;gap:14px;align-items:flex-start;position:relative}.trx-big{font-size:64px;flex:none}
+.trx-t{flex:1;min-width:0}.trx-t b{font-size:16px;display:block;margin-bottom:6px}.trx-t ul{margin:0;padding:0;list-style:none;font-size:13px;color:#e5e7eb;line-height:1.5}.trx-t li{position:relative;padding-left:0}
+.trx-for{display:block;margin-top:6px;color:#8b93a7;font-size:11.5px}.trx-ch{font:700 13px Inter,sans-serif;color:#cbd5e1}
+.trx-un{margin-top:10px;position:relative;width:100%;text-align:left;background:rgba(0,0,0,.25);border:1px solid rgba(255,255,255,.1);color:#cbd5e1;padding:7px 10px;font:600 12px inherit;cursor:pointer}.trx-un:disabled{opacity:.4;cursor:default}.trx-un:not(:disabled):hover{border-color:#f43f5e;color:#fff}
+.trx-list{position:relative;display:flex;flex-wrap:wrap;gap:6px;margin-top:8px;max-height:260px;overflow:auto}
+.trx-u{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 10px 0 3px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.12);color:#e5e7eb;font:600 12px inherit;cursor:pointer}.trx-u:hover{border-color:#f43f5e}
+.trx-ui{width:24px;height:24px;display:inline-flex;overflow:hidden}.trx-uimg{width:24px;height:24px;object-fit:cover}
+.tbd{position:absolute;right:2px;bottom:2px;font-size:20px;z-index:3;filter:drop-shadow(0 1px 2px #000)}.tm-t .tbd{bottom:auto;top:auto;right:3px;bottom:15px}
+.tm-t.nonm .tbd{bottom:3px}
+.pf-trait{display:inline-flex;align-items:center;gap:8px}.pf-trait .tri{font-size:26px}
+
 .duo-sw{display:inline-flex;align-items:center;gap:6px;margin-top:12px;flex-wrap:wrap}
 .duo-p{display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 12px 0 4px;border-radius:12px;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.12);color:#d1d5db;font:700 13px/1 inherit;cursor:pointer;transition:background .15s,border-color .15s,box-shadow .2s,color .15s}
 .duo-p:hover{color:#fff;border-color:rgba(255,255,255,.3)}
@@ -1911,10 +1950,11 @@ body.v4-el .pf-box{box-shadow:0 0 0 1px color-mix(in srgb,var(--elc) 45%,transpa
 // LZString (compressToBase64 / decompressFromBase64) — public domain. Used only to read
 // export codes generated by the earlier Meta Calculator, for the legacy import feature.
 var LZString=function(){function o(o,r){if(!t[o]){t[o]={};for(var n=0;n<o.length;n++)t[o][o.charAt(n)]=n}return t[o][r]}var r=String.fromCharCode,n="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=",t={},i={compressToBase64:function(o){if(null==o)return"";var r=i._compress(o,6,function(o){return n.charAt(o)});switch(r.length%4){default:case 0:return r;case 1:return r+"===";case 2:return r+"==";case 3:return r+"="}},decompressFromBase64:function(r){return null==r?"":""==r?null:i._decompress(r.length,32,function(e){return o(n,r.charAt(e))})},_compress:function(o,r,n){if(null==o)return"";var e,t,i,s={},p={},u="",c="",a="",l=2,f=3,h=2,d=[],m=0,v=0;for(i=0;i<o.length;i+=1)if(u=o.charAt(i),Object.prototype.hasOwnProperty.call(s,u)||(s[u]=f++,p[u]=!0),c=a+u,Object.prototype.hasOwnProperty.call(s,c))a=c;else{if(Object.prototype.hasOwnProperty.call(p,a)){if(a.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==r-1?(v=0,d.push(n(m)),m=0):v++;for(t=a.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=a.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}l--,0==l&&(l=Math.pow(2,h),h++),delete p[a]}else for(t=s[a],e=0;e<h;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;l--,0==l&&(l=Math.pow(2,h),h++),s[c]=f++,a=String(u)}if(""!==a){if(Object.prototype.hasOwnProperty.call(p,a)){if(a.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==r-1?(v=0,d.push(n(m)),m=0):v++;for(t=a.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=a.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}l--,0==l&&(l=Math.pow(2,h),h++),delete p[a]}else for(t=s[a],e=0;e<h;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;l--,0==l&&(l=Math.pow(2,h),h++)}for(t=2,e=0;e<h;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;for(;;){if(m<<=1,v==r-1){d.push(n(m));break}v++}return d.join("")},_decompress:function(o,n,e){var t,i,s,p,u,c,a,l=[],f=4,h=4,d=3,m="",v=[],g={val:e(0),position:n,index:1};for(t=0;t<3;t+=1)l[t]=t;for(s=0,u=Math.pow(2,2),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;switch(s){case 0:for(s=0,u=Math.pow(2,8),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;a=r(s);break;case 1:for(s=0,u=Math.pow(2,16),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;a=r(s);break;case 2:return""}for(l[3]=a,i=a,v.push(a);;){if(g.index>o)return"";for(s=0,u=Math.pow(2,d),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;switch(a=s){case 0:for(s=0,u=Math.pow(2,8),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;l[h++]=r(s),a=h-1,f--;break;case 1:for(s=0,u=Math.pow(2,16),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;l[h++]=r(s),a=h-1,f--;break;case 2:return v.join("")}if(0==f&&(f=Math.pow(2,d),d++),l[a])m=l[a];else{if(a!==h)return null;m=i+i.charAt(0)}v.push(m),l[h++]=i+m.charAt(0),f--,i=m,0==f&&(f=Math.pow(2,d),d++)}}};return i}();
-const APP_VERSION="4.4.9";
+const APP_VERSION="4.5.0";
 const STORE_KEY="awtd_meta_calc_v1";
 
 const CHANGELOG=[
+ {v:"4.5.0",title:"Dark Flower Summons & Traits Page",date:"2026-12-14",notes:["Dark Flower SCR+ has a Summons card: Berserker (Madness Warrior [Alter], 550,000), Saber Alter (King of Knights [Alter], 1,666,666) and Dark Origami (55,000, Despair, range 140). Pick any of them or press All. Leader ×2, Divine Treasure +50% and Tamer ×2.5 on marked enemies are built in; Geto (×1.39) and Death Servant (×1.3) are optional. Levels add +5% each up to 75, and SPA per summon gives DPS.","Dark Flower SCR+ now has Tamer and Resist as passives and the new upgrade costs (1,800 up to 9,800, then 60,000).","New Traits page in the sidebar with every trait, its roll chance and effects. Legendary traits shine and shift colour. Each card lists the units that have it as their best trait.","Trait icons now appear on unit pages and profiles, and Tier Maker has a Best trait option that puts the icon on each tile and in the PNG.","Trait numbers checked against the in-game list: Streamliner and Arcanist are both −10% SPA."]},
  {v:"4.4.9",title:"Kaido Dragon: Purify 2x",date:"2026-12-14",notes:["Kaido [Dragon] uses Purify Guardian at 2x (the video was old). The 1.54x extra buff stays in as an always-applied buff with no stated source, replacing the Flower of AWTD guess.","Max potential is 46.26M ATK and a 161.9M DOT hit."]},
  {v:"4.4.8",title:"Kaido Dragon: Purify 3x, Flower of AWTD",date:"2026-12-14",notes:["Kaido [Dragon] uses Purify Guardian at the current 3x (the 2.5x was an old video) and the hidden 1.54x is now the Flower of AWTD category buffer, which matches the video to within 0.5%.","Max potential is 69.38M ATK and a 242.8M DOT hit."]},
  {v:"4.4.7",title:"Kaido Dragon: Fallen One DOT & Video Calibration",date:"2026-12-14",notes:["Kaido [Dragon] uses The Fallen One properly: +30% ATK, and DOT hits get +250% on top (3.5x, so 4.55x with the ATK). Explosion, Flame II and the unique tick are all DOT.","Calibrated on the test video: unique hit 203.42M, Flame II 111.88M (55%), Explosion 61.02M (30%) and 14.53M. The unique fires every 10s in-game (the video runs at speed x3).","Dragon DPS = explosions (about 2x the unique hit per attack, estimated from the HP bar) plus the 4.3x unique cycle every 10s. About 155M DPS at the video buffs.","The listed buffs give 131.4M for the unique hit, not 203.42M. A hidden 1.54x buffer matches within 0.5%, so it is in the chain as inferred until its source is confirmed."]},
@@ -4030,7 +4070,7 @@ function persist(){
  try{
   const data={v:APP_VERSION,theme:state.theme,savedThemes:state.savedThemes,rarities:state.rarities,tiers:state.tiers,
    grades:state.grades,overallGrades:state.overallGrades,categories:state.categories,passives:state.passives,units:state.units,lastSeenVersion:state.lastSeenVersion,
-   abyssBuffCategoryIds:state.abyssBuffCategoryIds,passRules:state.passRules||{},peFight:state.peFight||30,passView:state.passView||"mech",scoreMode:state.scoreMode||"objective",scoreOverrides:state.scoreOverrides||{},tierLists:state.tierLists||null,activeTierList:state.activeTierList||"official",h2h:state.h2h||null,wikiRosterSeeded:!!state.wikiRosterSeeded,wikiRosterSeeded2:!!state.wikiRosterSeeded2,wikiRosterPurged:!!state.wikiRosterPurged,wikiCatSeedV:state.wikiCatSeedV||0,wikiPassiveSeedV:state.wikiPassiveSeedV||0,extraUnitsV:state.extraUnitsV||0,rolesSeedV:state.rolesSeedV||0,v30:state.v30||0,v33:state.v33||0,v40:state.v40||0,v44:!!state.v44,v53:!!state.v53,v381:!!state.v381,denisFarmV:state.denisFarmV||0,statsV434:state.statsV434||0,statsV435:state.statsV435||0,lvl3V:state.lvl3V,kaidoV:state.kaidoV||0,tmOverallTop:state.tmOverallTop||0,tmDenisFarm:state.tmDenisFarm||0,tmOpt:state.tmOpt||null,duoCfg:state.duoCfg||null,metaTierCfg:state.metaTierCfg||null,synergies:state.synergies||null,stdDr:!!state.stdDr,stdAm:!!state.stdAm,v3theme:state.v3theme||0,artMode:state.artMode||"cycle",profileEdits:state.profileEdits||{},buffNotes:state.buffNotes||{},reworks:state.reworks||{},catSortV70:state.catSortV70||0,pruneEvoV:state.pruneEvoV||0,tiersV:state.tiersV||0,upgradesV:state.upgradesV||0,seriesRemovedV1:!!state.seriesRemovedV1};
+   abyssBuffCategoryIds:state.abyssBuffCategoryIds,passRules:state.passRules||{},peFight:state.peFight||30,passView:state.passView||"mech",scoreMode:state.scoreMode||"objective",scoreOverrides:state.scoreOverrides||{},tierLists:state.tierLists||null,activeTierList:state.activeTierList||"official",h2h:state.h2h||null,wikiRosterSeeded:!!state.wikiRosterSeeded,wikiRosterSeeded2:!!state.wikiRosterSeeded2,wikiRosterPurged:!!state.wikiRosterPurged,wikiCatSeedV:state.wikiCatSeedV||0,wikiPassiveSeedV:state.wikiPassiveSeedV||0,extraUnitsV:state.extraUnitsV||0,rolesSeedV:state.rolesSeedV||0,v30:state.v30||0,v33:state.v33||0,v40:state.v40||0,v44:!!state.v44,v53:!!state.v53,v381:!!state.v381,denisFarmV:state.denisFarmV||0,statsV434:state.statsV434||0,statsV435:state.statsV435||0,lvl3V:state.lvl3V,kaidoV:state.kaidoV||0,dfV:state.dfV||0,smCfg:state.smCfg||{},tmOverallTop:state.tmOverallTop||0,tmDenisFarm:state.tmDenisFarm||0,tmOpt:state.tmOpt||null,duoCfg:state.duoCfg||null,metaTierCfg:state.metaTierCfg||null,synergies:state.synergies||null,stdDr:!!state.stdDr,stdAm:!!state.stdAm,v3theme:state.v3theme||0,artMode:state.artMode||"cycle",profileEdits:state.profileEdits||{},buffNotes:state.buffNotes||{},reworks:state.reworks||{},catSortV70:state.catSortV70||0,pruneEvoV:state.pruneEvoV||0,tiersV:state.tiersV||0,upgradesV:state.upgradesV||0,seriesRemovedV1:!!state.seriesRemovedV1};
   localStorage.setItem(STORE_KEY,JSON.stringify(data));
  }catch(e){ showToast("Save failed — storage may be full."); }
 }
@@ -4144,7 +4184,7 @@ function load(){
    state.wikiPassiveSeedV=d.wikiPassiveSeedV||0;
    state.extraUnitsV=d.extraUnitsV||0;
    state.rolesSeedV=d.rolesSeedV||0;
-   state.v30=d.v30||0; state.v33=d.v33||0; state.v40=d.v40||0; state.v44=!!d.v44; state.v53=!!d.v53; state.v381=!!d.v381; state.denisFarmV=d.denisFarmV||0; state.statsV434=d.statsV434||0; state.statsV435=d.statsV435||0; state.lvl3V=d.lvl3V||0; state.kaidoV=d.kaidoV||0; state.tmOverallTop=d.tmOverallTop||0; state.tmDenisFarm=d.tmDenisFarm||0; state.tmOpt=d.tmOpt||null; state.duoCfg=d.duoCfg||null; state.metaTierCfg=d.metaTierCfg||null; state.synergies=Array.isArray(d.synergies)?d.synergies:null; state.stdDr=!!d.stdDr; state.stdAm=!!d.stdAm; state.v3theme=d.v3theme||0; state.artMode=d.artMode||"cycle"; state.profileEdits=(d.profileEdits&&typeof d.profileEdits==="object")?d.profileEdits:{}; state.buffNotes=(d.buffNotes&&typeof d.buffNotes==="object")?d.buffNotes:{}; state.reworks=(d.reworks&&typeof d.reworks==="object")?d.reworks:{}; state.catSortV70=d.catSortV70||0;
+   state.v30=d.v30||0; state.v33=d.v33||0; state.v40=d.v40||0; state.v44=!!d.v44; state.v53=!!d.v53; state.v381=!!d.v381; state.denisFarmV=d.denisFarmV||0; state.statsV434=d.statsV434||0; state.statsV435=d.statsV435||0; state.lvl3V=d.lvl3V||0; state.kaidoV=d.kaidoV||0; state.dfV=d.dfV||0; state.smCfg=d.smCfg||{}; state.tmOverallTop=d.tmOverallTop||0; state.tmDenisFarm=d.tmDenisFarm||0; state.tmOpt=d.tmOpt||null; state.duoCfg=d.duoCfg||null; state.metaTierCfg=d.metaTierCfg||null; state.synergies=Array.isArray(d.synergies)?d.synergies:null; state.stdDr=!!d.stdDr; state.stdAm=!!d.stdAm; state.v3theme=d.v3theme||0; state.artMode=d.artMode||"cycle"; state.profileEdits=(d.profileEdits&&typeof d.profileEdits==="object")?d.profileEdits:{}; state.buffNotes=(d.buffNotes&&typeof d.buffNotes==="object")?d.buffNotes:{}; state.reworks=(d.reworks&&typeof d.reworks==="object")?d.reworks:{}; state.catSortV70=d.catSortV70||0;
    state.pruneEvoV=d.pruneEvoV||0;
    state.tiersV=d.tiersV||0;
    state.upgradesV=d.upgradesV||0;
@@ -5560,6 +5600,7 @@ const NV_IC={
  passives:'<path d="M12 3.5 13.8 9l5.7 1.9-5.7 1.9L12 18.5l-1.8-5.7-5.7-1.9L10.2 9z"/><path d="M19 3v3M17.5 4.5h3"/>',
  abyss:'<circle cx="12" cy="12" r="4"/><ellipse cx="12" cy="12" rx="10" ry="4.2" transform="rotate(-25 12 12)"/>',
  stats:'<path d="M4 20V10M10 20V4M16 20v-7M21 20H3"/>',
+ traits:'<path d="M12 3l2.5 5.5L20 9.3l-4 4 1 5.7-5-2.8-5 2.8 1-5.7-4-4 5.5-.8z"/>',
  tierlist:'<path d="M7 4h10v5a5 5 0 0 1-10 0z"/><path d="M7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4M12 14v3M8.5 21h7M9.5 17.5h5V21h-5z"/>',
  h2h:'<path d="m14.5 17.5 6-6V4h-7.5l-6 6"/><path d="m5 13 6 6M3 21l3.5-3.5M9.5 9.5l5 5"/>',
  updates:'<path d="M4 10v4a1 1 0 0 0 1 1h2l5 4V5L7 9H5a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/>',
@@ -5574,6 +5615,7 @@ const NAV=[
  {id:"units",label:"Units",g:"Explore"},
  {id:"categories",label:"Categories",g:"Explore"},
  {id:"passives",label:"Passives",g:"Explore"},
+ {id:"traits",label:"Traits",g:"Explore"},
  {id:"profiles",label:"Profiles",g:"Explore"},
  {id:"tierlist",label:"Tier List",g:"Rankings"},
  {id:"roles",label:"Tier Maker",g:"Rankings"},
@@ -5639,7 +5681,7 @@ function renderContent(resetScroll){
  c.innerHTML="";
  const map={
   home:buildHome, calculator:buildCalculator, units:buildUnits, roles:buildOfficialTiers, rate:buildRate, categories:buildCategories,
-  passives:buildPassives, abyss:buildAbyss, stats:buildStats, tierlist:buildTierList, h2h:buildH2H, updates:buildContentUpdates, wikiunit:buildWikiUnit, updatelog:buildUpdateLogView, settings:buildSettings, profiles:buildProfiles, teambuilder:buildTeamBuilder, timeline:buildTimeline
+  passives:buildPassives, abyss:buildAbyss, stats:buildStats, tierlist:buildTierList, h2h:buildH2H, updates:buildContentUpdates, wikiunit:buildWikiUnit, updatelog:buildUpdateLogView, settings:buildSettings, profiles:buildProfiles, traits:buildTraits, teambuilder:buildTeamBuilder, timeline:buildTimeline
  };
  const fn=map[state.tab]||buildHome;
  c.appendChild(fn());
@@ -9344,7 +9386,7 @@ function openDuoProfile(u,D){ document.querySelectorAll(".pf-ov,.ab-ov").forEach
    <div class="pf-id"><div class="pf-kick">Honkai: Star Rail</div><h1>${esc(b.name)}</h1><div class="pf-who">${esc(b.sub)}</div>
     <div class="pf-pills"><span class="pf-pill" style="--c:${b.col}">${esc(b.kind||"Summon")}</span><span class="pf-pill" style="--c:#a78bfa">${esc(b.element)}</span>${b.passives.map(x=>`<span class="pf-pill">${esc(x)}</span>`).join("")}</div>${duoSwitchHTML(u,"b")}</div></div>
   <p class="pf-blurb">${esc(duoAbout(u,D).blurb)}</p>
-  <div class="pf-grid">${facts.map(([k,v])=>`<div class="pf-fact"><small>${esc(k)}</small><b>${esc(String(v))}</b></div>`).join("")}</div>
+  <div class="pf-grid">${facts.map(([k,v])=>`<div class="pf-fact"><small>${esc(k)}</small><b>${k==="Best trait"&&unitBestTrait(u)?`<span class="pf-trait">${traitIcon(unitBestTrait(u))}${esc(String(v))}</span>`:esc(String(v))}</b></div>`).join("")}</div>
   <div class="pf-sec">${duoSumCardHTML(D,"max")}</div>
   <div class="pf-sec"><h3>Notes</h3><ul class="duo-notes">${b.notes.map(n=>`<li>${esc(n)}</li>`).join("")}</ul></div></div>`;
  const close=()=>{ ov.classList.add("out"); setTimeout(()=>ov.remove(),180); document.removeEventListener("keydown",key); };
@@ -9748,7 +9790,7 @@ function openProfile(u){
  const sub=((A&&A.sub)||(ABOUT_AUTO[u.name]&&ABOUT_AUTO[u.name].sub)||"").replace(/\s*Currently Unobtainable/i,""), PE0=(state.profileEdits||{})[u.name]||{}, parts=sub.split(" · "), who=PE0.who||(parts.length>1?parts[0]:""), series=PE0.series||(parts.length>1?parts.slice(1).join(" · "):sub);
  const hero=pp||icon||(A&&A.forms[0]&&A.forms[0].img)||""; const PE=(state.profileEdits||{})[u.name]||{};
  const cats=unitCatNames(u), li=leaderInfo(u), pas=String(unitPassiveText(u)||"").split(/\s*&\s*/).filter(x=>x&&!/^[-*]+$/.test(x));
- const bt=bestTraitFrom(w.n), T=bt&&TRAIT_BY_ID[bt];
+ const bt=unitBestTrait(u)||bestTraitFrom(w.n), T=bt&&TRAIT_BY_ID[bt];
  const facts=[["Character",who||u.name],["Series",series||u.anime||"—"],["Rarity",u.rarity||"—"],["Element",el?el.label:(u.element||"—")],
   ["Placement limit",w.pl||(u.game&&u.game.plim)||"—"],["Stamina",(u.game&&u.game.sta)||w.s||"—"],["Passive",pas.length?pas.join(" & "):"None"],["Best trait",T?T.name:"—"],
   ["Buffer",(unitFix(u)||{}).buffer||"—"],["Leads",li?`${li.cats.join(", ")} (+${li.atk}% ATK${li.spa?`, ${li.spa}% SPA`:""}${li.rng?`, +${li.rng}% RNG`:""})`:"—"],["Tier",o?`${o.tier.label} · ${score75(o.total)}/${PTS_MAX}`:"Not rated"]].filter(f=>f[1]!=="—"||f[0]==="Series");
@@ -9775,7 +9817,7 @@ function openProfile(u){
   ${DU?`<div class="duo-pfsw">${duoSwitchHTML(u,dvw)}</div>`:""}
   ${PE.blurb?`<p class="pf-blurb">${esc(PE.blurb)}</p>`:(A&&A.blurb?`<p class="pf-blurb">${esc(neutralText(A.blurb))}</p>`:"")}
   <div id="pfAdmin"></div>
-  <div class="pf-grid">${facts.map(([k,v])=>`<div class="pf-fact"><small>${esc(k)}</small><b>${esc(String(v))}</b></div>`).join("")}</div>
+  <div class="pf-grid">${facts.map(([k,v])=>`<div class="pf-fact"><small>${esc(k)}</small><b>${k==="Best trait"&&unitBestTrait(u)?`<span class="pf-trait">${traitIcon(unitBestTrait(u))}${esc(String(v))}</span>`:esc(String(v))}</b></div>`).join("")}</div>
   ${DU&&dvw==="both"?`<div class="pf-sec">${duoBothHTML(u,DU,"max")}</div>`:""}
   ${cats.length?`<div class="pf-sec"><h3>Categories</h3><div class="pf-chips">${cats.map(c=>`<span class="pf-chip${li&&li.cats.some(x=>x.toLowerCase()===c.toLowerCase())?" lead":""}">${esc(c)}${li&&li.cats.some(x=>x.toLowerCase()===c.toLowerCase())?" ★":""}</span>`).join("")}</div></div>`:""}
   ${(()=>{ const abs=profileAbilities(u); return abs.length?`<div class="pf-sec"><h3>Abilities &amp; passives</h3><div class="pf-abs">${abs.map((a,k)=>`<button type="button" class="pf-ab ${a.type}" data-pfab="${k}"><span class="pf-abi">${portraitFor(u)?`<img src="${portraitFor(u)}" alt="">`:unitIconInner(u,"ot-img","ot-glyph")}</span><span><b>${esc(a.name)}</b><small>${esc(a.kind)}</small></span><i>›</i></button>`).join("")}</div></div>`:""; })()}
@@ -9958,20 +10000,21 @@ function buildWikiUnit(opts){
      <div class="wk-sub">
       <span class="wk-pill" style="color:${s.rarity.color};border-color:${s.rarity.color};">${esc(u.rarity||"-")}</span>
       ${els.map(e=>`<span class="wk-pill" style="color:${e.color};border-color:${rgbaFromHex(e.color,50)};">${esc(e.label)}</span>`).join("")}
-      ${passiveParts.map(n=>`<span class="wk-pill">${esc(n)}</span>`).join("")}${tagChipsHTML(u)}
+      ${passiveParts.map(n=>`<span class="wk-pill">${esc(n)}</span>`).join("")}${tagChipsHTML(u)}${(()=>{ const b=unitBestTrait(u); return b?`<span class="wk-pill pf-trait" title="Best trait">${traitIcon(b)}<span>${esc(TRAIT_BY_ID[b].name.replace(" (TFO)",""))}</span></span>`:""; })()}
      </div>${DUO?duoSwitchHTML(u,dv):""}
      ${(()=>{ const pe=preEvoChain(u); return pe.length?`<div class="pe-line">${pe.map(n=>preEvoMiniHTML(n,true)).join('<span class="pe-arrow">→</span>')}<span class="pe-arrow">→</span><span class="pe-cur">${esc(u.name)}</span></div>`:""; })()}
     </div>
    </div>
   </div>
   <div class="wk-body">
-   <div>${DUO&&dv==="both"?duoBothHTML(u,DUO,"max"):""}${calc?statsCard+placementCardHTML(u)+synCardHTML(u)+roleCard+aboutTeaserHTML(u)+article:aboutTeaserHTML(u)+placementCardHTML(u)+roleCard+statsCard+synCardHTML(u)+article}</div>
+   <div>${smCardHTML(u)}${DUO&&dv==="both"?duoBothHTML(u,DUO,"max"):""}${calc?statsCard+placementCardHTML(u)+synCardHTML(u)+roleCard+aboutTeaserHTML(u)+article:aboutTeaserHTML(u)+placementCardHTML(u)+roleCard+statsCard+synCardHTML(u)+article}</div>
    <div class="card"><h3>Infobox</h3><table class="wk-info">${rows.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table></div>
   </div>
   <div id="ulLabHost"></div>`;
  if(calc) wrap.querySelector("#wkFull").addEventListener("click",()=>openWikiUnit(u.id)); else wrap.querySelector("#wkBack").addEventListener("click",()=>wikiBack(false));
  bindSynCard(wrap,u);
  if(DUO){ duoBindSwitch(wrap,u,()=>renderContent()); duoBindCfg(wrap,DUO,()=>renderContent()); }
+ smBind(wrap,u,()=>renderContent());
  { const ri=wrap.querySelector("[data-roleov]"); if(ri) ri.addEventListener("change",()=>{ if(ri.value==="") delete u.roleOv; else u.roleOv=Math.max(0,Math.min(10,Number(ri.value))); _objCache={sig:null,map:null}; _lbCache=null; persist(); renderContent(); }); }
  { const pb=wrap.querySelector("#wkProfileBtn"); if(pb) pb.addEventListener("click",()=>openProfile(u)); const ab=wrap.querySelector("#wkAboutBtn"); if(ab) ab.addEventListener("click",()=>openAbout(u,0)); const at=wrap.querySelector("#wkAbout"); if(at) at.addEventListener("click",e=>{ const im=e.target.closest("[data-abt]"); openAbout(u,im?+im.dataset.abt:0); }); }
  wrap.querySelector("#wkEdit").addEventListener("click",()=>openUnitModal(u.id));
@@ -10174,6 +10217,81 @@ function seedKaido(){
  u.upNote=u.upNote||"Base form from the patch notes (level 1 x3 x1.15). Costs, SPA and range not recorded. Dragon form upgrades are on the Kaido switch.";
  try{ _objCache={}; _lbCache=null; }catch(e){}
  return true; }
+/* ================= SUMMONS (v4.5.0): Dark Flower SCR+ ================= */
+// Summons are independent units. Buffs applied: leader x2, Divine Treasure +50% summon ATK, Tamer x2.5 on marked enemies.
+// Nothing else unless an external buffer is ticked. Summons level up +5% damage per level, capped at level 75.
+const SUMMON_SETS={"Dark Flower[Salter]":{lead:2,dt:1.5,tamer:2.5,lvlPer:5,lvlMax:75,
+ ext:[["geto","Geto",1.39,"+39% summon ATK"],["ds","Death Servant",1.3,"+30% Summon & DOT ATK"]],
+ s:[{key:"berserker",name:"Madness Warrior [Alter]",short:"Berserker",base:550000,old:235000,col:"#ef4444",img:"portraits/berserker.webp",pas:["Superpower"],pm:{lbl:"Superpower 50%",ch:50,mult:3}},
+    {key:"saber",name:"King of Knights [Alter]",short:"Saber Alter",base:1666666,old:366666,col:"#38bdf8",img:"portraits/saber-alter.webp",pas:["Critical"],pm:{lbl:"Critical 100%",ch:100,mult:2.5}},
+    {key:"origami",name:"Dark Origami",short:"Dark Origami",base:55000,old:20000,rng:140,col:"#a78bfa",img:"portraits/dark-origami.webp",pas:["Despair (5s)"],pm:null}]}};
+function smFor(u){ const k=u&&Object.keys(SUMMON_SETS).find(n=>normUnitName(n)===normUnitName(u.name)); return k?SUMMON_SETS[k]:null; }
+function smCfg(u,S){ state.smCfg=state.smCfg||{}; const c=state.smCfg[u.name]=Object.assign({mark:true,sel:{},lvl:{},spa:{},ext:{}},state.smCfg[u.name]||{}); S.s.forEach(x=>{ if(c.sel[x.key]===undefined) c.sel[x.key]=true; if(!(c.lvl[x.key]>=1)) c.lvl[x.key]=1; }); return c; }
+function smCalc(S,x,c){ const lv=Math.min(S.lvlMax,Math.max(1,Number(c.lvl[x.key])||1)), lm=1+S.lvlPer/100*(lv-1);
+ let ext=1; S.ext.forEach(e=>{ if(c.ext[e[0]]) ext*=e[2]; });
+ const atk=x.base*lm*S.lead*S.dt*ext, hit=atk*(c.mark?S.tamer:1), ev=x.pm?1+x.pm.ch/100*(x.pm.mult-1):1, avg=hit*ev, spa=Number(c.spa[x.key])||0;
+ return {lv,lm,atk,hit,ev,avg,spa,dps:spa>0?avg/spa:null}; }
+function smCardHTML(u){ const S=smFor(u); if(!S) return ""; const c=smCfg(u,S), all=S.s.every(x=>c.sel[x.key]);
+ const R=S.s.map(x=>({x,r:smCalc(S,x,c)})), sel=R.filter(o=>c.sel[o.x.key]), tot=sel.reduce((a,o)=>a+o.r.avg,0), dtot=sel.every(o=>o.r.dps!=null)&&sel.length?sel.reduce((a,o)=>a+o.r.dps,0):null;
+ return `<div class="card sm-card"><div class="sm-hd"><h3>Summons</h3><span class="wk-note" style="margin:0">Leader ×${S.lead} · Divine Treasure +50% · Tamer ×${S.tamer} on marked enemies. Nothing else unless ticked.</span></div>
+ <div class="sm-chips">${R.map(o=>`<button type="button" class="sm-chip${c.sel[o.x.key]?" on":""}" data-sm="${o.x.key}" style="--sc:${o.x.col}"><img src="${o.x.img}" alt=""><span>${esc(o.x.short)}</span></button>`).join("")}<button type="button" class="sm-chip sm-all${all?" on":""}" data-small="1">All</button></div>
+ <div class="sm-opts"><label class="sm-tg"><input type="checkbox" data-smmark ${c.mark?"checked":""}> Enemy marked by Tamer (×${S.tamer})</label>${S.ext.map(e=>`<label class="sm-tg"><input type="checkbox" data-smext="${e[0]}" ${c.ext[e[0]]?"checked":""}> ${esc(e[1])} ×${e[2]} <small>${esc(e[3])}</small></label>`).join("")}</div>
+ <div class="sm-rows">${sel.length?sel.map(({x,r})=>`<div class="sm-row" style="--sc:${x.col}"><div class="sm-who"><img src="${x.img}" alt=""><div><b>${esc(x.name)}</b><small>${x.base.toLocaleString("en-GB")} ATK (was ${x.old.toLocaleString("en-GB")}) · ${esc(x.pas.join(" & "))}${x.rng?" · RNG "+x.rng:""}${x.pm?" · "+esc(x.pm.lbl):""}</small></div></div>
+  <div class="sm-ctl"><label>Level <b>${r.lv}</b><input type="range" min="1" max="${S.lvlMax}" value="${r.lv}" data-smlvl="${x.key}"></label><label>SPA<input type="number" step="0.1" min="0" placeholder="?" value="${c.spa[x.key]||""}" data-smspa="${x.key}"></label></div>
+  <div class="sm-kpi"><div><small>Buffed ATK</small><b>${fmtBig(r.atk)}</b></div><div><small>Hit${c.mark?" (marked)":""}</small><b>${fmtBig(r.hit)}</b></div><div><small>Avg${x.pm?" + passive":""}</small><b>${fmtBig(r.avg)}</b></div><div><small>DPS</small><b>${r.dps!=null?fmtBig(r.dps):"—"}</b></div></div></div>`).join(""):`<div class="wk-note">Pick at least one summon.</div>`}</div>
+ ${sel.length>1?`<div class="sm-tot"><span>Selected together</span><b>${fmtBig(tot)}</b><small>per hit round${dtot!=null?` · ${fmtBig(dtot)} DPS`:" · set SPA on each for DPS"}</small></div>`:""}
+ <div class="wk-note sm-fn">Levels add +${S.lvlPer}% each from level 1 up to ${S.lvlMax} (×${(1+S.lvlPer/100*(S.lvlMax-1)).toFixed(2)} at the cap). Critical and Superpower are shown as average hit multipliers. Geto and Death Servant multiply separately.</div></div>`; }
+function smBind(root,u,redraw){ const S=smFor(u); if(!S) return; const c=smCfg(u,S), done=()=>{ try{ persistSoon(); }catch(e){} redraw(); };
+ root.querySelectorAll("[data-sm]").forEach(b=>b.addEventListener("click",()=>{ c.sel[b.dataset.sm]=!c.sel[b.dataset.sm]; done(); }));
+ root.querySelectorAll("[data-small]").forEach(b=>b.addEventListener("click",()=>{ const on=!S.s.every(x=>c.sel[x.key]); S.s.forEach(x=>c.sel[x.key]=on); done(); }));
+ root.querySelectorAll("[data-smmark]").forEach(i=>i.addEventListener("change",()=>{ c.mark=i.checked; done(); }));
+ root.querySelectorAll("[data-smext]").forEach(i=>i.addEventListener("change",()=>{ c.ext[i.dataset.smext]=i.checked; done(); }));
+ root.querySelectorAll("[data-smlvl]").forEach(i=>i.addEventListener("input",()=>{ c.lvl[i.dataset.smlvl]=Number(i.value); const r=i.closest(".sm-row"); const l=i.closest("label").querySelector("b"); if(l) l.textContent=i.value; }));
+ root.querySelectorAll("[data-smlvl]").forEach(i=>i.addEventListener("change",()=>{ c.lvl[i.dataset.smlvl]=Number(i.value); done(); }));
+ root.querySelectorAll("[data-smspa]").forEach(i=>i.addEventListener("change",()=>{ c.spa[i.dataset.smspa]=i.value; done(); })); }
+// v4.5.0: Dark Flower SCR+ patch: Tamer + Resist passives and the new upgrade costs.
+function seedDarkFlower(){
+ if(state.dfV) return false; state.dfV=1;
+ const u=state.units.find(x=>normUnitName(x.name)==="dark flower[salter]"); if(!u) return false;
+ if(!u.passOv) u.passOv="Tamer & Resist";
+ const C=[1800,2800,3800,4800,5800,6800,7800,8800,9800,60000];
+ if(!(u.upgrades&&u.upgrades.length)) setUnitUpgrades(u,C.map((c,i)=>({n:i,cost:c,atk:"",rng:"",spa:""})),"video");
+ else if(u.upgrades.length===C.length) u.upgrades.forEach((r,i)=>{ r.cost=C[i]; });
+ u.upNote=u.upNote||"Patch costs: 1,800 to 9,800 in steps of 1,000, then 60,000. Her own ATK is not recorded. Summons are on the Summons card.";
+ return true; }
+
+/* ================= TRAITS PAGE (v4.5.0) ================= */
+const TRAIT_PAGE={
+ honored_one:{lines:["+100% ATK","+25% Cost per original placement","+15% Range","Reduce placement limit to 1 and +100% ATK & Cost per placement lost"],f:"For DOT and DPS / None units"},
+ streamliner:{lines:["+50% ATK","+15% Range","−10% SPA"],f:"For DPS / None units"},
+ arcanist:{lines:["+125% DOT damage","+30% DOT rate","−10% SPA","−20% Cost"],f:"For DOT units"},
+ fallen_one:{lines:["+250% DOT damage","+30% ATK","+15% Range","+50% Cost","Change Placement Limit to 1 with 100% DOT rate"],f:"For DOT units"},
+ survivor:{lines:["+40% ATK","+20% Summon ATK","+150% Summon & Hunter EXP"],f:"For Summoner and Hunter units"},
+ divine_treasure:{lines:["+50% Summon ATK","+30% ATK","+15% Range","+30% Summon EXP"],f:"For Summoner units"},
+ assassin:{lines:["+50% ATK","−15% SPA","Create bounty tag to enemies (×2 Cash boost and +30% EXP when Kill)"],f:"For Hunter units"},
+ dark_summoner:{lines:["+30% Summon ATK","−10% SPA"]}, bounty_hunt:{lines:["+15% Range","Create bounty tag to enemies (×2 Cash boost and +30% EXP when kill)"]},
+ momentum:{lines:["−20% SPA","+30% Range"]}, elementalist:{lines:["+50% DOT damage","+10% DOT rate"]},
+ giant_slayer:{lines:["+40% ATK","+50% Bonus damage to Bosses"]}, golden:{lines:["+20% Cash","−10% Cost"]},
+ berserk:{lines:["+20% ATK"]}, deadeye:{lines:["+25% Range"]}, entrepreneur:{lines:["+10% Cash"]},
+ precision:{lines:["+10% Range"]}, swiftness:{lines:["−5% SPA"]}, strength:{lines:["+10% ATK"]}};
+const TRAIT_LAYOUT=[["Legendary",["honored_one","streamliner","arcanist","fallen_one","survivor","divine_treasure","assassin"]],["Ultra rare",["dark_summoner","bounty_hunt","momentum","elementalist","giant_slayer","golden"]],["Super rare",["berserk","deadeye","entrepreneur"]],["Rare",["precision","swiftness","strength"]]];
+const TRAIT_CHANCE={honored_one:"0.5%",streamliner:"0.5%",arcanist:"0.333%",fallen_one:"0.333%",survivor:"0.5%",divine_treasure:"0.5%",assassin:"0.5%",dark_summoner:"1.5%",bounty_hunt:"1.5%",momentum:"1.5%",elementalist:"1.5%",giant_slayer:"1.5%",golden:"1.5%",berserk:"5%",deadeye:"10%",entrepreneur:"15%",precision:"20%",swiftness:"20%",strength:"20%"};
+function unitBestTrait(u){ if(!u) return ""; const p=traitPrefFor(u); if(p&&p[0]&&TRAIT_BY_ID[p[0]]) return p[0]; const w=wikiInfoFor(u)||{}; const b=bestTraitFrom(w.n); return b&&TRAIT_BY_ID[b]?b:""; }
+function traitIcon(id,cls){ const T=TRAIT_BY_ID[id]; if(!T||id==="none") return ""; const rb=T.cls==="LR"; return `<span class="tri ${rb?"rb":"nb"} ${cls||""}" style="--src:url(trait-icons/${id}.png)" title="${esc(T.name)}"><img src="trait-icons/${id}.png" alt="${esc(T.name)}" loading="lazy" decoding="async"></span>`; }
+let _trOpen=null;
+function buildTraits(){
+ const wrap=document.createElement("div"), by={};
+ state.units.forEach(u=>{ if(u.archived) return; const b=unitBestTrait(u); if(b) (by[b]=by[b]||[]).push(u); });
+ const card=id=>{ const T=TRAIT_BY_ID[id], P=TRAIT_PAGE[id]||{lines:[T.t]}, n=(by[id]||[]).length, open=_trOpen===id;
+  return `<div class="card trx-c ${T.cls==="LR"?"lr":T.cls}" data-trc="${id}"><div class="trx-top">${traitIcon(id,"trx-big")}<div class="trx-t"><b>${esc(T.name.replace(" (TFO)",""))}</b><ul>${P.lines.map(l=>`<li>${esc(l)}</li>`).join("")}</ul>${P.f?`<small class="trx-for">${esc(P.f)}</small>`:""}</div><span class="trx-ch">${TRAIT_CHANCE[id]}</span></div>
+  <button type="button" class="trx-un" data-trun="${id}" ${n?"":"disabled"}>${n} unit${n===1?"":"s"} with this as best trait ${n?(open?"▴":"▾"):""}</button>
+  ${open&&n?`<div class="trx-list">${by[id].sort((a,b)=>a.name.localeCompare(b.name)).map(u=>`<button type="button" class="trx-u" data-unit="${u.id}"><span class="trx-ui">${unitIconInner(u,"trx-uimg","trx-ugl")}</span>${esc(u.name)}</button>`).join("")}</div>`:""}</div>`; };
+ wrap.innerHTML=`<div class="card trx-head"><div><h3 style="margin:0">Traits</h3><div class="wk-note" style="margin:2px 0 0">Every trait with its roll chance. Legendary traits shine and shift colour. Tap a card to see which units have it as their best trait.</div></div></div>`+
+  TRAIT_LAYOUT.map(([h,ids])=>`<div class="trx-sec"><div class="trx-sh">${h}</div><div class="trx-grid">${ids.map(card).join("")}</div></div>`).join("");
+ wrap.querySelectorAll("[data-trun]").forEach(b=>b.addEventListener("click",()=>{ _trOpen=_trOpen===b.dataset.trun?null:b.dataset.trun; renderContent(); }));
+ wrap.querySelectorAll("[data-unit]").forEach(b=>b.addEventListener("click",()=>openWikiUnit(b.dataset.unit)));
+ return wrap; }
+
 function seedExtraUnits(){
  if((state.extraUnitsV||0)>=1) return false;
  const have=new Set(state.units.map(u=>normUnitName(u.name)));
@@ -10503,7 +10621,7 @@ function buildOfficialTiers(){
  const LB={}; try{ unitLeaderboard().forEach(({u,s},i)=>{ LB[u.name]={s,rank:i+1}; }); }catch(e){}
  let edit=false, sel=null, ext=null, actRow=null, menu=false, noClick=0;
  const pool={q:"",el:"",hide:true}, hist=[], redo=[];
- const O=()=>{ state.tmOpt=Object.assign({size:"m",names:true,nums:true,meta:false,elem:true,label:"solid",mark:false,aura:false},state.tmOpt||{}); return state.tmOpt; };
+ const O=()=>{ state.tmOpt=Object.assign({size:"m",names:true,nums:true,meta:false,elem:true,label:"solid",mark:false,aura:false,trait:false},state.tmOpt||{}); return state.tmOpt; };
  const setO=(k,v)=>{ O()[k]=v; persistSoon(); draw(); };
  const cur=()=>ext?ext.t:tlGet(state.activeTierList||"official");
  const snap=()=>JSON.stringify(cur());
@@ -10523,6 +10641,7 @@ function buildOfficialTiers(){
    ${o.nums&&!inPool?`<b class="tm-no">${i+1}</b>`:""}
    ${o.meta&&L?`<b class="tm-mt" style="--mc:${esc(L.s.tier.color)}">#${L.rank}</b>`:""}
    ${au&&i===0?`<span class="tm-cr" aria-hidden="true">♛</span>`:""}
+   ${o.trait&&u&&unitBestTrait(u)?traitIcon(unitBestTrait(u),"tbd st"):""}
    ${o.names?`<span class="tm-nm">${esc(n)}</span>`:""}</div>`; }
 
  function poolHTML(t){ const on=placed(t), q=pool.q.toLowerCase();
@@ -10560,7 +10679,7 @@ function buildOfficialTiers(){
   </header>
   <div class="tm-opts">
    <div class="tm-og"><span>Size</span><div class="tm-seg">${[["s","S"],["m","M"],["l","L"]].map(([k,l])=>`<button type="button" data-o="size" data-v="${k}" class="${o.size===k?"on":""}">${l}</button>`).join("")}</div></div>
-   <div class="tm-og"><span>Show</span><div class="tm-seg">${[["names","Names"],["nums","Rank #"],["meta","Meta rank"],["elem","Element"],["aura","Top 3 aura"]].map(([k,l])=>`<button type="button" data-o="${k}" class="${o[k]?"on":""}">${l}</button>`).join("")}</div></div>
+   <div class="tm-og"><span>Show</span><div class="tm-seg">${[["names","Names"],["nums","Rank #"],["meta","Meta rank"],["elem","Element"],["trait","Best trait"],["aura","Top 3 aura"]].map(([k,l])=>`<button type="button" data-o="${k}" class="${o[k]?"on":""}">${l}</button>`).join("")}</div></div>
    <div class="tm-og"><span>Labels</span><div class="tm-seg">${[["solid","Solid"],["outline","Outline"]].map(([k,l])=>`<button type="button" data-o="label" data-v="${k}" class="${o.label===k?"on":""}">${l}</button>`).join("")}</div></div>
    <div class="tm-og"><span>Image</span><div class="tm-seg"><button type="button" data-o="mark" class="${o.mark?"on":""}">Watermark</button></div></div>
    ${edit?`<div class="tm-og tm-ur"><button type="button" class="tm-b" id="tmUndo" ${hist.length?"":"disabled"}>↶ Undo</button><button type="button" class="tm-b" id="tmRedo" ${redo.length?"":"disabled"}>↷ Redo</button></div>`:""}
@@ -10730,6 +10849,7 @@ async function downloadTmPNG(t,o,byName,LB){
  c.textBaseline="top"; c.fillStyle="#9ca3af"; c.font=G("700",15); c.fillText("TIER LIST",pad+24,pad+2);
  c.fillStyle="#fff"; c.font=F("800",46); let ttl=String(t.name||"Tier List"); while(c.measureText(ttl).width>W-pad*2-40&&ttl.length>4) ttl=ttl.slice(0,-2); c.fillText(ttl,pad+24,pad+24);
  c.fillStyle="#9ca3af"; c.font=G("500",18); c.fillText(String(t.sub||""),pad+24,pad+82);
+ const TI={}; if(o.trait){ await Promise.all(Object.keys(TRAIT_PAGE).map(async id=>{ TI[id]=await loadImg("trait-icons/"+id+".png"); })); }
  const imgs=await Promise.all(rows.map(r=>Promise.all((t.items[r.id]||[]).map(n=>{ const u=byName[n]; return loadImg(u?(tierImgFor(u)||portraitFor(u)):null); }))));
  const ink=hex=>{ const m=/^#?([0-9a-f]{6})$/i.exec(hex||""); if(!m) return "#0b0c12"; const v=parseInt(m[1],16); return (0.299*(v>>16&255)+0.587*(v>>8&255)+0.114*(v&255))>150?"#0b0c12":"#ffffff"; };
  let y=pad+headH;
@@ -10749,6 +10869,7 @@ async function downloadTmPNG(t,o,byName,LB){
    c.textBaseline="middle";
    if(o.nums){ c.fillStyle="rgba(0,0,0,.8)"; c.fillRect(x,ty+(o.elem?4:0),24,20); c.fillStyle="#fff"; c.font=G("800",12); c.textAlign="center"; c.fillText(String(i+1),x+12,ty+(o.elem?14:10)); c.textAlign="left"; }
    const L=LB&&LB[n]; if(o.meta&&L){ c.font=G("800",12); const s="#"+L.rank, bw=c.measureText(s).width+10; c.fillStyle=L.s.tier.color||"#fff"; c.fillRect(x+ts-bw,ty+(o.elem?4:0),bw,20); c.fillStyle="#0b0c12"; c.fillText(s,x+ts-bw+5,ty+(o.elem?14:10)); }
+   if(o.trait&&u&&unitBestTrait(u)){ const ti=TI[unitBestTrait(u)]; if(ti){ const z=Math.round(ts*.27); c.save(); c.shadowColor="rgba(0,0,0,.9)"; c.shadowBlur=4; c.drawImage(ti,x+ts-z-3,ty+ts-z-(o.names?18:3),z,z); c.restore(); } }
    if(o.aura&&i<3){ const ac=["#fbbf24","#e5e7eb","#d08a52"][i]; c.save(); c.shadowColor=ac; c.shadowBlur=14; c.strokeStyle=ac; c.lineWidth=3; c.strokeRect(x+1.5,ty+1.5,ts-3,ts-3); c.restore();
     if(i===0){ c.font=G("700",Math.round(ts*.22)); c.textAlign="center"; c.textBaseline="top"; c.fillStyle="#fbbf24"; c.shadowColor="rgba(0,0,0,.9)"; c.shadowBlur=4; c.fillText("♛",x+ts/2,ty+3); c.shadowBlur=0; c.textAlign="left"; } }
    else { c.strokeStyle="rgba(0,0,0,.6)"; c.strokeRect(x+.5,ty+.5,ts-1,ts-1); } });
@@ -10858,8 +10979,8 @@ function duoSummonPageHTML(u,D){ const b=D.b;
 const TRAIT_DATA=[
  {id:"none",name:"None",cls:"",ch:0,t:"No trait rolled."},
  {id:"honored_one",name:"The Honored One",cls:"LR",ch:0.5,honored:true,t:"+100% ATK and +25% cost per ORIGINAL placement. Placement limit drops to 1 and every placement lost adds +100% ATK and cost (modelled as ATK ×2×placements, cost ×(placements+0.25))."},
- {id:"streamliner",name:"Streamliner",cls:"LR",ch:0.5,atk:50,rng:15,spa:-15,t:"+50% ATK, +15% range, −15% SPA."},
- {id:"arcanist",name:"Arcanist",cls:"LR",ch:0.333,dot:125,dotRate:30,spa:-20,cost:-20,t:"+125% DOT damage, +30% DOT rate, −20% SPA, −20% cost."},
+ {id:"streamliner",name:"Streamliner",cls:"LR",ch:0.5,atk:50,rng:15,spa:-10,t:"+50% ATK, +15% range, −10% SPA."},
+ {id:"arcanist",name:"Arcanist",cls:"LR",ch:0.333,dot:125,dotRate:30,spa:-10,cost:-20,t:"+125% DOT damage, +30% DOT rate, −10% SPA, −20% cost."},
  {id:"fallen_one",name:"The Fallen One (TFO)",cls:"LR",ch:0.333,atk:30,rng:15,cost:50,dot:250,dotRate:100,plim1:true,t:"+250% DOT damage, +30% ATK, +15% range, +50% cost; placement limit becomes 1 with 100% DOT rate."},
  {id:"survivor",name:"Survivor",cls:"LR",ch:0.5,atk:40,sumAtk:20,t:"+40% ATK, +20% summon ATK, +150% summon & hunter EXP."},
  {id:"divine_treasure",name:"Divine Treasure",cls:"LR",ch:0.5,atk:30,rng:15,sumAtk:50,t:"+50% summon ATK, +30% ATK, +15% range, +30% summon EXP."},
@@ -11721,6 +11842,7 @@ function init(){
  try{ if(seedStatsV435()) persist(); }catch(e){ console.error(e); }
  try{ if(seedLevel3()) persist(); }catch(e){ console.error(e); }
  try{ if(seedKaido()) persist(); }catch(e){ console.error(e); }
+ try{ if(seedDarkFlower()) persist(); }catch(e){ console.error(e); }
  try{ applyMetaTierCfg(); }catch(e){ console.error(e); }
  const seriesCleared=clearAllUnitSeries();
  if(seeded!==false || catSeeded || extraSeeded || passSeeded || pruned || rolesSeeded || tiersSeeded || upSeeded || v30 || seriesCleared) persist();
