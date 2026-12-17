@@ -2053,6 +2053,66 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
 .tb2-why{border-bottom:1px solid var(--t-line);padding:8px 0;} .tb2-why summary{display:flex;gap:10px;align-items:baseline;cursor:pointer;list-style:none;} .tb2-why summary::-webkit-details-marker{display:none;} .tb2-why summary span{font-weight:700;font-size:13px;flex-shrink:0;} .tb2-why summary small{color:var(--text-dim);font-size:11.5px;min-width:0;} .tb2-why ul{margin:8px 0 2px 16px;font-size:12.5px;line-height:1.5;color:var(--text-dim);}
 .tb2-sw,.tb2-alt{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--t-line);flex-wrap:wrap;} .tb2-sw small{display:block;color:var(--text-dim);font-size:11.5px;margin-top:2px;} .tb2-sw span{color:var(--text-dim);}
 .tb2-alt .u{display:flex;gap:4px;} .tb2-mini{width:30px;height:30px;border-radius:var(--r-s);overflow:hidden;} .tb2-mini .ot-img{width:100%;height:100%;object-fit:cover;} .tb2-alt .s b{font-size:16px;display:block;} .tb2-alt .s small{font-size:10.5px;color:var(--text-dim);} .tb2-alt.on{box-shadow:inset 3px 0 0 var(--accent);padding-left:10px;}
+
+/* ===== Units v5.3 ===== */
+.u3-top{background:var(--t-surface);border:1px solid var(--t-line);border-radius:var(--r-l);padding:16px;margin-bottom:12px;}
+.u3-title{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:14px;} .u3-title h2{font-size:20px;font-weight:800;letter-spacing:-.01em;line-height:1.1;} .u3-count{font-size:12px;color:var(--text-dim);}
+.u3-acts{display:flex;gap:8px;align-items:center;position:relative;} .u3-acts .btn{min-height:36px;}
+.u3-more{position:relative;} .u3-more summary{list-style:none;cursor:pointer;display:flex;align-items:center;justify-content:center;width:36px;padding:0;} .u3-more summary::-webkit-details-marker{display:none;}
+.u3-menu{position:absolute;right:0;top:42px;z-index:20;min-width:190px;background:var(--bg2);border:1px solid var(--t-line-hi);border-radius:var(--r-m);padding:4px;box-shadow:0 18px 40px -12px rgba(0,0,0,.7);display:flex;flex-direction:column;} .u3-menu button{text-align:left;background:transparent;border:0;color:var(--text);padding:9px 10px;border-radius:var(--r-s);cursor:pointer;font-size:12.5px;} .u3-menu button:hover{background:var(--t-surface-hi);}
+.u3-bar{display:flex;gap:8px;flex-wrap:wrap;align-items:center;}
+.u3-search{flex:1;min-width:200px;display:flex;align-items:center;gap:8px;padding:0 12px;height:40px;border-radius:var(--r-m);border:1px solid var(--t-line);background:rgba(0,0,0,.25);color:var(--text-dim);} .u3-search:focus-within{border-color:var(--accent);box-shadow:0 0 0 3px var(--accent-15);} .u3-search input{flex:1;min-width:0;background:transparent;border:0;box-shadow:none;padding:0;height:100%;color:var(--text);} .u3-search input:focus{box-shadow:none;background:transparent;}
+.u3-fbtn{height:40px;display:inline-flex;align-items:center;gap:6px;} .u3-fbtn b{min-width:18px;height:18px;border-radius:9px;background:var(--accent);color:#0b1020;font-size:11px;display:inline-flex;align-items:center;justify-content:center;} .u3-fbtn b:empty{display:none;} .u3-fbtn.on{border-color:var(--accent-45);background:var(--accent-10);}
+.u3-chips{display:flex;gap:6px;flex-wrap:wrap;align-items:center;margin-top:12px;} .u3-sep{width:1px;height:18px;background:var(--t-line);margin:0 4px;}
+.u3-chip{display:inline-flex;align-items:center;gap:6px;height:30px;padding:0 11px;border-radius:15px;border:1px solid var(--t-line);background:transparent;color:var(--text-dim);font-size:12px;font-weight:600;cursor:pointer;transition:border-color var(--dur),color var(--dur),background var(--dur);} .u3-chip i{width:8px;height:8px;border-radius:50%;} .u3-chip:hover{color:var(--text);border-color:var(--t-line-hi);} .u3-chip.on{color:var(--text);border-color:var(--accent-45);background:var(--accent-14);}
+.u3-active{display:flex;gap:6px;flex-wrap:wrap;margin-top:8px;} .u3-active:empty{display:none;} .u3-active .u3-chip span{opacity:.6;font-size:10px;}
+.u3-drawer{margin-top:14px;padding-top:14px;border-top:1px solid var(--t-line);} .u3-drawer[hidden]{display:none;} .u3-fgrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:10px;} .u3-dfoot{margin-top:12px;display:flex;justify-content:flex-end;}
+.u3-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;}
+.u3{position:relative;display:grid;grid-template-columns:64px minmax(0,1fr);gap:12px;padding:12px 12px 14px;border-radius:var(--r-l);border:1px solid var(--t-line);background:linear-gradient(120deg,color-mix(in srgb,var(--e1) 7%,transparent),transparent 55%),var(--t-surface);cursor:pointer;overflow:hidden;transition:border-color var(--dur),transform var(--dur),background var(--dur);}
+.u3::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--tc);opacity:.85;}
+.u3:hover{border-color:var(--t-line-hi);transform:translateY(-1px);} .u3:focus-visible{outline:2px solid var(--accent);outline-offset:2px;}
+.u3-art{position:relative;} .u3-ic{display:block;width:44px;height:44px;border-radius:var(--r-m);overflow:hidden;background:rgba(255,255,255,.05);box-shadow:0 0 0 1.5px var(--rc,#666);flex-shrink:0;} .u3-ic.big{width:64px;height:64px;border-radius:var(--r-l);}
+.u3-img{width:100%;height:100%;object-fit:cover;display:block;} .u3-glyph{display:flex;align-items:center;justify-content:center;width:100%;height:100%;font-size:20px;}
+.u3-rar{position:absolute;left:50%;bottom:-6px;transform:translateX(-50%);font-size:9.5px;font-weight:800;letter-spacing:.04em;padding:1px 6px;border-radius:5px;background:var(--rc,#666);color:#0b0e13;white-space:nowrap;} .u3-row .u3-rar,.u3-c .u3-rar{position:static;transform:none;display:inline-block;}
+.u3-fl{position:absolute;right:-2px;top:-4px;font-style:normal;font-size:11px;color:var(--warn);}
+.u3-body{min-width:0;display:flex;flex-direction:column;gap:5px;}
+.u3-h{display:flex;justify-content:space-between;gap:8px;align-items:baseline;} .u3-h b{font-size:13.5px;font-weight:700;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;} .u3-sc{font-size:18px;font-weight:800;letter-spacing:-.02em;line-height:1;}
+.u3-t{display:flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:var(--text);min-width:0;} .u3-t span{color:var(--text-dim);font-weight:500;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;} .u3-t span::before{content:"·";margin-right:6px;} .u3-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.u3-st{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;font-size:12.5px;font-weight:700;} .u3-st small{display:block;font-size:9.5px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim);}
+.u3-ro{display:flex;flex-wrap:wrap;gap:4px;} .u3-evo{display:flex;align-items:center;gap:6px;font-size:10.5px;color:var(--text-dim);flex-wrap:wrap;}
+.u3-meter{position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(255,255,255,.05);} .u3-meter i{display:block;height:100%;background:var(--tc);}
+.u3-go{position:absolute;right:10px;bottom:9px;font-size:11px;font-weight:700;color:var(--text-dim);background:transparent;border:1px solid transparent;border-radius:var(--r-s);padding:3px 7px;cursor:pointer;opacity:0;transition:opacity var(--dur),color var(--dur);} .u3:hover .u3-go,.u3:focus-within .u3-go,.u3-row:hover .u3-go{opacity:1;} .u3-go:hover{color:var(--text);border-color:var(--t-line-hi);} @media(hover:none){.u3-go{opacity:.9;}}
+.u3-table{display:flex;flex-direction:column;border:1px solid var(--t-line);border-radius:var(--r-l);overflow:hidden;background:var(--t-surface);}
+.u3-hr,.u3-row{display:grid;grid-template-columns:minmax(190px,2.3fr) 62px 118px 54px 78px 62px 72px minmax(110px,1.5fr) 44px;gap:10px;align-items:center;padding:0 12px;}
+.u3-thead{border:1px solid var(--t-line);border-bottom:0;border-radius:var(--r-l) var(--r-l) 0 0;background:var(--t-surface-hi);position:sticky;top:0;z-index:5;} .u3-thead[hidden]{display:none;} .u3-thead+.u3-table{border-radius:0 0 var(--r-l) var(--r-l);}
+.u3-hc{height:36px;text-align:left;background:transparent;border:0;color:var(--text-dim);font-size:10.5px;font-weight:700;letter-spacing:.09em;text-transform:uppercase;cursor:pointer;padding:0;white-space:nowrap;} .u3-hc.on{color:var(--text);} span.u3-hc{cursor:default;}
+.u3-row{position:relative;min-height:52px;border-top:1px solid var(--t-line);cursor:pointer;transition:background var(--dur);} .u3-row:first-child{border-top:0;} .u3-row:hover{background:var(--t-surface-hi);} .u3-row::before{content:"";position:absolute;left:0;top:8px;bottom:8px;width:3px;border-radius:2px;background:var(--tc);}
+.u3-row .u3-go{position:static;opacity:.5;justify-self:end;} .u3-c{min-width:0;font-size:12.5px;font-variant-numeric:tabular-nums;} .u3-cu{display:flex;align-items:center;gap:10px;} .u3-nm{display:flex;flex-direction:column;min-width:0;} .u3-nm b{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;} .u3-nm small{font-size:11px;color:var(--text-dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.u3-tier{font-size:11.5px;font-weight:700;color:var(--tc);} .u3-cs b{font-size:15px;} .u3-cro{display:flex;gap:4px;overflow:hidden;flex-wrap:nowrap;}
+.u3-empty{display:flex;flex-direction:column;gap:4px;align-items:center;padding:40px 16px;grid-column:1/-1;color:var(--text-dim);} .u3-empty b{color:var(--text);}
+@media(max-width:860px){.u3-hr,.u3-row{grid-template-columns:minmax(0,1fr) 108px 46px 66px 36px;gap:8px;padding:0 10px;} .u3-hc.c-rar,.u3-hc.c-rng,.u3-hc.c-cost,.u3-hc.c-ro,.u3-cr,.u3-cg,.u3-cc,.u3-cro{display:none !important;}}
+@media(max-width:560px){.u3-search{flex-basis:100%;} .u3-chips{flex-wrap:nowrap;overflow-x:auto;margin-right:-16px;padding-right:16px;scrollbar-width:none;} .u3-chips::-webkit-scrollbar{display:none;} .u3-chip{flex-shrink:0;} .u3-grid{grid-template-columns:minmax(0,1fr);} .u3-hr,.u3-row{grid-template-columns:minmax(0,1fr) 62px 64px 28px;} .u3-hc.c-tier,.u3-ct{display:none !important;} .u3-title h2{font-size:18px;}}
+
+/* ===== Unit profile v5.3 ===== */
+.pf5-bar{display:flex;gap:8px;align-items:center;margin-bottom:10px;flex-wrap:wrap;} .pf5-bar .sp{flex:1;} .pf5-bar .btn{min-height:36px;} .u3-mi{display:block;padding:9px 10px;border-radius:var(--r-s);color:var(--text);font-size:12.5px;text-decoration:none;} .u3-mi:hover{background:var(--t-surface-hi);}
+.pf5-hero{position:relative;border:1px solid var(--t-line);border-radius:var(--r-l);overflow:hidden;padding:20px 20px 0;background:var(--t-surface);margin-bottom:0;}
+.pf5-bg{position:absolute;inset:0;background:var(--art,none) center 18%/cover no-repeat;opacity:.16;filter:blur(18px) saturate(1.3);transform:scale(1.2);} .pf5-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,var(--bg) 120%),linear-gradient(90deg,color-mix(in srgb,var(--tc) 14%,transparent),transparent 55%);pointer-events:none;}
+.pf5-hero>*{position:relative;z-index:1;} .pf5-id{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap;} .pf5-ic .wk-icon{width:104px;height:104px;border-radius:var(--r-l);box-shadow:0 0 0 2px var(--rc),0 14px 30px -12px rgba(0,0,0,.7);} .pf5-who{flex:1;min-width:220px;display:flex;flex-direction:column;gap:8px;}
+.pf5-pills{display:flex;gap:6px;flex-wrap:wrap;align-items:center;} .pf5-rar{font-size:11px;font-weight:800;letter-spacing:.05em;padding:3px 8px;border-radius:5px;background:var(--rc);color:#0b0e13;} .pf5-el{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:600;color:var(--text);} .pf5-el i{width:8px;height:8px;border-radius:50%;background:var(--ec);}
+.pf5-name{font-size:clamp(22px,4.4vw,34px);font-weight:800;letter-spacing:-.02em;line-height:1.05;}
+.pf5-stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin:18px -20px 0;border-top:1px solid var(--t-line);background:rgba(0,0,0,.25);} .pf5-st{padding:12px 16px;border-right:1px solid var(--t-line);min-width:0;} .pf5-st:last-child{border-right:0;} .pf5-st small{display:block;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim);} .pf5-st b{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.2;} .pf5-st em{display:block;font-style:normal;font-size:11px;color:var(--text-dim);min-height:14px;}
+@media(max-width:760px){.pf5-stats{grid-template-columns:repeat(3,minmax(0,1fr));} .pf5-st{border-bottom:1px solid var(--t-line);} .pf5-st b{font-size:18px;} .pf5-ic .wk-icon{width:80px;height:80px;} .pf5-hero{padding:16px 16px 0;} .pf5-stats{margin:14px -16px 0;}}
+.pf5-tabs{display:flex;gap:2px;margin:12px 0;border-bottom:1px solid var(--t-line);overflow-x:auto;scrollbar-width:none;position:sticky;top:0;z-index:6;background:var(--bg);} .pf5-tabs::-webkit-scrollbar{display:none;}
+.pf5-tab{background:transparent;border:0;color:var(--text-dim);font-size:13px;font-weight:700;padding:12px 16px;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;margin-bottom:-1px;} .pf5-tab:hover{color:var(--text);} .pf5-tab.on{color:var(--text);border-bottom-color:var(--accent);}
+.pf5-panel[hidden]{display:none;} .pf5-panel>.card{margin-bottom:12px;} .pf5-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);gap:12px;align-items:start;} @media(max-width:900px){.pf5-grid{grid-template-columns:minmax(0,1fr);}}
+.pf5-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;} @media(max-width:700px){.pf5-cols{grid-template-columns:minmax(0,1fr);}}
+.pf5-pas{display:flex;flex-direction:column;} .pf5-pa{display:grid;grid-template-columns:minmax(110px,.4fr) 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--t-line);font-size:12.5px;line-height:1.5;} .pf5-pa:first-child{border-top:0;} .pf5-pa span{color:var(--text-dim);} @media(max-width:600px){.pf5-pa{grid-template-columns:1fr;gap:2px;}}
+.pf5-cmp{display:grid;grid-template-columns:1fr auto 1fr;gap:14px;align-items:center;margin-bottom:12px;} .pf5-cmp>div:not(.pf5-arrow){padding:12px 14px;border:1px solid var(--t-line);border-radius:var(--r-m);} .pf5-cmp .hi{border-color:var(--accent-45);background:var(--accent-10);} .pf5-cmp small{display:block;font-size:10.5px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.08em;} .pf5-cmp b{font-size:22px;font-weight:800;letter-spacing:-.02em;} .pf5-cmp em{display:block;font-style:normal;font-size:11px;color:var(--text-dim);margin-top:2px;} .pf5-arrow{font-weight:800;color:var(--ok);font-size:15px;}
+@media(max-width:600px){.pf5-cmp{grid-template-columns:1fr;} .pf5-arrow{text-align:center;}}
+.pf5-bt{display:flex;align-items:center;gap:8px;font-size:12.5px;color:var(--text-dim);}
+table.pf5-tbl{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-numeric:tabular-nums;border:0;padding:0;background:none;display:table;cursor:default;} table.pf5-tbl th{text-align:right;font-size:10px;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim);padding:8px 10px;border-bottom:1px solid var(--t-line);} table.pf5-tbl td{text-align:right;padding:8px 10px;border-bottom:1px solid var(--t-line);} table.pf5-tbl th:first-child,table.pf5-tbl td:first-child{text-align:left;} table.pf5-tbl td.up{color:var(--ok);}
+.pf5-sim{display:flex;flex-wrap:wrap;gap:6px;} .pf5-sim .u3-chip{height:36px;padding:0 12px 0 4px;} .pf5-sim .u3-ic{width:28px;height:28px;border-radius:7px;} .pf5-sim b{color:var(--text-dim);font-size:11px;}
+@media(max-width:700px){.pf5-panel{overflow-x:auto;} table.pf5-tbl{min-width:460px;}}
 </style>
 </head>
 <body>
@@ -2134,10 +2194,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
 // LZString (compressToBase64 / decompressFromBase64) — public domain. Used only to read
 // export codes generated by the earlier Meta Calculator, for the legacy import feature.
 var LZString=function(){function o(o,r){if(!t[o]){t[o]={};for(var n=0;n<o.length;n++)t[o][o.charAt(n)]=n}return t[o][r]}var r=String.fromCharCode,n="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=",t={},i={compressToBase64:function(o){if(null==o)return"";var r=i._compress(o,6,function(o){return n.charAt(o)});switch(r.length%4){default:case 0:return r;case 1:return r+"===";case 2:return r+"==";case 3:return r+"="}},decompressFromBase64:function(r){return null==r?"":""==r?null:i._decompress(r.length,32,function(e){return o(n,r.charAt(e))})},_compress:function(o,r,n){if(null==o)return"";var e,t,i,s={},p={},u="",c="",a="",l=2,f=3,h=2,d=[],m=0,v=0;for(i=0;i<o.length;i+=1)if(u=o.charAt(i),Object.prototype.hasOwnProperty.call(s,u)||(s[u]=f++,p[u]=!0),c=a+u,Object.prototype.hasOwnProperty.call(s,c))a=c;else{if(Object.prototype.hasOwnProperty.call(p,a)){if(a.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==r-1?(v=0,d.push(n(m)),m=0):v++;for(t=a.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=a.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}l--,0==l&&(l=Math.pow(2,h),h++),delete p[a]}else for(t=s[a],e=0;e<h;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;l--,0==l&&(l=Math.pow(2,h),h++),s[c]=f++,a=String(u)}if(""!==a){if(Object.prototype.hasOwnProperty.call(p,a)){if(a.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==r-1?(v=0,d.push(n(m)),m=0):v++;for(t=a.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=a.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}l--,0==l&&(l=Math.pow(2,h),h++),delete p[a]}else for(t=s[a],e=0;e<h;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;l--,0==l&&(l=Math.pow(2,h),h++)}for(t=2,e=0;e<h;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;for(;;){if(m<<=1,v==r-1){d.push(n(m));break}v++}return d.join("")},_decompress:function(o,n,e){var t,i,s,p,u,c,a,l=[],f=4,h=4,d=3,m="",v=[],g={val:e(0),position:n,index:1};for(t=0;t<3;t+=1)l[t]=t;for(s=0,u=Math.pow(2,2),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;switch(s){case 0:for(s=0,u=Math.pow(2,8),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;a=r(s);break;case 1:for(s=0,u=Math.pow(2,16),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;a=r(s);break;case 2:return""}for(l[3]=a,i=a,v.push(a);;){if(g.index>o)return"";for(s=0,u=Math.pow(2,d),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;switch(a=s){case 0:for(s=0,u=Math.pow(2,8),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;l[h++]=r(s),a=h-1,f--;break;case 1:for(s=0,u=Math.pow(2,16),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;l[h++]=r(s),a=h-1,f--;break;case 2:return v.join("")}if(0==f&&(f=Math.pow(2,d),d++),l[a])m=l[a];else{if(a!==h)return null;m=i+i.charAt(0)}v.push(m),l[h++]=i+m.charAt(0),f--,i=m,0==f&&(f=Math.pow(2,d),d++)}}};return i}();
-const APP_VERSION="5.2.2";
+const APP_VERSION="5.3.0";
 const STORE_KEY="awtd_meta_calc_v1";
 
 const CHANGELOG=[
+{"v": "5.3.0", "title": "Units and unit profile rebuilt", "date": "2026-12-17", "notes": ["Units: new header, search, Cards/Table views, filter drawer, quick chips, active-filter chips, role chips on every unit", "Unit profile: new hero with key stats and rankings, tabs for Overview, Performance, Abilities, Builds, Analysis", "Builds tab compares standard and best build DPS and shows DPS gain per upgrade", "Analysis tab lists strengths and weaknesses from real rankings, plus similar units", "Rate Units page removed"]},
 {v:"5.2.2",title:"Team Builder: Three More Self-Buffers Removed",date:"2026-12-17",notes:["Kongkun[SSJ3], Ruler and Future Thanks [Super] only buff themselves, so they are no longer counted as team damage buffers."]},
 {v:"5.2.1",title:"Team Builder: Self-Buffs No Longer Count as Team Buffs",date:"2026-12-17",notes:["Units that only buff themselves (Madness Warrior, The Grappler, Fallen Angel+, Atarante [Alter], Mika [Heavenly] and others) are no longer tagged as damage buffers in the Team Builder. Only buffs that reach other units count.","Damage buffers dropped from 32 to 20 units."]},
 {v:"5.2.0",title:"Team Builder Rebuilt: Compositions, Not DPS Stacks",date:"2026-12-17",notes:["Every unit is now tagged with all of its roles, read from its real data: primary or secondary DPS, farming (official Farms placements), lead skill, category buffs, damage buffs, range and attack speed, debuffs, crowd control, summons and utility. Units can hold several roles at once, and hybrids are marked.", "Build team no longer just takes the six highest DPS units. It searches whole compositions and scores damage, farming, buff coverage, debuffs and control together, and picks the best leader for the set.", "Pick an objective: Max DPS, Balanced, Buff efficiency, Farming, Damage + support or Utility. Set role minimums (farm units, lead, buffers, debuffers, crowd control, damage dealers) and a minimum damage level; the builder respects them and tells you when they cannot be met.", "Lock slots to keep units, exclude units from recommendations, and compare up to three alternative compositions.", "New composition analysis: score, meters for damage, farming, buffs, debuffs, control and efficiency, missing roles, explicit weaknesses, redundancy and synergies.", "A plain-language reason for every pick, worked out by removing each unit and re-scoring, plus suggested one-for-one substitutions you can apply with a tap."]},
@@ -5867,7 +5928,6 @@ const NAV=[
  {id:"tierlist",label:"Tier List",g:"Rankings"},
  {id:"roles",label:"Tier Maker",g:"Rankings"},
  {id:"stats",label:"Statistics",g:"Rankings"},
- {id:"rate",label:"Rate Units",g:"Rankings"},
  {id:"calculator",label:"Meta Calculator",g:"Tools"},
  {id:"h2h",label:"Head to Head",g:"Tools"},
  {id:"teambuilder",label:"Team Builder",g:"Tools"},
@@ -5928,7 +5988,7 @@ function renderContent(resetScroll){
  const savedScroll=c.scrollTop;
  c.innerHTML="";
  const map={
-  home:buildHome, calculator:buildCalculator, units:buildUnits, roles:buildOfficialTiers, rate:buildRate, categories:buildCategories,
+  home:buildHome, calculator:buildCalculator, units:buildUnits, roles:buildOfficialTiers, categories:buildCategories,
   passives:buildPassives, abyss:buildAbyss, stats:buildStats, tierlist:buildTierList, h2h:buildH2H, updates:buildContentUpdates, wikiunit:buildWikiUnit, updatelog:buildUpdateLogView, settings:buildSettings, profiles:buildProfiles, traits:buildTraits, teambuilder:buildTeamBuilder, timeline:buildTimeline, compare:buildCompare
  };
  const fn=map[state.tab]||buildHome;
@@ -6856,36 +6916,39 @@ function finishWikiImport(report){
 
 function buildUnits(){
  const wrap=document.createElement("div");
+ const f0=uiFilters.units; if(!f0.view) f0.view="grid"; if(f0.dir==null) f0.dir=0;
  wrap.innerHTML=`
-  <div class="card" style="margin-bottom:14px;">
-   <div class="row" style="justify-content:space-between;margin-bottom:12px;flex-wrap:wrap;gap:8px;">
-    <div class="row" style="gap:10px;">
-     <input id="unitSearch" placeholder="Search name or series..." style="width:220px;" value="${esc(uiFilters.units.text)}">
-     <span id="unitCount" style="font-size:11.5px;color:var(--text-dim);"></span>
-    </div>
-    <div class="row">
-     <button class="btn" id="importWikiBtn" title="Import saved awtd-wiki.fyi pages">\u21ea Import Wiki Pages</button>
-     <button class="btn" id="importStatsBtn" title="Import peak stats from a CSV">\u21ea Import Stats (CSV)</button>
-     <button class="btn" id="clearFiltersBtn">Clear Filters</button>
-     <button class="btn btn-accent" id="addUnitBtn">+ New Unit</button>
-    </div>
+  <section class="u3-top">
+   <div class="u3-title"><div><h2>Units</h2><span id="unitCount" class="u3-count"></span></div>
+    <div class="u3-acts"><button class="btn btn-accent" id="addUnitBtn" type="button">+ New unit</button>
+     <details class="u3-more"><summary class="btn" aria-label="More actions">⋯</summary><div class="u3-menu"><button type="button" id="importWikiBtn" title="Import saved awtd-wiki.fyi pages">Import wiki pages</button><button type="button" id="importStatsBtn" title="Import peak stats from a CSV">Import stats (CSV)</button></div></details></div></div>
+   <div class="u3-bar">
+    <label class="u3-search"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg><input id="unitSearch" placeholder="Search name, series, passive…" aria-label="Search units" value="${esc(uiFilters.units.text)}"></label>
+    <div class="seg" role="group" aria-label="View"><button type="button" data-view="grid" aria-label="Card view">Cards</button><button type="button" data-view="table" aria-label="Table view">Table</button></div>
+    <button type="button" class="btn u3-fbtn" id="u3Fbtn" aria-expanded="false">Filters <b id="u3Fn"></b></button>
    </div>
-   <div class="grid" style="grid-template-columns:repeat(auto-fit,minmax(175px,1fr));gap:10px;">
-    <label class="field">Rarity<div id="uf_rarity"></div></label>
-    <label class="field">Element<div id="uf_element"></div></label>
-    <label class="field">Category<div id="uf_category"></div></label>
-    <label class="field">Passive<div id="uf_passive"></div></label>
-    <label class="field">Category Buff<div id="uf_buff"></div></label>
-    <label class="field">Meta Tier<div id="uf_tier"></div></label>
-    <label class="field">Evaluation<div id="uf_eval"></div></label>
-    <label class="field">Event Status<div id="uf_event"></div></label>
-    <label class="field">Stats<div id="uf_stats"></div></label>
-    <label class="field">Placement<div id="uf_place"></div></label>
-    <label class="field">Damage Type<div id="uf_dmg"></div></label>
-    <label class="field">Sort By<div id="uf_sort"></div></label>
+   <div class="u3-chips" id="u3Quick" aria-label="Quick filters"></div>
+   <div class="u3-active" id="u3Active"></div>
+   <div class="u3-drawer" id="u3Drawer" hidden>
+    <div class="u3-fgrid">
+     <label class="field">Rarity<div id="uf_rarity"></div></label>
+     <label class="field">Element<div id="uf_element"></div></label>
+     <label class="field">Category<div id="uf_category"></div></label>
+     <label class="field">Passive<div id="uf_passive"></div></label>
+     <label class="field">Category buff<div id="uf_buff"></div></label>
+     <label class="field">Meta tier<div id="uf_tier"></div></label>
+     <label class="field">Evaluation<div id="uf_eval"></div></label>
+     <label class="field">Event status<div id="uf_event"></div></label>
+     <label class="field">Stats<div id="uf_stats"></div></label>
+     <label class="field">Placement<div id="uf_place"></div></label>
+     <label class="field">Damage type<div id="uf_dmg"></div></label>
+     <label class="field">Sort by<div id="uf_sort"></div></label>
+    </div>
+    <div class="u3-dfoot"><button type="button" class="btn" id="clearFiltersBtn">Clear all filters</button></div>
    </div>
-  </div>
-  <div class="grid" id="unitGrid" style="grid-template-columns:repeat(auto-fill,minmax(218px,1fr));"></div>`;
+  </section>
+  <div class="u3-thead" id="u3Thead" hidden></div>
+  <div id="unitGrid"></div>`;
 
  const f=uiFilters.units;
 
@@ -6989,51 +7052,44 @@ function buildUnits(){
   return true;
  }
 
+ const U3_COLS=[["name","Unit"],["rar","Rarity"],["tier","Tier"],["score","Score"],["dps","DPS"],["rng","Range"],["cost","Cost"]];
+ function u3Facts(u,s){ const o=objAll()[u.id]; const r=o&&o.raw?o.raw:{}; return {o,dps:Number(r.dps)||0,rng:Number(r.rng)||0,spa:Number(r.spa)||0,cost:Number(r.cost)||0}; }
+ function u3Roles(u,n){ let R=null; try{ R=tbRoles()[u.id]; }catch(e){} return R?R.roles.slice(0,n):[]; }
  function cardHTML(u,s,catMap){
-  const els=(u.elements||[]).map(elementOf).filter(Boolean);
-  const medalBg = els.length===0
-   ? `radial-gradient(circle at 32% 28%, #4a5160, #2a2e38 75%)`
-   : els.length===1
-   ? `radial-gradient(circle at 32% 28%, ${rgbaFromHex(els[0].color,55)}, ${rgbaFromHex(els[0].color,95)} 75%)`
-   : `conic-gradient(from 200deg at 50% 50%, ${els.map((e,i)=>rgbaFromHex(e.color,85)+" "+Math.round(i/els.length*360)+"deg").join(",")}, ${rgbaFromHex(els[0].color,85)} 360deg)`;
-  const roleChip=roleChipHTML(u);
-  const cats=(u.catIds||[]).map(id=>catMap.get(id)).filter(Boolean).slice(0,roleChip?1:2);
-  const catOverflow=(u.catIds||[]).length-cats.length;
-  const evaluated=(u.scoreHistory||[]).length>0;
-  return `<div class="card uc2" data-editunit="${u.id}">
-    <div class="uc2-top">
-     <div class="uc2-medal-wrap">
-      <div class="uc2-medal" style="--medal-ring:${s.rarity.color};background:${medalBg};">${unitIconInner(u,"uc2-medal-img","uc2-medal-icon")}</div>
-      <div class="uc2-gem" style="background:${s.rarity.color};color:#0b0e13;">${esc(u.rarity||"-")}</div>
-      ${s.metaStar?`<div class="uc2-flag" style="background:linear-gradient(135deg,#ff5f6d,#ffb020,#34d399,#4dd9ec,#a78bfa);color:#0b0e13;" title="Meta Star">\u2605</div>`:u.eventUnit?`<div class="uc2-flag" title="Event unit">\u{1F3AF}</div>`:evaluated?`<div class="uc2-flag" style="color:#34d399;" title="Evaluated">\u2713</div>`:""}
-     </div>
-     <div class="uc2-namewrap">
-      <div class="uc2-name">${esc(u.name||"Unnamed")}</div>
-      <div class="uc2-tier" style="color:${s.rated?s.tier.color:'var(--text-dim)'};">${s.rated?esc(s.tier.label)+(u.ratingSource==="suggested"?" \u2248":""):"Unrated"}</div>
-      <div class="uc2-scorewrap">
-       <div class="uc2-scoretrack"><div class="uc2-scorefill" style="width:${s.rated?s.pct:0}%;background:linear-gradient(90deg,${s.tier.color},${rgbaFromHex(s.tier.color,70)});"></div></div>
-       <div class="uc2-scorenum" style="color:${s.rated?s.tier.color:'var(--text-dim)'};">${s.rated?s.score75:"\u2014"}</div>
-      </div>
-     </div>
-    </div>
-    <div class="uc2-cats">
-     ${roleChip}${cats.length? cats.map(c=>`<span class="uc2-chip" style="color:${catColor(c)};border-color:${rgbaFromHex(catColor(c),45)};background:${rgbaFromHex(catColor(c),12)};">${esc(c.name)}</span>`).join("")
-       +(catOverflow>0?`<span class="uc2-chip-more">+${catOverflow}</span>`:"")
-       : `<span class="uc2-empty-cats">Uncategorized</span>`}
-    </div>
-    ${(()=>{ const pe=preEvoChain(u); return pe.length?`<div class="uc2-evo"><span>Evolves from</span>${pe.map(n=>preEvoMiniHTML(n)).join('<i>›</i>')}</div>`:""; })()}
-    <div class="uc2-foot">
-     <span class="uc2-rarcode">${esc(u.rarity||"-")} \u00b7 ${els.length?esc(els.map(e=>e.label).join(" + ")):"No Element"}${(wikiInfoFor(u)||{}).p?` \u00b7 <span class="uc2-passive">${esc(wikiInfoFor(u).p)}</span>`:""}</span>
-     <button class="btn" data-calcunit="${u.id}" style="padding:3px 9px;font-size:11px;">Calculate \u2192</button>
-    </div>
-   </div>`;
+  const els=(u.elements||[]).map(elementOf).filter(Boolean), F=u3Facts(u,s), tc=s.rated?s.tier.color:"#6b7280", rc=s.rarity.color;
+  const roles=u3Roles(u,f.view==="table"?3:3), cat=(u.catIds||[]).map(id=>catMap.get(id)).filter(Boolean)[0];
+  const ec=els.length?els.map(e=>e.color):["#6b7280"];
+  const flag=s.metaStar?`<i class="u3-fl" title="Meta Star">★</i>`:u.eventUnit?`<i class="u3-fl" title="Event unit">◆</i>`:"";
+  if(f.view==="table"){
+   return `<div class="u3-row" data-editunit="${u.id}" style="--tc:${tc};--rc:${rc}" tabindex="0" role="button" aria-label="${esc(u.name)}">
+    <div class="u3-c u3-cu"><span class="u3-ic">${unitIconInner(u,"u3-img","u3-glyph")}</span><span class="u3-nm"><b>${esc(u.name||"Unnamed")}${flag}</b><small>${els.length?esc(els.map(e=>e.label).join(" + ")):"No element"}${cat?" · "+esc(cat.name):""}</small></span></div>
+    <div class="u3-c u3-cr"><span class="u3-rar" style="--rc:${rc}">${esc(u.rarity||"-")}</span></div>
+    <div class="u3-c u3-ct"><span class="u3-tier" style="--tc:${tc}">${s.rated?esc(s.tier.label)+(u.ratingSource==="suggested"?" ≈":""):"Unrated"}</span></div>
+    <div class="u3-c u3-cs"><b style="color:${tc}">${s.rated?s.score75:"—"}</b></div>
+    <div class="u3-c u3-cd">${F.dps?v4Short(F.dps):"—"}</div>
+    <div class="u3-c u3-cg">${F.rng?Math.round(F.rng):"—"}</div>
+    <div class="u3-c u3-cc">${F.cost?v4Short(F.cost):"—"}</div>
+    <div class="u3-c u3-cro">${roles.map(([t,c])=>`<i class="rc ${c}">${esc(t)}</i>`).join("")}</div>
+    <button type="button" class="u3-go" data-calcunit="${u.id}" aria-label="Open ${esc(u.name)} in the calculator" title="Calculate">→</button></div>`;
+  }
+  const pe=preEvoChain(u);
+  return `<div class="u3" data-editunit="${u.id}" style="--tc:${tc};--rc:${rc};--e1:${ec[0]};--e2:${ec[ec.length-1]}" tabindex="0" role="button" aria-label="${esc(u.name)}">
+   <div class="u3-art"><span class="u3-ic big">${unitIconInner(u,"u3-img","u3-glyph")}</span><span class="u3-rar" style="--rc:${rc}">${esc(u.rarity||"-")}</span>${flag}</div>
+   <div class="u3-body">
+    <div class="u3-h"><b title="${esc(u.name)}">${esc(u.name||"Unnamed")}</b><span class="u3-sc" style="color:${tc}">${s.rated?s.score75:"—"}</span></div>
+    <div class="u3-t"><i class="u3-dot" style="background:${tc}"></i>${s.rated?esc(s.tier.label)+(u.ratingSource==="suggested"?" ≈":""):"Unrated"}<span>${els.length?esc(els.map(e=>e.label).join(" + ")):"No element"}</span></div>
+    <div class="u3-st"><span><small>DPS</small>${F.dps?v4Short(F.dps):"—"}</span><span><small>Range</small>${F.rng?Math.round(F.rng):"—"}</span><span><small>SPA</small>${F.spa?F.spa.toFixed(2).replace(/\.?0+$/,""):"—"}</span></div>
+    <div class="u3-ro">${roles.map(([t,c])=>`<i class="rc ${c}">${esc(t)}</i>`).join("")||(cat?`<i class="rc">${esc(cat.name)}</i>`:`<i class="rc">Uncategorised</i>`)}</div>
+    ${pe.length?`<div class="u3-evo"><span>Evolves from</span>${pe.map(n=>preEvoMiniHTML(n)).join('<i>›</i>')}</div>`:""}
+   </div>
+   <div class="u3-meter"><i style="width:${s.rated?s.pct:0}%"></i></div>
+   <button type="button" class="u3-go" data-calcunit="${u.id}" aria-label="Open ${esc(u.name)} in the calculator" title="Calculate">Calculate →</button>
+  </div>`;
  }
  function bindCardEvents(el){
-  el.addEventListener("click",e=>{
-   if(e.target.closest("[data-calcunit]")) return;
-   if(wikiInfoFor(state.units.find(x=>x.id===el.dataset.editunit))) openWikiUnit(el.dataset.editunit);
-   else openUnitModal(el.dataset.editunit);
-  });
+  const open=()=>{ if(wikiInfoFor(state.units.find(x=>x.id===el.dataset.editunit))) openWikiUnit(el.dataset.editunit); else openUnitModal(el.dataset.editunit); };
+  el.addEventListener("click",e=>{ if(e.target.closest("[data-calcunit]")) return; open(); });
+  el.addEventListener("keydown",e=>{ if((e.key==="Enter"||e.key===" ")&&!e.target.closest("[data-calcunit]")){ e.preventDefault(); open(); } });
   el.querySelector("[data-calcunit]").addEventListener("click",e=>{
    e.stopPropagation();
    state.activeUnitId=e.currentTarget.dataset.calcunit; state.tab="calculator"; renderNav(); renderTop(); renderContent(true);
@@ -7043,11 +7099,6 @@ function buildUnits(){
   const n=wrap.querySelector("#unitGrid").children.length - (wrap.querySelector("#unitGrid .empty")?1:0);
   wrap.querySelector("#unitCount").textContent=n+" of "+state.units.length+" units";
  }
- // Patches a single unit's card in place instead of rebuilding all 825 —
- // this is what keeps saving/deleting a unit from feeling like the whole
- // page just reloaded. Falls back to a full draw() only when the grid is
- // showing its "no units match" empty state, since there's no card to
- // anchor a patch to yet.
  function patchUnitCard(unitId){
   const grid=wrap.querySelector("#unitGrid");
   if(!grid || grid.querySelector(".empty")){ draw(); return; }
@@ -7073,21 +7124,58 @@ function buildUnits(){
   if(existing){ existing.remove(); updateCountText(); }
   else draw();
  }
+ const FILT_KEYS=["rarity","element","category","passive","buff","tier","evald","stats","place","dmg","event"];
+ function filtLabel(k,v){
+  const cat=id=>{ const c=state.categories.find(x=>x.id===id); return c?c.name:id; };
+  if(v==="__any") return {category:"Has a category",passive:"Has a passive",buff:"Has a category buff"}[k]||v;
+  if(v==="__none") return {element:"No element",category:"No category",passive:"No passive",buff:"No category buff",place:"Untagged placement"}[k]||v;
+  switch(k){
+   case "rarity": return v.indexOf("tier:")===0?v.slice(5)+" rarities":v;
+   case "element": { const e=ELEMENTS.find(x=>x.key===v); return e?e.label:v; }
+   case "category": return cat(v);
+   case "passive": { const p=state.passives.find(x=>x.id===v); return p?p.name:v; }
+   case "buff": return "Buffs "+cat(v);
+   case "tier": { const t=state.tiers.find(x=>x.key===v); return t?t.label:v; }
+   case "evald": return v==="done"?"Rated":"Unrated";
+   case "stats": return {has:"Has stats",missing:"Missing stats",video:"In-game stats",wiki:"Wiki stats"}[v]||v;
+   case "event": return v==="event"?"Event units":"Non-event";
+   case "dmg": return v==="__inf"?"Inferred tags":v;
+   default: return v; }
+ }
+ function drawChrome(){
+  const act=FILT_KEYS.filter(k=>f[k]);
+  wrap.querySelector("#u3Fn").textContent=act.length?act.length:"";
+  wrap.querySelector("#u3Active").innerHTML=act.map(k=>`<button type="button" class="u3-chip on" data-unf="${k}" title="Remove filter">${esc(filtLabel(k,f[k]))} <span aria-hidden="true">✕</span></button>`).join("");
+  wrap.querySelector("#u3Quick").innerHTML=ELEMENTS.map(e=>`<button type="button" class="u3-chip${f.element===e.key?" on":""}" data-qel="${e.key}" style="--ec:${e.color}" aria-pressed="${f.element===e.key}"><i style="background:${e.color}"></i>${esc(e.label)}</button>`).join("")
+   +`<span class="u3-sep"></span>`+rarityTiers.map(t=>`<button type="button" class="u3-chip${f.rarity==="tier:"+t?" on":""}" data-qra="${esc(t)}" aria-pressed="${f.rarity==="tier:"+t}">${esc(t)}</button>`).join("");
+  wrap.querySelectorAll("[data-view]").forEach(b=>{ const on=b.dataset.view===f.view; b.classList.toggle("on",on); b.setAttribute("aria-pressed",on); });
+  const th=wrap.querySelector("#u3Thead"); th.hidden=f.view!=="table";
+  if(f.view==="table"){ const cur=f.tsort||"score"; th.innerHTML=`<div class="u3-hr">${U3_COLS.map(([k,l])=>`<button type="button" class="u3-hc c-${k}${cur===k?" on":""}" data-ts="${k}" aria-label="Sort by ${l}">${l}${cur===k?(f.dir>0?" ▲":" ▼"):""}</button>`).join("")}<span class="u3-hc c-ro">Roles</span><span class="u3-hc c-go"></span></div>`; }
+  wrap.querySelectorAll("[data-unf]").forEach(b=>b.addEventListener("click",()=>{ f[b.dataset.unf]=""; buildSelects(); draw(); }));
+  wrap.querySelectorAll("[data-qel]").forEach(b=>b.addEventListener("click",()=>{ f.element=f.element===b.dataset.qel?"":b.dataset.qel; buildSelects(); draw(); }));
+  wrap.querySelectorAll("[data-qra]").forEach(b=>b.addEventListener("click",()=>{ const v="tier:"+b.dataset.qra; f.rarity=f.rarity===v?"":v; buildSelects(); draw(); }));
+  wrap.querySelectorAll("[data-ts]").forEach(b=>b.addEventListener("click",()=>{ const k=b.dataset.ts, cur=f.tsort||"score"; if(cur===k) f.dir=-(f.dir||(k==="name"?1:-1)); else { f.tsort=k; f.dir=k==="name"?1:-1; } draw(); }));
+ }
  function draw(){
   const grid=wrap.querySelector("#unitGrid");
-  const catMap=buildCatMap();
+  const catMap=buildCatMap(), OA=objAll();
   const scored=state.units.map(u=>({u,s:computeScore(u,catMap)}));
   let list=scored.filter(({u,s})=>matches(u,s));
-  const cmp={
-   name:(a,b)=>a.u.name.localeCompare(b.u.name),
-   score:(a,b)=>b.s.total-a.s.total || a.u.name.localeCompare(b.u.name),
-   rarity:(a,b)=>(rarPoints[b.u.rarity]||0)-(rarPoints[a.u.rarity]||0) || a.u.name.localeCompare(b.u.name),
-   element:(a,b)=>String((a.u.elements||[])[0]||"\uffff").localeCompare(String((b.u.elements||[])[0]||"\uffff")) || a.u.name.localeCompare(b.u.name)
-  }[f.sort]||((a,b)=>a.u.name.localeCompare(b.u.name));
+  const rawOf=(x,k)=>{ const o=OA[x.u.id]; return o&&o.raw?Number(o.raw[k])||0:0; };
+  const dirv=f.dir||0;
+  const keyed={name:(a,b)=>a.u.name.localeCompare(b.u.name), score:(a,b)=>b.s.total-a.s.total||a.u.name.localeCompare(b.u.name),
+   rar:(a,b)=>(rarPoints[b.u.rarity]||0)-(rarPoints[a.u.rarity]||0)||a.u.name.localeCompare(b.u.name), tier:(a,b)=>b.s.total-a.s.total,
+   dps:(a,b)=>rawOf(b,"dps")-rawOf(a,"dps"), rng:(a,b)=>rawOf(b,"rng")-rawOf(a,"rng"), cost:(a,b)=>rawOf(b,"cost")-rawOf(a,"cost")};
+  const cmp0={name:keyed.name,score:keyed.score,rarity:keyed.rar,
+   element:(a,b)=>String((a.u.elements||[])[0]||"\uffff").localeCompare(String((b.u.elements||[])[0]||"\uffff"))||a.u.name.localeCompare(b.u.name)}[f.sort];
+  let cmp=(f.view==="table"&&f.tsort)?keyed[f.tsort]:(cmp0||keyed.name);
+  if(f.view==="table"&&f.tsort&&dirv){ const base=cmp, nat=f.tsort==="name"?1:-1; cmp=(a,b)=>base(a,b)*(dirv===nat?1:-1); }
   list.sort(cmp);
   wrap.querySelector("#unitCount").textContent=list.length+" of "+state.units.length+" units";
+  grid.className=f.view==="table"?"u3-table":"u3-grid";
+  drawChrome();
   grid.innerHTML = list.length? list.map(({u,s})=>cardHTML(u,s,catMap)).join("")
-   : `<div class="empty" style="grid-column:1/-1;">No units match these filters. Clear one or two, or create a unit with "+ New Unit".</div>`;
+   : `<div class="empty u3-empty"><b>No units match.</b><span>Remove a filter above, or create a unit with “New unit”.</span></div>`;
   grid.querySelectorAll("[data-editunit]").forEach(bindCardEvents);
  }
  unitsGridApi={
@@ -7103,10 +7191,13 @@ function buildUnits(){
   searchTimer=setTimeout(()=>{ f.text=e.target.value; draw(); },130);
  });
  wrap.querySelector("#clearFiltersBtn").addEventListener("click",()=>{
-  Object.keys(f).forEach(k=>{ f[k]=(k==="sort")?"name":""; });
+  Object.keys(f).forEach(k=>{ if(k==="view"||k==="tsort"||k==="dir") return; f[k]=(k==="sort")?"name":""; });
   wrap.querySelector("#unitSearch").value="";
   buildSelects(); draw();
  });
+ wrap.querySelectorAll("[data-view]").forEach(b=>b.addEventListener("click",()=>{ f.view=b.dataset.view; draw(); }));
+ const fb=wrap.querySelector("#u3Fbtn"), dr=wrap.querySelector("#u3Drawer");
+ fb.addEventListener("click",()=>{ dr.hidden=!dr.hidden; fb.setAttribute("aria-expanded",String(!dr.hidden)); fb.classList.toggle("on",!dr.hidden); });
  wrap.querySelector("#addUnitBtn").addEventListener("click",()=>openUnitModal(null));
  wrap.querySelector("#importWikiBtn").addEventListener("click",openWikiImportModal);
  wrap.querySelector("#importStatsBtn").addEventListener("click",openStatsImportModal);
@@ -10430,9 +10521,58 @@ function buildWikiUnit(opts){
    <div class="wk-gallery">${evoImgs.map(f=>`<a href="${wikiRemoteUrl(f)}" target="_blank" rel="noopener"><img src="${wikiImgUrl(f)}" alt="" loading="lazy" onerror="this.parentNode.classList.add('wk-missing');this.replaceWith(document.createTextNode('Open image on wiki \u2197'))"></a>`).join("")}</div></div>`:""}
  `:`<div class="card wk-sec"><h3>Overview</h3><div class="wk-note">This unit isn't on the wiki roster (custom or renamed), so there's no wiki data to show. Use Edit to change it.</div></div>`;
  const ri=roleInfoFor(u);
- const statsCard=objCardHTML(u)+statsCardHTML(u)+buffCardHTML(u)+gameCardHTML(u);
+ const cObj=objCardHTML(u), cSt=statsCardHTML(u), cBuf=buffCardHTML(u), cGame=gameCardHTML(u), statsCard=cObj+cSt+cBuf+cGame;
  const roleCard=ri?`<div class="card wk-sec"><h3>Official Tier List</h3><div class="wk-role">${ri.place.map(p=>`<span class="wk-chip" style="color:${ROLE_ROW_COLORS[p.row]};border-color:${rgbaFromHex(ROLE_ROW_COLORS[p.row],55)};background:${rgbaFromHex(ROLE_ROW_COLORS[p.row],12)};">${esc(p.label)} #${p.pos} of ${p.len}</span>`).join("")}${ri.place.length?"":`<span class="wk-chip">High-tier DPS (override)</span>`}<span class="wk-chip" style="font-weight:800;">Role score ${ri.score}/10</span></div>${ri.note?`<div class="wk-note">${esc(ri.note)}</div>`:`<div class="wk-note">Placements are the community's official January 2026 list, ordered best to worst within each role.</div>`}</div>`:"";
- wrap.innerHTML=`
+ const P5=()=>{
+  const OA=objAll(), o=OA[u.id], raw=(o&&o.raw)||{}; let R=null; try{ R=tbRoles()[u.id]; }catch(e){}
+  const rk=(k,low)=>{ const v=Number(raw[k]); if(!(v>0)) return null; const all=Object.values(OA).map(x=>x&&x.raw?Number(x.raw[k]):0).filter(x=>x>0); if(all.length<5) return null; const worse=all.filter(x=>low?x>v:x<v).length; return worse/Math.max(1,all.length-1); };
+  const top=p=>p==null?"":"Top "+Math.max(1,Math.round((1-p)*100))+"%";
+  const pD=rk("dps"), pR=rk("rng"), pS=rk("spa",true), pC=rk("cost",true), tc=s.rated?s.tier.color:"#6b7280";
+  const scAll=Object.values(OA).map(x=>x&&x.total).filter(x=>x>0), pT=o&&scAll.length>4?scAll.filter(x=>x<o.total).length/(scAll.length-1):null;
+  const stat=(l,v,sub,col)=>`<div class="pf5-st"><small>${l}</small><b${col?` style="color:${col}"`:""}>${v}</b><em>${sub||""}</em></div>`;
+  const spaTxt=Number(raw.spa)>0?String(+Number(raw.spa).toFixed(2)):"—";
+  const tabs=[["ov","Overview"],["pf","Performance"],["ab","Abilities"],["bd","Builds"],["an","Analysis"]];
+  const cur=state.wkTab&&tabs.some(t=>t[0]===state.wkTab)?state.wkTab:"ov";
+  // passives with their descriptions
+  const pas=passiveParts.map(n=>{ const p=state.passives.find(x=>String(x.name).toLowerCase()===n.toLowerCase()); return `<div class="pf5-pa"><b>${esc(n)}</b><span>${esc((p&&(p.desc||p.description))||"No description on file.")}</span></div>`; }).join("");
+  // builds: standard vs best setup, and per-upgrade stats
+  let bd="";
+  try{ const sd=calcBuffed(u,{std:true}), M=maxSetup(u,{}), mx=M?calcBuffed(u,{build:M.build,uqSet:M.uqSet}):null;
+   if(sd&&mx){ const d=sd.dps>0?(mx.dps-sd.dps)/sd.dps:0; bd+=`<div class="pf5-cmp"><div><small>Standard build</small><b>${v4Short(sd.dps)}</b><em>max upgrade, level 100, no trait</em></div><div class="pf5-arrow">${d>=0?"+":""}${(d*100).toFixed(0)}%</div><div class="hi"><small>Best build</small><b>${v4Short(mx.dps)}</b><em>${esc((M.notes||[]).join(" · "))}</em></div></div>`; } }catch(e){}
+  const rowsU=bdRows(u); let prev=0;
+  const upT=rowsU.length?`<table class="pf5-tbl"><thead><tr><th>Step</th><th>Cost</th><th>ATK</th><th>Range</th><th>SPA</th><th>DPS</th><th>Gain</th></tr></thead><tbody>${rowsU.map(r=>{ const d=Number(r.spa)>0?Number(r.atk)/Number(r.spa):0, g=prev>0&&d>0?(d-prev)/prev:null; if(d>0) prev=d; return `<tr><td>${r.n===0?"Place":"Upg "+r.n}</td><td>${r.cost?v4Short(r.cost):"—"}</td><td>${r.atk?v4Short(r.atk):"—"}</td><td>${r.rng?Math.round(r.rng):"—"}</td><td>${r.spa||"—"}</td><td><b>${d?v4Short(d):"—"}</b></td><td class="${g>0?"up":""}">${g==null?"":"+"+(g*100).toFixed(0)+"%"}</td></tr>`; }).join("")}</tbody></table>`:`<div class="wk-note">No upgrade rows on file yet.</div>`;
+  const bt=unitBestTrait(u);
+  // analysis from real rankings
+  const S=[],W=[];
+  const add=(p,good,txt)=>{ if(p==null) return; if(p>=0.8) S.push(`${txt}: ${top(p)} of scored units.`); else if(p<=0.25) W.push(`${txt}: bottom ${Math.max(1,Math.round(p*100))}%.`); };
+  add(pD,1,"Damage output"); add(pR,1,"Range"); add(pS,1,"Attack speed"); add(pC,1,"Cost to max");
+  if(R){ if(R.farm>0) S.push(`Farming unit (farm strength ${(R.farm*10).toFixed(1)}/10 on the official Farms rows).`); if(R.li) S.push(`Lead skill: +${R.li.atk}% ATK to ${R.li.cats.join(", ")}.`); if(R.bi) S.push(`×${R.bi.mult} ${R.bi.tag} category buffer.`); if(R.gbuf>1) S.push(`Buffs other units' damage up to ×${R.gbuf}.`); if(R.dbf.length) S.push(`Enemy debuffs: ${R.dbf.join(", ")}.`); if(R.cc.length||R.hasTs) S.push(`Crowd control: ${R.cc.concat(R.hasTs?["Timestop"]:[]).join(", ")}.`); if(R.sm) S.push("Summoner: its summons are part of its damage."); if(!R.supports&&!(R.farm>0)&&R.cls<=1&&R.dps1>0) W.push("No team utility on record and below-average damage."); if(!R.supports&&R.farm<=0&&R.cls>=2) W.push("Pure damage: nothing here helps the rest of the team."); }
+  if(o&&o.est) W.push("Stats are estimated: no usable upgrade data yet.");
+  const sim=(()=>{ if(!o) return []; const c0=cats[0]; return state.units.filter(x=>x.id!==u.id&&!x.archived&&OA[x.id]&&(!c0||(x.catIds||[]).includes(c0.id))).sort((a,b)=>Math.abs(OA[a.id].total-o.total)-Math.abs(OA[b.id].total-o.total)).slice(0,6); })();
+  const art=portraitFor(u)||tierImgFor(u)||"";
+  const rl=R?R.roles:[];
+  return `
+  <div class="pf5-bar"><button class="btn" id="wkBack">← ${esc(wikiBackLabel())}</button><span class="sp"></span>
+   <button class="btn btn-accent" id="wkCalc">Meta Calculator →</button><button class="btn" id="wkEdit">Edit</button>
+   <details class="u3-more"><summary class="btn" aria-label="More">⋯</summary><div class="u3-menu">${w?`<a class="u3-mi" href="${WIKI_SITE}${esc(w.sl)}" target="_blank" rel="noopener">View on wiki ↗</a>`:""}<button type="button" id="wkProfileBtn">Profile ◈</button>${aboutFor(u)?`<button type="button" id="wkAboutBtn">About ✦</button>`:""}</div></details></div>
+  <section class="pf5-hero${DUO&&dv==="both"?" duo-hero-both":""}" style="--tc:${tc};--rc:${s.rarity.color};${art?`--art:url('${art}')`:""}"><div class="pf5-bg"></div>
+   <div class="pf5-id"><div class="wk-icon-wrap pf5-ic">${MH?`<div class="mh-halo-s">${MH_WHEEL}</div>`:""}<div class="wk-icon">${MH?`<img class="wk-icon-img" src="portraits/mahoraga.webp" alt="Mahoraga">`:unitIconInner(u,"wk-icon-img","wk-icon-glyph")}</div></div>
+    <div class="pf5-who"><div class="pf5-pills"><span class="pf5-rar" style="--rc:${s.rarity.color}">${esc(u.rarity||"-")}</span>${els.map(e=>`<span class="pf5-el" style="--ec:${e.color}"><i></i>${esc(e.label)}</span>`).join("")}${tagChipsHTML(u)}</div>
+     <h2 class="pf5-name">${esc(u.name)}</h2>
+     <div class="u3-ro">${rl.map(([t,c])=>`<i class="rc ${c}">${esc(t)}</i>`).join("")}</div>
+     ${(()=>{ const pe=preEvoChain(u); return pe.length?`<div class="pe-line">${pe.map(n=>preEvoMiniHTML(n,true)).join('<span class="pe-arrow">→</span>')}<span class="pe-arrow">→</span><span class="pe-cur">${esc(u.name)}</span></div>`:""; })()}
+     ${DUO?duoSwitchHTML(u,dv):""}</div></div>
+   <div class="pf5-stats">${stat("Score",s.rated?s.score75:"—",s.rated?esc(s.tier.label)+(pT!=null?" · "+top(pT):""):"Unrated",tc)}${stat("DPS",raw.dps?v4Short(raw.dps):"—",top(pD))}${stat("Range",raw.rng?Math.round(raw.rng):"—",top(pR))}${stat("SPA",spaTxt,top(pS))}${stat("Max cost",raw.cost?v4Short(raw.cost):"—",top(pC))}${stat("Placements",esc((w&&w.pl)||(u.game&&u.game.plim)||"—"),"")}</div>
+  </section>
+  <nav class="pf5-tabs" role="tablist" aria-label="Unit sections">${tabs.map(([k,l])=>`<button type="button" role="tab" id="pt-${k}" aria-selected="${k===cur}" aria-controls="pp-${k}" class="pf5-tab${k===cur?" on":""}" data-wt="${k}">${l}</button>`).join("")}</nav>
+  <section class="pf5-panel" id="pp-ov" role="tabpanel" aria-labelledby="pt-ov" data-wp="ov"${cur==="ov"?"":" hidden"}><div class="pf5-grid"><div>${aboutTeaserHTML(u)}${article}</div><div><div class="card"><h3>Infobox</h3><table class="wk-info">${rows.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table></div></div></div></section>
+  <section class="pf5-panel" id="pp-pf" role="tabpanel" aria-labelledby="pt-pf" data-wp="pf"${cur==="pf"?"":" hidden"}>${cObj}${cSt}${placementCardHTML(u)}${cGame}</section>
+  <section class="pf5-panel" id="pp-ab" role="tabpanel" aria-labelledby="pt-ab" data-wp="ab"${cur==="ab"?"":" hidden"}>${pas?`<div class="card"><h3>Passives</h3><div class="pf5-pas">${pas}</div></div>`:""}${w&&w.a?`<div class="card"><h3>Ability</h3><div class="wk-p">${esc(w.a)}</div></div>`:""}${smCardHTML(u)}${DUO&&dv==="both"?duoBothHTML(u,DUO,"max"):""}${cBuf}${!pas&&!(w&&w.a)&&!smFor(u)?`<div class="wk-note">No abilities on file for this unit yet.</div>`:""}</section>
+  <section class="pf5-panel" id="pp-bd" role="tabpanel" aria-labelledby="pt-bd" data-wp="bd"${cur==="bd"?"":" hidden"}><div class="card"><h3>Builds</h3>${bd||`<div class="wk-note">Build comparison needs stats for this unit.</div>`}${bt?`<div class="pf5-bt">Recommended trait: ${traitIcon(bt)}<b>${esc(TRAIT_BY_ID[bt].name)}</b></div>`:""}</div><div class="card"><h3>Stats by upgrade</h3>${upT}</div></section>
+  <section class="pf5-panel" id="pp-an" role="tabpanel" aria-labelledby="pt-an" data-wp="an"${cur==="an"?"":" hidden"}><div class="pf5-cols"><div class="card"><h3>Strengths</h3>${S.length?`<ul class="tb2-list ok">${S.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:`<div class="tb2-none">Nothing stands out yet.</div>`}</div><div class="card"><h3>Weaknesses</h3>${W.length?`<ul class="tb2-list bad">${W.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:`<div class="tb2-none">Nothing flagged.</div>`}</div></div>
+   ${roleCard}${synCardHTML(u)}${sim.length?`<div class="card"><h3>Similar units</h3><div class="pf5-sim">${sim.map(x=>`<button type="button" class="u3-chip" data-wkgo="${x.id}"><span class="u3-ic">${unitIconInner(x,"u3-img","u3-glyph")}</span>${esc(x.name)}<b>${score75(OA[x.id].total)}</b></button>`).join("")}</div><div class="wk-note">Same first category and the closest score.</div></div>`:""}</section>
+  <div id="ulLabHost"></div>`; };
+ if(!calc) wrap.innerHTML=P5(); else wrap.innerHTML=`
   <div class="wk-top">
    ${calc?`<button class="btn" id="wkFull">Full unit page</button>`:`<button class="btn" id="wkBack">← ${esc(wikiBackLabel())}</button>`}
    <span class="sp"></span>
@@ -10473,6 +10613,7 @@ function buildWikiUnit(opts){
  bindBuffCard(wrap,u);
  const oc=wrap.querySelector(".obj-card"); if(oc) bindObjCard(oc,u);
  bindGameCard(wrap,u);
+ wrap.querySelectorAll("[data-wt]").forEach(b=>b.addEventListener("click",()=>{ state.wkTab=b.dataset.wt; wrap.querySelectorAll("[data-wt]").forEach(x=>{ const on=x===b; x.classList.toggle("on",on); x.setAttribute("aria-selected",on); }); wrap.querySelectorAll("[data-wp]").forEach(pn=>{ pn.hidden=pn.dataset.wp!==b.dataset.wt; }); }));
  wrap.querySelectorAll("[data-wkgo]").forEach(el=>el.addEventListener("click",()=>{ if(calc) state.activeUnitId=el.dataset.wkgo; else state.wikiUnitId=el.dataset.wkgo; renderContent(true); }));
  return wrap;
 }
@@ -11031,121 +11172,6 @@ function roleChipHTML(u){
  return `<span class="uc2-chip uc2-role" title="Official tier list · role score ${info.score}/10" style="color:${col};border-color:${rgbaFromHex(col,55)};background:${rgbaFromHex(col,14)};">★ ${esc(label)}</span>`;
 }
 const rateUI={text:"",rarity:"",show:"all",page:0};
-function buildRate(){
- const wrap=document.createElement("div");
- const PAGE=40;
- const total=state.units.length;
- wrap.innerHTML=`
-  <div class="card" style="margin-bottom:14px;">
-   <div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap;">
-    <div>
-     <h3 style="margin:0 0 4px;">Rate Units</h3>
-     <div style="font-size:12px;color:var(--text-dim);max-width:600px;line-height:1.5;">Click stars to rate a unit across World Performance. Units on the <b>official tier list</b> start with ratings from their placements (★ marks them); everything else stays <b>Unrated</b> and out of the Tier List until you rate it.</div>
-    </div>
-    <div class="row" style="gap:8px;flex-wrap:wrap;">
-     <button class="btn" id="rtApplyAll">✨ Apply official placements</button>
-     <button class="btn btn-danger" id="rtClearSugg">Reset auto ratings</button>
-    </div>
-   </div>
-   <div class="row" style="gap:10px;margin-top:12px;flex-wrap:wrap;">
-    <input id="rtSearch" placeholder="Search units..." style="width:190px;" value="${esc(rateUI.text)}">
-    <select id="rtRarity" style="width:130px;"><option value="">All rarities</option>${state.rarities.map(r=>`<option value="${esc(r.key)}" ${rateUI.rarity===r.key?"selected":""}>${esc(r.label)}</option>`).join("")}</select>
-    <select id="rtShow" style="width:200px;">
-     <option value="all">All units</option><option value="unrated">Unrated only</option><option value="official">On official tier list</option><option value="manual">Rated by me</option>
-    </select>
-    <span id="rtCount" style="font-size:11.5px;color:var(--text-dim);"></span>
-   </div>
-  </div>
-  <div class="card" style="padding:0;overflow:hidden;">
-   <div class="rt-head"><span></span><span>Unit</span>${WORLD_MODES.map(m=>`<span class="rt-col">${esc(m.label.replace(/ \(.*\)/,"").replace("Star Path","Story"))}</span>`).join("")}<span></span></div>
-   <div id="rtRows"></div>
-   <div class="row" style="justify-content:center;gap:10px;padding:12px;">
-    <button class="btn" id="rtPrev">← Prev</button><span id="rtPage" style="font-size:12px;color:var(--text-dim);"></span><button class="btn" id="rtNext">Next →</button>
-   </div>
-  </div>`;
- wrap.querySelector("#rtShow").value=rateUI.show;
- const catMap=buildCatMap();
- function list(){
-  const t=rateUI.text.toLowerCase();
-  return state.units.filter(u=>{
-   if(t && !unitMatches(u,t)) return false;
-   if(rateUI.rarity && u.rarity!==rateUI.rarity) return false;
-   const rated=isRated(u);
-   if(rateUI.show==="unrated") return !rated;
-   if(rateUI.show==="official") return !!roleInfoFor(u);
-   if(rateUI.show==="manual") return rated && u.ratingSource!=="official";
-   return true;
-  }).sort((a,b)=>{ const ra=roleInfoFor(a),rb=roleInfoFor(b); if(!!ra!==!!rb) return ra?-1:1; if(ra&&rb&&ra.score!==rb.score) return rb.score-ra.score; return a.name.localeCompare(b.name); });
- }
- function rowHTML(u){
-  const wr=u.worldRatings||{};
-  const s=computeScore(u,catMap);
-  const ri=roleInfoFor(u);
-  return `<div class="rt-row" data-rid="${u.id}">
-   <div class="rt-ico" style="--medal-ring:${s.rarity.color};">${unitIconInner(u,"rt-img","rt-glyph")}</div>
-   <div class="rt-name"><span class="rt-n" data-rwiki="${u.id}">${ri?"★ ":""}${esc(u.name)}</span><small>${esc(u.rarity||"-")}${ri?` · Role ${ri.score}/10`:""}${!ri&&(wikiInfoFor(u)||{}).p?" · "+esc(wikiInfoFor(u).p):""}</small></div>
-   ${WORLD_MODES.map(m=>`<div class="rt-stars" data-mode="${m.key}">${[1,2,3,4,5].map(n=>`<button type="button" class="star-btn ${n<=(wr[m.key]||0)&&u.worldRatingsSet?"on":""}" data-n="${n}">★</button>`).join("")}</div>`).join("")}
-   <div class="rt-act"><span class="rt-score" ${isRated(u)?"":'style="color:var(--text-dim)"'}>${isRated(u)?s.score75:"—"}</span><button type="button" class="btn rt-sg" title="${ri?"Apply official placement":"Not on the official list"}" data-sg="${u.id}" ${ri?"":"disabled"}>✨</button></div>
-  </div>`;
- }
- function refreshRow(u){
-  const row=wrap.querySelector(`[data-rid="${u.id}"]`); if(!row) return;
-  const tmp=document.createElement("div"); tmp.innerHTML=rowHTML(u);
-  row.replaceWith(tmp.firstElementChild); bind(wrap.querySelector(`[data-rid="${u.id}"]`));
- }
- function bind(row){
-  const u=state.units.find(x=>x.id===row.dataset.rid);
-  row.querySelectorAll(".rt-stars").forEach(g=>g.querySelectorAll(".star-btn").forEach(b=>b.addEventListener("click",()=>{
-   const key=g.dataset.mode,n=parseInt(b.dataset.n);
-   u.worldRatings=Object.assign({story:0,raid:0,abyss:0,earlyGame:0,lateGame:0},u.worldRatings||{});
-   u.worldRatings[key]=(u.worldRatings[key]===n&&u.worldRatingsSet)?0:n;
-   u.worldRatingsSet=true; u.ratingSource="manual";
-   invalidateLeaderboard(); persistSoon(); refreshRow(u); updateCount();
-  })));
-  row.querySelector("[data-sg]").addEventListener("click",()=>{ if(applySuggestion(u)){ invalidateLeaderboard(); persistSoon(); refreshRow(u); updateCount(); } });
-  row.querySelector("[data-rwiki]").addEventListener("click",()=>{ if(wikiInfoFor(u)){ openWikiUnit(u.id); } else { state.activeUnitId=u.id; state.tab="calculator"; renderNav(); renderTop(); renderContent(true); } });
- }
- function updateCount(){
-  const rated=state.units.filter(isRated).length;
-  wrap.querySelector("#rtCount").textContent=`${rated} of ${total} rated`;
- }
- function draw(){
-  const items=list();
-  const pages=Math.max(1,Math.ceil(items.length/PAGE));
-  rateUI.page=Math.min(rateUI.page,pages-1);
-  const slice=items.slice(rateUI.page*PAGE,rateUI.page*PAGE+PAGE);
-  wrap.querySelector("#rtRows").innerHTML=slice.length?slice.map(rowHTML).join(""):`<div class="empty" style="padding:30px;">Nothing here — try another filter.</div>`;
-  wrap.querySelectorAll(".rt-row").forEach(bind);
-  wrap.querySelector("#rtPage").textContent=`Page ${rateUI.page+1} of ${pages} · ${items.length} units`;
-  wrap.querySelector("#rtPrev").disabled=rateUI.page===0;
-  wrap.querySelector("#rtNext").disabled=rateUI.page>=pages-1;
-  updateCount();
- }
- wrap.querySelector("#rtSearch").addEventListener("input",e=>{ rateUI.text=e.target.value; rateUI.page=0; draw(); });
- wrap.querySelector("#rtRarity").addEventListener("change",e=>{ rateUI.rarity=e.target.value; rateUI.page=0; draw(); });
- wrap.querySelector("#rtShow").addEventListener("change",e=>{ rateUI.show=e.target.value; rateUI.page=0; draw(); });
- wrap.querySelector("#rtPrev").addEventListener("click",()=>{ rateUI.page--; draw(); });
- wrap.querySelector("#rtNext").addEventListener("click",()=>{ rateUI.page++; draw(); });
- wrap.querySelector("#rtApplyAll").addEventListener("click",()=>{
-  const todo=state.units.filter(u=>roleInfoFor(u) && u.ratingSource!=="manual" && u.ratingSource!=="official");
-  const manual=state.units.filter(u=>roleInfoFor(u) && u.ratingSource==="manual").length;
-  if(!todo.length){ showToast(manual?`Nothing to apply — the other listed units are ones you rated yourself.`:"All listed units already have their official ratings."); return; }
-  commit("Apply official placements");
-  todo.forEach(applySuggestion);
-  invalidateLeaderboard(); persist(); draw(); showToast(`Official placements applied to ${todo.length} units.`);
- });
- wrap.querySelector("#rtClearSugg").addEventListener("click",async()=>{
-  const sg=state.units.filter(u=>u.ratingSource==="official"&&!(u.scoreHistory&&u.scoreHistory.length));
-  if(!sg.length){ showToast("No auto ratings to reset."); return; }
-  if(!await uiConfirm("Reset auto ratings?",`<b>${sg.length}</b> auto-applied rating${sg.length===1?"":"s"} go back to Unrated. Your own ratings stay.`,{danger:true,icon:"↺",ok:"Reset"})) return;
-  commit("Reset auto ratings");
-  sg.forEach(resetAutoRatings);
-  invalidateLeaderboard(); persist(); draw(); showToast("Auto ratings reset.");
- });
- draw();
- return wrap;
-}
-// ===== Tier list images + editable tier lists (v2.34) =====
 function tierImgFor(u){ const ov=iconOverride(u); if(ov) return ov; const w=u&&wikiInfoFor(u); return w&&w.i&&WIKI_ICONS[w.i]?WIKI_ICONS[w.i]:null; }
 function loadImg(src){ return new Promise(res=>{ if(!src) return res(null); const im=new Image(); im.onload=()=>res(im); im.onerror=()=>res(null); im.src=src; }); }
 function roundRectPath(ctx,x,y,w,h,r){ ctx.beginPath(); ctx.moveTo(x+r,y); ctx.arcTo(x+w,y,x+w,y+h,r); ctx.arcTo(x+w,y+h,x,y+h,r); ctx.arcTo(x,y+h,x,y,r); ctx.arcTo(x,y,x+w,y,r); ctx.closePath(); }
