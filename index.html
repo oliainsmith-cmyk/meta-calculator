@@ -2014,6 +2014,45 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
 .h2h-hs b{font-weight:800;letter-spacing:-.02em;}
 @media (hover:none),(max-width:720px){.btn,.pillbtn,.seg button,.nav-item{min-height:40px;}}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms !important;animation-iteration-count:1 !important;transition-duration:.01ms !important;scroll-behavior:auto !important;}}
+
+/* ===== Team Builder v5.2 ===== */
+.tb2-top,.tb2-col,.tb2-sum{background:var(--t-surface);border:1px solid var(--t-line);border-radius:var(--r-l);padding:16px;margin-bottom:12px;}
+.tb2-hd{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;align-items:flex-start;} .tb2-t{font-size:20px;font-weight:800;letter-spacing:-.01em;} .tb2-s{font-size:12.5px;color:var(--text-dim);max-width:60ch;margin-top:4px;line-height:1.5;}
+.tb2-act{display:flex;gap:8px;} .tb2-act .btn{min-height:38px;padding:0 18px;}
+.tb2-obj{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px;margin-top:14px;}
+.tb2-ob{text-align:left;padding:10px 12px;border-radius:var(--r-m);border:1px solid var(--t-line);background:transparent;color:var(--text);cursor:pointer;display:flex;flex-direction:column;gap:3px;transition:border-color var(--dur),background var(--dur);}
+.tb2-ob b{font-size:13px;} .tb2-ob small{font-size:11px;color:var(--text-dim);line-height:1.35;} .tb2-ob:hover{border-color:var(--t-line-hi);background:var(--t-surface-hi);} .tb2-ob.on{border-color:var(--accent);background:var(--accent-10);box-shadow:inset 3px 0 0 var(--accent);}
+.tb2-adv{margin-top:12px;} .tb2-adv summary{cursor:pointer;font-size:12px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim);padding:6px 0;}
+.tb2-req{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:8px;} .tb2-req label{display:flex;flex-direction:column;gap:5px;font-size:11px;color:var(--text-dim);}
+.tb2-step{display:flex;align-items:center;gap:0;border:1px solid var(--t-line);border-radius:var(--r-m);overflow:hidden;width:fit-content;} .tb2-step button{width:34px;height:34px;background:transparent;border:0;color:var(--text);cursor:pointer;font-size:16px;} .tb2-step button:hover{background:var(--t-surface-hi);} .tb2-step b{min-width:30px;text-align:center;color:var(--text);font-size:13px;}
+.tb2-ex{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:11px;color:var(--text-dim);} .tb2-chip{border:1px solid var(--t-line);background:transparent;color:var(--text);border-radius:var(--r-s);padding:4px 8px;font-size:11px;cursor:pointer;}
+.tb2-slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:12px;}
+@media(max-width:700px){.tb2-slots{grid-template-columns:minmax(0,1fr);}}
+.tb2-slot{position:relative;display:grid;grid-template-columns:48px minmax(0,1fr) auto;grid-template-areas:"ic nm ctl" "ro ro ro";gap:8px 10px;align-items:center;padding:10px;border-radius:var(--r-l);border:1px solid var(--t-line);background:linear-gradient(180deg,color-mix(in srgb,var(--tc,#818cf8) 9%,transparent),transparent 70%),var(--t-surface);cursor:pointer;text-align:left;color:var(--text);transition:border-color var(--dur),transform var(--dur);}
+.tb2-slot:hover{border-color:var(--tc,var(--t-line-hi));} .tb2-slot.lead{box-shadow:inset 3px 0 0 var(--warn);} .tb2-slot.locked{border-color:var(--accent-45);}
+.tb2-slot.empty{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:2px;min-height:82px;border-style:dashed;color:var(--text-dim);} .tb2-slot.empty span{font-size:22px;line-height:1;} .tb2-slot.empty small{font-size:11px;}
+.tb2-ic{grid-area:ic;width:48px;height:48px;border-radius:var(--r-m);overflow:hidden;box-shadow:0 0 0 1.5px var(--tc,#666);} .tb2-ic .ot-img{width:100%;height:100%;object-fit:cover;}
+.tb2-nm{grid-area:nm;min-width:0;display:flex;flex-direction:column;} .tb2-nm b{font-size:13px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;} .tb2-nm small{font-size:11px;color:var(--text-dim);}
+.tb2-ctl{grid-area:ctl;display:flex;gap:2px;} .tb2-ctl button{width:30px;height:30px;border-radius:var(--r-s);border:1px solid transparent;background:transparent;color:var(--text-dim);cursor:pointer;font-size:13px;} .tb2-ctl button:hover{background:var(--t-surface-hi);color:var(--text);} .tb2-ctl button.on{color:#111;background:var(--warn);} .tb2-ctl button[data-tbk].on{background:var(--accent);}
+.tb2-ro{grid-area:ro;display:flex;flex-wrap:wrap;gap:4px;min-height:20px;}
+.rc{font-style:normal;font-size:10.5px;font-weight:700;padding:2px 7px;border-radius:var(--r-s);background:rgba(255,255,255,.06);color:var(--text-dim);white-space:nowrap;}
+.rc.dps{background:rgba(248,113,113,.14);color:#fca5a5;} .rc.farm{background:rgba(251,191,36,.14);color:#fcd34d;} .rc.lead{background:var(--accent-14);color:#c7d2fe;} .rc.buff{background:rgba(167,139,250,.16);color:#ddd6fe;} .rc.dbf{background:rgba(244,114,182,.14);color:#f9a8d4;} .rc.cc{background:rgba(56,189,248,.14);color:#7dd3fc;} .rc.sum{background:rgba(52,211,153,.14);color:#6ee7b7;} .rc.hyb{background:rgba(255,255,255,.1);color:var(--text);} .rc.bad{background:rgba(248,113,113,.16);color:#fca5a5;}
+.tb2-empty{display:flex;flex-direction:column;gap:4px;padding:28px 16px;text-align:center;border:1px dashed var(--t-line);border-radius:var(--r-l);color:var(--text-dim);font-size:12.5px;} .tb2-empty b{color:var(--text);font-size:14px;}
+.tb2-sum{display:grid;grid-template-columns:auto 1fr;gap:12px 20px;align-items:center;} .tb2-verdict{grid-column:1/-1;font-size:12.5px;padding:8px 12px;border-radius:var(--r-m);} .tb2-verdict.ok{background:rgba(52,211,153,.1);color:#6ee7b7;} .tb2-verdict.warn{background:rgba(251,191,36,.1);color:#fcd34d;}
+.tb2-ring{--p:0;width:92px;height:92px;border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;background:radial-gradient(closest-side,var(--bg2) 76%,transparent 78%),conic-gradient(var(--accent) calc(var(--p)*1%),rgba(255,255,255,.08) 0);} .tb2-ring b{font-size:24px;line-height:1;font-weight:800;} .tb2-ring small{font-size:8.5px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.08em;}
+.tb2-kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:10px;} .tb2-kpis small{display:block;font-size:10.5px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.08em;} .tb2-kpis b{font-size:20px;font-weight:800;letter-spacing:-.02em;} .tb2-kpis em{display:block;font-style:normal;font-size:10.5px;color:var(--text-dim);}
+.tb2-cols{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:12px;} .tb2-cols .tb2-col{margin-bottom:12px;} @media(max-width:800px){.tb2-cols{grid-template-columns:minmax(0,1fr);}}
+.tb2-col h3{font-size:11px;font-weight:700;letter-spacing:.13em;text-transform:uppercase;color:var(--text-dim);margin-bottom:12px;}
+.tb2-m{display:grid;grid-template-columns:78px minmax(0,1fr) 40px;gap:2px 10px;align-items:center;padding:7px 0;border-bottom:1px solid var(--t-line);}
+.tb2-m .l{font-size:12px;font-weight:700;} .tb2-m .bar{height:6px;border-radius:3px;background:rgba(255,255,255,.07);overflow:hidden;} .tb2-m .bar i{display:block;height:100%;border-radius:3px;background:var(--ok);} .tb2-m.warn .bar i{background:var(--warn);} .tb2-m.bad .bar i{background:#f87171;} .tb2-m b{font-size:12px;text-align:right;} .tb2-m small{grid-column:2/4;font-size:11px;color:var(--text-dim);line-height:1.4;}
+.tb2-miss{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin-top:10px;font-size:11px;color:var(--text-dim);}
+.tb2-list{list-style:none;display:flex;flex-direction:column;gap:6px;} .tb2-list li{font-size:12.5px;line-height:1.45;padding-left:12px;position:relative;} .tb2-list li::before{content:"";position:absolute;left:0;top:.55em;width:5px;height:5px;border-radius:50%;background:var(--ok);} .tb2-list.bad li::before{background:var(--warn);} .tb2-none{font-size:12px;color:var(--text-dim);}
+.tb2-dm{display:grid;grid-template-columns:minmax(90px,1.1fr) minmax(0,2.4fr) 64px 92px;gap:10px;align-items:center;padding:6px 0;font-size:12.5px;} .tb2-dm .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:600;} .tb2-dm .bar{height:8px;border-radius:4px;background:rgba(255,255,255,.06);overflow:hidden;} .tb2-dm .bar i{display:block;height:100%;background:var(--accent);border-radius:4px;position:relative;} .tb2-dm .bar u{position:absolute;right:0;top:0;bottom:0;background:#34d399;display:block;} .tb2-dm b{text-align:right;} .tb2-dm small{color:var(--text-dim);font-size:11px;}
+@media(max-width:600px){.tb2-dm{grid-template-columns:minmax(0,1fr) 60px;grid-template-areas:"n b" "bar bar" "s s";gap:4px 8px;} .tb2-dm .n{grid-area:n;} .tb2-dm b{grid-area:b;} .tb2-dm .bar{grid-area:bar;} .tb2-dm small{grid-area:s;}}
+.tb2-note{font-size:11px;color:var(--text-dim);margin-top:8px;line-height:1.5;}
+.tb2-why{border-bottom:1px solid var(--t-line);padding:8px 0;} .tb2-why summary{display:flex;gap:10px;align-items:baseline;cursor:pointer;list-style:none;} .tb2-why summary::-webkit-details-marker{display:none;} .tb2-why summary span{font-weight:700;font-size:13px;flex-shrink:0;} .tb2-why summary small{color:var(--text-dim);font-size:11.5px;min-width:0;} .tb2-why ul{margin:8px 0 2px 16px;font-size:12.5px;line-height:1.5;color:var(--text-dim);}
+.tb2-sw,.tb2-alt{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--t-line);flex-wrap:wrap;} .tb2-sw small{display:block;color:var(--text-dim);font-size:11.5px;margin-top:2px;} .tb2-sw span{color:var(--text-dim);}
+.tb2-alt .u{display:flex;gap:4px;} .tb2-mini{width:30px;height:30px;border-radius:var(--r-s);overflow:hidden;} .tb2-mini .ot-img{width:100%;height:100%;object-fit:cover;} .tb2-alt .s b{font-size:16px;display:block;} .tb2-alt .s small{font-size:10.5px;color:var(--text-dim);} .tb2-alt.on{box-shadow:inset 3px 0 0 var(--accent);padding-left:10px;}
 </style>
 </head>
 <body>
@@ -2095,10 +2134,11 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent);box-shadow:0 
 // LZString (compressToBase64 / decompressFromBase64) — public domain. Used only to read
 // export codes generated by the earlier Meta Calculator, for the legacy import feature.
 var LZString=function(){function o(o,r){if(!t[o]){t[o]={};for(var n=0;n<o.length;n++)t[o][o.charAt(n)]=n}return t[o][r]}var r=String.fromCharCode,n="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=",t={},i={compressToBase64:function(o){if(null==o)return"";var r=i._compress(o,6,function(o){return n.charAt(o)});switch(r.length%4){default:case 0:return r;case 1:return r+"===";case 2:return r+"==";case 3:return r+"="}},decompressFromBase64:function(r){return null==r?"":""==r?null:i._decompress(r.length,32,function(e){return o(n,r.charAt(e))})},_compress:function(o,r,n){if(null==o)return"";var e,t,i,s={},p={},u="",c="",a="",l=2,f=3,h=2,d=[],m=0,v=0;for(i=0;i<o.length;i+=1)if(u=o.charAt(i),Object.prototype.hasOwnProperty.call(s,u)||(s[u]=f++,p[u]=!0),c=a+u,Object.prototype.hasOwnProperty.call(s,c))a=c;else{if(Object.prototype.hasOwnProperty.call(p,a)){if(a.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==r-1?(v=0,d.push(n(m)),m=0):v++;for(t=a.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=a.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}l--,0==l&&(l=Math.pow(2,h),h++),delete p[a]}else for(t=s[a],e=0;e<h;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;l--,0==l&&(l=Math.pow(2,h),h++),s[c]=f++,a=String(u)}if(""!==a){if(Object.prototype.hasOwnProperty.call(p,a)){if(a.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==r-1?(v=0,d.push(n(m)),m=0):v++;for(t=a.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=a.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}l--,0==l&&(l=Math.pow(2,h),h++),delete p[a]}else for(t=s[a],e=0;e<h;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;l--,0==l&&(l=Math.pow(2,h),h++)}for(t=2,e=0;e<h;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;for(;;){if(m<<=1,v==r-1){d.push(n(m));break}v++}return d.join("")},_decompress:function(o,n,e){var t,i,s,p,u,c,a,l=[],f=4,h=4,d=3,m="",v=[],g={val:e(0),position:n,index:1};for(t=0;t<3;t+=1)l[t]=t;for(s=0,u=Math.pow(2,2),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;switch(s){case 0:for(s=0,u=Math.pow(2,8),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;a=r(s);break;case 1:for(s=0,u=Math.pow(2,16),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;a=r(s);break;case 2:return""}for(l[3]=a,i=a,v.push(a);;){if(g.index>o)return"";for(s=0,u=Math.pow(2,d),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;switch(a=s){case 0:for(s=0,u=Math.pow(2,8),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;l[h++]=r(s),a=h-1,f--;break;case 1:for(s=0,u=Math.pow(2,16),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;l[h++]=r(s),a=h-1,f--;break;case 2:return v.join("")}if(0==f&&(f=Math.pow(2,d),d++),l[a])m=l[a];else{if(a!==h)return null;m=i+i.charAt(0)}v.push(m),l[h++]=i+m.charAt(0),f--,i=m,0==f&&(f=Math.pow(2,d),d++)}}};return i}();
-const APP_VERSION="5.1.0";
+const APP_VERSION="5.2.0";
 const STORE_KEY="awtd_meta_calc_v1";
 
 const CHANGELOG=[
+{v:"5.2.0",title:"Team Builder Rebuilt: Compositions, Not DPS Stacks",date:"2026-12-17",notes:["Every unit is now tagged with all of its roles, read from its real data: primary or secondary DPS, farming (official Farms placements), lead skill, category buffs, damage buffs, range and attack speed, debuffs, crowd control, summons and utility. Units can hold several roles at once, and hybrids are marked.", "Build team no longer just takes the six highest DPS units. It searches whole compositions and scores damage, farming, buff coverage, debuffs and control together, and picks the best leader for the set.", "Pick an objective: Max DPS, Balanced, Buff efficiency, Farming, Damage + support or Utility. Set role minimums (farm units, lead, buffers, debuffers, crowd control, damage dealers) and a minimum damage level; the builder respects them and tells you when they cannot be met.", "Lock slots to keep units, exclude units from recommendations, and compare up to three alternative compositions.", "New composition analysis: score, meters for damage, farming, buffs, debuffs, control and efficiency, missing roles, explicit weaknesses, redundancy and synergies.", "A plain-language reason for every pick, worked out by removing each unit and re-scoring, plus suggested one-for-one substitutions you can apply with a tap."]},
 {v:"5.1.0",title:"Tactical Design System",date:"2026-12-17",notes:["New default look, Tactical Indigo: hairline borders, tighter radii, flat cards, one indigo accent used only for actions, selection and key data.","Every page, button, tab switch, input and sidebar item now shares one set of design tokens instead of per-page styling.","Sharper focus rings, tabular numbers so figures line up, slimmer scrollbars, bigger touch targets on phones, and reduced-motion support.","Your theme was moved to Tactical Indigo once; you can still pick any other theme in Settings."]},
 {v:"5.0.2",title:"Head to Head Rebuilt",date:"2026-12-17",notes:["Summoners now work in Head to Head: every ticked summon counts toward the unit's DPS, and the breakdown shows each summon with its level.","Tap the gear on a summoner to pick which summons are out, set one level for all of them or a level per summon, plus Adapt, Tamer mark and buffers.","New scoreboard on top of the result: both sides' total DPS, how much comes from summons, and a clear winner.","Summon DPS gets its own row in the comparison table, and the side and unit cards got the app's newer look.","Fixed the offline cache file, which had been empty since 4.9.9."]},
 {v:"5.0.1",title:"Compare Picker, Simulator Removed",date:"2026-12-17",notes:["The Simulator page is gone (trait optimiser and economy timeline included).","Compare now uses a proper unit picker in the app's own style: a grid with every unit's icon, score and tier, plus search, instead of the plain system dropdown."]},
@@ -12683,38 +12723,243 @@ async function v4ShareCard(u){ if(!u) return; showToast("Making "+u.name+"'s car
  catch(e){ console.warn(e); showToast("Couldn't make the card: "+String(e.message||e).slice(0,60)); } }
 
 /* ---- 6. Team Builder ---- */
+/* ===== TEAM INTELLIGENCE (v5.2.0): role recognition, composition scoring, optimiser =====
+   Everything here is read from the app's own data: leader skills, category buffers, the DPS kit, farm placement rows,
+   crowd-control passives, summon sets. Nothing is invented. The search uses a fast model (base DPS x lead x buffers);
+   the numbers on the page come from h2hSide, the same engine Head to Head uses. */
+const TB_OBJ=[
+ {k:"max",l:"Max DPS",d:"Highest damage. Support only counts through the damage it adds.",w:{dmg:1,farm:.04,buff:.04,dbf:.03,cc:.03}},
+ {k:"bal",l:"Balanced",d:"Damage first, with farming, buffs and control all covered.",w:{dmg:.42,farm:.18,buff:.2,dbf:.1,cc:.1}},
+ {k:"buff",l:"Buff efficiency",d:"Lead and buffers reaching as many units as possible.",w:{dmg:.3,farm:.06,buff:.52,dbf:.06,cc:.06},req:{lead:1}},
+ {k:"farm",l:"Farming",d:"Economy first so the run snowballs.",w:{dmg:.28,farm:.5,buff:.1,dbf:.06,cc:.06},req:{farm:1}},
+ {k:"sup",l:"Damage + support",d:"Strong damage, but a lead and a buffer are required.",w:{dmg:.5,farm:.1,buff:.22,dbf:.1,cc:.08},req:{lead:1,buff:1}},
+ {k:"util",l:"Utility",d:"Crowd control and debuffs lead; damage still counts.",w:{dmg:.3,farm:.08,buff:.12,dbf:.25,cc:.25}},
+];
+const TB_REQ=[["farm","Farm units"],["lead","Lead skill"],["buff","Buff units"],["dbf","Debuffers"],["cc","Crowd control"],["dps","Damage dealers"]];
+const _tb={key:null,R:null};
+function tbRoles(){
+ const all=objAll(); if(_tb.key===all&&_tb.R) return _tb.R;
+ const R={};
+ h2hUnitsWithStats().forEach(u=>{ try{
+  const r=calcBuffed(u,{std:true})||{}, sm=smHeadDps(u), wi=wikiInfoFor(u)||{};
+  const pl=Math.max(1,parseInt((u.game&&u.game.plim)||wi.pl)||1);
+  const ri=roleInfoFor(u), fr=((ri&&ri.place)||[]).filter(p=>p.row==="farms"), F=featFor(u)||{};
+  const farm=fr.length?Math.max(...fr.map(p=>p.strength))/10:(F.farm?0.6:0);
+  const li=leaderInfo(u), bi=bufferInfo(u), up=utilProfile(u)||{bufs:[],dbf:[],flags:{},rb:0,ts:{},cb:null};
+  let cc=[]; try{ cc=unitPassives(u).filter(n=>OBJ_UTIL[n]); }catch(e){}
+  const hasTs=!!(up.ts&&up.ts.has), gbuf=up.bufs&&up.bufs.length?Math.max.apply(null,up.bufs):0, ubuff=!!(up.flags&&up.flags.ubuff);
+  const nodmg=!!NODMG_UNITS[u.name], dps1=nodmg?0:(Number(r.dps)||0)+(sm?sm.dps:0), body=nodmg?0:(Number(r.dps)||0);
+  const x={u,id:u.id,name:u.name,smd:sm?sm.dps:0,body:0,cats:unitCatNames(u).map(c=>c.toLowerCase()),dps1,pl,farm,li,bi,cb:up.cb,gbuf,ubuff,dbf:(up.dbf||[]).map(d=>d.l),cc,hasTs,rb:Number(up.rb)||0,sm:!!sm,
+   util:["heal","protect","cleanse","rewind","invuln"].filter(k=>up.flags&&up.flags[k]),bloody:isBloodyHunt(u),cls:0,roles:[]};
+  x.body=body; R[u.id]=x; }catch(e){} });
+ const farmIds=new Set(); Object.values(R).forEach(x=>{ if(x.farm>0) farmIds.add(x.id); });
+ const rank=Object.values(R).filter(x=>x.dps1>0&&!farmIds.has(x.id)).sort((a,b)=>b.dps1-a.dps1);
+ rank.forEach((x,i)=>{ const p=i/Math.max(1,rank.length-1); x.cls=p<=0.2?3:p<=0.55?2:1; });
+ Object.values(R).forEach(x=>{ const ro=x.roles;
+  if(x.cls===3) ro.push(["Primary DPS","dps"]); else if(x.cls===2) ro.push(["Secondary DPS","dps"]);
+  if(x.farm>0) ro.push(["Farming","farm"]);
+  if(x.li) ro.push(["Lead +"+x.li.atk+"%","lead"]);
+  if(x.li&&Number(x.li.spa)) ro.push(["Attack speed","lead"]);
+  if(x.rb>0||(x.li&&Number(x.li.rng))) ro.push(["Range buff","lead"]);
+  if(x.bi) ro.push(["×"+x.bi.mult+" "+x.bi.tag,"buff"]); else if(x.cb) ro.push(["Category buff","buff"]);
+  if(x.gbuf>1||x.ubuff) ro.push(["Damage buff","buff"]);
+  if(x.dbf.length) ro.push(["Debuff","dbf"]);
+  if(x.cc.length||x.hasTs) ro.push(["Crowd control","cc"]);
+  if(x.sm) ro.push(["Summoner","sum"]);
+  if(x.util.length) ro.push(["Utility","cc"]);
+  x.hybrid=ro.filter(r=>r[1]!=="dps").length+(x.cls>=2?1:0)>=2; if(x.hybrid) ro.push(["Hybrid","hyb"]);
+  x.supports=!!(x.li||x.bi||x.cb||x.gbuf>1||x.ubuff||x.dbf.length||x.cc.length||x.hasTs||x.rb>0); });
+ _tb.key=all; _tb.R=R; return R; }
+
+// Score one composition. place = count placements. ref = DPS of the best pure-damage team (for normalising).
+function tbEval(ids,leadId,o){
+ const R=tbRoles(), M=ids.map(i=>R[i]).filter(Boolean), n=M.length; if(!n) return null;
+ const L=leadId&&ids.includes(leadId)&&R[leadId]?R[leadId].li:null, bufs=M.map(m=>m.bi).filter(Boolean);
+ const hasBQ=M.some(m=>/^blood queen\+$/i.test(m.name)), hasAM=M.some(m=>/^peace symbol \[united\]$/i.test(m.name)), hasDS=M.some(m=>/^stone doctor$/i.test(m.name));
+ let total=0; const mem=M.map(m=>{ let x=1; if(L&&L.cats.some(c=>m.cats.includes(String(c).toLowerCase()))) x*=1+L.atk/100;
+  bufs.forEach(b=>{ if(m.cats.includes(String(b.tag).toLowerCase())) x*=b.mult; }); if(hasBQ&&m.bloody) x*=1.3; if(hasAM) x*=1.25; if(hasDS) x*=1.3;
+  const d=(m.body*x+m.smd)*(o.place?m.pl:1); total+=d; return {m,x,d}; });
+ const leadHit=L?M.filter(m=>L.cats.some(c=>m.cats.includes(String(c).toLowerCase()))).length:0;
+ const bufHit=bufs.map(b=>({b,n:M.filter(m=>m.cats.includes(String(b.tag).toLowerCase())).length}));
+ const f=M.map(m=>m.farm).filter(v=>v>0).sort((a,b)=>b-a);
+ const farm=f.length?1-(1-f[0])*(1-0.5*(f[1]||0)):0;
+ const leadS=L?(leadHit/n)*Math.min(1,L.atk/100):0, bufS=bufHit.reduce((a,x)=>Math.max(a,(x.n/n)*Math.min(1,(x.b.mult-1)/1.5)),0);
+ const gb=Math.min(1,M.reduce((a,m)=>Math.max(a,m.gbuf>1?(m.gbuf-1)/2:0,m.ubuff?0.3:0,m.cb?0.25:0),0)), sr=Math.min(1,((L?Math.abs(Number(L.spa)||0)+(Number(L.rng)||0):0)/60+M.reduce((a,m)=>Math.max(a,m.rb),0)/80)*0.5);
+ const buff=1-(1-leadS)*(1-bufS)*(1-gb*0.7)*(1-sr*0.5);
+ const dset=new Set(); M.forEach(m=>m.dbf.forEach(d=>dset.add(d))); const dbf=Math.min(1,dset.size/3);
+ const ccn=new Set(); M.forEach(m=>m.cc.forEach(c=>ccn.add(c))); const ccv=Math.min(1,[...ccn].reduce((a,c)=>a+OBJ_UTIL[c],0)+(M.some(m=>m.hasTs)?0.4:0));
+ const dmg=o.ref>0?Math.min(1,total/o.ref):0;
+ const cnt={farm:M.filter(m=>m.farm>0).length,lead:L?1:0,buff:M.filter(m=>m.bi||m.cb||m.gbuf>1||m.ubuff).length,dbf:M.filter(m=>m.dbf.length).length,cc:M.filter(m=>m.cc.length||m.hasTs).length,dps:M.filter(m=>m.cls>=2).length};
+ const pen=[]; const extraLead=M.filter(m=>m.li&&(!L||m.id!==leadId)).length; if(extraLead&&L) pen.push(["lead",extraLead+" unused lead skill"+(extraLead>1?"s":"")+": only one leader counts"]);
+ bufHit.forEach(x=>{ if(x.n<2) pen.push(["buf",`The ×${x.b.mult} ${x.b.tag} buffer only boosts ${x.n} unit${x.n===1?"":"s"}`]); });
+ if(f.length>2) pen.push(["farm",f.length+" farm units: the third adds almost nothing"]);
+ const W=o.w, comp={dmg,farm,buff,dbf,cc:ccv};
+ let score=0; Object.keys(W).forEach(k=>{ score+=W[k]*comp[k]; });
+ const left=Math.max(0,o.size-n); let def=0; const unmet=[]; const req=o.req||{};
+ Object.keys(req).forEach(k=>{ const need=req[k]||0; if(need>cnt[k]){ def+=need-cnt[k]; unmet.push([k,need,cnt[k]]); } });
+ const minD=o.minDps>0&&n>=o.size&&dmg<o.minDps/100; if(minD) unmet.push(["minDps",o.minDps,Math.round(dmg*100)]);
+ if(def>left||minD) score-=1.2*(Math.max(0,def-left)+(minD?1:0));
+ score-=0.03*pen.length;
+ const wsum=Object.keys(W).reduce((a,k)=>a+W[k],0)||1;
+ return {total,mem,L,comp,cnt,pen,score,unmet,leadHit,bufHit,farmN:f.length,dset:[...dset],ccn:[...ccn],pct:Math.max(0,Math.min(1,score/wsum)),n};
+}
+// Best leader for a given set of ids under one scoring config.
+function tbBestLead(ids,o,fixedLead){
+ const R=tbRoles(); if(fixedLead&&ids.includes(fixedLead)) return {lead:fixedLead,ev:tbEval(ids,fixedLead,o)};
+ let best={lead:null,ev:tbEval(ids,null,o)};
+ ids.forEach(id=>{ if(R[id]&&R[id].li){ const ev=tbEval(ids,id,o); if(ev&&(!best.ev||ev.score>best.ev.score)) best={lead:id,ev}; } });
+ return best; }
+function tbPool(excl){
+ const R=Object.values(tbRoles()).filter(x=>!excl.includes(x.id)), pick=new Set(), by=(fn,n)=>R.slice().sort((a,b)=>fn(b)-fn(a)).slice(0,n).forEach(x=>pick.add(x.id));
+ by(x=>x.dps1*x.pl,45); by(x=>x.farm,14); by(x=>x.li?x.li.atk:0,16); by(x=>x.bi?x.bi.mult:0,16); by(x=>x.dbf.length,14); by(x=>x.cc.length+(x.hasTs?1:0),14); by(x=>x.gbuf,10); by(x=>x.sm?x.dps1:0,8);
+ return [...pick].filter(id=>{ const x=_tb.R[id]; return x.dps1>0||x.supports||x.farm>0; }); }
+function tbSearch(o){
+ const need=o.size-o.fixed.length; let beam=[{ids:o.fixed.slice(),s:o.score(o.fixed)}];
+ for(let k=0;k<need;k++){ const nb=new Map(); beam.forEach(b=>{ o.pool.forEach(id=>{ if(b.ids.includes(id)) return; const ids=b.ids.concat(id), key=ids.slice().sort().join(","); if(nb.has(key)) return; nb.set(key,{ids,s:o.score(ids)}); }); });
+  beam=[...nb.values()].sort((a,b)=>b.s-a.s).slice(0,o.width||22); if(!beam.length) break; }
+ return beam; }
+function tbCfg(TB){
+ const ob=TB_OBJ.find(x=>x.k===TB.obj)||TB_OBJ[1], req={}; TB_REQ.forEach(([k])=>{ const v=Math.max(Number((TB.req||{})[k])||0,(ob.req||{})[k]||0); if(v) req[k]=v; });
+ return {w:ob.w,req,minDps:Number(TB.minDps)||0,place:!!TB.place,size:6,obj:ob}; }
+function tbRef(cfg,excl,fixed){
+ const key=[cfg.place,excl.join(","),fixed.join(",")].join("|"); if(_tb.refKey===key) return _tb.ref;
+ const o=Object.assign({},cfg,{ref:0,w:{dmg:1},req:{},minDps:0}), pool=tbPool(excl);
+ const r=tbSearch({size:6,fixed,pool,width:24,score:ids=>{ const e=tbBestLead(ids,Object.assign({},o,{ref:1}),null).ev; return e?e.total:0; }});
+ const v=r.length?tbBestLead(r[0].ids,Object.assign({},o,{ref:1}),null).ev.total:1; _tb.refKey=key; _tb.ref=v||1; return _tb.ref; }
+// Build teams. Locked slots stay; returns up to 3 distinct compositions with leader, score and a reason for every pick.
+function tbGenerate(TB){
+ const cfg=tbCfg(TB), excl=(TB.excl||[]).slice(), R=tbRoles();
+ const fixed=TB.ids.map((id,i)=>TB.lock&&TB.lock[i]&&id&&R[id]?id:null).filter(Boolean);
+ const leadFix=TB.lead!=null&&TB.lock&&TB.lock[TB.lead]&&TB.ids[TB.lead]&&R[TB.ids[TB.lead]]&&R[TB.ids[TB.lead]].li?TB.ids[TB.lead]:null;
+ cfg.ref=tbRef(cfg,excl,fixed);
+ const pool=tbPool(excl.concat(fixed)), score=ids=>{ const b=tbBestLead(ids,cfg,leadFix); return b.ev?b.ev.score:-9; };
+ const beam=tbSearch({size:6,fixed,pool,width:24,score}); const out=[], seen=new Set();
+ beam.forEach(b=>{ const key=b.ids.slice().sort().join(","); if(seen.has(key)||out.length>=3) return; seen.add(key); const bl=tbBestLead(b.ids,cfg,leadFix); out.push({ids:b.ids,lead:bl.lead,ev:bl.ev}); });
+ return {cfg,fixed,pool,out,leadFix}; }
+// Why each unit is on the team, from leave-one-out numbers on the same scoring.
+function tbExplain(ids,lead,cfg,pool,lockedIds){
+ const R=tbRoles(), full=tbBestLead(ids,cfg,lead&&lockedIds.includes(lead)?lead:null), E=full.ev, out=[]; if(!E) return out;
+ const f=x=>Math.round(x*100);
+ ids.forEach(id=>{ const m=R[id]; if(!m) return; const rest=ids.filter(x=>x!==id), W=tbBestLead(rest,Object.assign({},cfg,{size:ids.length}),null).ev, why=[];
+  const dd=W&&E.total>0?(E.total-W.total)/E.total:0, ds=W?E.score-W.score:0, me=E.mem.find(x=>x.m.id===id);
+  const share=E.total>0&&me?me.d/E.total:0;
+  if(m.farm>0) why.push(`Farming coverage (farm strength ${(m.farm*10).toFixed(1)}/10); without it the farm score drops from ${f(E.comp.farm)}% to ${W?f(W.comp.farm):0}%.`);
+  if(id===full.lead&&m.li) why.push(`Leads the team: +${m.li.atk}% ATK to ${E.leadHit} of ${E.n} units (${m.li.cats.join(", ")}).`);
+  if(m.bi){ const h=E.bufHit.find(x=>x.b===m.bi)||E.bufHit.find(x=>x.b.tag===m.bi.tag); why.push(`×${m.bi.mult} ${m.bi.tag} buffer reaching ${h?h.n:0} of ${E.n} units.`); }
+  if(m.dbf.length) why.push(`Debuffs: ${m.dbf.join(", ")}.`);
+  if(m.cc.length||m.hasTs) why.push(`Crowd control: ${m.cc.concat(m.hasTs?["Timestop"]:[]).join(", ")}.`);
+  if(m.sm) why.push("Summons are counted in its DPS.");
+  if(share>=0.12||m.cls>=2) why.push(`${f(share)}% of team damage (${v4Short(me?me.d:0)} DPS).`);
+  if(dd>0.005) why.push(`Without them team DPS falls ${f(dd)}%.`);
+  const alt=pool.filter(x=>!ids.includes(x)).map(x=>{ const t=rest.concat(x), b=tbBestLead(t,cfg,null).ev; return {x,ev:b}; }).filter(a=>a.ev).sort((a,b)=>b.ev.score-a.ev.score)[0];
+  if(alt&&ds>0) why.push(`Best alternative for this slot: ${R[alt.x].name} (${alt.ev.score-E.score>=0?"+":""}${((alt.ev.score-E.score)*100).toFixed(1)} score, ${f((alt.ev.total-E.total)/Math.max(1,E.total))>=0?"+":""}${f((alt.ev.total-E.total)/Math.max(1,E.total))}% DPS).`);
+  if(!why.length) why.push("Filler slot: little measurable contribution in this composition.");
+  out.push({id,why,ds,share}); });
+ return out; }
+// Single substitutions that would raise the score of the current team.
+function tbSwaps(ids,lead,cfg,pool,locked){
+ const R=tbRoles(), base=tbBestLead(ids,cfg,null).ev; if(!base) return []; const res=[];
+ ids.forEach(id=>{ if(locked.includes(id)) return; const rest=ids.filter(x=>x!==id);
+  let best=null; pool.forEach(c=>{ if(ids.includes(c)) return; const ev=tbBestLead(rest.concat(c),cfg,null).ev; if(ev&&(!best||ev.score>best.ev.score)) best={c,ev}; });
+  if(best&&best.ev.score-base.score>0.004) res.push({out:id,in:best.c,dScore:best.ev.score-base.score,dDps:(best.ev.total-base.total)/Math.max(1,base.total),ev:best.ev}); });
+ return res.sort((a,b)=>b.dScore-a.dScore).slice(0,3); }
+
 function buildTeamBuilder(){
- const wrap=document.createElement("div"); state.h2h=state.h2h||{}; const TB=state.tb=state.tb||{ids:[null,null,null,null,null,null],lead:null,place:true};
- const draw=()=>{ const ids=TB.ids.filter(Boolean); state.h2h.tb=TB.ids.slice();
-  let T=null; try{ if(ids.length){ const li=TB.lead!=null&&TB.ids[TB.lead]?ids.indexOf(TB.ids[TB.lead]):null; T=h2hSide(ids,{lead:li,side:"tb",bm:"std",place:!!TB.place}); } }catch(e){ console.warn(e); }
-  const units=ids.map(id=>state.units.find(u=>u.id===id)).filter(Boolean), lead=TB.lead!=null?state.units.find(u=>u.id===TB.ids[TB.lead]):null, li=leaderInfo(lead);
-  const W=[]; if(!units.length) W.push(["Pick up to 6 units. Tap ♛ on one to make them the leader.",1]);
-  else { if(!lead) W.push(["No leader picked. Tap ♛ on a unit whose lead fits the team."]);
-   else if(!li) W.push([`${lead.name} has no lead skill on file, so the leader slot gives nothing.`]);
-   else { const hit=units.filter(x=>unitCatNames(x).some(c=>li.cats.some(l=>l.toLowerCase()===c.toLowerCase()))); if(hit.length<units.length) W.push([`${lead.name}'s lead (+${li.atk}% ATK to ${li.cats.join(", ")}) only reaches ${hit.length} of ${units.length} units.`]); }
-   const others=units.filter(x=>x!==lead&&leaderInfo(x)); if(others.length) W.push([`${others.map(x=>x.name).join(", ")} ${others.length>1?"also have":"also has"} a lead skill that goes unused. Only one leader counts.`]);
-   const bufs=units.map(bufferInfo).filter(Boolean); if(!bufs.length) W.push(["No category buffer. A buffer that matches your units' category multiplies their ATK."]);
-   else bufs.forEach(b=>{ const n=units.filter(x=>unitCatNames(x).some(c=>c.toLowerCase()===b.tag.toLowerCase())).length; if(n<2) W.push([`The ×${b.mult} ${b.tag} buffer only boosts ${n} unit${n===1?"":"s"}.`]); });
-   if(T&&!T.cc.length) W.push(["No crowd control: nothing here stuns, slows or freezes."]);
-   if(units.length<6) W.push([`${6-units.length} empty slot${units.length===5?"":"s"} left.`]);
-   if(!W.length) W.push(["Clean team: one leader covering everyone, buffers in use, crowd control included.",1]); }
-  const maxD=T?Math.max(1,...T.members.map(m=>m.dps)):1;
-  wrap.innerHTML=`<div class="card"><div class="row" style="justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center;"><div><h3 style="margin:0;">Team Builder</h3><div class="wk-note" style="margin:2px 0 0;">Build a team of up to 6. Lead buffs, category buffers and manual team buffs are worked out for you.</div></div>
-   <div class="row" style="gap:6px;flex-wrap:wrap;"><select id="tbBest"><option value="">Fill best team for…</option>${[...state.categories].filter(c=>!c.archived).sort((a,b)=>a.name.localeCompare(b.name)).map(c=>`<option value="${esc(c.name)}">${esc(c.name)}</option>`).join("")}</select>
-   <button type="button" class="v4-chip${TB.place?" on":""}" id="tbPl" title="Multiply each unit's DPS by how many copies you can place">${TB.place?"✓ ":""}Count placements</button><button class="btn" id="tbClear" type="button">Clear</button></div></div>
-   <div class="v4-tb-slots" style="margin-top:14px;">${TB.ids.map((id,i)=>{ const u=id&&state.units.find(x=>x.id===id); if(!u) return `<div class="v4-slot" data-tbs="${i}"><span class="plus">＋</span></div>`; const I=v4Info(u);
-    return `<div class="v4-slot full" data-tbs="${i}" style="--tc:${I.tc}">${I.art?`<img class="art" src="${I.art}" alt="" loading="lazy">`:I.icon?`<img class="ico" src="${I.icon}" alt="">`:""}<div class="sh"></div><button class="cr${TB.lead===i?" on":""}" data-tbl="${i}" type="button" title="Make leader">♛</button><button class="rm" data-tbr="${i}" type="button" title="Remove">✕</button><div class="nm">${esc(u.name)}<small>${I.tier?esc(I.tier.label)+" · ":""}${I.score}</small></div></div>`; }).join("")}</div></div>
-  ${T?`<div class="v4-tb-sum"><div><small>Team DPS</small><b>${v4Short(T.dps)}</b></div><div><small>Total cost</small><b>${v4Short(T.cost)}</b></div><div><small>Max range</small><b>${Math.round(T.maxRng)}</b></div><div><small>Crowd control</small><b style="font-size:15px;">${T.cc.length?esc(T.cc.join(", ")):"None"}</b></div></div>`:""}
-  <div class="card">${W.map(([t,ok])=>`<div class="v4-warn${ok?" ok":""}">${ok?"✓":"⚠"} <span>${esc(t)}</span></div>`).join("")}
-  ${T?T.members.slice().sort((a,b)=>b.dps-a.dps).map(m=>`<div class="v4-mem"><b>${m.lead?"♛ ":""}${esc(m.u.name)}${m.pl>1?` <small style="color:#9ca3af">×${m.pl}</small>`:""}</b><div class="bar"><i style="width:${(100*m.dps/maxD).toFixed(1)}%"></i></div><span style="text-align:right;font-weight:700;">${v4Short(m.dps)}</span>${m.notes.length?`<em>${esc(m.notes.slice(0,4).join(" · "))}</em>`:""}</div>`).join(""):""}</div>`;
-  const q=s=>wrap.querySelector(s); const save=()=>{ persistSoon(); draw(); };
-  wrap.querySelectorAll("[data-tbs]").forEach(el=>el.addEventListener("click",e=>{ if(e.target.closest("[data-tbl],[data-tbr]")) return; const i=+el.dataset.tbs; state.h2h.tb=TB.ids.slice(); h2hPicker("tb",i,h2hUnitsWithStats(),id=>{ TB.ids[i]=id; if(TB.lead==null&&leaderInfo(state.units.find(x=>x.id===id))) TB.lead=i; save(); }); }));
-  wrap.querySelectorAll("[data-tbl]").forEach(b=>b.addEventListener("click",()=>{ const i=+b.dataset.tbl; TB.lead=TB.lead===i?null:i; save(); }));
-  wrap.querySelectorAll("[data-tbr]").forEach(b=>b.addEventListener("click",()=>{ const i=+b.dataset.tbr; TB.ids[i]=null; if(TB.lead===i) TB.lead=null; save(); }));
-  q("#tbPl").addEventListener("click",()=>{ TB.place=!TB.place; save(); });
-  q("#tbClear").addEventListener("click",()=>{ TB.ids=[null,null,null,null,null,null]; TB.lead=null; save(); });
-  q("#tbBest").addEventListener("change",e=>{ const c=e.target.value; if(!c) return; const B=h2hBestTeam(c,{place:!!TB.place}); if(!B){ showToast("No scored units in "+c); return; } TB.ids=B.team.map(u=>u.id).concat([null,null,null,null,null,null]).slice(0,6); TB.lead=B.lead!=null?B.lead:null; save(); showToast("Best "+c+" team loaded"); });
+ const wrap=document.createElement("div"); state.h2h=state.h2h||{};
+ const TB=state.tb=Object.assign({ids:[null,null,null,null,null,null],lead:null,place:true},state.tb||{});
+ TB.lock=TB.lock||{}; TB.excl=TB.excl||[]; TB.req=TB.req||{}; TB.obj=TB.obj||"bal"; if(TB.minDps==null) TB.minDps=0;
+ let G=null, open={};
+ const nm=id=>{ const u=state.units.find(x=>x.id===id); return u?u.name:"?"; };
+ const meter=(l,v,det,tip)=>{ const c=v>=0.6?"ok":v>=0.3?"warn":"bad"; return `<div class="tb2-m ${c}" title="${esc(tip||"")}"><span class="l">${l}</span><div class="bar"><i style="width:${Math.round(Math.min(1,v)*100)}%"></i></div><b>${Math.round(Math.min(1,v)*100)}%</b><small>${det}</small></div>`; };
+ const draw=()=>{
+  const ids=TB.ids.filter(Boolean); state.h2h.tb=TB.ids.slice(); const R=tbRoles();
+  const cfg=tbCfg(TB), excl=TB.excl, ob=cfg.obj;
+  const leadId=TB.lead!=null?TB.ids[TB.lead]:null;
+  let T=null; try{ if(ids.length){ const li=leadId&&ids.includes(leadId)?ids.indexOf(leadId):null; T=h2hSide(ids,{lead:li,side:"tb",bm:"std",place:!!TB.place}); } }catch(e){ console.warn(e); }
+  cfg.ref=ids.length?tbRef(cfg,excl,[]):1;
+  const E=ids.length?tbEval(ids,leadId,cfg):null, lockedIds=TB.ids.filter((id,i)=>id&&TB.lock[i]);
+  const pool=ids.length?tbPool(excl):[]; let EX=[],SW=[]; if(E&&ids.length>=2){ try{ EX=tbExplain(ids,leadId,cfg,pool,lockedIds); SW=ids.length>=3?tbSwaps(ids,leadId,cfg,pool,lockedIds):[]; }catch(e){ console.warn(e); } }
+  const maxD=T?Math.max(1,...T.members.map(m=>m.dps)):1, totD=T?Math.max(1,T.dps):1;
+  // weaknesses, redundancy, synergies: all from the evaluation above
+  const weak=[], good=[], miss=[];
+  if(E){ const n=E.n, dm=ids.filter(id=>R[id]&&R[id].cls>=2).length;
+   if(!E.cnt.farm){ miss.push("Farming"); weak.push("No farming unit: nothing here builds your economy, so every upgrade waits on the wave income."); }
+   if(!E.L){ miss.push("Lead"); weak.push(leadId?`${nm(leadId)} has no lead skill on file, so the leader slot gives nothing.`:"No leader picked: a lead skill is the cheapest team-wide ATK boost."); }
+   else if(E.leadHit<n) weak.push(`${nm(leadId)}'s lead (+${E.L.atk}% ATK to ${E.L.cats.join(", ")}) only reaches ${E.leadHit} of ${n} units.`);
+   if(!E.bufHit.length&&!ids.some(id=>R[id]&&(R[id].gbuf>1||R[id].ubuff||R[id].cb))){ miss.push("Buffs"); weak.push("No buffer: nothing multiplies the team's damage beyond the lead."); }
+   if(!E.dset.length){ miss.push("Debuffs"); weak.push("No enemy debuffs: no Vulnerable, defence-down or similar on record."); }
+   if(!E.ccn.length&&!ids.some(id=>R[id]&&R[id].hasTs)){ miss.push("Crowd control"); weak.push("No crowd control: nothing stuns, slows or freezes."); }
+   if(dm>=5&&!E.cnt.farm&&!ids.some(id=>R[id]&&R[id].supports)) weak.unshift(`${dm} damage dealers and no farming or support. This is a raw DPS stack, not an optimised composition.`);
+   E.pen.forEach(p=>weak.push(p[1]+"."));
+   E.unmet.forEach(([k,need,have])=>weak.push(k==="minDps"?`Damage is ${have}% of the best possible damage team; you asked for at least ${need}%.`:`Requirement not met: ${need} × ${(TB_REQ.find(x=>x[0]===k)||[0,k])[1].toLowerCase()}, found ${have}.`));
+   if(n<6) weak.push(`${6-n} empty slot${n===5?"":"s"} left.`);
+   if(E.L&&E.leadHit>=Math.ceil(n*0.7)) good.push(`${nm(leadId)} leads ${E.leadHit} of ${n} units for +${E.L.atk}% ATK${Number(E.L.spa)?` and ${E.L.spa}% SPA`:""}.`);
+   E.bufHit.filter(x=>x.n>=2).forEach(x=>good.push(`×${x.b.mult} ${x.b.tag} buffer reaches ${x.n} of ${n} units.`));
+   if(ids.some(id=>R[id]&&/purify/i.test(unitPassives(R[id].u).join(" ")))&&n>1) good.push("A [Purify] unit keeps the enemy [Purified] for the rest of the team (counted in the DPS).");
+   if(ids.some(id=>/^blood queen\+$/i.test(nm(id)))&&ids.some(id=>R[id]&&R[id].bloody&&!/^blood queen\+$/i.test(nm(id)))) good.push("Blood Queen+ ×1.3 applies to your Bloody Hunt units.");
+   if(ids.some(id=>/^peace symbol \[united\]$/i.test(nm(id)))) good.push("All Might+ ×1.25 applies to the whole team.");
+   if(ids.some(id=>/^stone doctor$/i.test(nm(id)))) good.push("Dr Stone gives +30% ATK and range to the team.");
+   if(E.cnt.farm&&E.comp.dmg>=0.6) good.push("Farming and damage are both covered: the economy can pay for the upgrades."); }
+  const done=E&&!weak.length;
+  wrap.innerHTML=`
+  <section class="tb2-top"><div class="tb2-hd"><div><h2 class="tb2-t">Team Builder</h2><p class="tb2-s">Build a composition, not a damage stack. Roles are read from each unit's real kit: lead, buffers, farm placement, debuffs, crowd control and summons.</p></div>
+    <div class="tb2-act"><button class="btn btn-accent" id="tbGen" type="button">Build team</button><button class="btn" id="tbClear" type="button">Clear</button></div></div>
+   <div class="tb2-obj" role="radiogroup" aria-label="Objective">${TB_OBJ.map(o=>`<button type="button" role="radio" aria-checked="${TB.obj===o.k}" class="tb2-ob${TB.obj===o.k?" on":""}" data-obj="${o.k}"><b>${o.l}</b><small>${esc(o.d)}</small></button>`).join("")}</div>
+   <details class="tb2-adv"${TB.advOpen?" open":""}><summary>Role minimums and options</summary><div class="tb2-req">${TB_REQ.map(([k,l])=>`<label><span>${l}</span><div class="tb2-step"><button type="button" data-rq="${k}" data-d="-1" aria-label="Fewer ${l}">−</button><b>${Math.max(Number(TB.req[k])||0,(ob.req||{})[k]||0)}</b><button type="button" data-rq="${k}" data-d="1" aria-label="More ${l}">+</button></div></label>`).join("")}
+     <label><span>Min damage</span><select id="tbMin"><option value="0">Any</option>${[40,60,80,90].map(v=>`<option value="${v}"${TB.minDps===v?" selected":""}>${v}% of best</option>`).join("")}</select></label>
+     <label class="tb2-pl"><span>Placements</span><button type="button" class="v4-chip${TB.place?" on":""}" id="tbPl" title="Multiply each unit's DPS by how many copies you can place">${TB.place?"✓ ":""}Count placements</button></label>
+     <label><span>Quick fill</span><select id="tbBest"><option value="">Best team for a category…</option>${[...state.categories].filter(c=>!c.archived).sort((a,b)=>a.name.localeCompare(b.name)).map(c=>`<option value="${esc(c.name)}">${esc(c.name)}</option>`).join("")}</select></label></div>
+    ${excl.length?`<div class="tb2-ex"><span>Excluded</span>${excl.map(id=>`<button type="button" class="tb2-chip" data-unex="${id}" title="Allow again">${esc(nm(id))} ✕</button>`).join("")}</div>`:""}</details></section>
+  <section class="tb2-slots" aria-label="Team slots">${TB.ids.map((id,i)=>{ const u=id&&state.units.find(x=>x.id===id); if(!u) return `<button type="button" class="tb2-slot empty" data-tbs="${i}"><span>＋</span><small>Slot ${i+1}</small></button>`; const I=v4Info(u), r=R[id], lk=!!TB.lock[i];
+   return `<div class="tb2-slot${lk?" locked":""}${TB.lead===i?" lead":""}" data-tbs="${i}" style="--tc:${I.tc}" tabindex="0" role="button" aria-label="${esc(u.name)}: change unit"><div class="tb2-ic">${unitIconInner(u,"ot-img","ot-glyph")}</div><div class="tb2-nm"><b>${esc(u.name)}</b><small>${I.tier?esc(I.tier.label)+" · ":""}${I.score}${T?` · ${v4Short((T.members.find(m=>m.u.id===id)||{}).dps||0)} DPS`:""}</small></div>
+    <div class="tb2-ro">${(r?r.roles:[]).slice(0,4).map(([t,c])=>`<i class="rc ${c}">${esc(t)}</i>`).join("")}${r&&r.roles.length>4?`<i class="rc more">+${r.roles.length-4}</i>`:""}</div>
+    <div class="tb2-ctl"><button type="button" class="${TB.lead===i?"on":""}" data-tbl="${i}" title="Make leader" aria-label="Make leader" aria-pressed="${TB.lead===i}">♛</button><button type="button" class="${lk?"on":""}" data-tbk="${i}" title="Lock this slot so Build team keeps it" aria-label="Lock slot" aria-pressed="${lk}">🔒</button><button type="button" data-tbx="${i}" title="Exclude from recommendations" aria-label="Exclude unit">⊘</button><button type="button" data-tbr="${i}" title="Remove" aria-label="Remove unit">✕</button></div></div>`; }).join("")}</section>
+  ${!ids.length?`<div class="tb2-empty"><b>Pick up to 6 units, or press Build team.</b><span>Choose an objective above. Lock the units you want to keep, then build around them.</span></div>`:`
+  <section class="tb2-sum"><div class="tb2-ring" style="--p:${E?Math.round(E.pct*100):0}"><b>${E?Math.round(E.pct*100):0}</b><small>composition</small></div>
+   <div class="tb2-kpis"><div><small>Team DPS</small><b>${T?v4Short(T.dps):"–"}</b>${T&&T.sdps>0?`<em>${v4Short(T.sdps)} summons</em>`:""}</div><div><small>Total cost</small><b>${T?v4Short(T.cost):"–"}</b></div><div><small>Max range</small><b>${T?Math.round(T.maxRng):"–"}</b></div><div><small>vs best damage team</small><b>${E?Math.round(E.comp.dmg*100)+"%":"–"}</b></div></div>
+   <div class="tb2-verdict ${done?"ok":"warn"}">${done?"Clean composition for this objective: requirements met and no gaps flagged.":`${weak.length} issue${weak.length===1?"":"s"} flagged${miss.length?": missing "+miss.join(", ").toLowerCase():""}.`}</div></section>
+  <section class="tb2-cols"><div class="tb2-col"><h3>Composition analysis</h3>
+    ${E?meter("Damage",E.comp.dmg,`${v4Short(E.total)} DPS (estimate) · ${Math.round(E.comp.dmg*100)}% of the best damage-only team`,"Team DPS against the best pure-damage team from your available units"):""}
+    ${E?meter("Farming",E.comp.farm,E.cnt.farm?ids.filter(id=>R[id]&&R[id].farm>0).map(nm).join(", "):"No farm unit","From the official Farms placement rows and the farm flag"):""}
+    ${E?meter("Buffs",E.comp.buff,[E.L?`Lead +${E.L.atk}% on ${E.leadHit}/${E.n}`:"No lead",...E.bufHit.map(x=>`×${x.b.mult} ${x.b.tag} on ${x.n}/${E.n}`)].join(" · "),"Lead, category buffers, general damage buffs, attack speed and range"):""}
+    ${E?meter("Debuffs",E.comp.dbf,E.dset.length?E.dset.join(", "):"None","Distinct enemy debuffs on the team"):""}
+    ${E?meter("Control",E.comp.cc,E.ccn.length||ids.some(id=>R[id]&&R[id].hasTs)?E.ccn.concat(ids.some(id=>R[id]&&R[id].hasTs)?["Timestop"]:[]).join(", "):"None","Crowd-control passives and timestop"):""}
+    ${E?meter("Efficiency",Math.max(0,1-0.2*E.pen.length),E.pen.length?E.pen.map(p=>p[1]).join(" · "):"No redundant slots","Penalised for unused lead skills, buffers that reach under 2 units, and a third farm"):""}
+    ${miss.length?`<div class="tb2-miss"><span>Missing roles</span>${miss.map(x=>`<i class="rc bad">${x}</i>`).join("")}</div>`:""}</div>
+   <div class="tb2-col"><h3>Weaknesses</h3>${weak.length?`<ul class="tb2-list bad">${weak.map(w=>`<li>${esc(w)}</li>`).join("")}</ul>`:`<div class="tb2-none">Nothing flagged.</div>`}
+    <h3 style="margin-top:16px">Synergies</h3>${good.length?`<ul class="tb2-list ok">${good.map(w=>`<li>${esc(w)}</li>`).join("")}</ul>`:`<div class="tb2-none">No team-wide synergies detected yet.</div>`}</div></section>
+  <section class="tb2-col wide"><h3>Damage contribution</h3>${T?T.members.slice().sort((a,b)=>b.dps-a.dps).map(m=>{ const sh=m.dps/totD, sp=m.sdps>0?m.sdps/Math.max(1,m.dps):0, ev=EX.find(x=>x.id===m.u.id);
+    return `<div class="tb2-dm"><span class="n">${m.lead?"♛ ":""}${esc(m.u.name)}${m.pl>1?` <small>×${m.pl}</small>`:""}</span><div class="bar" title="${v4Short(m.dps)} DPS"><i style="width:${(100*m.dps/maxD).toFixed(1)}%"><u style="width:${(sp*100).toFixed(0)}%"></u></i></div><b>${v4Short(m.dps)}</b><small>${(sh*100).toFixed(0)}%${ev?` · ${ev.ds>=0?"+":""}${(ev.ds*100).toFixed(1)} score`:""}</small></div>`; }).join(""):""}<div class="tb2-note">Bars show DPS from the Head to Head engine${T&&T.sdps>0?" (darker part: summons)":""}. "Score" is how much composition score each unit adds compared with removing it.</div></section>
+  ${EX.length?`<section class="tb2-col wide"><h3>Why these units</h3>${EX.map(x=>`<details class="tb2-why"${open[x.id]?" open":""} data-wid="${x.id}"><summary><span>${esc(nm(x.id))}</span><small>${x.why[0].length>92?esc(x.why[0].slice(0,90))+"…":esc(x.why[0])}</small></summary><ul>${x.why.map(w=>`<li>${esc(w)}</li>`).join("")}</ul></details>`).join("")}</section>`:""}
+  ${SW.length?`<section class="tb2-col wide"><h3>Suggested substitutions</h3>${SW.map((s,i)=>`<div class="tb2-sw"><div><b>${esc(nm(s.out))}</b> <span>→</span> <b>${esc(nm(s.in))}</b><small>${s.dDps>=0?"+":""}${(s.dDps*100).toFixed(0)}% DPS · composition ${s.dScore>=0?"+":""}${(s.dScore*100).toFixed(1)}${s.ev.cnt.farm&&!(E.cnt.farm)?" · adds farming":""}${s.ev.cnt.lead&&!E.cnt.lead?" · adds a lead":""}</small></div><button class="btn" type="button" data-swap="${i}">Apply</button></div>`).join("")}</section>`:""}`}
+  ${G&&G.out.length>1?`<section class="tb2-col wide"><h3>Alternative compositions</h3>${G.out.map((a,i)=>{ let td=null; try{ td=h2hSide(a.ids,{lead:a.lead?a.ids.indexOf(a.lead):null,side:"tb",bm:"std",place:!!TB.place}); }catch(e){} return `<div class="tb2-alt${a.same?" on":""}"><div class="u">${a.ids.map(id=>{ const u=state.units.find(x=>x.id===id); return u?`<span class="tb2-mini" title="${esc(u.name)}">${unitIconInner(u,"ot-img","ot-glyph")}</span>`:""; }).join("")}</div><div class="s"><b>${Math.round(a.ev.pct*100)}</b><small>composition</small></div><div class="s"><b>${td?v4Short(td.dps):"–"}</b><small>DPS</small></div><div class="s"><small>${a.ev.cnt.farm?a.ev.cnt.farm+" farm":"no farm"} · ${a.ev.cnt.lead?"lead":"no lead"}</small></div><button class="btn" type="button" data-alt="${i}">Use</button></div>`; }).join("")}<div class="tb2-note">Compositions are ranked on the same score; DPS is the full calculation.</div></section>`:""}`;
+  bind(E,cfg,SW);
  };
+ const save=()=>{ persistSoon(); draw(); };
+ function applyComp(c,gen){ const keep={}; TB.ids.forEach((id,i)=>{ if(id&&TB.lock[i]) keep[id]=i; });
+  const ni=[null,null,null,null,null,null]; Object.keys(keep).forEach(id=>{ ni[keep[id]]=id; }); c.ids.forEach(id=>{ if(keep[id]!=null) return; const s=ni.indexOf(null); if(s>=0) ni[s]=id; });
+  TB.ids=ni; TB.lead=c.lead?ni.indexOf(c.lead):null; if(TB.lead<0) TB.lead=null; const nl={}; Object.keys(keep).forEach(id=>{ nl[ni.indexOf(id)]=true; }); TB.lock=nl; }
+ function bind(E,cfg,SW){
+  const q=s=>wrap.querySelector(s), R=tbRoles();
+  wrap.querySelectorAll("[data-tbs]").forEach(el=>{ const go=e=>{ if(e.target.closest(".tb2-ctl")) return; const i=+el.dataset.tbs; state.h2h.tb=TB.ids.slice(); h2hPicker("tb",i,h2hUnitsWithStats(),id=>{ TB.ids[i]=id; delete TB.lock[i]; if(TB.lead==null&&leaderInfo(state.units.find(x=>x.id===id))) TB.lead=i; G=null; save(); }); };
+   el.addEventListener("click",go); el.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); go(e); } }); });
+  wrap.querySelectorAll("[data-tbl]").forEach(b=>b.addEventListener("click",()=>{ const i=+b.dataset.tbl; TB.lead=TB.lead===i?null:i; save(); }));
+  wrap.querySelectorAll("[data-tbk]").forEach(b=>b.addEventListener("click",()=>{ const i=+b.dataset.tbk; if(TB.lock[i]) delete TB.lock[i]; else TB.lock[i]=true; save(); }));
+  wrap.querySelectorAll("[data-tbx]").forEach(b=>b.addEventListener("click",()=>{ const i=+b.dataset.tbx, id=TB.ids[i]; if(id&&!TB.excl.includes(id)) TB.excl.push(id); TB.ids[i]=null; delete TB.lock[i]; if(TB.lead===i) TB.lead=null; G=null; showToast("Excluded from recommendations"); save(); }));
+  wrap.querySelectorAll("[data-tbr]").forEach(b=>b.addEventListener("click",()=>{ const i=+b.dataset.tbr; TB.ids[i]=null; delete TB.lock[i]; if(TB.lead===i) TB.lead=null; G=null; save(); }));
+  wrap.querySelectorAll("[data-unex]").forEach(b=>b.addEventListener("click",()=>{ TB.excl=TB.excl.filter(x=>x!==b.dataset.unex); save(); }));
+  wrap.querySelectorAll("[data-obj]").forEach(b=>b.addEventListener("click",()=>{ TB.obj=b.dataset.obj; G=null; save(); }));
+  wrap.querySelectorAll("[data-rq]").forEach(b=>b.addEventListener("click",()=>{ const k=b.dataset.rq, base=((cfg.obj.req||{})[k])||0, cur=Math.max(Number(TB.req[k])||0,base); TB.req[k]=Math.max(0,Math.min(k==="lead"?1:4,cur+Number(b.dataset.d))); if(TB.req[k]<base) TB.req[k]=base; TB.advOpen=true; save(); }));
+  const adv=q(".tb2-adv"); if(adv) adv.addEventListener("toggle",()=>{ TB.advOpen=adv.open; });
+  wrap.querySelectorAll("[data-wid]").forEach(d=>d.addEventListener("toggle",()=>{ open[d.dataset.wid]=d.open; }));
+  q("#tbMin").addEventListener("change",e=>{ TB.minDps=Number(e.target.value)||0; TB.advOpen=true; save(); });
+  q("#tbPl").addEventListener("click",()=>{ TB.place=!TB.place; TB.advOpen=true; save(); });
+  q("#tbClear").addEventListener("click",()=>{ TB.ids=[null,null,null,null,null,null]; TB.lead=null; TB.lock={}; G=null; save(); });
+  q("#tbGen").addEventListener("click",()=>{ const btn=q("#tbGen"); btn.disabled=true; btn.textContent="Building…"; setTimeout(()=>{ try{ G=tbGenerate(TB); if(!G.out.length){ showToast("No scored units available to build with"); } else { G.out[0].same=true; applyComp(G.out[0]); const un=G.out[0].ev.unmet; showToast(un.length?"Built, but some requirements can't be met with the available units":"Team built"); } }catch(e){ console.warn(e); showToast("Could not build a team"); } save(); },30); });
+  wrap.querySelectorAll("[data-alt]").forEach(b=>b.addEventListener("click",()=>{ const a=G.out[+b.dataset.alt]; G.out.forEach(x=>x.same=false); a.same=true; applyComp(a); save(); }));
+  wrap.querySelectorAll("[data-swap]").forEach(b=>b.addEventListener("click",()=>{ const s=SW[+b.dataset.swap], i=TB.ids.indexOf(s.out); if(i<0) return; const wasLead=TB.lead===i; TB.ids[i]=s.in; delete TB.lock[i]; if(wasLead&&!(R[s.in]&&R[s.in].li)) TB.lead=null; G=null; save(); }));
+  q("#tbBest").addEventListener("change",e=>{ const c=e.target.value; if(!c) return; const B=h2hBestTeam(c,{place:!!TB.place}); if(!B){ showToast("No scored units in "+c); return; } TB.ids=B.team.map(u=>u.id).concat([null,null,null,null,null,null]).slice(0,6); TB.lead=B.lead!=null?B.lead:null; TB.lock={}; G=null; save(); showToast("Best "+c+" team loaded (damage only)"); });
+ }
  draw(); return wrap; }
 
 /* ---- 8. Patch Timeline ---- */
