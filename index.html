@@ -12827,12 +12827,12 @@ function tbRef(cfg,excl,fixed){
  const r=tbSearch({size:6,fixed,pool,width:24,score:ids=>{ const e=tbBestLead(ids,Object.assign({},o,{ref:1}),null).ev; return e?e.total:0; }});
  const v=r.length?tbBestLead(r[0].ids,Object.assign({},o,{ref:1}),null).ev.total:1; _tb.refKey=key; _tb.ref=v||1; return _tb.ref; }
 // Build teams. Locked slots stay; returns up to 3 distinct compositions with leader, score and a reason for every pick.
-function tbGenerate(TB){
+function tbGenerate(TB,cat){
  const cfg=tbCfg(TB), excl=(TB.excl||[]).slice(), R=tbRoles();
  const fixed=TB.ids.map((id,i)=>TB.lock&&TB.lock[i]&&id&&R[id]?id:null).filter(Boolean);
  const leadFix=TB.lead!=null&&TB.lock&&TB.lock[TB.lead]&&TB.ids[TB.lead]&&R[TB.ids[TB.lead]]&&R[TB.ids[TB.lead]].li?TB.ids[TB.lead]:null;
  cfg.ref=tbRef(cfg,excl,fixed);
- const pool=tbPool(excl.concat(fixed)), score=ids=>{ const b=tbBestLead(ids,cfg,leadFix); return b.ev?b.ev.score:-9; };
+ const lc=cat?String(cat).toLowerCase():"", pool=tbPool(excl.concat(fixed)).filter(id=>{ if(!lc) return true; const x=R[id]; return x.cats.includes(lc)||x.farm>0||x.gbuf>1||x.ubuff||(x.li&&x.li.cats.some(c=>String(c).toLowerCase()===lc))||(x.bi&&String(x.bi.tag).toLowerCase()===lc); }), score=ids=>{ const b=tbBestLead(ids,cfg,leadFix); return b.ev?b.ev.score:-9; };
  const beam=tbSearch({size:6,fixed,pool,width:24,score}); const out=[], seen=new Set();
  beam.forEach(b=>{ const key=b.ids.slice().sort().join(","); if(seen.has(key)||out.length>=3) return; seen.add(key); const bl=tbBestLead(b.ids,cfg,leadFix); out.push({ids:b.ids,lead:bl.lead,ev:bl.ev}); });
  return {cfg,fixed,pool,out,leadFix}; }
@@ -12908,7 +12908,7 @@ function buildTeamBuilder(){
    <details class="tb2-adv"${TB.advOpen?" open":""}><summary>Role minimums and options</summary><div class="tb2-req">${TB_REQ.map(([k,l])=>`<label><span>${l}</span><div class="tb2-step"><button type="button" data-rq="${k}" data-d="-1" aria-label="Fewer ${l}">−</button><b>${Math.max(Number(TB.req[k])||0,(ob.req||{})[k]||0)}</b><button type="button" data-rq="${k}" data-d="1" aria-label="More ${l}">+</button></div></label>`).join("")}
      <label><span>Min damage</span><select id="tbMin"><option value="0">Any</option>${[40,60,80,90].map(v=>`<option value="${v}"${TB.minDps===v?" selected":""}>${v}% of best</option>`).join("")}</select></label>
      <label class="tb2-pl"><span>Placements</span><button type="button" class="v4-chip${TB.place?" on":""}" id="tbPl" title="Multiply each unit's DPS by how many copies you can place">${TB.place?"✓ ":""}Count placements</button></label>
-     <label><span>Quick fill</span><select id="tbBest"><option value="">Best team for a category…</option>${[...state.categories].filter(c=>!c.archived).sort((a,b)=>a.name.localeCompare(b.name)).map(c=>`<option value="${esc(c.name)}">${esc(c.name)}</option>`).join("")}</select></label></div>
+     <label><span>Quick fill</span><select id="tbBest"><option value="">Build around a category…</option>${[...state.categories].filter(c=>!c.archived).sort((a,b)=>a.name.localeCompare(b.name)).map(c=>`<option value="${esc(c.name)}">${esc(c.name)}</option>`).join("")}</select></label></div>
     ${excl.length?`<div class="tb2-ex"><span>Excluded</span>${excl.map(id=>`<button type="button" class="tb2-chip" data-unex="${id}" title="Allow again">${esc(nm(id))} ✕</button>`).join("")}</div>`:""}</details></section>
   <section class="tb2-slots" aria-label="Team slots">${TB.ids.map((id,i)=>{ const u=id&&state.units.find(x=>x.id===id); if(!u) return `<button type="button" class="tb2-slot empty" data-tbs="${i}"><span>＋</span><small>Slot ${i+1}</small></button>`; const I=v4Info(u), r=R[id], lk=!!TB.lock[i];
    return `<div class="tb2-slot${lk?" locked":""}${TB.lead===i?" lead":""}" data-tbs="${i}" style="--tc:${I.tc}" tabindex="0" role="button" aria-label="${esc(u.name)}: change unit"><div class="tb2-ic">${unitIconInner(u,"ot-img","ot-glyph")}</div><div class="tb2-nm"><b>${esc(u.name)}</b><small>${I.tier?esc(I.tier.label)+" · ":""}${I.score}${T?` · ${v4Short((T.members.find(m=>m.u.id===id)||{}).dps||0)} DPS`:""}</small></div>
@@ -12958,7 +12958,7 @@ function buildTeamBuilder(){
   q("#tbGen").addEventListener("click",()=>{ const btn=q("#tbGen"); btn.disabled=true; btn.textContent="Building…"; setTimeout(()=>{ try{ G=tbGenerate(TB); if(!G.out.length){ showToast("No scored units available to build with"); } else { G.out[0].same=true; applyComp(G.out[0]); const un=G.out[0].ev.unmet; showToast(un.length?"Built, but some requirements can't be met with the available units":"Team built"); } }catch(e){ console.warn(e); showToast("Could not build a team"); } save(); },30); });
   wrap.querySelectorAll("[data-alt]").forEach(b=>b.addEventListener("click",()=>{ const a=G.out[+b.dataset.alt]; G.out.forEach(x=>x.same=false); a.same=true; applyComp(a); save(); }));
   wrap.querySelectorAll("[data-swap]").forEach(b=>b.addEventListener("click",()=>{ const s=SW[+b.dataset.swap], i=TB.ids.indexOf(s.out); if(i<0) return; const wasLead=TB.lead===i; TB.ids[i]=s.in; delete TB.lock[i]; if(wasLead&&!(R[s.in]&&R[s.in].li)) TB.lead=null; G=null; save(); }));
-  q("#tbBest").addEventListener("change",e=>{ const c=e.target.value; if(!c) return; const B=h2hBestTeam(c,{place:!!TB.place}); if(!B){ showToast("No scored units in "+c); return; } TB.ids=B.team.map(u=>u.id).concat([null,null,null,null,null,null]).slice(0,6); TB.lead=B.lead!=null?B.lead:null; TB.lock={}; G=null; save(); showToast("Best "+c+" team loaded (damage only)"); });
+  q("#tbBest").addEventListener("change",e=>{ const c=e.target.value; if(!c) return; try{ G=tbGenerate(TB,c); if(!G.out.length){ showToast("No scored units in "+c); return; } G.out[0].same=true; applyComp(G.out[0]); showToast("Best "+c+" composition built with your objective"); }catch(err){ console.warn(err); showToast("Could not build a "+c+" team"); } save(); });
  }
  draw(); return wrap; }
 
