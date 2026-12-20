@@ -286,5 +286,53 @@
   "author": "Glyph",
   "created_at": "2026-12-19T08:48:34.15476+00:00",
   "updated_at": "2026-12-19T08:48:34.15476+00:00"
+ },
+ {
+  "id": "9f080e68-7656-48c1-a798-ef8fbb2f6dcc",
+  "unit": "Uncrowned Lioness",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 62
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-19T09:29:20.702938+00:00",
+  "updated_at": "2026-12-19T09:29:20.702938+00:00"
+ },
+ {
+  "id": "d53e4ef7-5b9e-4846-bdbd-c523e9bdbebf",
+  "unit": "Casual Hero [Serious]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 60
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-19T09:29:33.3018+00:00",
+  "updated_at": "2026-12-19T09:29:33.3018+00:00"
+ },
+ {
+  "id": "08b12d54-6911-4c65-a260-f0868d2e056e",
+  "unit": "Goldfish Swordsman+",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 41
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-19T09:29:52.123545+00:00",
+  "updated_at": "2026-12-19T09:29:52.123545+00:00"
+ },
+ {
+  "id": "2c943c68-cade-460d-a9c5-c83baa51a6c2",
+  "unit": "Explosive Artist+",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 32
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-19T09:29:55.5134+00:00",
+  "updated_at": "2026-12-19T09:30:15.708+00:00"
  }
 ]
