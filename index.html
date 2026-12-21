@@ -2073,35 +2073,42 @@ body.v4-el .pf-box{box-shadow:0 0 0 1px color-mix(in srgb,var(--elc) 45%,transpa
 .pf5-stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin:18px -20px 0;border-top:1px solid var(--t-line);background:rgba(0,0,0,.25);} .pf5-st{padding:12px 16px;border-right:1px solid var(--t-line);min-width:0;} .pf5-st:last-child{border-right:0;} .pf5-st small{display:block;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim);} .pf5-st b{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.2;} .pf5-st em{display:block;font-style:normal;font-size:11px;color:var(--text-dim);min-height:14px;}
 @media(max-width:760px){.pf5-stats{grid-template-columns:repeat(3,minmax(0,1fr));} .pf5-st{border-bottom:1px solid var(--t-line);} .pf5-st b{font-size:18px;} .pf5-ic .wk-icon{width:80px;height:80px;} .pf5-hero{padding:16px 16px 0;} .pf5-stats{margin:14px -16px 0;}}
 .pf5-tabs{display:flex;gap:2px;margin:12px 0;border-bottom:1px solid var(--t-line);overflow-x:auto;scrollbar-width:none;position:static;background:var(--bg);} .pf5-tabs::-webkit-scrollbar{display:none;}
-/* ===== Quick dock (v6.3.1 test run): global side widget ===== */
-.ud-root{--ud:#8b5cf6}
+/* ===== Quick dock: unit-coloured selector. --ud is the unit's own accent colour; every tint below is derived from it ===== */
+.ud-root{--ud:#8b5cf6;--ud-bg:color-mix(in srgb,var(--ud) 9%,#0e0f14);--ud-bd:color-mix(in srgb,var(--ud) 62%,#15161c);--ud-sel:color-mix(in srgb,var(--ud) 24%,transparent)}
 .ud{position:fixed;right:0;top:58%;width:0;height:0;z-index:40}
-.ud-h{position:absolute;right:0;top:-32px;width:18px;height:64px;padding:0;border:0;border-radius:32px 0 0 32px;background:linear-gradient(180deg,var(--ud),color-mix(in srgb,var(--ud) 55%,#000));color:#fff;font-size:12px;cursor:pointer;box-shadow:-3px 0 14px -2px color-mix(in srgb,var(--ud) 70%,transparent);z-index:3;display:flex;align-items:center;justify-content:center;opacity:.92}
+.ud-h{position:absolute;right:0;top:-28px;width:16px;height:56px;padding:0;border:1px solid var(--ud-bd);border-right:0;border-radius:28px 0 0 28px;background:var(--ud-bg);color:var(--ud);font-size:13px;cursor:pointer;z-index:3;display:flex;align-items:center;justify-content:center}
 .ud-h span{display:block;transform:rotate(180deg)}.ud.open .ud-h span{transform:none}
-.ud-b{position:absolute;left:-14px;top:0;width:var(--sz,44px);height:var(--sz,44px);margin:0;padding:0;border-radius:50%;border:1.5px solid var(--ud);background:#0d0f15;background:color-mix(in srgb,var(--ud) 18%,#0b0c12);color:#fff;font-size:17px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;overflow:visible;transform:translate(-50%,-50%) scale(.2);opacity:0;pointer-events:none;box-shadow:0 6px 18px -6px #000}
+.ud-b{position:absolute;left:-14px;top:0;width:var(--sz,42px);height:var(--sz,42px);margin:0;padding:0;border-radius:50%;border:1px solid var(--ud-bd);background:var(--ud-bg);color:var(--ud);font-size:16px;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer;transform:translate(-50%,-50%) scale(.2);opacity:0;pointer-events:none;box-shadow:0 6px 16px -8px #000}
 .ud.open .ud-b{left:calc(-1 * var(--x));top:var(--y);transform:translate(-50%,-50%);opacity:1;pointer-events:auto}
-.ud-b img{width:100%;height:100%;object-fit:cover;border-radius:50%;display:block}
-.ud-b.un{--sz:54px;border-width:2.5px;background:var(--ud);font-size:20px}
-.ud-b.off{filter:grayscale(1);opacity:.38!important;cursor:not-allowed;border-color:#555}
-.ud.open .ud-b:not(.off):hover{box-shadow:0 0 0 4px color-mix(in srgb,var(--ud) 38%,transparent)}
-.ud-l{position:absolute;right:calc(100% + 8px);top:50%;transform:translateY(-50%);padding:3px 8px;border-radius:99px;background:rgba(8,9,14,.86);border:1px solid color-mix(in srgb,var(--ud) 45%,transparent);font:700 10.5px/1.2 inherit;font-style:normal;color:#e8eaf2;white-space:nowrap;pointer-events:none;opacity:0}
-.ud.open .ud-l{opacity:1}
-.ud-b.un .ud-l{max-width:46vw;overflow:hidden;text-overflow:ellipsis}
-.ud-ov{position:fixed;inset:0;z-index:38;background:rgba(4,5,10,.38);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);opacity:0;pointer-events:none}
+.ud-b.off{background:#101116;border-color:rgba(255,255,255,.1);color:#6b7280;opacity:.55!important;cursor:not-allowed}
+.ud.open .ud-b:not(.off):hover{background:color-mix(in srgb,var(--ud) 18%,#0e0f14)}
+.ud-l{position:absolute;right:calc(100% + 8px);top:50%;transform:translateY(-50%);padding:3px 9px;border-radius:99px;background:#101116;border:1px solid rgba(255,255,255,.08);font:600 11px/1.2 inherit;font-style:normal;color:#e8eaf2;white-space:nowrap;pointer-events:none;opacity:0}
+.ud.open .ud-l{opacity:1}.ud-b.off .ud-l{color:#7b8190}
+/* the selector: avatar, name and indicator as one pill */
+.ud-b.un{--sz:44px;width:auto;max-width:min(72vw,250px);height:44px;border-radius:22px;padding:0 12px 0 4px;gap:9px;justify-content:flex-start;color:#fff;transform:translate(-100%,-50%) scale(.2);transform-origin:100% 50%}
+.ud.open .ud-b.un{left:calc(-1 * var(--x) + 22px);transform:translate(-100%,-50%)}
+.ud-b.un .av{width:34px;height:34px;border-radius:50%;flex:none;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#181a22;color:var(--ud);font-size:17px;box-shadow:0 0 0 1.5px var(--ud),0 0 12px -2px color-mix(in srgb,var(--ud) 55%,transparent)}
+.ud-b.un .av img{width:100%;height:100%;object-fit:cover;display:block}
+.ud-b.un .nm{font:600 14px/1 inherit;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.ud-b.un .cv{flex:none;color:var(--ud);font-size:11px;margin-left:2px}.ud.picking .ud-b.un .cv{transform:rotate(180deg)}
+.ud-ov{position:fixed;inset:0;z-index:38;background:rgba(4,5,10,.4);-webkit-backdrop-filter:blur(5px);backdrop-filter:blur(5px);opacity:0;pointer-events:none}
 .ud-ov.on{opacity:1;pointer-events:auto}
-.ud-pick{position:fixed;z-index:42;right:12px;top:50%;transform:translateY(-50%) scale(.96);width:min(360px,calc(100vw - 24px));max-height:min(72vh,580px);display:none;flex-direction:column;gap:8px;padding:12px;border-radius:18px;background:#0a0b11;background:linear-gradient(180deg,color-mix(in srgb,var(--ud) 22%,#0a0b11),#0a0b11 55%);border:1px solid color-mix(in srgb,var(--ud) 70%,transparent);box-shadow:0 24px 60px -12px #000;opacity:0}
+.ud-pick{position:fixed;z-index:42;right:12px;top:50%;transform:translateY(-50%) scale(.97);width:min(340px,calc(100vw - 24px));max-height:min(70vh,560px);display:none;flex-direction:column;gap:8px;padding:10px;border-radius:16px;background:#101116;border:1px solid rgba(255,255,255,.09);box-shadow:0 24px 60px -14px #000;opacity:0}
 .ud-pick.on{display:flex;transform:translateY(-50%);opacity:1}
-.ud-pick input{width:100%;box-sizing:border-box;padding:11px 14px;border-radius:12px;border:1px solid color-mix(in srgb,var(--ud) 50%,#222);background:#0d0f15;color:#fff;font-size:15px;outline:0}
+.ud-pick input{width:100%;box-sizing:border-box;padding:10px 13px;border-radius:11px;border:1px solid rgba(255,255,255,.1);background:#0b0c10;color:#fff;font-size:15px;outline:0}
+.ud-pick input:focus{border-color:var(--ud-bd)!important;box-shadow:none!important;outline:0}
 .ud-list{overflow:auto;display:flex;flex-direction:column;gap:2px;margin:0 -4px;padding:0 4px}
-.ud-it{display:flex;align-items:center;gap:10px;padding:7px 8px;border-radius:12px;border:0;background:transparent;color:#e5e7eb;text-align:left;cursor:pointer;font-size:14px}
-.ud-it:hover,.ud-it.on{background:color-mix(in srgb,var(--ud) 24%,transparent)}
-.ud-it img,.ud-it .ph{width:34px;height:34px;border-radius:50%;object-fit:cover;flex:none;background:#1a1c26;display:flex;align-items:center;justify-content:center}
-.ud-it span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ud-it small{color:var(--text-dim,#9ca3af);font-size:11px}
-.ud-empty{padding:18px;text-align:center;color:var(--text-dim,#9ca3af);font-size:13px}
-.ud-anim .ud-b{transition:left .32s cubic-bezier(.2,.9,.25,1.15),top .32s cubic-bezier(.2,.9,.25,1.15),transform .32s cubic-bezier(.2,.9,.25,1.15),opacity .2s,background-color .3s,border-color .3s,filter .3s;transition-delay:calc(var(--i,0)*45ms)}
-.ud-anim .ud.open .ud-b{transition-delay:calc(var(--i,0)*45ms)}
-.ud-anim:not(.x) .ud:not(.open) .ud-b{transition-delay:0ms}
-.ud-anim .ud-l{transition:opacity .2s .18s}.ud-anim .ud-h span{transition:transform .25s}.ud-anim .ud-ov{transition:opacity .22s}.ud-anim .ud-pick{transition:opacity .18s,transform .22s}.ud-anim .ud-h{transition:background .3s}
+.ud-it{display:flex;align-items:center;gap:10px;padding:6px 8px;border-radius:11px;border:1px solid transparent;background:transparent;color:#e5e7eb;text-align:left;cursor:pointer;font-size:14px}
+.ud-it:hover{background:rgba(255,255,255,.05)}
+.ud-it.on{background:var(--ud-sel);border-color:color-mix(in srgb,var(--ud) 45%,transparent);color:#fff}
+.ud-it img,.ud-it .ph{width:32px;height:32px;border-radius:50%;object-fit:cover;flex:none;background:#1a1c26;display:flex;align-items:center;justify-content:center;font-style:normal}
+.ud-it.on img,.ud-it.on .ph{box-shadow:0 0 0 1.5px var(--ud)}
+.ud-it span{flex:1;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ud-it small{color:#8b92a0;font-size:11px}
+.ud-empty{padding:18px;text-align:center;color:#8b92a0;font-size:13px}
+.ud-anim .ud-b{transition:left .3s cubic-bezier(.2,.9,.25,1.1),top .3s cubic-bezier(.2,.9,.25,1.1),transform .3s cubic-bezier(.2,.9,.25,1.1),opacity .2s,background-color .25s,border-color .25s,color .25s;transition-delay:calc(var(--i,0)*40ms)}
+.ud-anim .ud:not(.open) .ud-b{transition-delay:0ms}
+.ud-anim .ud-h,.ud-anim .ud-b.un .av,.ud-anim .ud-b.un .cv,.ud-anim .ud-it{transition:background-color .25s,border-color .25s,color .25s,box-shadow .25s,transform .2s}
+.ud-anim .ud-l{transition:opacity .2s .15s}.ud-anim .ud-h span{transition:transform .25s}.ud-anim .ud-ov{transition:opacity .22s}.ud-anim .ud-pick{transition:opacity .16s,transform .2s}
 
 .pf5-tab{background:transparent;border:0;color:var(--text-dim);font-size:13px;font-weight:700;padding:12px 16px;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;margin-bottom:-1px;} .pf5-tab:hover{color:var(--text);} .pf5-tab.on{color:var(--text);border-bottom-color:var(--accent);}
 .pf5-panel[hidden]{display:none;} .pf5-panel>.card{margin-bottom:12px;} .pf5-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);gap:12px;align-items:start;} @media(max-width:900px){.pf5-grid{grid-template-columns:minmax(0,1fr);}}
@@ -2240,10 +2247,11 @@ table.pf5-tbl{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-
 // LZString (compressToBase64 / decompressFromBase64) — public domain. Used only to read
 // export codes generated by the earlier Meta Calculator, for the legacy import feature.
 var LZString=function(){function o(o,r){if(!t[o]){t[o]={};for(var n=0;n<o.length;n++)t[o][o.charAt(n)]=n}return t[o][r]}var r=String.fromCharCode,n="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=",t={},i={compressToBase64:function(o){if(null==o)return"";var r=i._compress(o,6,function(o){return n.charAt(o)});switch(r.length%4){default:case 0:return r;case 1:return r+"===";case 2:return r+"==";case 3:return r+"="}},decompressFromBase64:function(r){return null==r?"":""==r?null:i._decompress(r.length,32,function(e){return o(n,r.charAt(e))})},_compress:function(o,r,n){if(null==o)return"";var e,t,i,s={},p={},u="",c="",a="",l=2,f=3,h=2,d=[],m=0,v=0;for(i=0;i<o.length;i+=1)if(u=o.charAt(i),Object.prototype.hasOwnProperty.call(s,u)||(s[u]=f++,p[u]=!0),c=a+u,Object.prototype.hasOwnProperty.call(s,c))a=c;else{if(Object.prototype.hasOwnProperty.call(p,a)){if(a.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==r-1?(v=0,d.push(n(m)),m=0):v++;for(t=a.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=a.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}l--,0==l&&(l=Math.pow(2,h),h++),delete p[a]}else for(t=s[a],e=0;e<h;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;l--,0==l&&(l=Math.pow(2,h),h++),s[c]=f++,a=String(u)}if(""!==a){if(Object.prototype.hasOwnProperty.call(p,a)){if(a.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==r-1?(v=0,d.push(n(m)),m=0):v++;for(t=a.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=a.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}l--,0==l&&(l=Math.pow(2,h),h++),delete p[a]}else for(t=s[a],e=0;e<h;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;l--,0==l&&(l=Math.pow(2,h),h++)}for(t=2,e=0;e<h;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;for(;;){if(m<<=1,v==r-1){d.push(n(m));break}v++}return d.join("")},_decompress:function(o,n,e){var t,i,s,p,u,c,a,l=[],f=4,h=4,d=3,m="",v=[],g={val:e(0),position:n,index:1};for(t=0;t<3;t+=1)l[t]=t;for(s=0,u=Math.pow(2,2),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;switch(s){case 0:for(s=0,u=Math.pow(2,8),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;a=r(s);break;case 1:for(s=0,u=Math.pow(2,16),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;a=r(s);break;case 2:return""}for(l[3]=a,i=a,v.push(a);;){if(g.index>o)return"";for(s=0,u=Math.pow(2,d),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;switch(a=s){case 0:for(s=0,u=Math.pow(2,8),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;l[h++]=r(s),a=h-1,f--;break;case 1:for(s=0,u=Math.pow(2,16),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;l[h++]=r(s),a=h-1,f--;break;case 2:return v.join("")}if(0==f&&(f=Math.pow(2,d),d++),l[a])m=l[a];else{if(a!==h)return null;m=i+i.charAt(0)}v.push(m),l[h++]=i+m.charAt(0),f--,i=m,0==f&&(f=Math.pow(2,d),d++)}}};return i}();
-const APP_VERSION="6.3.1";
+const APP_VERSION="6.3.2";
 const STORE_KEY="awtd_meta_calc_v1";
 
 const CHANGELOG=[
+{"v": "6.3.2", "title": "Unit-coloured quick dock", "date": "2026-12-21", "notes": ["The quick dock's unit selector is now one pill: avatar, name and a chevron. It takes its accent from the unit's own colour (the colour already stored on its About page), as a thin border, a ringed avatar with a soft glow and a coloured chevron. The background stays charcoal with a faint tint.", "The open list keeps a neutral dark panel; only the selected unit is highlighted in its colour. Colour changes fade smoothly (switch off with Settings, Special animations, Quick dock).", "If a unit has no stored colour, the dock reads it from the unit's picture, then falls back to its tier colour."]},
 {"v": "6.3.1", "title": "Quick dock, redone (test run)", "date": "2026-12-21", "notes": ["The dock is now on every page. Tap the small handle on the right edge and four circles fan out: Profile, About me and Calculate (greyed until a unit is chosen) and a unit circle that lets you pick ANY unit in the app, with search.", "Pictures come from the portraits you supplied for profiles first, then the in-game card art, then the wiki icon. The dock colour follows the chosen picture's background and the choice is remembered.", "The dock animation has an on/off switch in Settings (Special animations, Quick dock).", "The rating breakdown dropdown now shows the exact grade, for example Auto (8.8/10), so it matches the bar and points."]},
 {"v": "6.3.0", "title": "Unit dock (first test run) and clearer rating labels", "date": "2026-12-21", "notes": ["First version of the unit dock, replaced in 6.3.1.", "The rating breakdown dropdown now shows the exact grade, for example Auto (8.8/10), instead of a rounded whole number."]},
 {"v": "6.2.1", "title": "Unit tabs no longer follow you down", "date": "2026-12-21", "notes": ["The Overview / Performance / Abilities / Builds / Analysis bar on a unit page now scrolls away with the page instead of staying pinned at the top, so it no longer covers the content."]},
@@ -10734,6 +10742,11 @@ function buildWikiUnit(opts){
    (greyed until a unit is chosen) and a unit circle that opens a picker for ANY unit. Pictures come from the portraits you supplied
    for the profiles first, then the in-game card art, then the wiki icon. The colours follow the picture's background. */
 const _udCol={}; let _udUnit=null, _udEl=null;
+// The unit's own colour: the colour already stored on its About page (its element colour). Only if a unit has none is it read from the picture, then the tier colour.
+function unitAccentFor(u){ if(!u) return null; const nk=normUnitName(u.name); let f=null;
+ let k=Object.keys(ABOUT_DATA).find(n=>normUnitName(n)===nk); if(k&&ABOUT_DATA[k].forms&&ABOUT_DATA[k].forms[0]) f=ABOUT_DATA[k].forms[0];
+ if(!(f&&f.c)){ k=Object.keys(ABOUT_AUTO).find(n=>normUnitName(n)===nk); if(k&&ABOUT_AUTO[k].forms&&ABOUT_AUTO[k].forms[0]) f=ABOUT_AUTO[k].forms[0]; }
+ return f&&/^#[0-9a-f]{3,8}$/i.test(f.c||"")?f.c:null; }
 function dockImg(u){ return u?(portraitFor(u)||iconOverride(u)||tierImgFor(u)||""):""; }
 function udColor(src,cb){ if(!src){ cb(null); return; } if(_udCol[src]!==undefined){ cb(_udCol[src]); return; }
  const im=new Image(); im.crossOrigin="anonymous";
@@ -10747,17 +10760,18 @@ function udBoot(){
  const root=document.createElement("div"); root.className="ud-root"+(animOn("dock")?" ud-anim":""); _udEl=root;
  const X=[62,96,96,62], Y=[-84,-30,30,84], N=["un","pf","ab","ca"], G=["＋","◈","✦","∑"], L=["Pick a unit","Profile","About me","Calculate"];
  root.innerHTML=`<div class="ud-ov"></div><div class="ud"><button type="button" class="ud-h" aria-label="Quick dock" aria-expanded="false"><span>‹</span></button>
-  ${N.map((k,i)=>`<button type="button" class="ud-b ${k}${i?" off":""}" data-k="${k}" style="--x:${X[i]}px;--y:${Y[i]}px;--i:${i}" aria-label="${L[i]}"><span class="g">${G[i]}</span><em class="ud-l">${L[i]}</em></button>`).join("")}</div>
+  ${N.map((k,i)=>k==="un"?`<button type="button" class="ud-b un" data-k="un" style="--x:${X[i]}px;--y:${Y[i]}px;--i:${i}" aria-label="Choose a unit" aria-haspopup="listbox"><span class="av"></span><span class="nm"></span><span class="cv">▾</span></button>`:`<button type="button" class="ud-b ${k} off" data-k="${k}" style="--x:${X[i]}px;--y:${Y[i]}px;--i:${i}" aria-label="${L[i]}"><span class="g">${G[i]}</span><em class="ud-l">${L[i]}</em></button>`).join("")}</div>
   <div class="ud-pick" role="dialog" aria-label="Choose a unit"><input type="search" placeholder="Search any unit" autocomplete="off" spellcheck="false"><div class="ud-list"></div></div>`;
  document.body.appendChild(root);
  const dock=root.querySelector(".ud"), ov=root.querySelector(".ud-ov"), pick=root.querySelector(".ud-pick"), inp=pick.querySelector("input"), list=pick.querySelector(".ud-list"), h=root.querySelector(".ud-h");
  const btn=k=>root.querySelector('.ud-b[data-k="'+k+'"]');
- const setOpen=o=>{ dock.classList.toggle("open",o); h.setAttribute("aria-expanded",o?"true":"false"); ov.classList.toggle("on",o); if(!o) pick.classList.remove("on"); };
- const closePick=()=>{ pick.classList.remove("on"); };
- const paint=()=>{ const u=_udUnit, src=dockImg(u), un=btn("un"), lab=un.querySelector(".ud-l"), g=un.querySelector(".g");
-  g.innerHTML=u?(src?`<img src="${esc(src)}" alt="" decoding="async">`:esc(u.icon||"⬡")):"＋"; lab.textContent=u?u.name:"Pick a unit";
+ let closePick; const setOpen=o=>{ dock.classList.toggle("open",o); h.setAttribute("aria-expanded",o?"true":"false"); ov.classList.toggle("on",o); if(!o) closePick(); };
+ closePick=()=>{ pick.classList.remove("on"); dock.classList.remove("picking"); };
+ const paint=()=>{ const u=_udUnit, src=dockImg(u), un=btn("un");
+  un.querySelector(".av").innerHTML=u?(src?`<img src="${esc(src)}" alt="" decoding="async">`:esc(u.icon||"⬡")):"＋"; un.querySelector(".nm").textContent=u?u.name:"Pick a unit";
   ["pf","ab","ca"].forEach(k=>{ const b=btn(k); let on=!!u; if(k==="ab"&&u&&!aboutFor(u)) on=false; b.classList.toggle("off",!on); b.disabled=!on; });
-  if(u){ udColor(src,col=>{ if(_udUnit===u) root.style.setProperty("--ud",col||"#8b5cf6"); }); } else root.style.setProperty("--ud","#8b5cf6"); };
+  const set=c=>root.style.setProperty("--ud",c||"#8b5cf6");
+  const own=unitAccentFor(u); if(own||!u) set(own); else { const t=(()=>{ try{ return computeScore(u).tier.color; }catch(e){ return null; } })(); set(t); udColor(src,col=>{ if(_udUnit===u&&col) set(col); }); } };
  const draw=q=>{ q=(q||"").trim().toLowerCase(); const us=(state.units||[]).filter(u=>!q||u.name.toLowerCase().includes(q)||(realNameOf(u)||"").toLowerCase().includes(q)).sort((a,b)=>a.name.localeCompare(b.name)).slice(0,q?60:400);
   list.innerHTML=us.length?us.map(u=>{ const s=dockImg(u); return `<button type="button" class="ud-it${_udUnit&&_udUnit.id===u.id?" on":""}" data-id="${esc(String(u.id))}">${s?`<img loading="lazy" src="${esc(s)}" alt="">`:`<i class="ph">${esc(u.icon||"⬡")}</i>`}<span>${esc(u.name)}</span><small>${esc(u.rarity||"")}</small></button>`; }).join(""):`<div class="ud-empty">No unit matches that.</div>`; };
  const choose=u=>{ _udUnit=u; try{ localStorage.setItem("ud_unit",String(u.id)); }catch(e){} paint(); closePick(); };
@@ -10765,7 +10779,7 @@ function udBoot(){
  ov.addEventListener("click",()=>setOpen(false));
  document.addEventListener("keydown",e=>{ if(e.key==="Escape"&&dock.classList.contains("open")){ if(pick.classList.contains("on")) closePick(); else setOpen(false); } });
  dock.addEventListener("click",e=>{ const b=e.target.closest(".ud-b"); if(!b||b.disabled||b.classList.contains("off")) return; const k=b.dataset.k, u=_udUnit;
-  if(k==="un"){ if(pick.classList.contains("on")){ closePick(); return; } draw(""); inp.value=""; pick.classList.add("on"); setTimeout(()=>{ const on=list.querySelector(".on"); if(on) on.scrollIntoView({block:"center"}); else list.scrollTop=0; if(window.matchMedia("(hover:hover)").matches) inp.focus(); },30); return; }
+  if(k==="un"){ if(pick.classList.contains("on")){ closePick(); return; } draw(""); inp.value=""; pick.classList.add("on"); dock.classList.add("picking"); setTimeout(()=>{ const on=list.querySelector(".on"); if(on) on.scrollIntoView({block:"center"}); else list.scrollTop=0; if(window.matchMedia("(hover:hover)").matches) inp.focus(); },30); return; }
   if(!u) return; setOpen(false);
   if(k==="pf") openProfile(u); else if(k==="ab") openAbout(u,0);
   else if(k==="ca"){ state.activeUnitId=u.id; state.tab="calculator"; renderNav(); renderTop(); renderContent(true); } });
