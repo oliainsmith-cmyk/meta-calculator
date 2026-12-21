@@ -2073,6 +2073,35 @@ body.v4-el .pf-box{box-shadow:0 0 0 1px color-mix(in srgb,var(--elc) 45%,transpa
 .pf5-stats{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:0;margin:18px -20px 0;border-top:1px solid var(--t-line);background:rgba(0,0,0,.25);} .pf5-st{padding:12px 16px;border-right:1px solid var(--t-line);min-width:0;} .pf5-st:last-child{border-right:0;} .pf5-st small{display:block;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--text-dim);} .pf5-st b{display:block;font-size:22px;font-weight:800;letter-spacing:-.02em;line-height:1.2;} .pf5-st em{display:block;font-style:normal;font-size:11px;color:var(--text-dim);min-height:14px;}
 @media(max-width:760px){.pf5-stats{grid-template-columns:repeat(3,minmax(0,1fr));} .pf5-st{border-bottom:1px solid var(--t-line);} .pf5-st b{font-size:18px;} .pf5-ic .wk-icon{width:80px;height:80px;} .pf5-hero{padding:16px 16px 0;} .pf5-stats{margin:14px -16px 0;}}
 .pf5-tabs{display:flex;gap:2px;margin:12px 0;border-bottom:1px solid var(--t-line);overflow-x:auto;scrollbar-width:none;position:static;background:var(--bg);} .pf5-tabs::-webkit-scrollbar{display:none;}
+/* ===== Unit dock (v6.3.0 test run) ===== */
+.ud-root{--ud:#8b5cf6}
+.ud{position:fixed;right:0;top:50%;transform:translateY(-50%);z-index:40;display:flex;align-items:center}
+.ud-h{width:18px;height:64px;padding:0;border:1px solid var(--ud);border-right:0;border-radius:32px 0 0 32px;background:#0c0d13;color:#fff;font-size:13px;cursor:pointer;opacity:.9}
+.ud-h span{display:inline-block}.ud.col .ud-h span{transform:rotate(180deg)}
+.ud-rail{display:flex;flex-direction:column;align-items:center;gap:14px;padding:16px 14px 26px 24px;background:#0a0b10;background:linear-gradient(180deg,color-mix(in srgb,var(--ud) 26%,#0a0b10),#0a0b10 130%);border:1px solid var(--ud);border-right:0;border-left:0;box-shadow:-10px 0 28px -12px #000}
+.ud.col .ud-rail{display:none}
+.ud-b{width:54px;height:54px;border-radius:50%;border:1.5px solid var(--ud);background:#0d0f15;background:color-mix(in srgb,var(--ud) 16%,#0d0f15);color:#fff;display:flex;align-items:center;justify-content:center;padding:0;cursor:pointer;position:relative;transform:translateX(var(--o,0px))}
+.ud-b b{font-size:20px;line-height:1;font-weight:600}
+.ud-b i{position:absolute;top:100%;left:50%;transform:translateX(-50%);margin-top:3px;font:700 9px/1 inherit;font-style:normal;letter-spacing:.3px;color:#cfd2dc;white-space:nowrap;pointer-events:none}
+.ud-rail{gap:22px}
+.ud-b.ic{width:62px;height:62px;border-width:2.5px;background:var(--ud);--o:0px;overflow:hidden}
+.ud-b.ic img,.ud-sh img{width:100%;height:100%;object-fit:cover;display:block}
+.ud-rail .ud-b:nth-child(2){--o:-12px}.ud-rail .ud-b:nth-child(3){--o:-18px}.ud-rail .ud-b:nth-child(4){--o:-6px}
+.ud-b:disabled{opacity:.3;cursor:default}
+.ud-b:not(:disabled):hover{box-shadow:0 0 0 3px color-mix(in srgb,var(--ud) 40%,transparent)}
+.ud-ov{position:fixed;inset:0;z-index:80;background:rgba(4,5,10,.42);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);opacity:0;pointer-events:none}
+.ud-ov.on{opacity:1;pointer-events:auto}
+.ud-side{position:fixed;top:0;right:0;bottom:0;width:min(320px,86vw);z-index:81;transform:translateX(105%);visibility:hidden;display:flex;flex-direction:column;gap:8px;padding:16px 14px;background:#090a10;background:linear-gradient(180deg,color-mix(in srgb,var(--ud) 30%,#090a10) 0,#090a10 60%);border-left:1px solid var(--ud);box-shadow:-20px 0 50px -10px #000}
+.ud-side.on{transform:none;visibility:visible}
+.ud-sh{display:flex;align-items:center;gap:12px;padding:4px 2px 12px;border-bottom:1px solid color-mix(in srgb,var(--ud) 40%,transparent);margin-bottom:4px}
+.ud-sh>span{width:52px;height:52px;border-radius:50%;overflow:hidden;border:2px solid var(--ud);background:var(--ud);flex:none;display:block}
+.ud-sh div{flex:1;min-width:0}.ud-sh b{display:block;font-size:15px;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.ud-sh small{color:var(--text-dim,#9ca3af);font-size:11px}
+.ud-x{width:34px;height:34px;border-radius:50%;border:1px solid #333;background:transparent;color:#fff;cursor:pointer}
+.ud-cat{display:flex;flex-direction:column;align-items:flex-start;gap:3px;text-align:left;padding:13px 14px;border-radius:14px;border:1px solid transparent;background:transparent;color:#e5e7eb;cursor:pointer}
+.ud-cat b{font-size:15px}.ud-cat small{font-size:11px;color:var(--text-dim,#9ca3af);font-weight:500}
+.ud-cat.on{background:color-mix(in srgb,var(--ud) 22%,transparent);border-color:var(--ud);color:#fff}
+.ud-anim .ud-ov{transition:opacity .22s}.ud-anim .ud-side{transition:transform .26s cubic-bezier(.2,.8,.2,1),visibility 0s .26s}.ud-anim .ud-side.on{transition:transform .26s cubic-bezier(.2,.8,.2,1),visibility 0s}.ud-anim .ud-rail{transition:opacity .2s}
+
 .pf5-tab{background:transparent;border:0;color:var(--text-dim);font-size:13px;font-weight:700;padding:12px 16px;cursor:pointer;border-bottom:2px solid transparent;white-space:nowrap;margin-bottom:-1px;} .pf5-tab:hover{color:var(--text);} .pf5-tab.on{color:var(--text);border-bottom-color:var(--accent);}
 .pf5-panel[hidden]{display:none;} .pf5-panel>.card{margin-bottom:12px;} .pf5-grid{display:grid;grid-template-columns:minmax(0,1.7fr) minmax(280px,1fr);gap:12px;align-items:start;} @media(max-width:900px){.pf5-grid{grid-template-columns:minmax(0,1fr);}}
 .pf5-cols{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:12px;} @media(max-width:700px){.pf5-cols{grid-template-columns:minmax(0,1fr);}}
@@ -2210,10 +2239,11 @@ table.pf5-tbl{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-
 // LZString (compressToBase64 / decompressFromBase64) — public domain. Used only to read
 // export codes generated by the earlier Meta Calculator, for the legacy import feature.
 var LZString=function(){function o(o,r){if(!t[o]){t[o]={};for(var n=0;n<o.length;n++)t[o][o.charAt(n)]=n}return t[o][r]}var r=String.fromCharCode,n="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=",t={},i={compressToBase64:function(o){if(null==o)return"";var r=i._compress(o,6,function(o){return n.charAt(o)});switch(r.length%4){default:case 0:return r;case 1:return r+"===";case 2:return r+"==";case 3:return r+"="}},decompressFromBase64:function(r){return null==r?"":""==r?null:i._decompress(r.length,32,function(e){return o(n,r.charAt(e))})},_compress:function(o,r,n){if(null==o)return"";var e,t,i,s={},p={},u="",c="",a="",l=2,f=3,h=2,d=[],m=0,v=0;for(i=0;i<o.length;i+=1)if(u=o.charAt(i),Object.prototype.hasOwnProperty.call(s,u)||(s[u]=f++,p[u]=!0),c=a+u,Object.prototype.hasOwnProperty.call(s,c))a=c;else{if(Object.prototype.hasOwnProperty.call(p,a)){if(a.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==r-1?(v=0,d.push(n(m)),m=0):v++;for(t=a.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=a.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}l--,0==l&&(l=Math.pow(2,h),h++),delete p[a]}else for(t=s[a],e=0;e<h;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;l--,0==l&&(l=Math.pow(2,h),h++),s[c]=f++,a=String(u)}if(""!==a){if(Object.prototype.hasOwnProperty.call(p,a)){if(a.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==r-1?(v=0,d.push(n(m)),m=0):v++;for(t=a.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=a.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}l--,0==l&&(l=Math.pow(2,h),h++),delete p[a]}else for(t=s[a],e=0;e<h;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;l--,0==l&&(l=Math.pow(2,h),h++)}for(t=2,e=0;e<h;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;for(;;){if(m<<=1,v==r-1){d.push(n(m));break}v++}return d.join("")},_decompress:function(o,n,e){var t,i,s,p,u,c,a,l=[],f=4,h=4,d=3,m="",v=[],g={val:e(0),position:n,index:1};for(t=0;t<3;t+=1)l[t]=t;for(s=0,u=Math.pow(2,2),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;switch(s){case 0:for(s=0,u=Math.pow(2,8),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;a=r(s);break;case 1:for(s=0,u=Math.pow(2,16),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;a=r(s);break;case 2:return""}for(l[3]=a,i=a,v.push(a);;){if(g.index>o)return"";for(s=0,u=Math.pow(2,d),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;switch(a=s){case 0:for(s=0,u=Math.pow(2,8),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;l[h++]=r(s),a=h-1,f--;break;case 1:for(s=0,u=Math.pow(2,16),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;l[h++]=r(s),a=h-1,f--;break;case 2:return v.join("")}if(0==f&&(f=Math.pow(2,d),d++),l[a])m=l[a];else{if(a!==h)return null;m=i+i.charAt(0)}v.push(m),l[h++]=i+m.charAt(0),f--,i=m,0==f&&(f=Math.pow(2,d),d++)}}};return i}();
-const APP_VERSION="6.2.1";
+const APP_VERSION="6.3.0";
 const STORE_KEY="awtd_meta_calc_v1";
 
 const CHANGELOG=[
+{"v": "6.3.0", "title": "Unit dock (test run) and clearer rating labels", "date": "2026-12-21", "notes": ["Test run of a side dock on the full unit page, on the right edge. The top circle is the unit's own wiki icon and opens a blurred side drawer to jump between Overview, Performance, Abilities, Builds and Analysis without scrolling back up. Under it are Profile, About me and Calculate. The tab on its left hides and shows the dock.", "The dock and drawer take their colour from the edge of the unit's icon, so they change with each unit. If the colour can't be read it falls back to the unit's tier colour.", "The slide-in has an on/off switch in Settings (Special animations, Unit dock).", "The rating breakdown dropdown now shows the exact grade, for example Auto (8.8/10), instead of a rounded whole number, so it matches the row's bar and points."]},
 {"v": "6.2.1", "title": "Unit tabs no longer follow you down", "date": "2026-12-21", "notes": ["The Overview / Performance / Abilities / Builds / Analysis bar on a unit page now scrolls away with the page instead of staying pinned at the top, so it no longer covers the content."]},
 {"v": "6.2.0", "title": "Infinite scoring, Visionary+ summons", "date": "2026-12-21", "notes": ["Scores are now out of 100: the first 90 points are the rubric as before, and the last 10 points are a new Infinite part that separates infinite units from progressive ones. Units with no infinite value keep exactly the score they had.", "Infinite is judged on nuking capacity. DPS only has to be good enough to build damage (about 65M late is enough, more adds nothing), because late infinite waves are too nuke-heavy for DPS to clear.", "Rewinds, shambles and debuffers are favoured but the market is fierce, and Joker alone covers debuffs, nukes and high DPS, so nukes and debuffs are counted at 85% for everyone else. Rewinds and shambles are not covered by him. Purify Guardian, Dr Dream and The Misfit Demon King are the few that hold a candle to him (9/10); any version of Joker is 10/10 once he is on the roster.", "The score card shows the new Infinite row with a label (Infinite unit, Infinite and progressive, Progressive unit) and the reason; pick a grade to override Auto like the other parts. The official score still covers the first 90 points only. Tier cut-offs are unchanged, so infinite units can climb a tier; Glyph can raise them in Tier requirements.", "Visionary [Imagine] now uses Dark Summoner (+30% summon ATK) as his trait, not Divine Treasure, and has a Summons card for his three clones (Cosmic, Tamer, Critical). They were read in game at level 1 (1.05M ATK, RNG 100, SPA 7), so unit level x3, stat x1.15, his lead x2.25 and Dark Summoner x1.3 are divided out to get 104,051 base, then the max-potential buffs go back on at the standard summon level 10.", "Summons are confirmed at level 10 everywhere. Old summon notes that still said level 75 now say level 10."]},
 {"v": "6.1.3", "title": "Tier List on phones", "date": "2026-12-17", "notes": ["Tier List redesigned for phones: each tier is a full-width coloured bar with its count, units sit in a tidy 5-column grid, filters are compact and the element chips scroll sideways."]},
@@ -5700,7 +5730,7 @@ function objCardHTML(u){
    <div><div style="font-weight:800;color:${t.color};font-size:15px;">${esc(t.label)}</div><div class="obj-src">Rubric ${x.rub?x.rub.pts:"?"}/${PTS_MAX}${x.rub&&x.rub.pilB?` + ${Math.round(x.rub.pilB*BASE_K)} pillars`:""}${x.rub&&x.rub.blend?` · ${Math.round(RUB_OWN*100)}% rubric + ${Math.round((1-RUB_OWN)*100)}% official (${o.role}/10 = ${Math.round(o.role*BASE_PTS/10)}/${BASE_PTS})`:""} → ${score75(o.total)}/${PTS_MAX}${o.role!=null?` · official role score ${o.role}/10`:""}${x.override?`<br><b style="color:#fbbf24">✎ Score set by Glyph: ${x.override.score}/${PTS_MAX} (auto ${x.override.auto})${x.override.note?` — ${esc(x.override.note)}`:""}</b>`:""}</div><div class="wk-note" style="margin:2px 0 0;">Max potential (lvl 100, +130% leader, ${x.sb.buf}x buffer, ${(+x.sb.cat.toFixed(2))}x category${x.sb.ex>1?`, ${x.sb.ex}x extra`:""}, 1.15x mods, ${esc(x.trait)}${x.uqOn&&x.uqOn.length?", abilities at full uptime":""}): ${fmtNum(x.dps)} DPS${x.pl>1?` × ${x.pl} placements`:""} · ${fmtNum(x.atk)} ATK · ${fmtNum(x.rng)} range · ${fmtNum(x.spa)}s SPA${x.baseSpa&&Math.abs(x.baseSpa-x.spa)>0.01?` (${fmtNum(x.baseSpa)}s base, after ${esc(x.trait)})`:""}${x.pnames.length?" · "+esc(x.pnames.join(" & ")):""}</div></div></div>
   ${x.rub?`<div class="obj-rub"><div class="obj-pil-h"><b>Rating breakdown: ${score75(o.total)}/${PTS_MAX}</b><span>pick a grade to override Auto</span></div>
    ${x.rub.rows.map(r=>`<div class="obj-rubrow"><div class="obj-rubl"><b>${esc(r.l)}</b><small>${esc(r.why||r.d)}</small></div><div class="obj-rubbar" title="${esc(r.d)}"><i style="width:${Math.round(r.v*100)}%"></i></div><span class="obj-rubpts">${(Math.round(r.pts*10)/10)}<small>/${r.w}</small></span>
-    <select data-rub="${r.k}" title="${esc(r.d)}"><option value=""${r.you?"":" selected"}>Auto (${Math.round(r.auto*10)})</option>${[10,9,8,7,6,5,4,3,2,1,0].map(g=>`<option value="${g}"${r.you&&Math.round(r.v*10)===g?" selected":""}>${g}/10</option>`).join("")}</select></div>`).join("")}
+    <select data-rub="${r.k}" title="${esc(r.d)}"><option value=""${r.you?"":" selected"}>Auto (${(Math.round(r.auto*100)/10)}/10)</option>${[10,9,8,7,6,5,4,3,2,1,0].map(g=>`<option value="${g}"${r.you&&Math.round(r.v*10)===g?" selected":""}>${g}/10</option>`).join("")}</select></div>`).join("")}
    ${(()=>{ const fin=Math.round(o.total*PTS_K), pb=x.rub.pilB?Math.min(Math.round(x.rub.pilB*BASE_K),Math.max(0,Math.round(x.rub.adj*BASE_K)+Math.round(x.rub.infPts||0)-x.rub.pts)):0, rest=fin-x.rub.pts-pb;
     return `<div class="obj-rubrow obj-rubsum"><div class="obj-rubl"><b>Rubric total</b><small>the 8 parts above (the last 10 are Infinite)</small></div><div></div><span class="obj-rubpts">${x.rub.pts}<small>/${PTS_MAX}</small></span><span></span></div>`
      +(pb?`<div class="obj-rubrow"><div class="obj-rubl"><b>Ascendant pillars</b><small>${o.pil.count} pillar${o.pil.count===1?"":"s"}${o.pil.p5&&o.pil.p5.on?" incl. Game-changer":""}</small></div><div></div><span class="obj-rubpts">+${pb}</span><span></span></div>`:"")
@@ -10347,7 +10377,7 @@ function pfReveal(ov){ const old=_pfOld; _pfOld=null; if(!old) return; const sc=
  const imgs=[...ov.querySelectorAll("img")].slice(0,4);
  Promise.race([Promise.all(imgs.map(i=>i.decode?i.decode().catch(()=>{}):0)),new Promise(r=>setTimeout(r,350))]).then(()=>{ ov.scrollTop=sc; ov.style.transition="opacity .28s ease"; requestAnimationFrame(()=>{ ov.style.opacity="1"; }); setTimeout(()=>{ old.remove(); ov.style.transition=""; },320); }); }
 // ===== Special animations: every one has an on/off switch (Settings > Special animations, and a button where it plays). Add new ones to ANIMS.
-const ANIMS=[{k:"maho",n:"Mahoraga awakening",d:"Tamer Fuko's Mahoraga and The Fallen's Divine Treasure (Agito & Mahoraga)"},{k:"knight",n:"Griffith forms",d:"Eclipse / Darkness / Holy Knight switch on the profile"}];
+const ANIMS=[{k:"dock",n:"Unit dock",d:"The side dock on unit pages: the slide-in drawer and its fade"},{k:"maho",n:"Mahoraga awakening",d:"Tamer Fuko's Mahoraga and The Fallen's Divine Treasure (Agito & Mahoraga)"},{k:"knight",n:"Griffith forms",d:"Eclipse / Darkness / Holy Knight switch on the profile"}];
 function animReduced(){ try{ return !!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches); }catch(e){ return false; } }
 function animOn(k){ return !(state.animOff&&state.animOff[k])&&!animReduced(); }
 function animSet(k,on){ state.animOff=state.animOff||{}; state.animOff[k]=!on; persist(); }
@@ -10695,7 +10725,49 @@ function buildWikiUnit(opts){
  bindGameCard(wrap,u);
  wrap.querySelectorAll("[data-wt]").forEach(b=>b.addEventListener("click",()=>{ state.wkTab=b.dataset.wt; wrap.querySelectorAll("[data-wt]").forEach(x=>{ const on=x===b; x.classList.toggle("on",on); x.setAttribute("aria-selected",on); }); wrap.querySelectorAll("[data-wp]").forEach(pn=>{ pn.hidden=pn.dataset.wp!==b.dataset.wt; }); }));
  wrap.querySelectorAll("[data-wkgo]").forEach(el=>el.addEventListener("click",()=>{ if(calc) state.activeUnitId=el.dataset.wkgo; else state.wikiUnitId=el.dataset.wkgo; renderContent(true); }));
+ if(!calc){ try{ udMount(wrap,u); }catch(e){ console.warn("unit dock",e); } }
  return wrap;
+}
+/* ===== Unit dock (v6.3.0 test run): a side rail on the full unit page. The unit's icon opens a drawer that jumps between sections;
+   Profile, About me and Calculate sit under it. Colours follow the edge of the unit's wiki icon. ===== */
+const _udCol={};
+function udColor(src,cb){ if(!src){ cb(null); return; } if(_udCol[src]!==undefined){ cb(_udCol[src]); return; }
+ const im=new Image(); im.crossOrigin="anonymous";
+ im.onload=()=>{ let col=null; try{ const n=32, c=document.createElement("canvas"); c.width=c.height=n; const x=c.getContext("2d",{willReadFrequently:true}); x.drawImage(im,0,0,n,n); const d=x.getImageData(0,0,n,n).data; let r=0,g=0,b=0,k=0;
+   for(let i=0;i<n;i++) for(let j=0;j<n;j++){ if(i>1&&i<n-2&&j>1&&j<n-2) continue; const q=(i*n+j)*4; if(d[q+3]<40) continue; r+=d[q]; g+=d[q+1]; b+=d[q+2]; k++; }
+   if(k>8){ r/=k; g/=k; b/=k; const l=(0.299*r+0.587*g+0.114*b)/255; if(l<0.22){ const f=0.22/Math.max(l,0.02); r=Math.min(255,r*f+20); g=Math.min(255,g*f+20); b=Math.min(255,b*f+20); } col="rgb("+Math.round(r)+","+Math.round(g)+","+Math.round(b)+")"; } }catch(e){ col=null; }
+  _udCol[src]=col; cb(col); };
+ im.onerror=()=>{ _udCol[src]=null; cb(null); }; im.src=src; }
+let _udHidden=false;
+function udMount(wrap,u){
+ const src=tierImgFor(u)||"", abt=!!aboutFor(u);
+ const secs=[["ov","Overview","Wiki article and infobox"],["pf","Performance","Score, rating breakdown, placements"],["ab","Abilities","Passives, summons and buffs"],["bd","Builds","Best build and upgrade stats"],["an","Analysis","Strengths, weaknesses, similar units"]];
+ const root=document.createElement("div"); root.className="ud-root"+(animOn("dock")?" ud-anim":"");
+ const hero=wrap.querySelector(".pf5-hero"), fb=hero?getComputedStyle(hero).getPropertyValue("--tc").trim():""; if(fb) root.style.setProperty("--ud",fb);
+ const icon=src?`<img src="${esc(src)}" alt="">`:unitIconInner(u,"ud-img","ud-glyph");
+ root.innerHTML=`<div class="ud${_udHidden?" col":""}"><button type="button" class="ud-h" data-ud="hide" aria-label="Hide or show the unit dock"><span>›</span></button>
+  <div class="ud-rail"><button type="button" class="ud-b ic" data-ud="menu" aria-label="Open unit sections" title="Sections">${icon}</button>
+   <button type="button" class="ud-b" data-ud="profile" title="Profile"><b>◈</b><i>Profile</i></button>
+   <button type="button" class="ud-b" data-ud="about" title="About me"${abt?"":" disabled"}><b>✦</b><i>About me</i></button>
+   <button type="button" class="ud-b" data-ud="calc" title="Calculate"><b>∑</b><i>Calculate</i></button></div></div>
+  <div class="ud-ov" data-ud="close"></div>
+  <nav class="ud-side" aria-label="Unit sections" aria-hidden="true"><div class="ud-sh"><span>${icon}</span><div><b>${esc(u.name)}</b><small>Jump to a section</small></div><button type="button" class="ud-x" data-ud="close" aria-label="Close">✕</button></div>
+   ${secs.map(([k,l,d])=>`<button type="button" class="ud-cat" data-udk="${k}"><b>${l}</b><small>${d}</small></button>`).join("")}</nav>`;
+ document.querySelectorAll(".ud-root").forEach(r=>r.remove()); document.body.appendChild(root);
+ const _udT=setInterval(()=>{ if(!wrap.isConnected||!root.isConnected){ clearInterval(_udT); root.remove(); } },400);
+ const ov=root.querySelector(".ud-ov"), side=root.querySelector(".ud-side"), dock=root.querySelector(".ud");
+ const open=()=>{ const cur=state.wkTab||"ov"; side.querySelectorAll("[data-udk]").forEach(b=>b.classList.toggle("on",b.dataset.udk===cur)); ov.classList.add("on"); side.classList.add("on"); side.setAttribute("aria-hidden","false"); };
+ const close=()=>{ ov.classList.remove("on"); side.classList.remove("on"); side.setAttribute("aria-hidden","true"); };
+ root.addEventListener("click",e=>{ const b=e.target.closest("[data-ud],[data-udk]"); if(!b) return;
+  if(b.dataset.udk){ const t=wrap.querySelector('[data-wt="'+b.dataset.udk+'"]'); if(t) t.click(); close(); const pn=wrap.querySelector(".pf5-panel:not([hidden])"); if(pn) setTimeout(()=>pn.scrollIntoView({block:"start",behavior:animOn("dock")?"smooth":"auto"}),30); return; }
+  const a=b.dataset.ud;
+  if(a==="menu") open(); else if(a==="close") close();
+  else if(a==="hide"){ _udHidden=!_udHidden; dock.classList.toggle("col",_udHidden); }
+  else if(a==="profile") openProfile(u); else if(a==="about"){ if(abt) openAbout(u,0); }
+  else if(a==="calc"){ const c=wrap.querySelector("#wkCalc"); if(c) c.click(); } });
+ const onKey=e=>{ if(!root.isConnected){ document.removeEventListener("keydown",onKey); return; } if(e.key==="Escape") close(); };
+ document.addEventListener("keydown",onKey);
+ udColor(src,col=>{ if(col) root.style.setProperty("--ud",col); });
 }
 function mdLite(txt){
  const inl=t=>esc(t).replace(/\*\*(.+?)\*\*/g,"<b>$1</b>");
