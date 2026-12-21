@@ -334,5 +334,41 @@
   "author": "Glyph",
   "created_at": "2026-12-19T09:29:55.5134+00:00",
   "updated_at": "2026-12-19T09:30:15.708+00:00"
+ },
+ {
+  "id": "3e67f7f9-16dc-4269-af80-ab2d939c8de7",
+  "unit": "Dragon Emperor",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 69
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-20T19:08:38.084455+00:00",
+  "updated_at": "2026-12-20T19:08:38.084455+00:00"
+ },
+ {
+  "id": "9297bcdf-041e-47ef-ba02-e128adf532bb",
+  "unit": "Pinky [Яeverse]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 59
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-20T19:09:07.833168+00:00",
+  "updated_at": "2026-12-20T19:09:07.833168+00:00"
+ },
+ {
+  "id": "f1422e54-6fd6-4a2d-92d3-bf0a5804bec9",
+  "unit": "Uchigo [Mad]++",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 59
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-20T19:09:15.40678+00:00",
+  "updated_at": "2026-12-20T19:09:15.40678+00:00"
  }
 ]
