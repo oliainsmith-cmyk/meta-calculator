@@ -1827,6 +1827,20 @@ input:focus,select:focus,textarea:focus{border-color:var(--accent-60)!important;
 .duo-pf .pf-badge{overflow:hidden}.duo-pf .pf-badge img{width:100%;height:100%;object-fit:cover}
 .ab-t.duo-a{box-shadow:0 0 0 1px #f472b6,0 0 14px -3px #f472b6}.ab-t.duo-b{box-shadow:0 0 0 1px #7c3aed,0 0 14px -3px #7c3aed}
 
+/* v6.12 rework command words, what-if preview on the tier list */
+.nc-pl{color:#fb923c;text-decoration:underline dotted #fb923c;text-underline-offset:3px}
+.rw-cmd{font-size:12.5px;line-height:1.5;margin-top:4px;color:#d1d5db}.rw-cmd:empty{display:none}.rw-cmd em{color:#9ca3af}.rw-cmdh{color:#9ca3af}.rw-plx{color:#9ca3af;font-size:.8em}
+.rw-pvcard{display:flex;gap:12px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin:0 0 12px;border:1px dashed #a78bfa;background:linear-gradient(90deg,#a78bfa1f,transparent)}
+.rw-pvl{display:flex;flex-direction:column;gap:4px;min-width:240px;flex:1}.rw-pvl b{font-size:15px}.rw-pvl b .up{color:#4ade80}.rw-pvl b .dn{color:#f87171}.rw-pvl small{color:#9ca3af;line-height:1.45}
+.rw-pvtag{align-self:flex-start;font-size:10.5px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#c4b5fd;border:1px dashed #a78bfa;border-radius:999px;padding:1px 8px}
+.rw-pva{display:flex;gap:6px;flex-wrap:wrap}
+.tl2-unit.rw-ghost .tl2-ico{outline:2px dashed #c4b5fd;outline-offset:3px;opacity:.92;box-shadow:0 0 0 2px #a78bfa,0 0 18px #a78bfa88!important}
+.tl2-unit.rw-ghost .tl2-name{color:#c4b5fd;font-style:italic}.tl2-unit.rw-ghost .tl2-score{background:#7c3aed!important;color:#fff!important}
+.rw-gb{display:block;margin-top:-2px;white-space:nowrap;font-size:8.5px;font-weight:800;letter-spacing:.03em;padding:1px 5px;border-radius:6px;background:#7c3aed;color:#fff;border:1px dashed #ddd6fe;pointer-events:none}
+.tl2-unit.rw-real{opacity:.42;filter:grayscale(.6)}.rw-rb{font-size:8.5px;color:#9ca3af;border:1px solid #4b5563;border-radius:6px;padding:0 4px;margin-top:-2px}
+.tl2-unit.rw-ghost.rw-anim .tl2-ico{animation:rwGhost 2.2s ease-in-out infinite}
+@keyframes rwGhost{0%,100%{outline-color:#c4b5fd;outline-offset:3px}50%{outline-color:#7c3aed;outline-offset:5px}}
+@media (prefers-reduced-motion:reduce){.tl2-unit.rw-ghost.rw-anim .tl2-ico{animation:none}}
 </style>
 <style id="v4css">
 
@@ -5592,7 +5606,7 @@ function objRaw(u,catMap){
  if(nd) S={r:{dps:0,rng:Number((bdRows(u).slice(-1)[0]||{}).rng)||0,spa:0,atk:0,pnames:[]},pl:1,place:0,trait:"None",sb:stdBuffsFor(u),uqOn:[],earlyUnknown:false};
  if(!S||(!nd&&!(S.r.dps>0))) return null; const r=S.r;
  // In-game calibration: if the real late-game DPS is known, scale the model to it.
- const tgt=nd?0:calTarget(u,r.dps*S.pl), cal=tgt?tgt/(r.dps*S.pl):1;
+ const tgt=nd?0:calTarget(u,r.dps*S.pl), cal=(!nd&&u._calFix!=null)?u._calFix:(tgt?tgt/(r.dps*S.pl):1); // what-if copies keep the real unit's calibration factor, so a rework isn't scaled back to the known in-game DPS
  const rows=bdRows(u), cost=rows.reduce((a,x)=>a+(Number(x.cost)||0),0);
  const w=wikiInfoFor(u)||{}, pl=S.pl;
  let util=0; (r.pnames||[]).forEach(n=>{ util+=OBJ_UTIL[n]||0; });
@@ -5604,6 +5618,55 @@ function objRaw(u,catMap){
  const cat=Math.max(0,Math.min(1,unitCategoryAvg(u,catMap)/10));
  return {dps:r.dps*cal,rng:Number(r.rng)||0,field:r.dps*pl*cal,eff:cost>0?r.dps*cal/cost:0,util:Math.min(1,util),sup:sup,cat:cat,pl:pl,cost:cost,spa:r.spa,atk:r.atk,pnames:r.pnames||[],place:S.place*cal,trait:S.trait,cal:cal,modelField:r.dps*pl,sb:S.sb,uqOn:S.uqOn,earlyUnknown:!!S.earlyUnknown,nodmg:nd,est:est,baseSpa:(()=>{ const rw=bdRows(u); return rw.length?Number(rw[rw.length-1].spa)||0:0; })()};
 }
+/* ===== v6.12 What-if engine: rate HYPOTHETICAL versions of units against the real roster =====
+ Nothing real is touched: units are shallow-copied (their upgrade rows rebuilt), the roster is swapped for the copies only while one scoring
+ pass runs, and the real objAll() cache, _catLead, state and saved data are left exactly as they were.
+ mods (every field optional):
+   atk:   number | {upgN:pct}   ATK % change, one number for every upgrade or per upgrade (like the rework grid: atk*(1+pct/100))
+   spa:   number | {upgN:pct}   SPA % change, same shape (spa*(1+pct/100); negative = faster)
+   atkAll / spaAll: pct          extra % on EVERY upgrade, multiplied on top of atk / spa (for ±10% sensitivity on a rework)
+   dmgX / spaX: multiplier       flat damage multiplier / attack-speed divisor (what rwUniqParse gives: SPA becomes spa/spaX)
+   plim:  number                 new placement limit (feeds Honored One / Fallen One and every "× placements" total)
+   swap:  {from:[],to:[],guar:[]} passive swap, as rwSwaps() returns
+ reworkMods(u[,rw])   -> mods for a saved/draft rework (the per-upgrade grid, note command words, unique-passive multipliers, passive swaps)
+ rwUnit(u,mods)       -> the hypothetical copy (never stored anywhere)
+ whatIfAll(over)      -> {unitId: mods | ready-made copy}: the full hypothetical map, same shape as objAll() (cached by signature)
+ whatIfScore(u,mods)  -> {total,score,tier,rank,baseTotal,baseScore,baseTier,baseRank,count,passed:[names it overtakes],passedBy:[names that overtake it],overridden,map}
+ Not modelled: unique-passive timed pulses (only its damage / SPA multipliers count). */
+function rwModPct(m,n){ if(m==null) return 0; if(typeof m==="number") return m; const v=Number(m[n]); return isFinite(v)?v:0; }
+function rwUnit(u,mods){ mods=mods||{}; const c=Object.assign({},u), aA=1+(Number(mods.atkAll)||0)/100, sA=1+(Number(mods.spaAll)||0)/100, dX=Number(mods.dmgX)>0?Number(mods.dmgX):1, sX=Number(mods.spaX)>0?Number(mods.spaX):1;
+ const strip=r=>{ const o=Object.assign({},r); delete o._i; delete o._N; delete o._atks; return o; };
+ c.upgrades=bdRows(u).map(r=>{ const o=strip(r), a=Number(o.atk)||0, sp=Number(o.spa)||0;
+  if(a>0) o.atk=a*(1+rwModPct(mods.atk,o.n)/100)*aA*dX; if(sp>0) o.spa=Math.max(0.01,sp*(1+rwModPct(mods.spa,o.n)/100)*sA/sX); return o; });
+ if(!(u.upgrades&&u.upgrades.length)&&c.upgrades.length) c.stats=Object.assign({},u.stats||{},{atk:c.upgrades[0].atk,spa:c.upgrades[0].spa});
+ const pl=parseInt(mods.plim); if(pl>0){ c.game=Object.assign({},u.game||{},{plim:pl}); c._plOv=pl; c.build=Object.assign({},u.build||bdDefaults(u),{pl:pl}); }
+ if(mods.swap&&((mods.swap.from||[]).length||(mods.swap.to||[]).length||(mods.swap.guar||[]).length)) c._passSwap=mods.swap;
+ c._wiOf=u.id; return c; }
+function reworkMods(u,rw){ rw=rw||(state.reworks||{})[u.name]||ADMIN_SHARED.reworks[u.name]; if(!rw) return null;
+ const num=o=>{ const r={}; Object.keys(o||{}).forEach(k=>{ const v=Number(o[k]); if(isFinite(v)&&v) r[k]=v; }); return r; };
+ const UQ=rwUniqParse(rw.uniq), m={atk:num(rw.atk),spa:num(rw.spa)};
+ if(UQ.dmgX!==1) m.dmgX=UQ.dmgX; if(UQ.spaX!==1) m.spaX=UQ.spaX;
+ const pl=parseInt(rw.plim); if(pl>0) m.plim=pl;
+ const sw=rwSwaps((rw.note||"")+(rw.uniq&&rwGuarList(rw.uniq).length?"\n"+rwGuarList(rw.uniq).map(n=>"guaranteed ["+n+"]").join("\n"):"")); if(sw) m.swap=sw;
+ return m; }
+const _wiCache=new Map();
+function whatIfAll(over){ const base=objAll(), P=_objPristine; if(!over||!Object.keys(over).length) return base;
+ const ids=Object.keys(over).sort(), key=P.sig+"|"+ids.map(id=>{ const v=over[id]; return id+":"+(v&&v._wiOf?"copy"+JSON.stringify(v.upgrades||0)+(v._plOv||""):JSON.stringify(v||{})); }).join("|");
+ if(_wiCache.has(key)) return _wiCache.get(key);
+ const real=state.units, cq=_catLead.q, cu=_catLead.u, clones={}, flag={}, noOv={};
+ ids.forEach(id=>{ const u=real.find(z=>z.id===id); if(!u) return; let c=over[id]; if(!c||!c._wiOf) c=rwUnit(u,c||{});
+  const pr=P.raw&&P.raw[id]; if(pr&&pr.cal!=null&&pr.cal!==1&&c._calFix==null) c._calFix=pr.cal; clones[id]=c; flag[id]=true; noOv[id]=true; });
+ let map; _wiBusy=true;
+ try{ state.units=real.map(u=>clones[u.id]||u); map=objBuild({over:flag,raw:P.sig===_objCache.sig?P.raw:null,noOv}); }
+ finally{ state.units=real; _catLead.q=cq; _catLead.u=cu; _wiBusy=false; }
+ if(_wiCache.size>40) _wiCache.delete(_wiCache.keys().next().value); _wiCache.set(key,map); return map; }
+function wiRanks(map){ const ids=state.units.map(u=>u.id).filter(id=>map[id]); const o=ids.map((id,i)=>({id,i,t:map[id].total})).sort((a,b)=>b.t-a.t||a.i-b.i); const r={}; o.forEach((x,k)=>r[x.id]=k+1); return r; }
+function whatIfScore(u,mods){ const base=objAll(), b=base[u.id]; const over={}; over[u.id]=mods&&mods._wiOf?mods:(mods||{}); const map=whatIfAll(over), h=map[u.id];
+ const R0=wiRanks(base), R1=wiRanks(map), r0=R0[u.id]||null, r1=R1[u.id]||null, nm=id=>(state.units.find(z=>z.id===id)||{}).name;
+ const passed=[], passedBy=[]; if(r0&&r1) Object.keys(R1).forEach(id=>{ if(id===u.id||!R0[id]) return; if(R0[id]<r0&&R1[id]>r1) passed.push(id); else if(R0[id]>r0&&R1[id]<r1) passedBy.push(id); });
+ passed.sort((a,c)=>R0[a]-R0[c]); passedBy.sort((a,c)=>R0[a]-R0[c]);
+ return {id:u.id,name:u.name,total:h?h.total:null,score:h?score75(h.total):null,tier:h?h.tier:null,rank:r1,baseTotal:b?b.total:null,baseScore:b?score75(b.total):null,baseTier:b?b.tier:null,baseRank:r0,count:Object.keys(map).length,
+  passed:passed.map(nm),passedBy:passedBy.map(nm),passedIds:passed,overridden:!!(b&&b.raw.override),autoScore:b&&b.raw.override?b.raw.override.auto:null,map}; }
 // ===== Damage grades (v2.48): absolute thresholds, harsh below the top =====
 const LATE_GRADES=[{min:160e6,l:"God tier"},{min:135e6,l:"Insane"},{min:107e6,l:"High"},{min:86e6,l:"Mid"},{min:45e6,l:"Low"},{min:20e6,l:"Weak"},{min:0,l:"Poor"}];
 const EARLY_GRADES=[{min:3e6,l:"Dominant"},{min:1.2e6,l:"Strong"},{min:0.5e6,l:"Decent"},{min:0.15e6,l:"Weak"},{min:0,l:"Poor"}].map(g=>({min:g.min*STD_SCALE,l:g.l}));
@@ -5654,10 +5717,21 @@ function catLeaderId(name){ return _catLead.u[String(name||"").toLowerCase()]||n
 // Category power 0-10: half how good its units are (your weight), half how good its best leader is. No leader = weak lead.
 function catPower(c){ if(!c) return 0; const w=Number(c.weight)||0, q=catLeadQ(c.name); return Math.round((0.5*w+0.5*10*(q==null?0.2:q))*10)/10; }
 function objAll(){
+ if(_wiBusy&&_objCache.map) return _objCache.map; // a what-if pass is running: never rebuild (or cache) the real map from the hypothetical roster
  const now=performance.now(); if(_objCache.map&&now-(_objCache.at||0)<800) return _objCache.map;
  const sig=objSig()+"|ov:"+JSON.stringify(state.scoreOverrides||{}); if(_objCache.sig===sig&&_objCache.map){ _objCache.at=now; return _objCache.map; }
+ const pr={}, map=objBuild(null,pr); _objPristine={sig:sig,raw:pr};
+ _objCache={sig:sig,map:map,at:performance.now()}; return map;
+}
+// v6.12: the scoring pass itself, without the cache. opt (what-if engine only): {over:{unitId:true}, raw:{unitId:pristine objRaw}} reuses the
+// untouched units' objRaw results (copied, never mutated) and only re-rates the overridden ones; opt.noOv:{unitId:true} skips their manual score override.
+// pr: filled with a pristine copy of every unit's objRaw (null when unrated) for later what-ifs.
+let _objPristine={sig:null,raw:null}, _wiBusy=false;
+function objBuild(opt,pr){
  const catMap=buildCatMap(), raw={};
- state.units.forEach(u=>{ if(u.name==='Darkness Knight'||u.name==='Holy Knight') return; /* forms of Eclipse Knight, not separate units */ try{ const x=objRaw(u,catMap); if(x) raw[u.id]=x; }catch(e){} });
+ state.units.forEach(u=>{ if(u.name==='Darkness Knight'||u.name==='Holy Knight') return; /* forms of Eclipse Knight, not separate units */
+  if(opt&&opt.raw&&!(opt.over&&opt.over[u.id])&&(u.id in opt.raw)){ const p=opt.raw[u.id]; if(p) raw[u.id]=Object.assign({},p); return; }
+  try{ const x=objRaw(u,catMap); if(pr) pr[u.id]=x?Object.assign({},x):null; if(x) raw[u.id]=x; }catch(e){ if(pr) pr[u.id]=null; } });
  const ids=Object.keys(raw), pctOf={};
  ["dps","rng","field","eff","place","cost"].forEach(k=>{ const vals=ids.map(id=>raw[id][k]).sort((a,b)=>a-b), N=vals.length;
   ids.forEach(id=>{ const v=raw[id][k]; let lo=0,hi=N; while(lo<hi){ const m=(lo+hi)>>1; if(vals[m]<v) lo=m+1; else hi=m; } let eq=lo; while(eq<N&&vals[eq]===v) eq++;
@@ -5718,7 +5792,7 @@ function objAll(){
   if(x.est&&!inc){ tierO=Object.assign({},tierO,{label:tierO.label+" (estimated)"}); x.incomplete="Estimated: no upgrade stats yet, so DPS, range and cost are guesses. Add its stats to rate it properly."; } else x.incomplete=inc;
   map[id]={raw:x,parts:parts,sup:Math.round(sup),base:Math.round(base),dmg:Math.round(dmgBase),kit:kit,mp:mp,mpi:mpi,pil:pil,model:model,role:role,total:total,tier:tierO}; });
  // v4.1: Glyph's manual score overrides (shared to every device through the database). They replace the final score; the tier follows it.
- { const OV=state.scoreOverrides||{}; Object.keys(map).forEach(id=>{ const u=state.units.find(z=>z.id===id), o=u&&OV[u.name]; if(!o||!(Number(o.score)>=0)) return;
+ { const OV=state.scoreOverrides||{}; Object.keys(map).forEach(id=>{ const u=state.units.find(z=>z.id===id), o=u&&OV[u.name]; if(!o||!(Number(o.score)>=0)) return; if(opt&&opt.noOv&&opt.noOv[id]){ map[id].raw.overrideSkipped=Number(o.score); return; }
    const m=map[id], t=Math.max(0,Math.min(PTS_MAX,Number(o.score)))/PTS_K; m.raw.override={score:Number(o.score),note:o.note||"",auto:Math.round(m.total*PTS_K)}; m.total=t;
    m.tier=Object.assign({},objTierFor(t,ascLocked(u)?Math.max(3,m.pil.count):m.pil.count)); }); }
  // Standing rule (Nathan, Dec 2026): Purify Guardian is always #1, one point clear of the next unit, until told otherwise.
@@ -5726,7 +5800,7 @@ function objAll(){
   if(top){ const others=Object.keys(map).filter(id=>id!==top).map(id=>map[id].total), best=others.length?Math.max(...others):0, cap=PTS_MAX/PTS_K;
    const t=Math.min(cap,Math.max(map[top].total,best+1/PTS_K))+1e-6; map[top].total=t; map[top].raw.numberOne=true;
    map[top].tier=Object.assign({},objTierFor(t,Math.max(3,map[top].pil.count))); } }
- _objCache={sig:sig,map:map,at:performance.now()}; return map;
+ return map;
 }
 
 // ===== v2.68: rating rubric, second version (Nathan, Dec 2026). Parts add to 75, scaled to 100. =====
@@ -9256,6 +9330,32 @@ function buildH2H(){
  return wrap;
 }
 
+// What the note's command words did, shown under the Changes box.
+function rwCmdHTML(u,rw){ if(!rw) return ""; const C=rwCmdParse(rw.note), L=[], PL=rwPlOf(u,rw), man=rw.rwMan||{}, nMan=k=>Object.keys(man[k]||{}).length, f=v=>(v>0?"+":"")+(+v.toFixed(2))+"%";
+ if(C.plim!=null) L.push(`<b class="nc-pl">Placement limit ${C.plFrom!=null?C.plFrom:PL.now} ➜ ${C.plim}</b>${C.plFrom!=null&&C.plFrom!==PL.now?` <em>(the game says ${PL.now} now)</em>`:""}`);
+ if(C.atk!=null) L.push(`<b style="color:${NOTE_STAT.dmg}">ATK ${f(C.atk)}</b> on every upgrade${nMan("atk")?` <em>(${nMan("atk")} typed row${nMan("atk")>1?"s keep their":" keeps its"} own value)</em>`:""}`);
+ if(C.spa!=null) L.push(`<b style="color:${NOTE_STAT.spa}">SPA ${f(C.spa)}</b> on every upgrade${nMan("spa")?` <em>(${nMan("spa")} typed row${nMan("spa")>1?"s keep their":" keeps its"} own value)</em>`:""}`);
+ return L.length?`<span class="rw-cmdh">Command words applied:</span> ${L.join(" · ")}`:""; }
+// ===== v6.12 Rework preview on the tier list (memory only: never saved or synced) =====
+let _rwPv=null;
+function rwPreviewStart(u){ const rw=(state.reworks||{})[u.name]||ADMIN_SHARED.reworks[u.name]; if(!rw) return; const mods=reworkMods(u,rw), t0=performance.now(), res=whatIfScore(u,mods);
+ if(res.total==null){ showToast("This draft can't be rated (no damage stats)"); return; }
+ _rwPv={uid:u.id,name:u.name,title:rw.title||"",mods:mods,res:Object.assign({},res,{map:null}),ms:Math.round(performance.now()-t0)};
+ const tf=uiFilters.tierlist; tf.view="units"; tf.text=""; tf.rarity=""; tf.element=""; tf.cat=""; tf.soEdit=false; v4Nav("tierlist");
+ setTimeout(()=>{ const g=document.querySelector("[data-rwghost]"); if(g) g.scrollIntoView({block:"center",behavior:animOn("rwghost")?"smooth":"auto"}); },60); }
+function rwPreviewExit(){ _rwPv=null; if(state.tab==="tierlist") renderContent(false); }
+function rwPvCardHTML(){ const P=_rwPv; if(!P) return ""; const R=P.res, u=state.units.find(z=>z.id===P.uid); if(!u) return "";
+ const up=R.total>=R.baseTotal, T=t=>t?esc(String(t.label).replace(/\s+Tier$/i,"")):"—", pn=R.passed.length, pb=R.passedBy.length;
+ const list=(a)=>a.slice(0,8).map(esc).join(", ")+(a.length>8?` +${a.length-8} more`:"");
+ return `<div class="card rw-pvcard" role="status"><div class="rw-pvl"><span class="rw-pvtag">Rework preview · not a confirmed change</span>
+  <b>${esc(P.name)}${P.title?` <small>(${esc(P.title)})</small>`:""} rework: ${R.baseScore} ➜ <span class="${up?"up":"dn"}">${R.score}</span>, ${T(R.baseTier)} ➜ ${T(R.tier)}, rank ${R.baseRank||"—"} ➜ ${R.rank||"—"}${pn?`, passes ${pn} unit${pn>1?"s":""}`:""}${pb?`, ${pb} unit${pb>1?"s":""} pass it`:""}</b>
+  <small>The draft is scored against the live roster (${R.count} rated units) and drawn as a dashed ghost; the real unit stays where it is, dimmed.${R.overridden?` Its manual score (${R.baseScore}) is ignored for the preview (auto score ${R.autoScore}).`:""}${pn?` Overtakes: ${list(R.passed)}.`:""}${pb?` Overtaken by: ${list(R.passedBy)}.`:""}</small></div>
+  <div class="rw-pva"><button type="button" class="btn" data-rwpv="go">Show ghost</button><button type="button" class="btn" data-rwpv="edit">Back to the draft</button><button type="button" class="btn btn-accent" data-rwpv="exit">Exit preview</button></div></div>`; }
+function rwPvBind(root){ root.querySelectorAll("[data-rwpv]").forEach(b=>b.addEventListener("click",()=>{ const a=b.dataset.rwpv, P=_rwPv;
+  if(a==="exit") rwPreviewExit(); else if(a==="go"){ const g=root.querySelector("[data-rwghost]")||document.querySelector("[data-rwghost]"); if(g) g.scrollIntoView({block:"center",behavior:animOn("rwghost")?"smooth":"auto"}); }
+  else if(a==="edit"&&P){ const u=state.units.find(z=>z.id===P.uid); if(u) openProfile(u); } })); }
+function rwGhostHTML(){ const P=_rwPv, u=P&&state.units.find(z=>z.id===P.uid); if(!u) return ""; const R=P.res;
+ return `<div class="tl2-unit rw-ghost${animOn("rwghost")?" rw-anim":""}" data-rwghost title="${esc(u.name)} · rework preview ${R.score} (now ${R.baseScore}) · not a confirmed change"><div class="tl2-ico">${unitIconInner(u,"ot-img","ot-glyph")}<span class="ot-pos tl2-score">${R.score}</span></div><span class="tl2-name">${esc(u.name)}</span><span class="rw-gb">Rework preview</span></div>`; }
 function buildTierList(){
  const wrap=document.createElement("div");
  const tf=uiFilters.tierlist; tf.view=tf.view||"units";
@@ -9267,7 +9367,7 @@ function buildTierList(){
    if(tf.element&&!(u.elements||[]).includes(tf.element)) return false;
    if(tf.cat&&!(u.catIds||[]).includes(tf.cat)) return false;
    return true; });
-  return [...state.tiers].reverse().map(t=>({t:t,m:lb.filter(({s})=>s.tier.key===t.key)})).filter(r=>r.m.length);
+  const G=_rwPv&&_rwPv.res.tier; return [...state.tiers].reverse().map(t=>({t:t,m:lb.filter(({s})=>s.tier.key===t.key)})).filter(r=>r.m.length||(G&&G.key===r.t.key));
  }
  function catRows(){
   const lb=unitLeaderboard(), by={};
@@ -9295,14 +9395,17 @@ function buildTierList(){
   <div id="tlBody"></div>`;
   const body=wrap.querySelector("#tlBody");
   if(tf.view==="units"){
-   const rows=unitRows(), hidden=state.units.filter(u=>!isRated(u)).length;
-   body.innerHTML=(hidden?`<div class="wk-note" style="margin:0 0 10px;">${hidden} units ${objective?"have no stats yet":"aren't rated yet"} and are left out.</div>`:"")+(rows.length?rows.map(({t,m})=>`<div class="tl2-row" style="--tc:${t.color};">
+   const rows=unitRows(), hidden=state.units.filter(u=>!isRated(u)).length, PV=_rwPv&&state.units.some(z=>z.id===_rwPv.uid)?_rwPv:null;
+   const ghostAt=(t,m)=>{ if(!PV||PV.res.tier.key!==t.key) return -1; const k=m.findIndex(({u,s})=>u.id!==PV.uid&&s.total<PV.res.total); return k<0?m.length:k; };
+   body.innerHTML=rwPvCardHTML()+(hidden?`<div class="wk-note" style="margin:0 0 10px;">${hidden} units ${objective?"have no stats yet":"aren't rated yet"} and are left out.</div>`:"")+(rows.length?rows.map(({t,m})=>`<div class="tl2-row" style="--tc:${t.color};">
     <div class="tl2-lab"><span>${esc(t.label)}</span><small class="tl2-cnt">${m.length}</small></div>
-    <div class="tl2-items">${m.map(({u,s})=>`<div class="tl2-unit${s.obj&&s.obj.raw.incomplete&&!s.obj.raw.est?" incomplete":""}" data-tlunit="${u.id}" title="${esc(u.name)} · ${s.score75}${s.obj&&s.obj.raw.incomplete?" · "+esc(s.obj.raw.incomplete):""}"><div class="tl2-ico${s.obj&&s.obj.raw.numberOne?" tl2-n1":""}">${s.obj&&s.obj.raw.override?`<span class="so-mark" title="Score set by Glyph (auto ${s.obj.raw.override.auto})">✎</span>`:""}${unitIconInner(u,"ot-img","ot-glyph")}${s.obj&&s.obj.raw.numberOne?`<span class="tl2-crown" title="#1 (locked)">♛ #1</span>`:""}<span class="ot-pos tl2-score">${s.score75}</span></div><span class="tl2-name">${esc(u.name)}</span></div>`).join("")}</div></div>`).join(""):`<div class="card"><div class="empty">No units match.</div></div>`);
+    <div class="tl2-items">${(()=>{ const gi=ghostAt(t,m); return m.map((x,i)=>(i===gi?rwGhostHTML():"")+((({u,s})=>`<div class="tl2-unit${s.obj&&s.obj.raw.incomplete&&!s.obj.raw.est?" incomplete":""}${PV&&PV.uid===u.id?" rw-real":""}" data-tlunit="${u.id}" title="${esc(u.name)} · ${s.score75}${s.obj&&s.obj.raw.incomplete?" · "+esc(s.obj.raw.incomplete):""}"><div class="tl2-ico${s.obj&&s.obj.raw.numberOne?" tl2-n1":""}">${s.obj&&s.obj.raw.override?`<span class="so-mark" title="Score set by Glyph (auto ${s.obj.raw.override.auto})">✎</span>`:""}${unitIconInner(u,"ot-img","ot-glyph")}${s.obj&&s.obj.raw.numberOne?`<span class="tl2-crown" title="#1 (locked)">♛ #1</span>`:""}<span class="ot-pos tl2-score">${s.score75}</span></div><span class="tl2-name">${esc(u.name)}</span>${PV&&PV.uid===u.id?`<span class="rw-rb">Current</span>`:""}</div>`)(x))).join("")+(gi===m.length?rwGhostHTML():""); })()}</div></div>`).join(""):`<div class="card"><div class="empty">No units match.</div></div>`);
+   rwPvBind(body); { const g=body.querySelector("[data-rwghost]"); if(g) g.addEventListener("click",()=>{ const u=state.units.find(z=>z.id===PV.uid); if(u) openProfile(u); }); }
    body.querySelectorAll("[data-tlunit]").forEach(el=>el.addEventListener("click",e=>{ if(tf.soEdit&&isAuditOwner()){ e.preventDefault(); openScoreOverride(el.dataset.tlunit,()=>draw()); return; } openWikiUnit(el.dataset.tlunit); }));
    if(tf.soEdit&&isAuditOwner()) body.classList.add("so-editing");
    try{ v4DecorateMoves(body); v4Flip(body,_v4prev); }catch(e){ console.warn(e); }
   } else if(tf.view==="cards"){
+   if(_rwPv){ body.innerHTML=rwPvCardHTML(); rwPvBind(body); }
    body.appendChild(v4CardsView(unitRows()));
   } else {
    const bands=catRows();
@@ -10372,6 +10475,40 @@ function rwUniqParse(t){ const out={pulses:[],dmgX:1,spaX:1,apply:[]}; if(!t) re
    if(st==="spa"){ const p=Math.abs(v)/100; out.spaX*=(neg||/^-/.test(m[2]))?Math.max(0.05,1-p):(1+p); }
    else if(m[3]==="x") out.dmgX*=Math.abs(v)>0?Math.abs(v):1; else out.dmgX*=Math.max(0,1+(neg?-Math.abs(v):Math.abs(v))/100); }
  }); return out; }
+// ===== v6.12 Rework command words in the Changes note (applied automatically) =====
+//  · Placement: "Placement Limit from 3 > 2", "placement limit 3 -> 2", "placements 3>2", "placement limit to 2"  -> rw.plim (rw.plFrom keeps the old number)
+//  · Damage / SPA for every upgrade: "increase (overall) damage by 600%", "DMG increase 600%", "+600% DMG", "600% damage increase",
+//    "reduce damage by 20%", "reduce SPA by 10%", "SPA -10%"  -> the ATK % / SPA % box of EVERY upgrade, as if typed in (several add up).
+//    A value typed into one row's box afterwards wins for that row (rw.rwMan). The Unique passive box is separate (rwUniqParse), never read here.
+const RW_PL_RE=/\bplacements?(?:\s+limits?)?(?:\s*(?:changed?|goes|going|reduced|increased|lowered|raised|set))?(?:\s+(?:from|to|=|:|is|becomes?|of))?\s*:?\s*(\d+)(?:\s*(?:-+>|>|→|➜|=>|⇒|\bto\b)\s*(\d+))?/gi;
+const RW_DMG_W="damage|dmg|atk|attack|spa";
+function rwCmdParse(note){ const out={plim:null,plFrom:null,atk:null,spa:null}; if(!note) return out; const src=String(note); let m;
+ RW_PL_RE.lastIndex=0; while((m=RW_PL_RE.exec(src))){ const pre=src.slice(Math.max(0,m.index-12),m.index), hasLim=/limit|placements/i.test(m[0]);
+  if(m[2]){ out.plFrom=+m[1]; out.plim=+m[2]; } else if(hasLim&&!/%/.test(src.slice(m.index+m[0].length,m.index+m[0].length+2))&&!/\bon\s*$/i.test(pre)) { out.plim=+m[1]; out.plFrom=null; } }
+ if(out.plim!=null&&!(out.plim>=1&&out.plim<=20)) out.plim=null;
+ const add=(st,v)=>{ st=/spa/i.test(st)?"spa":"atk"; out[st]=(out[st]||0)+v; };
+ const VB="increase[sd]?|boost(?:s|ed)?|raise[sd]?|buff(?:s|ed)?|reduce[sd]?|lower(?:s|ed)?|decrease[sd]?|nerf(?:s|ed)?|cut",
+  NG=/^(reduc|lower|decreas|nerf|cut)/i, N="([+-]?\\d+(?:\\.\\d+)?)\\s*%", ST=`(${RW_DMG_W})`, OPT="(?:(?:the|their|its|his|her|overall|total|all|base|unit'?s?)\\s+)*";
+ const pats=[ // [regex, verbGroup, statGroup, numGroup]
+  [new RegExp(`\\b(${VB})\\s+${OPT}${ST}\\s+(?:by\\s+|of\\s+)?${N}`,"gi"),1,2,3],               // increase (overall) damage by 600%
+  [new RegExp(`\\b${OPT}${ST}\\s+(${VB}|increase|decrease|reduction|boost|buff|nerf)\\s+(?:by\\s+|of\\s+)?${N}`,"gi"),2,1,3], // DMG increase (by) 600%
+  [new RegExp(`(?:^|[^\\w%])${N}\\s*${OPT}${ST}\\s+(increase|decrease|reduction|boost|buff|nerf)\\b`,"gi"),3,2,1], // 600% damage increase
+  [new RegExp(`(?:^|[^\\w%.])([+-]\\d+(?:\\.\\d+)?)\\s*%\\s*${OPT}${ST}\\b`,"gi"),0,2,1],              // +600% DMG
+  [new RegExp(`\\b${ST}\\s*([+-]\\d+(?:\\.\\d+)?)\\s*%`,"gi"),0,1,2]];                               // SPA -10%
+ const used=[]; pats.forEach(([re,vg,sg,ng])=>{ re.lastIndex=0; while((m=re.exec(src))){ const a=m.index, b=a+m[0].length; if(used.some(([x,y])=>a<y&&b>x)) continue;
+   let v=Number(m[ng]); if(!isFinite(v)) continue; const vb=vg?String(m[vg]||""):""; if(vb&&NG.test(vb)) v=-Math.abs(v); else if(vb) v=Math.abs(v);
+   used.push([a,b]); add(m[sg],v); } });
+ return out; }
+// Writes the parsed command words into the draft. Returns true if anything changed. Rows typed by hand (rw.rwMan) keep their own value.
+function rwApplyCmds(u,rw){ const C=rwCmdParse(rw.note), R=rwRows(u); let ch=false; rw.rwMan=rw.rwMan||{atk:{},spa:{}}; rw.cmdAuto=rw.cmdAuto||{atk:{},spa:{}};
+ const pl=C.plim; if(pl!=null){ if(rw.plim!==pl||rw.plFrom!==C.plFrom){ rw.plim=pl; if(C.plFrom!=null) rw.plFrom=C.plFrom; else delete rw.plFrom; ch=true; } } else if(rw.plim!=null){ delete rw.plim; delete rw.plFrom; ch=true; }
+ ["atk","spa"].forEach(k=>{ rw[k]=rw[k]||{}; const man=rw.rwMan[k]=rw.rwMan[k]||{}, auto=rw.cmdAuto[k]=rw.cmdAuto[k]||{}, v=C[k]!=null?Math.round(C[k]*100)/100:null;
+  R.forEach(r=>{ const n=r.n; if(man[n]) return; const cur=rw[k][n], pa=auto[n];
+   if(cur!=null&&cur!==""&&pa!==cur){ man[n]=1; return; } // a value that was already there (typed before the command) stays
+   if(v!=null&&v!==0){ if(cur!==v){ rw[k][n]=v; ch=true; } auto[n]=v; }
+   else if(pa!=null){ delete rw[k][n]; delete auto[n]; ch=true; } }); });
+ return ch; }
+function rwPlOf(u,rw){ const w=wikiInfoFor(u)||{}, now=Math.max(1,parseInt((u.game&&u.game.plim)||w.pl)||1); return {now:now,nw:rw&&parseInt(rw.plim)>0?parseInt(rw.plim):now}; }
 function rwData(u){ const R=rwRows(u); if(!R.length) return null; const rw=(state.reworks||{})[u.name]||ADMIN_SHARED.reworks[u.name]||{atk:{},spa:{}};
  const SU=rw.setup||{}, hasSU=rwSetupOn(SU), prof=hasSU?{profile:"custom",customB:SU,targets:Math.max(1,Number(SU.hits)||1)}:{profile:"bare"};
  let base=[]; try{ base=hasSU?ulRows(u,Object.assign({},UL_DEF,prof),false):ulRows(u,Object.assign({},UL_DEF,{profile:"bare"}),true); }catch(e){}
@@ -10379,7 +10516,9 @@ function rwData(u){ const R=rwRows(u); if(!R.length) return null; const rw=(stat
  const uqLast=UQ.apply.filter(n=>{ const q=peRule(peCanon(n)||n); return q&&q.model!=="dot"&&q.model!=="hit"; }); // lasting effects from the unique count as applied by the unit
  if(uqLast.length){ sw=sw||{from:[],to:[],guar:[]}; sw={from:sw.from,to:sw.to.concat(uqLast.filter(n=>!sw.to.includes(n))),guar:sw.guar||[]}; }
  const uqOn=UQ.pulses.length||UQ.dmgX!==1||UQ.spaX!==1, tg=Math.max(1,Number(prof.targets)||1);
- if(sw||pc||uqOn){ try{ nb=ulRows(u,Object.assign({},UL_DEF,prof,{passSwap:sw,passCase:pc}),false); }catch(e){} }
+ const PL=rwPlOf(u,rw), plCh=PL.nw!==PL.now, uN=plCh?rwUnit(u,{plim:PL.nw}):u; // a placement command: the new rows use the new limit (Honored One's ×placements etc.)
+ const T0=SU.trait&&TRAIT_BY_ID[SU.trait], one=!!(hasSU&&T0&&T0.id!=="none"&&(T0.honored||T0.plim1)), eff0=one?1:PL.now, eff1=one?1:PL.nw; // trait that drops the limit to 1: one placement on the field
+ if(sw||pc||uqOn||plCh){ try{ nb=ulRows(uN,Object.assign({},UL_DEF,prof,{passSwap:sw,passCase:pc}),false); }catch(e){} }
  const LF=rw.l1?1/(3*1.15):1; // level 1: stats ÷3 and without the 1.15x stat boost
  return R.map(r=>{ const pa=Number((rw.atk||{})[r.n])||0, ps=Number((rw.spa||{})[r.n])||0, b=base.find(x=>x.n===r.n), atk=Number(r.atk), spa=Number(r.spa)||0;
   const na=atk*(1+pa/100), ns=spa*(1+ps/100), d0=b?b.dps:0, bn=nb?nb.find(x=>x.n===r.n):null, dB=bn?bn.dps:d0; let d1=dB&&ns>0?dB*(1+pa/100)*(spa/ns):dB, uq=0;
@@ -10387,7 +10526,7 @@ function rwData(u){ const R=rwRows(u); if(!R.length) return null; const rw=(stat
    d1=d1*UQ.dmgX/(UQ.spaX||1);
    UQ.pulses.forEach(p=>{ const n=p.all?tg:1; let per=hitDmg*p.x; p.apply.forEach(a=>{ const q=peRule(peCanon(a)||a); if(q&&q.model==="dot") per+=atkB*p.x*(Number(q.pct)||0)/100*(Number(q.ticks)||1); else if(q&&q.model==="hit"&&!uqLast.includes(a)) per*=1+((q.chance!=null?Number(q.chance):100)/100)*((Number(q.mult)||1)-1); });
     uq+=per*n/p.T*(1+pa/100)*UQ.dmgX; }); d1+=uq; }
-  return {n:r.n,atk:atk*LF,spa,na:na*LF,ns,d0:d0*LF,d1:d1*LF,uq:uq*LF,pa,ps}; }); }
+  return {n:r.n,atk:atk*LF,spa,na:na*LF,ns,d0:d0*LF,d1:d1*LF,uq:uq*LF,pa,ps,pl0:PL.now,pl1:PL.nw,e0:eff0,e1:eff1,t0:d0*LF*eff0,t1:d1*LF*eff1}; }); }
 function rwSetupOn(S){ return !!S&&((S.trait&&S.trait!=="none")||Number(S.buf)>1||Number(S.cat)>1||Number(S.lead)>0||S.dr||S.am||S.bq||Number(S.hits)>1); }
 function rwSetupText(rw){ const S=rw.setup||{}, T=S.trait&&TRAIT_BY_ID[S.trait], L=[]; if(T&&T.id!=="none") L.push(T.name); if(Number(S.buf)>1) L.push(S.buf+"x buffer"); if(Number(S.cat)>1) L.push(S.cat+"x category buffer"); if(Number(S.lead)>0) L.push("+"+S.lead+"% lead");
  if(S.dr) L.push("Dr Stone (Senku) 1.3x"); if(S.am) L.push("All Might 1.25x"); if(S.bq) L.push("Blood Queen 1.3x"); if(Number(S.hits)>1) L.push(S.hits+" enemies hit"); return (rw.l1?"Level 1 stats":"Level 100 stats")+(L.length?" · "+L.join(", "):" · no buffs"); }
@@ -10395,10 +10534,12 @@ function rwFmt(v){ return Math.abs(v)>=1e6?(+(v/1e6).toFixed(2))+"M":Math.round(
 // Export rounding (v3.14.2): round ATK/DPS to clean numbers, e.g. 6,361,926 -> 6,300,000 (down) or 6,400,000 (up) at 2 significant figures.
 function expRoundOpt(){ const o=state.expRound||{}; return {mode:["exact","down","up","near"].includes(o.mode)?o.mode:"exact",sig:[1,2,3,4].includes(+o.sig)?+o.sig:2}; }
 function expRound(v,o){ v=Number(v)||0; if(!o||o.mode==="exact"||!v) return Math.round(v); const a=Math.abs(v), st=Math.pow(10,Math.max(0,Math.floor(Math.log10(a))+1-o.sig)); const f=o.mode==="down"?Math.floor:o.mode==="up"?Math.ceil:Math.round; return Math.sign(v)*f(+(a/st).toFixed(9))*st; }
-function rwLines(D,useNew,ro){ const L=k=>"{"+D.map(r=>k==="spa"?(+((useNew?r.ns:r.spa).toFixed(2))):expRound(useNew?(k==="atk"?r.na:r.d1):(k==="atk"?r.atk:r.d0),ro).toLocaleString("en-GB")).join(", ")+"}"; return {atk:L("atk"),spa:L("spa"),dps:L("dps")}; }
+function rwLines(D,useNew,ro){ const L=k=>"{"+D.map(r=>k==="spa"?(+((useNew?r.ns:r.spa).toFixed(2))):expRound(useNew?(k==="atk"?r.na:k==="team"?r.t1:r.d1):(k==="atk"?r.atk:k==="team"?r.t0:r.d0),ro).toLocaleString("en-GB")).join(", ")+"}"; return {atk:L("atk"),spa:L("spa"),dps:L("dps"),team:L("team")}; }
+function rwPlChanged(D){ return !!(D&&D.length&&D[0].pl1!=null&&D[0].pl1!==D[0].pl0); }
 function rwBlockHTML(D,ro){ // changed values: yellow when it's a buff (more ATK/DPS, lower SPA), red when it's a nerf. ro: export rounding
  const cell=(v,old,k)=>{ const ch=Math.abs(v-old)>1e-9*Math.max(1,Math.abs(old)); const up=k==="spa"?v<old:v>old; return `<span class="${ch?(up?"rw-buff":"rw-nerf"):""}">${k==="spa"?+v.toFixed(2):expRound(v,ro).toLocaleString("en-GB")}</span>`; };
- return `<div class="rw-block"><div><b>ATK</b> = {${D.map(r=>cell(r.na,r.atk,"atk")).join(", ")}}</div><div><b>SPA</b> = {${D.map(r=>cell(r.ns,r.spa,"spa")).join(", ")}}</div><div><b>DPS</b> = {${D.map(r=>cell(r.d1,r.d0,"dps")).join(", ")}}</div></div>`; }
+ const P=rwPlChanged(D)?D[0]:null; // placement limit changed: show the field total too (DPS × placements on the field)
+ return `<div class="rw-block"><div><b>ATK</b> = {${D.map(r=>cell(r.na,r.atk,"atk")).join(", ")}}</div><div><b>SPA</b> = {${D.map(r=>cell(r.ns,r.spa,"spa")).join(", ")}}</div><div><b>DPS</b> = {${D.map(r=>cell(r.d1,r.d0,"dps")).join(", ")}}</div>${P?`<div><b>Team DPS</b> <small class="rw-plx">(placements ${P.pl0} → ${P.pl1}${P.e1===1&&P.pl1>1?", trait keeps 1 on the field":""})</small> = {${D.map(r=>cell(r.t1,r.t0,"dps")).join(", ")}}</div>`:""}</div>`; }
 // ===== v4.1: Glyph's shared score overrides =====
 const OWNER_LOCK_SQL=`-- Only Glyph can add, change or remove score overrides and the meta tier settings.
 create policy "only Glyph sets tiers (add)" on admin_changes as restrictive for insert to authenticated
@@ -10466,10 +10607,10 @@ function openMetaTierEditor(){ if(!isAuditOwner()){ showToast("Only Glyph can ch
 function openAdminExport(){ const prevBody=document.querySelector(".axp-ov .axp-body"), keepY=prevBody?prevBody.scrollTop:0; document.querySelectorAll(".axp-ov").forEach(e=>e.remove()); const RO=expRoundOpt();
  const names=new Set([].concat(Object.keys(state.buffNotes||{}),Object.keys(state.profileEdits||{}),Object.keys(state.reworks||{}),Object.keys(ADMIN_SHARED.buffNotes),Object.keys(ADMIN_SHARED.reworks),Object.keys(ADMIN_SHARED.profileEdits)));
  const parts=[], txt=[]; [...names].sort().forEach(n=>{ const u=state.units.find(x=>x.name===n); if(!u) return; const rw=(state.reworks||{})[n]||ADMIN_SHARED.reworks[n], notes=sharedNotes(n).concat((state.buffNotes||{})[n]||[]), pe=(state.profileEdits||{})[n]||ADMIN_SHARED.profileEdits[n];
-  const D=rw?rwData(u):null, changed=D&&D.some(r=>r.pa||r.ps); if(!notes.length&&!pe&&!(rw&&(changed||rw.note||rw.uniq||rw.title))) return; let h=`<section class="axp-u"><h2>${esc(n)}${rw&&rw.title?` <small>${esc(rw.title)}</small>`:""}</h2>`; txt.push(n+(rw&&rw.title?" — "+rw.title:""));
+  const D=rw?rwData(u):null, changed=D&&(D.some(r=>r.pa||r.ps)||rwPlChanged(D)); if(!notes.length&&!pe&&!(rw&&(changed||rw.note||rw.uniq||rw.title))) return; let h=`<section class="axp-u"><h2>${esc(n)}${rw&&rw.title?` <small>${esc(rw.title)}</small>`:""}</h2>`; txt.push(n+(rw&&rw.title?" — "+rw.title:""));
   if(rw&&rw.note){ h+=`<p class="axp-note">${noteHTML(rw.note,200)}</p>`; txt.push(rw.note); }
   if(rw&&rw.uniq){ h+=`<div class="axp-uq"><b>Unique passive</b><p class="axp-note">${noteHTML(rw.uniq,200)}</p></div>`; txt.push("Unique passive: "+rw.uniq); }
-  if(changed||rwSwaps(rw.note)||(rw.uniq&&(()=>{ const q=rwUniqParse(rw.uniq); return q.pulses.length||q.dmgX!==1||q.spaX!==1||q.apply.length; })())){ const Lo=rwLines(D,true,RO); h+=rwBlockHTML(D,RO)+`<div class="axp-pe">${esc(rwSetupText(rw))}${rw.pcase==="best"?" · uneven passives at best case":""}</div>`; txt.push(rwSetupText(rw)); txt.push("ATK = "+Lo.atk,"SPA = "+Lo.spa,"DPS = "+Lo.dps); }
+  if(changed||rwSwaps(rw.note)||(rw.uniq&&(()=>{ const q=rwUniqParse(rw.uniq); return q.pulses.length||q.dmgX!==1||q.spaX!==1||q.apply.length; })())){ const Lo=rwLines(D,true,RO); h+=rwBlockHTML(D,RO)+`<div class="axp-pe">${esc(rwSetupText(rw))}${rw.pcase==="best"?" · uneven passives at best case":""}</div>`; txt.push(rwSetupText(rw)); txt.push("ATK = "+Lo.atk,"SPA = "+Lo.spa,"DPS = "+Lo.dps); if(rwPlChanged(D)) txt.push("Placements = "+D[0].pl0+" -> "+D[0].pl1,"Team DPS = "+Lo.team); }
   if(notes.length){ h+=`<ul class="axp-notes">${notes.map(x=>`<li>${noteHTML(x.t,200)}${x.by?` <em>— ${esc(x.by)}</em>`:""}</li>`).join("")}</ul>`; notes.forEach(x=>txt.push("• "+x.t+(x.by?" ("+x.by+")":""))); }
   if(pe){ h+=`<div class="axp-pe">Profile text edited${pe.who?` · character: ${esc(pe.who)}`:""}${pe.series?` · series: ${esc(pe.series)}`:""}</div>`; }
   parts.push(h+"</section>"); txt.push(""); });
@@ -10579,12 +10720,13 @@ document.addEventListener("click",e=>{ const a=e.target.closest&&e.target.closes
 // ("deal 100% of their damage" -> 100% red). Time stamps are pink: 1-3s light, 4-7s warm, 8s+ dark.
 function noteCore(t,hue,st){ st=st||{pend:null}; const E=x=>x.replace(/[.*+?^${}()|[\]\\]/g,"\\$&");
  const pas=NOTE_PASSIVES().map(E).join("|"), SW="(?:Total\\s+)?(?:DMG|Dmg|Damage|ATK|Attack|RNG|Range|SPA|Cost)", NUM="[+-]?\\d+(?:\\.\\d+)?\\s*(?:%|[xX](?![a-zA-Z]))";
- const re=new RegExp(`(\\[[^\\]\\n]+\\])|(${NUM})\\s*(${SW})\\b|\\b(${SW})\\s*([+-]\\d+(?:\\.\\d+)?\\s*(?:%|[xX](?![a-zA-Z]))?)|\\b(${SW})\\b|(${NUM})|(\\n)${pas?`|\\b(${pas})\\b`:""}|(?<tm>\\b\\d+(?:\\.\\d+)?\\s*(?:seconds?|secs?|s)\\b)|(?<gu>${GUAR_RE_SRC})`,"gi");
+ const re=new RegExp(`(\\[[^\\]\\n]+\\])|(${NUM})\\s*(${SW})\\b|\\b(${SW})\\s*([+-]\\d+(?:\\.\\d+)?\\s*(?:%|[xX](?![a-zA-Z]))?)|\\b(${SW})\\b|(${NUM})|(\\n)${pas?`|\\b(${pas})\\b`:""}|(?<tm>\\b\\d+(?:\\.\\d+)?\\s*(?:seconds?|secs?|s)\\b)|(?<gu>${GUAR_RE_SRC})|(?<pl>\\bplacements?(?:\\s+limits?)?(?:\\s*(?:changed?|set))?(?:\\s+(?:from|to|=|:|is|becomes?|of))?\\s*:?\\s*\\d+(?:\\s*(?:-+>|>|→|➜|=>|⇒|\\bto\\b)\\s*\\d+)?|\\bplacements?\\s+limits?\\b)`,"gi");
  const swRe=new RegExp(`\\b(${SW})\\b`,"i"), nextStat=i=>{ const nl=src.indexOf("\n",i), seg=src.slice(i,nl<0?src.length:nl).replace(/\[[^\]\n]*\]/g," "), mm=seg.match(swRe); return mm?statOf(mm[1]):null; };
  const ic=`hsl(${hue},80%,66%)`; let out="", last=0, m; const src=String(t||"");
  const statOf=g=>NOTE_STAT[noteStat(String(g).replace(/^Total\s+/i,""))]||"#e5e7eb", B=(c,w)=>`<b style="color:${c}">${w}</b>`;
  while((m=re.exec(src))){ out+=esc(src.slice(last,m.index)); const w=esc(m[0]);
-  if(m.groups&&m.groups.gu){ out+=`<b style="color:#fff;text-decoration:underline;text-decoration-color:#fbbf24;text-underline-offset:3px">${w}</b>`; }
+  if(m.groups&&m.groups.pl){ out+=`<b class="nc-pl" title="Command word: sets the rework's placement limit">${w.replace(/-*&gt;|=&gt;/g,"➜")}</b>`; } // v6.12 command word
+  else if(m.groups&&m.groups.gu){ out+=`<b style="color:#fff;text-decoration:underline;text-decoration-color:#fbbf24;text-underline-offset:3px">${w}</b>`; }
   else if(m.groups&&m.groups.tm){ const v=parseFloat(m.groups.tm); out+=B(v>=8?"#db2777":v>=4?"#f472b6":"#fbcfe8",w); }
   else if(m[1]){ const inner=m[1].slice(1,-1), bits=inner.split(/(\s*(?:\+|&|,|\band\b)\s*)/i);
    if(bits.filter((b,i)=>i%2===0).every(b=>notePassiveName(b))) out+=`[${bits.map((b,i)=>i%2?esc(b):B(passiveColor(notePassiveName(b)),esc(b.trim()))).join("")}]`; else out+=B(ic,w); }
@@ -10637,7 +10779,7 @@ function pfReveal(ov){ const old=_pfOld; _pfOld=null; if(!old) return; const sc=
  const imgs=[...ov.querySelectorAll("img")].slice(0,4);
  Promise.race([Promise.all(imgs.map(i=>i.decode?i.decode().catch(()=>{}):0)),new Promise(r=>setTimeout(r,350))]).then(()=>{ ov.scrollTop=sc; ov.style.transition="opacity .28s ease"; requestAnimationFrame(()=>{ ov.style.opacity="1"; }); setTimeout(()=>{ old.remove(); ov.style.transition=""; },320); }); }
 // ===== Special animations: every one has an on/off switch (Settings > Special animations, and a button where it plays). Add new ones to ANIMS.
-const ANIMS=[{k:"dock",n:"Quick dock",d:"The side dock: the panel sliding in, colour fades and the screen blur"},{k:"maho",n:"Mahoraga awakening",d:"Tamer Fuko's Mahoraga and The Fallen's Divine Treasure (Agito & Mahoraga)"},{k:"knight",n:"Griffith forms",d:"Eclipse / Darkness / Holy Knight switch on the profile"}];
+const ANIMS=[{k:"dock",n:"Quick dock",d:"The side dock: the panel sliding in, colour fades and the screen blur"},{k:"maho",n:"Mahoraga awakening",d:"Tamer Fuko's Mahoraga and The Fallen's Divine Treasure (Agito & Mahoraga)"},{k:"knight",n:"Griffith forms",d:"Eclipse / Darkness / Holy Knight switch on the profile"},{k:"rwghost",n:"Rework preview ghost",d:"The pulsing dashed outline (and smooth scroll) on a rework preview in the Tier List"}];
 function animReduced(){ try{ return !!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches); }catch(e){ return false; } }
 function animOn(k){ return !(state.animOff&&state.animOff[k])&&!animReduced(); }
 function animSet(k,on){ state.animOff=state.animOff||{}; state.animOff[k]=!on; persist(); }
@@ -10743,10 +10885,10 @@ function openProfile(u,keepForm){
   const ab=ov.querySelector("[data-knanim]"); if(ab) ab.addEventListener("click",()=>{ animSet("knight",!animOn("knight")); ab.classList.toggle("off",!animOn("knight")); ab.querySelector("b").textContent=animOn("knight")?"On":"Off"; }); }
  { const lab=ov.querySelector("#pfLab"); if(!u.ulab) u.ulab=Object.assign({},UL_DEF,{profile:"max"});
   const drawLab=()=>{ const h=ulHTML(u); if(!h){ lab.innerHTML=`<div class="wk-note">No upgrade stats recorded for this unit yet.</div>`; return; } lab.innerHTML=h; lab.querySelectorAll("[data-ulfs]").forEach(b=>b.remove()); lab.classList.remove("ul-full"); ulBind(lab,u,n=>{ if(n==null) drawLab(); }); lab.classList.remove("ul-full"); };
-  drawLab(); }
+  drawLab(); ov._drawLab=drawLab; }
  const drawAdmin=()=>{ const box=ov.querySelector("#pfAdmin"); if(!box) return; state.buffNotes=state.buffNotes||{}; state.profileEdits=state.profileEdits||{}; state.reworks=state.reworks||{}; const notes=(state.buffNotes||{})[u.name]||[], shN=sharedNotes(u.name), adm=isAdmin();
   if(!notes.length&&!shN.length&&!adm){ box.innerHTML=""; return; }
-  iconHueFor(u,hue=>{ const PEx=(state.profileEdits||{})[u.name]||{};
+  iconHueFor(u,hue=>{ const PEx=(state.profileEdits||{})[u.name]||{}; let rwCh=false; try{ if(adm&&state.reworks[u.name]&&rwRows(u).length) rwCh=rwApplyCmds(u,state.reworks[u.name]); }catch(e){ console.warn(e); }
    box.innerHTML=`<div class="pf-sec adm-sec"><h3>Buff notes &amp; ideas${adm?` <small class="adm-badge">Admin</small>`:""}</h3>
    ${shN.length?`<div class="adm-notes" style="margin-bottom:8px;">${shN.map(n=>`<div class="adm-note"><div class="adm-nt">${noteHTML(n.t,hue)}${n.by?`<div class="adm-by">— ${esc(n.by)}</div>`:""}</div></div>`).join("")}</div>`:""}
    ${notes.length?`<div class="adm-notes">${notes.map((n,k)=>`<div class="adm-note"><div class="adm-nt">${noteHTML(n.t,hue)}${n.by?`<div class="adm-by">— ${esc(n.by)}</div>`:""}</div>${adm?`<div class="adm-na"><button class="btn" data-nedit="${k}">Edit</button><button class="btn" data-ndel="${k}">Delete</button></div>`:""}</div>`).join("")}</div>`:(shN.length?"":`<div class="wk-note">No notes yet.</div>`)}
@@ -10757,6 +10899,7 @@ function openProfile(u,keepForm){
     <label class="field" style="margin-top:10px;">Title<input id="rwTitle" value="${esc(rw.title||"")}" placeholder="e.g. Ichigo &amp; Ulquiorra rework"></label>
     <label class="field" style="margin-top:8px;">Changes (passives, synergies...)<textarea id="rwNote" rows="3" placeholder="e.g. 150% damage increase, passive change from [Strongest] -> [Unstoppable], guaranteed Superpower when placed with Uchigo [Madness]">${esc(rw.note||"")}</textarea></label>
     <div class="rw-prev" id="rwPrev">${rw.note?noteHTML(rw.note,hue):""}</div>
+    <div class="rw-cmd" id="rwCmd">${rwCmdHTML(u,rw)}</div>
     <label class="field" style="margin-top:8px;">Unique passive<textarea id="rwUniq" rows="3" placeholder="e.g. Guaranteed [Superpower] when placed with [Uchigo [Mad]++]: write a unit's name in [ ] to link their profile">${esc(rw.uniq||"")}</textarea></label>
     <div class="rw-prev" id="rwUniqPrev">${rw.uniq?noteHTML(rw.uniq,hue):""}</div>
     <div class="rw-pas" id="rwPas"></div>
@@ -10774,7 +10917,7 @@ function openProfile(u,keepForm){
     <div class="rw-grid"><div class="rw-h">Upg</div><div class="rw-h">ATK</div><div class="rw-h">ATK %</div><div class="rw-h">SPA</div><div class="rw-h">SPA %</div><div class="rw-h">DPS</div>
     ${D.map(r=>`<div class="rw-n">${r.n===0?"Place":r.n}</div><div class="rw-v" data-rwa="${r.n}">${rwFmt(r.na)}</div><input type="number" step="5" data-rwp="atk" data-n="${r.n}" value="${r.pa||""}" placeholder="0"><div class="rw-v" data-rws="${r.n}">${+r.ns.toFixed(2)}</div><input type="number" step="1" data-rwp="spa" data-n="${r.n}" value="${r.ps||""}" placeholder="0"><div class="rw-v" data-rwd="${r.n}">${rwFmt(r.d1)}</div>`).join("")}</div>
     <div class="wk-note" style="margin:8px 0 0;">ATK and SPA are the game stats (level 100 includes the 1.15x stat boost; level 1 is ÷3 without it). % changes apply to that upgrade only. DPS uses the setup above (unbuffed if none) and any passive swaps written above.</div>
-    <div class="row" style="gap:8px;justify-content:flex-end;margin-top:8px;"><button class="btn" id="rwClear">Clear draft</button><button class="btn" id="rwExport">Export all changes</button></div></details>`; })()}
+    <div class="row" style="gap:8px;justify-content:flex-end;margin-top:8px;flex-wrap:wrap;"><button class="btn" id="rwClear">Clear draft</button><button class="btn" id="rwExport">Export all changes</button><button class="btn btn-accent" id="rwPreview" title="Score this draft against the real roster and show where it would land. Nothing is changed.">Preview on tier list</button></div></details>`; })()}
    <details class="adm-edit"><summary>Edit profile text</summary><div class="st-grid" style="grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;"><label class="field">Character<input id="admWho" value="${esc(PEx.who||"")}" placeholder="${esc(who)}"></label><label class="field">Series<input id="admSeries" value="${esc(PEx.series||"")}" placeholder="${esc(series)}"></label></div>
    <label class="field" style="margin-top:8px;">Description<textarea id="admBlurb" rows="4" placeholder="${esc((A&&A.blurb)||"")}">${esc(PEx.blurb||"")}</textarea></label><div class="row" style="gap:8px;justify-content:flex-end;margin-top:8px;"><button class="btn" id="admReset">Reset to default</button><button class="btn btn-accent" id="admSave">Save profile</button></div></details>`:""}</div>`;
    if(!adm) return; const ta=box.querySelector("#admNote"), pv=box.querySelector("#admPrev"); ta.addEventListener("input",()=>{ pv.innerHTML=ta.value?noteHTML(ta.value,hue):""; });
@@ -10784,7 +10927,7 @@ function openProfile(u,keepForm){
    box.querySelectorAll("[data-nedit]").forEach(b=>b.addEventListener("click",()=>{ const k=+b.dataset.nedit; ta.value=state.buffNotes[u.name][k].t; const gone=state.buffNotes[u.name].splice(k,1)[0]; if(gone) cloudDelete(gone.id); persist(); pv.innerHTML=noteHTML(ta.value,hue); b.closest(".adm-note").remove(); ta.focus(); }));
    box.querySelector("#admSave").addEventListener("click",()=>{ const v={who:box.querySelector("#admWho").value.trim(),series:box.querySelector("#admSeries").value.trim(),blurb:box.querySelector("#admBlurb").value.trim()}; Object.keys(v).forEach(k=>{ if(!v[k]) delete v[k]; });
     if(Object.keys(v).length){ state.profileEdits[u.name]=v; cloudUpsert("profile",u.name,v); } else { delete state.profileEdits[u.name]; cloudRemoveKind("profile",u.name); } persist(); showToast("Profile saved"); openProfile(u); });
-   { const st=box.querySelector("#rwStart"); if(st) st.addEventListener("click",()=>{ state.reworks[u.name]={atk:{},spa:{},by:adminUser(),ts:Date.now()}; persist(); cloudUpsert("rework",u.name,state.reworks[u.name]); drawAdmin(); }); }
+   { const st=box.querySelector("#rwStart"); if(st) st.addEventListener("click",()=>{ state.reworks[u.name]={atk:{},spa:{},by:adminUser(),ts:Date.now()}; persist(); cloudUpsert("rework",u.name,state.reworks[u.name]); drawAdmin(); if(ov._drawLab) ov._drawLab(); }); }
    if(box.querySelector(".rw-edit")){ const RW=()=>(state.reworks[u.name]=state.reworks[u.name]||{atk:{},spa:{},by:adminUser()});
     const pasLine=()=>{ const r=state.reworks[u.name]||{}, sw=rwSwaps(r.note), cur=unitPassives(u); const el=box.querySelector("#rwPas"); if(!el) return;
      const G=rwGuarList((r.note||"")+"\n"+(r.uniq||"")), base0=(()=>{ if(!sw) return cur.slice(); const k=cur.filter(n=>!sw.from.includes(n)); return k.concat(sw.to.filter(n=>!k.includes(n))); })();
@@ -10801,17 +10944,24 @@ function openProfile(u,keepForm){
      r.note=t; if(ta) ta.value=t; box.querySelector("#rwPrev").innerHTML=t?noteHTML(t,hue):""; upd(); sv(); })); }
     pasLine();
     box.querySelectorAll("[data-rwc]").forEach(b=>b.addEventListener("click",()=>{ const r=RW(); r.pcase=b.dataset.rwc==="best"?"best":"avg"; box.querySelectorAll("[data-rwc]").forEach(x=>x.classList.toggle("on",x===b)); upd(); sv(); }));
-    const upd=()=>{ const D=rwData(u); pasLine(); box.querySelector("#rwSum").innerHTML=rwBlockHTML(D); D.forEach(r=>{ const q=(a)=>box.querySelector(`[${a}="${r.n}"]`); q("data-rwa").textContent=rwFmt(r.na); q("data-rws").textContent=+r.ns.toFixed(2); q("data-rwd").textContent=rwFmt(r.d1); }); };
+    let lt=0; const labRw=()=>{ if(!(u.ulab&&u.ulab.rw)||!ov._drawLab) return; clearTimeout(lt); lt=setTimeout(()=>{ try{ ov._drawLab(); }catch(e){} },300); }; // Upgrade Lab showing the draft follows it
+    const upd=()=>{ labRw(); const D=rwData(u); pasLine(); box.querySelector("#rwSum").innerHTML=rwBlockHTML(D); D.forEach(r=>{ const q=(a)=>box.querySelector(`[${a}="${r.n}"]`); q("data-rwa").textContent=rwFmt(r.na); q("data-rws").textContent=+r.ns.toFixed(2); q("data-rwd").textContent=rwFmt(r.d1); }); };
     let pt=0; const sv=()=>{ _cloudDirty.add(u.name); clearTimeout(pt); pt=setTimeout(()=>{ const r=state.reworks[u.name]; if(r){ r.ts=Date.now(); r.by=adminUser(); persist(); cloudUpsert("rework",u.name,r); } },700); };
-    box.querySelectorAll("[data-rwp]").forEach(el=>el.addEventListener("input",()=>{ const r=RW(), k=el.dataset.rwp; r[k]=r[k]||{}; if(el.value===""||isNaN(Number(el.value))) delete r[k][el.dataset.n]; else r[k][el.dataset.n]=Number(el.value); upd(); sv(); }));
-    let nt=0; box.querySelector("#rwNote").addEventListener("input",e=>{ RW().note=e.target.value; box.querySelector("#rwPrev").innerHTML=e.target.value?noteHTML(e.target.value,hue):""; clearTimeout(nt); nt=setTimeout(upd,250); sv(); });
+    box.querySelectorAll("[data-rwp]").forEach(el=>el.addEventListener("input",()=>{ const r=RW(), k=el.dataset.rwp, n=el.dataset.n; r[k]=r[k]||{}; r.rwMan=r.rwMan||{atk:{},spa:{}}; const man=r.rwMan[k]=r.rwMan[k]||{};
+     if(el.value===""||isNaN(Number(el.value))){ delete r[k][n]; delete man[n]; if(r.cmdAuto&&r.cmdAuto[k]) delete r.cmdAuto[k][n]; } else { r[k][n]=Number(el.value); man[n]=1; } upd(); cmdShow(); sv(); })); // a typed row wins over the note's command words
+    const syncRw=()=>{ const r=RW(); box.querySelectorAll("[data-rwp]").forEach(el=>{ if(el===document.activeElement) return; const v=(r[el.dataset.rwp]||{})[el.dataset.n]; const t=v==null||v===0?"":String(v); if(el.value!==t) el.value=t; }); };
+    const cmdShow=()=>{ const c=box.querySelector("#rwCmd"); if(c){ const h=rwCmdHTML(u,RW()); if(c.innerHTML!==h) c.innerHTML=h; } };
+    let nt=0; box.querySelector("#rwNote").addEventListener("input",e=>{ RW().note=e.target.value; box.querySelector("#rwPrev").innerHTML=e.target.value?noteHTML(e.target.value,hue):""; clearTimeout(nt); nt=setTimeout(()=>{ const r=RW(); if(rwApplyCmds(u,r)) syncRw(); cmdShow(); upd(); },250); sv(); }); // command words parse once typing pauses (no per-key redraws)
+    if(rwCh) sv();
+    { const pb=box.querySelector("#rwPreview"); if(pb) pb.addEventListener("click",()=>{ clearTimeout(nt); const r=RW(); if(rwApplyCmds(u,r)){ syncRw(); upd(); sv(); } pb.disabled=true; pb.textContent="Scoring…";
+      setTimeout(()=>{ try{ rwPreviewStart(u); const cl=ov.querySelector('[data-pf="close"]'); if(cl) cl.click(); } catch(e){ console.error(e); showToast("Couldn't preview this rework"); } finally{ pb.disabled=false; pb.textContent="Preview on tier list"; } },30); }); }
     box.querySelector("#rwTitle").addEventListener("input",e=>{ RW().title=e.target.value; sv(); });
     let ut=0; box.querySelector("#rwUniq").addEventListener("input",e=>{ RW().uniq=e.target.value; box.querySelector("#rwUniqPrev").innerHTML=e.target.value?noteHTML(e.target.value,hue):""; clearTimeout(ut); ut=setTimeout(upd,250); sv(); });
     const updAll=()=>{ upd(); const t=box.querySelector("#rwSetupTxt"); if(t) t.textContent=rwSetupText(RW()); };
     box.querySelectorAll("[data-rwl]").forEach(b=>b.addEventListener("click",()=>{ RW().l1=b.dataset.rwl==="1"; box.querySelectorAll("[data-rwl]").forEach(x=>x.classList.toggle("on",x===b)); updAll(); sv(); }));
     box.querySelectorAll("[data-rwsu]").forEach(el=>el.addEventListener(el.tagName==="SELECT"?"change":"input",()=>{ const r=RW(); r.setup=r.setup||{}; const k=el.dataset.rwsu; if(el.value===""||el.value==="none"||(k!=="trait"&&isNaN(Number(el.value)))) delete r.setup[k]; else r.setup[k]=k==="trait"?el.value:Number(el.value); updAll(); sv(); }));
     box.querySelectorAll("[data-rwsc]").forEach(b=>b.addEventListener("click",()=>{ const r=RW(); r.setup=r.setup||{}; const k=b.dataset.rwsc; r.setup[k]=!r.setup[k]; b.classList.toggle("on",!!r.setup[k]); updAll(); sv(); }));
-    box.querySelector("#rwClear").addEventListener("click",()=>{ delete state.reworks[u.name]; persist(); cloudRemoveKind("rework",u.name); drawAdmin(); });
+    box.querySelector("#rwClear").addEventListener("click",()=>{ delete state.reworks[u.name]; persist(); cloudRemoveKind("rework",u.name); drawAdmin(); if(ov._drawLab) ov._drawLab(); });
     box.querySelector("#rwExport").addEventListener("click",openAdminExport); }
    box.querySelector("#admReset").addEventListener("click",()=>{ delete state.profileEdits[u.name]; persist(); cloudRemoveKind("profile",u.name); openProfile(u); }); }); };
  ov._redrawAdmin=drawAdmin;
@@ -12347,7 +12497,7 @@ function bestTraitFrom(text){
 }
 function bdDefaults(u){
  const w=wikiInfoFor(u)||{};
- return {up:999,lvl:LEVEL_MAX,mod:true,trait:bestTraitFrom(w.n)||"none",tOn:false,pl:Math.max(1,parseInt(w.pl)||1),
+ return {up:999,lvl:LEVEL_MAX,mod:true,trait:bestTraitFrom(w.n)||"none",tOn:false,pl:Math.max(1,parseInt((u&&u._plOv)||w.pl)||1),
   lOn:false,lAtk:0,lSpa:0,lRng:0,lCost:0,cOn:false,cMult:1.45,sOn:false,sMult:1,rOn:true,_raiseOk:hasRaiseAtk(u),rMax:2.5,rPer:0,rWave:0,aOn:false,aPct:50,purOn:false,absOn:false,amOn:false,bqOn:false,drOn:false,pxdOn:false};
 }
 function bdState(u){
@@ -12532,7 +12682,8 @@ document.addEventListener("keydown",e=>{ if(e.key!=="Escape") return; if(_ulFull
  // Esc closes the top pop-up: use its own close button so its clean-up runs, otherwise clear the layer.
  const L=document.getElementById("modalLayer"); if(L&&L.children.length){ const x=L.querySelector(".close-x,[id$=CloseBtn],[id$=Close]"); if(x) x.click(); else L.innerHTML=""; return; }
  const ls=document.getElementById("lockSettings"); if(ls&&ls.classList.contains("active")){ const c=ls.querySelector("#lockSettingsClose,#lockSettingsBack,.lock-settings-close,[data-close]"); if(c) c.click(); else ls.classList.remove("active"); } });
-const UL_DEF={uqPlace:false,physDot:false,atkPct:0,spaPct:0,spaSet:"",pl:"",rngPct:0,targets:1,extraX:1,profile:"build",upMods:[]};
+const UL_DEF={uqPlace:false,physDot:false,atkPct:0,spaPct:0,spaSet:"",pl:"",rngPct:0,targets:1,extraX:1,profile:"build",upMods:[],rw:false};
+function ulRwOn(u,S){ return !!(S&&S.rw&&isAdmin()&&u&&((state.reworks||{})[u.name]||ADMIN_SHARED.reworks[u.name])); } // v6.12: Upgrade Lab drawn with the unit's rework draft (admins)
 // Per-upgrade changes: replace what one upgrade gives (its ATK / SPA / range step over the upgrade before), later upgrades keep their own steps.
 function ulUpSteps(rows){ return rows.map((r,i)=>{ const p=rows[i-1]; const st=(k)=>p&&Number(p[k])>0&&Number(r[k])>0?(Number(r[k])/Number(p[k])-1)*100:0; return {n:r.n,atk:st("atk"),spa:st("spa"),rng:st("rng")}; }); }
 function ulUpMult(rows,mods){ const M=(mods||[]).filter(m=>m&&m.n!=null), one=()=>({atk:1,spa:1,rng:1}); if(!M.length) return rows.map(one);
@@ -12543,6 +12694,7 @@ function ulUpMult(rows,mods){ const M=(mods||[]).filter(m=>m&&m.n!=null), one=()
 function ulScen(u){ u.ulab=Object.assign({},UL_DEF,u.ulab||{}); u.ulab.upMods=Array.isArray(u.ulab.upMods)?u.ulab.upMods.slice():[]; return u.ulab; }
 function ulActive(S){ return Object.keys(UL_DEF).filter(k=>JSON.stringify(S[k])!==JSON.stringify(UL_DEF[k])); }
 function ulScenLines(u,S){ const L=[];
+ if(ulRwOn(u,S)){ const rw=(state.reworks||{})[u.name]||ADMIN_SHARED.reworks[u.name], PL=rwPlOf(u,rw); L.push(`Rework draft${rw.title?" ("+rw.title+")":""}${PL.nw!==PL.now?`, placements ${PL.now} -> ${PL.nw}`:""}`); }
  if(S.profile==="max") L.push("Buffs: max potential (best trait, 130% lead, best buffer & category)"); else if(S.profile==="bare") L.push("Buffs: none (bare unit, level and stat mods only)");
  if(S.uqPlace) L.push("Passives & manuals active from placement at full uptime");
  if(S.physDot) L.push("Physical passives (Overpower, Critical...) multiply DOT instead of adding");
@@ -12565,6 +12717,7 @@ function ulBuild(u,S){ const b0=bdState(u);
 function ulPhysDot(c){ const pe=c.pe||{parts:[]}, R=c.prules||{}; let hm=1; (pe.parts||[]).forEach(p=>{ const r=R[p.n]; if(p.kind==="hit"&&r&&!(Number(r.dot)>0)) hm*=p.m||1; });
  let d=c.dot||0; (pe.parts||[]).forEach(p=>{ if(p.kind!=="dot") return; const r=R[p.n]||{}; d+=(p.dps||0)*(r.physImmune?1:hm); }); return d; }
 function ulRows(u,S,base){
+ if(!base&&ulRwOn(u,S)){ const m=reworkMods(u); if(m) u=rwUnit(u,m); } // the rework's ATK / SPA per upgrade, placement limit and passive swap (a copy: the real unit isn't touched)
  const rows=bdRows(u); if(!rows.length) return [];
  const B=ulBuild(u,base?Object.assign({},UL_DEF,{profile:S.profile}):S), maxBaseSpa=Number(rows[rows.length-1].spa)||0;
  const pl=(!base&&S.pl!==""&&Number(S.pl)>0)?Number(S.pl):B.pl;
@@ -12593,8 +12746,8 @@ function ulHTML(u){
   <div class="ul-dl"><button type="button" class="btn ul-fsbtn" data-ulfs title="${_ulFull?"Exit full screen (Esc)":"Open full screen"}">${_ulFull?"✕ Close":"⛶ Full screen"}</button><button type="button" class="btn btn-accent" data-uldl="xlsx">⬇ Excel</button><button type="button" class="btn" data-uldl="csv">CSV</button></div></div>
  <div class="ul-scen">
   <div class="ul-seg" role="group" aria-label="Buff profile">${[["build","Your build"],["max","Max potential"],["bare","No buffs"]].map(([k,l])=>`<button type="button" data-ulp="${k}" class="${S.profile===k?"on":""}">${l}</button>`).join("")}</div>
-  <div class="ul-chips">${chip("uqPlace","Abilities from placement","Passives and manuals active from placement at full uptime")}${chip("physDot","Physical × DOT","Overpower / Critical / other physical multipliers also multiply DOT, instead of only hits")}</div>
-  <div class="ul-nums">${num("atkPct","Base damage","5","0","%")}${num("spaPct","SPA change","5","0","%")}${num("spaSet","Set base SPA","0.05","—","s")}${num("rngPct","Range","5","0","%")}${num("pl","Placements","1",String(b.pl||1),"")}${num("targets","Enemies hit","1","1","")}${num("extraX","Extra ×","0.05","1","")}</div>
+  <div class="ul-chips">${isAdmin()&&((state.reworks||{})[u.name]||ADMIN_SHARED.reworks[u.name])?chip("rw","Rework draft","Use this unit's rework draft: its ATK / SPA per upgrade, placement limit and passive swaps (compare with the baseline column)"):""}${chip("uqPlace","Abilities from placement","Passives and manuals active from placement at full uptime")}${chip("physDot","Physical × DOT","Overpower / Critical / other physical multipliers also multiply DOT, instead of only hits")}</div>
+  <div class="ul-nums">${num("atkPct","Base damage","5","0","%")}${num("spaPct","SPA change","5","0","%")}${num("spaSet","Set base SPA","0.05","—","s")}${num("rngPct","Range","5","0","%")}${num("pl","Placements","1",String(ulRwOn(u,S)?rwPlOf(u,(state.reworks||{})[u.name]||ADMIN_SHARED.reworks[u.name]).nw:(b.pl||1)),"")}${num("targets","Enemies hit","1","1","")}${num("extraX","Extra ×","0.05","1","")}</div>
   ${(()=>{ const R=bdRows(u), st=ulUpSteps(R), M=S.upMods||[], fx=v=>(v>=0?"+":"")+Math.round(v)+"%"; const pick=st.filter((x,i)=>i>0);
    return `<div class="ul-ups"><div class="ul-ups-h"><b>Upgrade changes</b><span>Change what an upgrade gives over the one before. Only that upgrade changes; blank keeps the game's value.</span></div>
    ${M.length?`<div class="ul-uplist">${M.map((m,k)=>{ const g=st.find(x=>+x.n===+m.n)||{atk:0,spa:0,rng:0}; return `<div class="ul-uprow"><b>Upg ${m.n}</b>
@@ -12877,7 +13030,7 @@ function sgStageAbilities(st){ const S=SG_STAGES[st-1]; if(!S) return []; const 
  if(S.kuro) fx.hX=1+10/390*5; // Kurohitsugi: 10x ATK every 390s, averaged onto hits (5s SPA)
  return [{n:`${S.n} (Soul Evolution)`,k:"Form",fx:fx,c:S.info,up:100,on:true,_sg:st}]; }
 function calcBuffed(u,opts){
- opts=opts||{};
+ opts=opts||{}; if(!opts.passSwap&&u&&u._passSwap) opts=Object.assign({},opts,{passSwap:u._passSwap}); // what-if / rework copies carry their passive swap
  const b=opts.build||(opts.std?Object.assign(bdDefaults(u),{up:999}):bdState(u)), rows=bdRows(u); if(!rows.length) return null;
  const purify=!!(opts.purify||(!opts.std&&!opts.build&&b.purOn)||(opts.build&&b.purOn)), absolute=!!(opts.absolute||(!opts.std&&!opts.build&&b.absOn)||(opts.build&&b.absOn));
  const row=rows.find(r=>r.n===b.up)||rows[rows.length-1];
