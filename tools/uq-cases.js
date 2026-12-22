@@ -76,3 +76,5 @@ const CASES=[
 let fail=0; CASES.forEach(([t,chk])=>{ let ok=false, P, M; try{ P=uqParse(t,U); M=uqModel(P,U); ok=!!chk(P,M); }catch(e){ console.log("  CRASH "+t+": "+e.message); }
  if(!ok){ fail++; console.log("FAIL  "+t+"\n      fx="+JSON.stringify((P&&P.fx||[]).map(f=>[f.t,f.x,f.pct,f.name||f.k||f.stat,f.trig&&f.trig.t])).slice(0,240)+" rest="+JSON.stringify(P&&P.unparsed)+"\n      M="+JSON.stringify(M&&{p:M.pulses,dmgX:M.dmgX,spaX:M.spaX,kit:M.kit,feat:M.feat,rm:M.remove,add:M.addPass}).slice(0,300)); } });
 console.log(`${CASES.length-fail}/${CASES.length} cases pass`); process.exitCode=fail?1:0;
+
+require("./intent-cases.js"); // v7.3 intent lexicon cases (amplify / dampen / double / allies / enemies / SPA / ambiguity picks)
