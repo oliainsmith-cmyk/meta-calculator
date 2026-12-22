@@ -32,5 +32,5 @@ const run=(list,label)=>{ let n=0,full=0,part=0,none=0; const pat={}, bad=[];
  console.log(`${label}: ${n} clauses, fully understood ${full} (${(100*full/Math.max(1,n)).toFixed(1)}%), partly ${part}, not at all ${none}`);
  const top=Object.entries(pat).sort((a,b)=>b[1]-a[1]).slice(0,25); if(top.length) console.log("  most common words left over: "+top.map(([w,c])=>w+" ×"+c).join(", "));
  if(process.argv.includes("-v")) bad.forEach(b=>console.log("  "+b)); };
-run(Object.keys(UQ_DATA).map(k=>[k,UQ_DATA[k].w]),"UQ_DATA ("+Object.keys(UQ_DATA).length+" units)");
-run(PHRASES.map(t=>["Test unit",t]),"Test phrasings ("+PHRASES.length+")");
+if(!process.argv.includes("--quiet")){ run(Object.keys(UQ_DATA).map(k=>[k,UQ_DATA[k].w]),"UQ_DATA ("+Object.keys(UQ_DATA).length+" units)");
+run(PHRASES.map(t=>["Test unit",t]),"Test phrasings ("+PHRASES.length+")"); }
