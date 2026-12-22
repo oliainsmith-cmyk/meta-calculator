@@ -5673,7 +5673,8 @@ function rwUnit(u,mods){ mods=mods||{}; const c=Object.assign({},u), aA=1+(Numbe
   return Math.min(1+f,Math.max(1,UQ_X_CAP/dX)); }; // pulses never take the unit past UQ_X_CAP (6x) of its own damage
  c.upgrades=bdRows(u).map(r=>{ const o=strip(r), a=Number(o.atk)||0, sp=Number(o.spa)||0;
   if(sp>0) o.spa=Math.max(0.01,sp*(1+rwModPct(mods.spa,o.n)/100)*sA/sX);
-  if(a>0){ const a1=a*(1+rwModPct(mods.atk,o.n)/100)*aA; o.atk=a1*dX*pulseF(Number(o.spa)||0,a1); } return o; }); // a pulse of x × one hit every T s = x·SPA/T more damage per attack, folded into ATK
+  if(a>0){ const a1=a*(1+rwModPct(mods.atk,o.n)/100)*aA; o.atk=a1*dX*pulseF(Number(o.spa)||0,a1); }
+  if((mods.rngX||mods.rngAdd)&&Number(o.rng)>0) o.rng=Math.max(1,Number(o.rng)*(Number(mods.rngX)||1)+(Number(mods.rngAdd)||0)); if(mods.costX&&Number(o.cost)>0) o.cost=Math.round(Number(o.cost)*Number(mods.costX)); return o; }); // v7.3.1 range / cost // a pulse of x × one hit every T s = x·SPA/T more damage per attack, folded into ATK
  if(UQ){ if(UQ.kit){ c.kit=Object.assign({},u.kit||{},UQ.kit); if(UQ.kit.nuke&&UQ.nukeG&&!u.nukeG){ const k0=Object.keys(KIT_DEFAULT).find(n=>normUnitName(n)===normUnitName(u.name)); if(!(k0&&KIT_DEFAULT[k0].nuke)) c.nukeG=UQ.nukeG; } }
   if(UQ.slowPct&&!(u.kit&&u.kit.slow==="yes"&&u.slowPct)) c.slowPct=Math.max(Number(u.slowPct)||0,UQ.slowPct);
   if(UQ.dkit) c.dkit=Object.assign({},u.dkit||{},UQ.dkit); if(UQ.feat) c._uqFeat=UQ.feat; if(UQ.dot) c._uqDot=1; if(UQ.hp) c._uqHp=1; }
@@ -5685,6 +5686,8 @@ function reworkMods(u,rw){ rw=rw||(state.reworks||{})[u.name]||ADMIN_SHARED.rewo
  const num=o=>{ const r={}; Object.keys(o||{}).forEach(k=>{ const v=Number(o[k]); if(isFinite(v)&&v) r[k]=v; }); return r; };
  const UQ=rwUniqParse(rw.uniq,u,rw), m={atk:num(rw.atk),spa:num(rw.spa)};
  if(UQ.dmgX!==1) m.dmgX=UQ.dmgX; if(UQ.spaX!==1) m.spaX=UQ.spaX;
+ { const C=rwCmdParse(rw.note,rw.intent), rx=(UQ.rngX||1)*(1+(C.rng||0)/100), ra=(UQ.rngAdd||0)+(C.rngAdd||0), cx=(UQ.costX||1)*(1+(C.cost||0)/100); // v7.3.1 range and cost changes reach the score
+  if(Math.abs(rx-1)>1e-9) m.rngX=rx; if(ra) m.rngAdd=ra; if(Math.abs(cx-1)>1e-9) m.costX=Math.max(0.05,cx); }
  const pl=parseInt(rw.plim); if(pl>0) m.plim=pl;
  if(String(rw.uniq||"").trim()) m.uqRepl=1; // the draft writes the unit's unique passive: it replaces the real one (uqRealFor is skipped on the copy)
  let sw=rwSwaps((rw.note||"")+(rw.uniq&&rwGuarList(rw.uniq).length?"\n"+rwGuarList(rw.uniq).map(n=>"guaranteed ["+n+"]").join("\n"):""));
@@ -9439,8 +9442,12 @@ function rwCmdHTML(u,rw){ if(!rw) return ""; const C=rwCmdParse(rw.note,rw.inten
  if(C.plim!=null) L.push(`${W}<b class="nc-pl">placement limit ${C.plFrom!=null?C.plFrom:PL.now} ➜ ${C.plim}</b>${C.plFrom!=null&&C.plFrom!==PL.now?` <em>(the game says ${PL.now} now)</em>`:""}`);
  if(C.atk!=null) L.push(`${W}<b style="color:${NOTE_STAT.dmg}">${f(C.atk)} damage</b> (ATK) on every upgrade${C.atk<0?" (nerf)":""}${nMan("atk")?` <em>(${nMan("atk")} typed row${nMan("atk")>1?"s keep their":" keeps its"} own value)</em>`:""}`);
  if(C.spa!=null) L.push(`${W}<b style="color:${NOTE_STAT.spa}">SPA ${f(C.spa)}</b> on every upgrade${C.spa<0?" (faster attacks)":C.spa>0?" (slower attacks: nerf)":""}${nMan("spa")?` <em>(${nMan("spa")} typed row${nMan("spa")>1?"s keep their":" keeps its"} own value)</em>`:""}`);
+ if(C.rng!=null) L.push(`${W}<b>${f(C.rng)} range</b>${C.rng<0?" (nerf)":""}`); if(C.rngAdd!=null) L.push(`${W}<b>${C.rngAdd>0?"+":"−"}${Math.abs(C.rngAdd)} range</b> (flat)${C.rngAdd<0?" (nerf)":""}`);
+ if(C.cost!=null) L.push(`${W}<b>${f(C.cost)} cost</b>${C.cost<0?" (cheaper: buff)":" (pricier: nerf)"}`);
  const sup=[...new Set(C.said.filter(x=>x.kind!=="self").map(x=>x.say))].map(x=>{ const i=x.indexOf(": "); return i>0?`<b class="uq-who">${esc(x.slice(0,i))}:</b> ${esc(x.slice(i+2))}`:esc(x); });
- const unk=C.unk.length?`<div class="int-unk">No number, so not applied: ${C.unk.map(x=>"“"+esc(x)+"”").join(", ")} <em>(add one, e.g. “by 50%”)</em></div>`:"";
+ const unk=(C.unk.length?`<div class="int-unk">No number, so not applied: ${C.unk.map(x=>"“"+esc(x)+"”").join(", ")} <em>(add one, e.g. “by 50%”)</em></div>`:"")
+  +(C.removed.length?`<div class="int-unk">Not applied (a removal, “no longer…”): ${C.removed.map(x=>"“"+esc(x)+"”").join(", ")} <em>(write the new value instead, e.g. “damage +0%”)</em></div>`:"")
+  +(C.left.length?`<div class="int-unk">Not applied (not understood): ${C.left.map(x=>"“"+esc(x)+"”").join(", ")}</div>`:"");
  const head=L.length?`<div><span class="rw-cmdh">Understood as:</span></div>${L.map(x=>`<div class="int-say">${x}</div>`).join("")}`:"";
  const sh=sup.length?`<div class="int-say"><span class="rw-cmdh">Also scored as the unit's support (from this note):</span></div>${sup.map(x=>`<div class="int-say">${x}</div>`).join("")}`:"";
  return intentChipsHTML(C.items)+head+sh+unk; }
@@ -10649,12 +10656,25 @@ const INT_MAG="(?:by\\s+)?(?:an?\\s+)?((?:[+-]\\s*)?\\d+(?:\\.\\d+)?\\s*(?:%|x(?
 const INT_STAT="(attack\\s+speed|atk\\s+speed|attack\\s+rate|fire\\s+rate|spa|crit(?:ical)?\\s+(?:damage|dmg|chance|rate)|crits?|dot(?:\\s+damage)?|placement\\s+cost|upgrade\\s+cost|cost|range|rng|dps|atk|attack(?:\\s+damage)?|damage|dmg)";
 const INT_OWN="((?:(?:the|its|their|this|your|own|overall|total|base|my)\\s+|(?:the\\s+|this\\s+|your\\s+)?units?'s?\\s+|(?:the\\s+|this\\s+|your\\s+)?unit's\\s+)*)";
 const INT_ALLY="((?:all\\s+)?(?:of\\s+)?(?:the\\s+|your\\s+|other\\s+|nearby\\s+)*(?:allies|ally|units|teammates|towers)(?:'s|'|’s|’)?(?:\\s+(?:in|within|inside)\\s+(?:its\\s+|this\\s+unit'?s?\\s+|the\\s+)?(?:range|rng|map|world|aoe))?)";
-const INT_ENEMY="((?:all\\s+)?(?:of\\s+)?(?:the\\s+|nearby\\s+)*(?:enem(?:y|ies)|bosses|targets|foes)(?:'s|'|’s|’)?(?:\\s+(?:in|within|inside)\\s+(?:its\\s+|this\\s+unit'?s?\\s+|the\\s+)?(?:range|rng|map|world|aoe))?)";
+const INT_ENEMY="((?:all\\s+)?(?:of\\s+)?(?:the\\s+|nearby\\s+)*(?:enem(?:y|ies)|boss(?:es)?|targets|foes)(?:'s|'|’s|’)?(?:\\s+(?:in|within|inside)\\s+(?:its\\s+|this\\s+unit'?s?\\s+|the\\s+)?(?:range|rng|map|world|aoe))?)";
 const INT_ST="(\\[[^\\[\\]\\n]{1,40}\\]|[A-Za-z]+(?:\\s+II\\b)?)";
 const INT_HEDGE="(?:(?:"+INTENT_LEX.hedge+")\\s+)?";
 const INT_STATUS_ADJ={burned:"Burn",burnt:"Burn",burning:"Burn",bleeding:"Bleed",bled:"Bleed",poisoned:"Poison",frozen:"Freeze",stunned:"Stun",slowed:"Slow",feared:"Fear",terrified:"Fear",despaired:"Despair",horrified:"Horror",nullified:"Nullify",drowning:"Drown",drowned:"Drown",paralyzed:"Paralyze",paralysed:"Paralyze",vulnerable:"Vulnerable"};
 const INT_NOT_ST=new Set("damage dmg atk attack attacks spa range rng cost crit dps dot it its this that the their them units unit allies ally enemies enemy bosses boss all every speed rate by of to and or a an chance duration stats stat hp health base money cash".split(" "));
 const INT_VRE=INTENT_LEX.mult.map(v=>[new RegExp("^(?:"+v[2]+")$","i"),{dir:v[1]<1?-1:1,mul:v[1],lemma:v[0]}]).concat(INTENT_LEX.verbs.map(v=>[new RegExp("^(?:"+v[2]+")$","i"),{dir:v[1],lemma:v[0]}]),[[new RegExp("^(?:"+INT_ED_UP+")$","i"),{dir:1,lemma:"ed"}],[new RegExp("^(?:"+INT_ED_DN+")$","i"),{dir:-1,lemma:"ed"}]]);
+// v7.3.1 evaluative verbs: "buff" = make better, "nerf"/"weaken" = make worse, whatever the number does (buff SPA = faster, nerf SPA = slower,
+// nerf cost = pricier). "Help" verbs (amplify, empower...) on SPA default to faster with a chip; increase/raise... default to the literal number.
+const INT_EVAL={buff:1,nerf:-1,weaken:-1}, INT_HELP=new Set(["amplify","enhance","empower","strengthen","improve","upgrade","supercharge","boost"]);
+// fuzzy verbs: a word of 5+ letters one edit (typo, missing / extra / swapped letter) from a lexicon verb form counts as that verb ("amplfy", "dampn",
+// "empowr"), unless it is a real word listed here, and only when a stat / target / number follows within a few words.
+const INT_FORMS=(()=>{ const F=[]; INTENT_LEX.verbs.concat(INTENT_LEX.mult).forEach(v=>{ const m=v[2].match(/^([a-z]+)\(\?:([^)]*)\)(\?)?$/); if(m){ m[2].split("|").forEach(x=>F.push(m[1]+x)); if(m[3]) F.push(m[1]); } else F.push(v[2]); }); return [...new Set(F)].filter(x=>x.length>=5); })();
+const INT_REAL=new Set("slower faster higher weaker stronger greater bigger smaller multiplier multipliers boosts buffs lowest highest lowly towel powers powered tower towers towered lesson lessons boast boasts boasted roost boots seduce seduced deduce deduced mower mowers rower cower lover lovers loser losers poser laser raisin praise praised praises raided nerds nerve wakened arise arises rising props crops drips drags bluffs puffs cuffs huffs muffs puffed huffed cuffed putting gutting doubly doubted salve calve damper weaker wakens often multiple tripe lower lowly booth boost".split(" "));
+function intentDist1(a,b){ if(a===b) return 0; const la=a.length, lb=b.length; if(Math.abs(la-lb)>1) return 2; let i=0; while(i<la&&i<lb&&a[i]===b[i]) i++;
+ if(la===lb){ if(a.slice(i+1)===b.slice(i+1)) return 1; if(a[i]===b[i+1]&&a[i+1]===b[i]&&a.slice(i+2)===b.slice(i+2)) return 1; return 2; }
+ return la>lb?(a.slice(i+1)===b.slice(i)?1:2):(a.slice(i)===b.slice(i+1)?1:2); }
+function intentFuzzy(s){ return s.replace(/\[[^\]\n]*\]|\b[A-Za-z]{5,}\b(?=((?:\s+\S+){0,4}))/g,(w,after)=>{ if(w[0]==="["||!after) return w; const lw=w.toLowerCase(); if(INT_REAL.has(lw)||INT_FORMS.includes(lw)) return w;
+  if(!/\b(?:damage|dmg|atk|attack|spa|range|rng|cost|crit|dot|allies|ally|units?|enem\w*|bosses|itself|by|\d)|%|\[/i.test(after)) return w;
+  const hit=INT_FORMS.find(f=>Math.abs(f.length-lw.length)<=1&&intentDist1(lw,f)===1); return hit||w; }); }
 const INT_SYN_RE=new RegExp("\\b(?:"+INTENT_LEX.verbs.filter(v=>INTENT_SYN.has(v[0])).map(v=>v[2]).join("|")+")\\b","gi"), _intRe=new Map();
 function intentRe(src){ let r=_intRe.get(src); if(!r){ r=new RegExp(src,"gi"); _intRe.set(src,r); } r.lastIndex=0; return r; }
 function intentHash(s){ let h=2166136261; s=String(s).toLowerCase().replace(/\d+(?:\.\d+)?/g,"#").replace(/\s+/g," ").trim(); for(let i=0;i<s.length;i++){ h^=s.charCodeAt(i); h=Math.imul(h,16777619); } return (h>>>0).toString(36); }
@@ -10670,16 +10690,17 @@ function intentLab(m,dir){ if(!m||m.unk) return dir<0?"−?":"+?"; if(m.pct!=nul
 function intentStatusOf(w){ w=String(w||"").trim(); const inner=w.replace(/^\[|\]$/g,"").trim(); if(!inner||INT_NOT_ST.has(inner.toLowerCase())) return null; const a=INT_STATUS_ADJ[inner.toLowerCase()]; if(a) return a;
  let n=null; try{ n=uqStatusName(inner); }catch(e){} if(!n||n==="-") return null; if(!/^\[/.test(w)&&/^[a-z]/.test(inner)&&!UQ_STATUS_X[inner.toLowerCase()]&&!/^(?:burn|bleed|poison|freeze|stun|slow|despair|fear|horror|vulnerable|drown|nullify|paralyze|timestop|knockback|curse|decay|karma)$/i.test(inner)) return null; return n; }
 function intentStatName(st){ st=String(st||"").toLowerCase(); return /speed|rate|spa/.test(st)?"SPA":/crit/.test(st)?"crit "+(/chance|rate/.test(st)?"chance":"damage"):/dot/.test(st)?"DOT damage":/placement\s+cost|upgrade\s+cost|cost/.test(st)?"cost":/range|rng/.test(st)?"range":"damage"; }
-function intentRewrite(text,o){ o=o||{}; const mode=o.mode==="note"?"note":"uq", picks=o.picks||{}, out={text:"",items:[],support:[],unk:[],said:[]}; text=String(text||""); if(!text.trim()){ out.text=text; return out; }
+function intentRewrite(text,o){ o=o||{}; const mode=o.mode==="note"?"note":"uq", picks=o.picks||{}, out={text:"",items:[],support:[],unk:[],said:[],removed:[],flags:[]}; text=String(text||""); if(!text.trim()){ out.text=text; return out; }
  const allies=/\b(?:allies|ally|teammates|other\s+units|all\s+units|every\s+unit|units\s+(?:in|within)\s+(?:its\s+)?(?:range|rng)|nearby\s+units|towers)\b/i.test(text.split("\n").filter(l=>l[0]!=="\u0004").join("\n")), pctOnly=mode==="note";
  const parts=text.split(/(\n+|(?<=[.;!?])\s+)/);
  out.text=parts.map((s,i)=>i%2||!s.trim()?s:(s[0]==="\u0004"?s.slice(1):intentSentence(s))).join("");
  return out;
  function intentSentence(s0){ let s=" "+s0+" "; const E=[], neg=/\b(?:not|no\s+longer|never|doesn't|does\s+not|don't|do\s+not|won't|will\s+not|isn't|aren't|cannot|can't)\b/i.test(s0);
-  const put=(txt,kind,say)=>{ if(say) out.said.push({src:s0.trim(),say,kind}); if(mode==="note"&&kind!=="self"){ if(!neg&&txt) out.support.push(txt); return " "; } if(mode==="note"&&neg) return " "; E.push(txt); return " \u0002"+(E.length-1)+"\u0003 "; };
+  const put=(txt,kind,say,force)=>{ const ng=neg&&!force; if(mode==="note"&&ng){ if(!out.removed.includes(s0.trim())) out.removed.push(s0.trim()); return " "; } // a negated command is a removal: not applied, shown as such
+   if(say) out.said.push({src:s0.trim(),say,kind}); if(mode==="note"&&kind!=="self"){ if(txt) out.support.push(txt); return " "; } E.push(txt); return " \u0002"+(E.length-1)+"\u0003 "; };
   const choose=(rule,phrase,alts,def)=>{ def=def||0; if(neg) return alts[def]; /* a negated phrase has nothing to choose */ const key=(mode==="note"?"n":"u")+":"+rule+":"+intentHash(s0+"|"+phrase); let k=picks[key]; k=k!=null&&+k>=0&&+k<alts.length?+k:def;
    out.items.push({key,rule,src:String(phrase).trim(),alts:alts.map(a=>({label:a.label})),pick:k,def,saved:picks[key]!=null}); return alts[k]; };
-  const R=(re,fn)=>{ s=s.replace(intentRe(re),function(){ const a=arguments[0]; if(/[\u0002\u0003]/.test(a)) return a; const r=fn.apply(null,arguments); return r==null||r===false?a:r; }); };
+  const R=(re,fn)=>{ s=s.replace(intentRe(re),function(){ const a=arguments[0]; if(/[\u0002\u0003]/.test(a)) return a; { const off=arguments[arguments.length-2], pre=String(arguments[arguments.length-1]).slice(0,off); if((pre.match(/\[/g)||[]).length>(pre.match(/\]/g)||[]).length) return a; } /* inside a [name] */ const r=fn.apply(null,arguments); return r==null||r===false?a:r; }); };
   const scopeA=w=>/\ball\b|map|world|every/i.test(w)?"all units in the map":"units in range", scopeE=w=>/\ball\b|map|world|every/i.test(w)&&!/range/i.test(w)?"all enemies":"enemies in range";
   const who=w=>/\ball\b|map|world/i.test(w)&&!/range/i.test(w)?"All units":"Allies in range", whoE=w=>scopeE(w)==="all enemies"?"All enemies":"Enemies in range";
   const dirOf=v=>{ const d=intentVerbDir(v); return d?d.dir:0; };
@@ -10687,6 +10708,9 @@ function intentRewrite(text,o){ o=o||{}; const mode=o.mode==="note"?"note":"uq",
   // magnitude words: "by half" -> 50%, "tenfold" -> 10x, "percent" -> %, "by x2" stays
   INTENT_LEX.frac.forEach(([w,p])=>{ s=s.replace(new RegExp("\\bby\\s+"+w.replace(/\s+/g,"\\s+")+"\\b","gi"),"by "+p+"%"); });
   s=s.replace(/\b(?:by\s+)?(two|three|four|five|six|seven|eight|nine|ten|twenty|hundred|\d+)[\s-]?fold\b/gi,(a,n)=>"by "+(INTENT_LEX.fold[n.toLowerCase()]||+n)+"x").replace(/(\d)\s*(?:percent|pct)\b/gi,"$1%").replace(/\bby\s+(?:x\s*(0?\.\d+)|(0?\.\d+)\s*x)(?![a-z])/gi,(a,x1,x2)=>"by "+(+(Number(x1||x2)*100).toFixed(2))+"%");
+  s=intentFuzzy(s);
+  s=s.replace(/\b(enem(?:y|ies)|targets?|foes)\s+(?:hit|struck|attacked)\b(?!\s+by)/gi,"$1"); // "enemies hit take ..." = enemies take ...
+  s=s.replace(/\b(?:might|may|could|sometimes|occasionally|can\s+sometimes)\s+(?!be\b|not\b|have\b)(?=[a-z])/gi,()=>{ out.flags.push({t:"chance"}); return "a random chance to "; }); // a maybe: chance unknown (flagged, counted at 25%)
   const H=INT_HEDGE, MAG=INT_MAG, ST=INT_STAT, OWN=INT_OWN, AL=INT_ALLY, EN=INT_ENEMY, SW=INT_ST, VB=`(${INT_UP}|${INT_DN}|${INT_MU})`, ED=`(${INT_ED_UP}|${INT_ED_DN})`, NU=`(${INTENT_LEX.nounUp}|${INTENT_LEX.nounDown})`;
   // --- R7 conditional damage vs a status: "x2 damage to burned enemies", "+50% damage against enemies with [Burn]"
   { const adj=Object.keys(INT_STATUS_ADJ).join("|");
@@ -10696,10 +10720,41 @@ function intentRewrite(text,o){ o=o||{}; const mode=o.mode==="note"?"note":"uq",
     return put(alt.text,alt.kind,alt.label); };
    R(`\\b(?:(deal|deals|dealing|do|does)\\s+)?${MAG}\\s+(more\\s+|extra\\s+|bonus\\s+)?(?:damage|dmg)\\s+(?:to|against|vs\\.?|on)\\s+(?:the\\s+)?(?:all\\s+)?(${adj})\\s+(?:enem(?:y|ies)|targets|foes|bosses)\\b`,(a,d,v,more,ad)=>cond(a,d,v,more,INT_STATUS_ADJ[ad.toLowerCase()]));
    R(`\\b(?:(deal|deals|dealing|do|does)\\s+)?${MAG}\\s+(more\\s+|extra\\s+|bonus\\s+)?(?:damage|dmg)\\s+(?:to|against|vs\\.?|on)\\s+(?:the\\s+)?(?:all\\s+)?(?:enem(?:y|ies)|targets|foes)\\s+(?:that\\s+(?:are|is|have|has)\\s+)?(?:inflicted\\s+with|affected\\s+by|afflicted\\s+(?:by|with)|applied\\s+with|with|having)\\s+(?:the\\s+|an?\\s+)?${SW}`,(a,d,v,more,sw)=>cond(a,d,v,more,intentStatusOf(sw))); }
+  const SWN="(?:\\[[^\\[\\]\\n]{1,40}\\]|[A-Za-z]+(?:\\s+II\\b)?)", SWL=`(${SWN}(?:\\s*(?:,|and|&|\\+|\\/)\\s*${SWN})*)`;
+  const stList=l=>{ const parts=String(l).match(/\[[^\]]+\]|[A-Za-z]+(?:\s+II\b)?|,|&|\+|\/|\band\b/gi)||[]; const names=[]; let rest="", stop=false;
+   parts.forEach(x=>{ if(stop){ rest+=" "+x; return; } if(/^(?:,|&|\+|\/|and)$/i.test(x)) return; const n=intentStatusOf(x); if(n) names.push(n); else { stop=true; rest+=" "+x; } }); return {names,rest:rest.trim()}; };
+  // --- v7.3.1 immunity: "not weakened by [Stun]", "cannot be stunned by Freeze", "unaffected by [Slow]" -> the unit resists it (no negation left)
+  R(`\\b(?:is\\s+|are\\s+)?(?:not|never|cannot\\s+be|can't\\s+be|can\\s+not\\s+be|won't\\s+be|isn't|aren't|un)\\s*(?:be\\s+)?(?:weakened|affected|hindered|slowed|stunned|dampened|suppressed|disabled|stopped|impacted|bothered)\\s+(?:by\\s+)?${SWL}`,(a,l)=>{ const L=stList(l); if(!L.names.length) return null; return put(`immune to ${L.names.map(n=>"["+n+"]").join(" and ")}`,"support",`Your unit: immune to ${L.names.join(", ")}`,true)+(L.rest?" "+L.rest:""); });
+  // --- v7.3.1 anti-heal: "reduce enemy healing", "dampen enemies' regen"
+  R(`${H}\\b(${INT_DN}|cancel(?:s)?|block(?:s)?|stop(?:s)?|prevent(?:s)?|halv(?:e|es))\\s+(?:the\\s+)?${EN}\\s*(?:healing|heals?|regen(?:eration)?|recovery|hp\\s+regen)\\b(?:\\s+${MAG})?`,()=>put("cancel enemy healing","support","Enemies: less healing (anti-heal, debuff)"));
+  // --- v7.3.1 category buffs: "damage boost of 40% to Fire units", "boosts damage of Fire units by 40%", "empower [Fighter] units by 20%"
+  { const CAT="(\\[[^\\[\\]\\n]{1,30}\\]|[A-Z][A-Za-z]+)", CU=`(?:all\\s+)?(?:the\\s+|your\\s+)?${CAT}\\s+(?:units?|allies|towers)(?:'s|')?(?:\\s+(?:in|within)\\s+(?:its\\s+)?(?:range|rng|the\\s+map|map))?`;
+   const NOTCAT=/^(?:all|the|your|other|nearby|ally|allies|enemy|enemies|this|these|those|its|their|every|each|summoned|placed|friendly|team|more|extra|bonus|damage|atk|units?)$/i;
+   const cb=(a,dir,cat,st,v)=>{ const c=String(cat||"").replace(/^\[|\]$/g,"").trim(); if(!c||NOTCAT.test(c)||/[:%\d]/.test(c)||intentStatusOf(cat)) return null; const m=intentMag(v), sn=intentStatName(st||"damage"), SC=sn==="SPA"?"SPA":sn==="range"?"range":"ATK";
+    return put(`${dir>0?"buff":"lower"} ${SC} of units in range with the [${c}] category by ${intentP(m,dir,false)}`,"support",`[${c}] units: ${intentLab(m,dir)} ${sn} (category buff, support)`); };
+   const nd0=nn=>new RegExp("^(?:"+INTENT_LEX.nounDown+")$","i").test(nn)?-1:1;
+   R(`${H}\\b${VB}\\s+(?:the\\s+)?${ST}\\s+(?:of|for)\\s+${CU}(?:\\s+${MAG})?`,(a,vb,st,cat,v)=>{ const d=/^(?:upgrad|cut|drop)/i.test(vb)?0:dirOf(vb); return d?cb(a,d,cat,st,v):null; });
+   R(`${H}\\b${VB}\\s+${CU}(?:\\s+${ST})?(?:\\s+${MAG})?`,(a,vb,cat,st,v)=>{ const d=/^(?:upgrad|cut|drop)/i.test(vb)?0:dirOf(vb); return d?cb(a,d,cat,st,v):null; });
+   R(`\\b(?:an?\\s+)?(?:${ST}\\s+)?${NU}\\s+of\\s+${MAG}\\s+(?:to|for|on)\\s+${CU}`,(a,st,nn,v,cat)=>cb(a,nd0(nn),cat,st,v));
+   R(`\\b(?:an?\\s+)?${MAG}\\s+(?:${ST}\\s+)?${NU}\\s+(?:to|for|on)\\s+${CU}`,(a,v,st,nn,cat)=>cb(a,nd0(nn),cat,st,v));
+   R(`(?:^|\\s)\\+?${MAG}\\s+(?:more\\s+|extra\\s+|bonus\\s+)?${ST}\\s+(?:to|for)\\s+${CU}`,(a,v,st,cat)=>{ const r=cb(a,1,cat,st,v); return r==null?null:" "+r; }); }
+  // --- v7.3.1 the unit's own damage taken: "reduces the damage it takes by 20%"
+  R(`${H}\\b${VB}\\s+(?:the\\s+)?(?:damage|dmg)\\s+(?:that\\s+)?(?:it|this\\s+unit|the\\s+unit|itself|they)\\s+(?:takes|take|receives|receive|suffers)(?:\\s+${MAG})?|${H}\\b${VB}\\s+(?:the\\s+)?(?:damage|dmg)\\s+(?:taken|received)\\s+by\\s+(?:it|this\\s+unit|the\\s+unit|itself)(?:\\s+${MAG})?`,(a,vb,v,vb2,v2)=>{ const d=dirOf(vb||vb2); if(!d) return null; const m=intentMag(v||v2), P=intentP(m,1,true);
+   return d<0?put(`this unit takes ${P} less damage`,"support",`Your unit: takes ${intentLab(m,-1)} damage (tankier)`):put(`this unit takes ${P} more damage from enemies`,"support","Your unit: takes more damage (drawback)"); });
+  // --- v7.3.1 enemy defence / max HP / speed
+  R(`${H}\\b${VB}\\s+(?:the\\s+)?(?:${EN}\\s*)?(?:defen[cs]es?|armou?r|resistances?|def)\\b(?:\\s+${MAG})?`,(a,vb,e,v)=>{ const dv=intentVerbDir(vb); if(!dv||dv.dir>0) return null; const m=dv.mul?{pct:50}:intentMag(v); return put(`reduce enemies' defense by ${intentP(m,-1,true)}`,"support",`${whoE(e||"")}: defence ${intentLab(m,-1)} (take more damage, debuff)`); });
+  R(`${H}\\b(${INT_DN}|${INT_MU})\\s+(?:the\\s+)?${EN}\\s*(?:max(?:imum)?\\s+|current\\s+)?(?:hp|health)\\b(?:\\s+${MAG})?`,(a,vb,e,v)=>{ const dv=intentVerbDir(vb); if(!dv||dv.dir>0) return null; const m=dv.mul?{pct:50}:intentMag(v), boss=/boss/i.test(e||"");
+   return put(`deal ${intentP(m,-1,true)} of the enemy's max HP${boss?" to bosses":""}`,"support",`${boss?"Bosses":whoE(e||"")}: lose ${m.unk?"?":intentP(m,-1,true)} of their max HP`); });
+  { const slowS=(m)=>{ if(m.unk) out.flags.push({t:"slow"}); return put(`slow enemies by ${intentP(m,1,true)}`,"support",`Enemies: slowed ${m.unk?"(no number: ?)":intentP(m,1,true)} (debuff)`); };
+   R(`\\b(?:an?\\s+)?(?:(?:slight|small|minor|tiny|light|big|huge|major|massive|large|significant|strong|heavy)\\s+)?(${INTENT_LEX.nounDown})\\s+(?:of|to|on|in)\\s+(?:the\\s+)?${EN}\\s*(?:movement\\s+|move\\s+)?speed\\b(?:\\s+${MAG})?`,(a,nn,e,v)=>slowS(intentMag(v)));
+   R(`${H}\\b(${INT_DN}|${INT_MU})\\s+(?:the\\s+)?${EN}\\s*(?:movement\\s+|move\\s+|walk(?:ing)?\\s+)?speed\\b(?:\\s+${MAG})?`,(a,vb,e,v)=>{ const dv=intentVerbDir(vb); if(!dv||dv.dir>0) return null; return slowS(dv.mul?{pct:50}:intentMag(v)); }); }
+  // --- v7.3.1 "up to 50% more damage": a ramp with a cap (counted 70% of the way, the parser's stacking rule)
+  R(`\\b(?:(?:deal|deals|dealing|gain|gains|get|gets|has|have)\\s+)?up\\s+to\\s+${MAG}\\s+(?:more|extra|bonus|additional|increased)\\s+${ST}`,(a,v,st)=>{ const m=intentMag(v); if(m.unk) return null; const sn=intentStatName(st); return put(`increase ${sn==="SPA"?"damage":sn} by 0% per stack up to ${intentP(m,1,true)}`,"support",`Your unit: up to ${intentLab(m,1)} ${sn} (ramps up: counted 70% of the way)`); });
   // --- R1 damage taken: vulnerability (enemies) / protection (allies)
+  const bossOnly=w=>/boss/i.test(w||"")?" bosses only":"", bossL=w=>/boss/i.test(w||"")?" (bosses only)":"";
   { const dt=(a,vb,whoW,v,isAlly)=>{ const d=dirOf(vb); if(!d) return null; const m=intentMag(v), P=intentP(m,1,true);
      if(isAlly){ if(d<0) return put(`allies in range take ${P} less damage`,"support",`${who(whoW||"")}: take ${intentLab(m,-1)} damage (protection)`); return put(`this unit takes ${P} more damage from enemies`,"self","Your unit: takes more damage (drawback)"); }
-     if(d>0) return put(`${scopeE(whoW||"")} take ${P} more damage`,"support",`${whoE(whoW||"")}: take ${intentLab(m,1)} damage (debuff)`); return put(`${scopeE(whoW||"")} take ${P} less damage`,"support",`${whoE(whoW||"")}: take less damage (no support value)`); };
+     if(d>0) return put(`${scopeE(whoW||"")} take ${P} more damage${bossOnly(whoW)}`,"support",`${/boss/i.test(whoW||"")?"Bosses":whoE(whoW||"")}: take ${intentLab(m,1)} damage (debuff)${bossL(whoW)}`); return put(`${scopeE(whoW||"")} take ${P} less damage`,"support",`${whoE(whoW||"")}: take less damage (no support value)`); };
    R(`${H}\\b${VB}\\s+(?:the\\s+)?(?:damage|dmg)\\s+(?:that\\s+)?(?:${EN}|${AL})\\s+(?:take|takes|receive|receives|suffer|suffers)(?:\\s+${MAG})?`,(a,vb,e,al,v)=>dt(a,vb,e||al,v,!!al));
    R(`${H}\\b${VB}\\s+(?:the\\s+)?(?:damage|dmg)\\s+(?:taken|received)(?:\\s+by\\s+(?:${EN}|${AL}))?(?:\\s+${MAG})?`,(a,vb,e,al,v)=>dt(a,vb,e||al,v,!!al));
    R(`${H}\\b${VB}\\s+(?:the\\s+)?(?:${EN}|${AL})\\s*(?:damage|dmg)\\s+(?:taken|received)(?:\\s+${MAG})?`,(a,vb,e,al,v)=>dt(a,vb,e||al,v,!!al));
@@ -10707,56 +10762,75 @@ function intentRewrite(text,o){ o=o||{}; const mode=o.mode==="note"?"note":"uq",
    R(`\\b(?:${EN}|${AL})\\s+(?:take|takes|receive|receives)\\s+(?:${MAG}\\s+)?(amplified|boosted|enhanced|magnified|heightened|greater|dampened|weakened|softened|diminished|lessened|lowered|decreased)\\s+(?:damage|dmg)(?:\\s+${MAG})?`,(a,e,al,v,adj,v2)=>dt(a,/amplif|boost|enhanc|magnif|height|great/i.test(adj)?"increase":"reduce",e||al,v||v2,!!al)); }
   // --- R3 allies: ally buff (support)
   { const ab=(a,vb,whoW,st,v,mul)=>{ const dv=intentVerbDir(vb); if(!dv) return null; const d=dv.dir, m=dv.mul?magOf(null,dv.mul):intentMag(v,/multipl/i.test(vb)); const sn=intentStatName(st||"damage");
-     if(sn==="SPA"&&/speed|rate/i.test(st||"")){ return put(`${d>0?"reduce":"buff"} SPA of ${scopeA(whoW)} by ${intentP(m,1,true)}`,"support",`${who(whoW)}: attack ${d>0?"faster":"slower"} (SPA ${d>0?"−":"+"}${intentP(m,1,true)})${d>0?" (support)":""}`); }
+     const fastA=f=>put(`${f?"reduce":"buff"} SPA of ${scopeA(whoW)} by ${intentP(m,1,true)}`,"support",`${who(whoW)}: attack ${f?"faster":"slower"} (SPA ${f?"−":"+"}${intentP(m,1,true)})${f?" (support)":""}`);
+     if(sn==="SPA"&&/speed|rate/i.test(st||"")) return fastA(d>0);
+     if(sn==="SPA"&&INT_EVAL[dv.lemma]) return fastA(INT_EVAL[dv.lemma]>0); // buff allies' SPA = faster, nerf = slower
+     if(sn==="SPA"&&d>0&&!dv.mul){ const lb=intentP(m,1,true), alt=choose("allyspa",a,[{label:`allies attack faster (SPA −${lb})`,f:1},{label:`allies' SPA +${lb} (slower)`,f:0}],INT_HELP.has(dv.lemma)?0:1); return fastA(!!alt.f); }
      const SC=sn==="SPA"?"SPA":sn==="range"?"range":sn==="cost"?"cost":"ATK"; const vv=d>0?"buff":"lower";
      return put(`${vv} ${SC} of ${scopeA(whoW)} by ${intentP(m,d,false)}`,"support",`${who(whoW)}: ${intentLab(m,d)} ${sn}${d>0&&SC!=="SPA"||d<0&&(SC==="SPA"||SC==="cost")?" (support)":""}`); };
    R(`${H}\\b${VB}\\s+(?:the\\s+)?${AL}(?:\\s+${ST})?(?:\\s+${MAG})?(?!\\s*(?:take|takes|receive|deal|deals)\\b)`,(a,vb,al,st,v)=>{ if(/^(?:cut|drop|upgrade)/i.test(vb)) return null; return ab(a,vb,al,st,v); });
    R(`\\b${AL}(?:\\s+${ST})?\\s+(?:is\\s+|are\\s+|gets?\\s+|become\\s+|becomes\\s+)${ED}(?:\\s+${MAG})?`,(a,al,st,vb,v)=>ab(a,vb,al,st,v)); }
   // --- R2 enemies: weaken (enemies deal less) vs vulnerability (take more)
-  { const ew=(a,vb,e,v,stated)=>{ const d=dirOf(vb); if(d>=0) return null; const m=intentMag(v), P=intentP(m,1,true), lab=m.unk?"?":(m.pct!=null?m.pct+"%":intentP(m,-1,true));
-     const A0={label:`enemies deal −${lab} damage`,text:`${scopeE(e)} deal ${P} less damage`,kind:"support"};
-     if(stated) return put(A0.text,"support",`${whoE(e)}: deal −${lab} damage (debuff)`);
-     const alt=choose("enemy",a,[A0,{label:`enemies take +${lab} damage`,text:`${scopeE(e)} take ${P} more damage`,kind:"support"}],0); return put(alt.text,alt.kind,`${whoE(e)}: ${alt.label.replace(/^enemies\s+/,"")} (debuff)`); };
+  { const ew=(a,vb,e,v,stated)=>{ const d=dirOf(vb); if(!d) return null; const m=intentMag(v), P=intentP(m,1,true), lab=m.unk?"?":(m.pct!=null?m.pct+"%":intentP(m,-1,true)), bo=bossOnly(e), WE=/boss/i.test(e||"")?"Bosses":whoE(e);
+     if(d>0) return put(`${scopeE(e)} deal ${P} more damage${bo}`,"support",`${WE}: deal +${lab} damage (drawback)`); // "strengthens enemies": a drawback
+     const A0={label:`enemies deal −${lab} damage`,text:`${scopeE(e)} deal ${P} less damage${bo}`,kind:"support"};
+     if(stated) return put(A0.text,"support",`${WE}: deal −${lab} damage (debuff)${bossL(e)}`);
+     const alt=choose("enemy",a,[A0,{label:`enemies take +${lab} damage`,text:`${scopeE(e)} take ${P} more damage${bo}`,kind:"support"}],0); return put(alt.text,alt.kind,`${WE}: ${alt.label.replace(/^enemies\s+/,"")} (debuff)${bossL(e)}`); };
    R(`${H}\\b(${INT_DN})\\s+(?:the\\s+)?${EN}\\s*(?:atk|attack|damage|dmg)(?:\\s+${MAG})?`,(a,vb,e,v)=>ew(a,vb,e,v,true));
    R(`${H}\\b(${INT_DN})\\s+(?:the\\s+)?(?:atk|attack|damage|dmg)\\s+(?:of|dealt\\s+by)\\s+${EN}(?:\\s+${MAG})?`,(a,vb,e,v)=>ew(a,vb,e,v,true));
    R(`${H}\\b(${INT_DN})\\s+(?:the\\s+)?${EN}(?!\\s*(?:'s?|’s?)?\\s*(?:speed|movement|move|defen|armou?r|resist|hp|health|max|regen|heal))(?:\\s+${MAG})?`,(a,vb,e,v)=>/\b(?:cut|drop|lower)/i.test(vb)?null:ew(a,vb,e,v,false));
+   R(`${H}\\b(${INTENT_LEX.verbs.filter(v=>v[1]>0&&!/^(?:upgrade|multiply)$/.test(v[0])).map(v=>v[2]).join("|")})\\s+(?:the\\s+)?${EN}(?!\\s*(?:'s?|’s?)?\\s*(?:speed|movement|move|defen|armou?r|resist|hp|health|max|regen|heal|damage\\s+taken))(?:\\s*(?:atk|attack|damage|dmg))?(?:\\s+${MAG})?`,(a,vb,e,v)=>ew(a,vb,e,v,true));
    R(`\\b${EN}\\s+(?:is\\s+|are\\s+|gets?\\s+|become\\s+|becomes\\s+)(${INT_ED_DN})(?:\\s+${MAG})?`,(a,e,vb,v)=>ew(a,vb,e,v,false)); }
   // --- R4 a status / passive's own strength: "amplify [Burn] by 2x", "Burn is amplified", "dampen Bleed"
-  { const sb=(a,vb,sw,v,ng)=>{ const nm=intentStatusOf(sw); if(!nm) return null; const dv=intentVerbDir(vb); if(!dv) return null; const d=dv.dir, m=dv.mul?magOf(null,dv.mul):intentMag(v,/multipl/i.test(vb));
+  { const sb=(a,vb,sw,v,ng)=>{ const L=stList(sw); if(!L.names.length) return null; if(L.names.length>1||L.rest){ const dv=intentVerbDir(vb); if(!dv) return null; // a list shares the verb and the number: "empowers [Burn] and [Bleed] by 50%"
+      const r=L.names.map(n=>sb1(a,vb,"["+n+"]",L.rest?null:v,ng)); if(r.some(x=>x==null)) return null; return r.join(" and ")+(L.rest?" "+L.rest+(v?" by "+v:""):""); } return sb1(a,vb,sw,v,ng); };
+   const sb1=(a,vb,sw,v,ng)=>{ const nm=intentStatusOf(sw); if(!nm) return null; const dv=intentVerbDir(vb); if(!dv) return null; const d=dv.dir, m=dv.mul?magOf(null,dv.mul):intentMag(v,/multipl/i.test(vb));
      const up=m.unk?"?x":m.pct!=null?(+(1+m.pct/100).toFixed(4))+"x":(+m.x.toFixed(3))+"x", dn=m.unk?"?x weaker":m.pct!=null?(+(1-m.pct/100).toFixed(4))+"x":(+(1/m.x).toFixed(4))+"x", ngW=ng?"not ":"";
      const lab=intentLab(m,d);
      if(d>0) return put(`${ngW}[${nm}] now deals ${up} damage`,"support",`Your unit's [${nm}]: ${lab} stronger`);
      const alt=choose("status",a,[{label:`your unit's [${nm}] ${lab} (weaker)`,text:`${ngW}[${nm}] now deals ${dn} damage`,kind:"support"},{label:`enemies resist [${nm}] less (${nm} ${intentLab(m,1)} stronger)`,text:`${ngW}[${nm}] now deals ${up} damage`,kind:"support"}],0);
      return put(alt.text,alt.kind,alt.label); };
    const TAIL="(?:'s|’s)?(?:\\s+(?:damage|dmg|effect|strength|potency|dot|ticks?|tick\\s+damage))?";
-   R(`${H}\\b${VB}\\s+(?:the\\s+|its\\s+|their\\s+|this\\s+unit'?s?\\s+|your\\s+unit'?s?\\s+|own\\s+)?${SW}${TAIL}(?!\\s+(?:duration|chance|rate|stacks?|time|units?|category|allies|enemies|passive)\\b)(?:\\s+${MAG})?`,(a,vb,sw,v)=>sb(a,vb,sw,v,false));
-   R(`(?<![\\w\\]])${SW}${TAIL}\\s+(?:is\\s+|are\\s+|gets\\s+|get\\s+|now\\s+|will\\s+be\\s+)*(not\\s+|no\\s+longer\\s+)?${ED}(?:\\s+${MAG})?`,(a,sw,ng,vb,v)=>sb(a,vb,sw,v,!!ng));
+   // durations: "dampens [Freeze] duration by 1s", "increase DOT duration by 2s", "increase the duration of [Burn] by 2s"
+   const du=(a,vb,l,n,u)=>{ const dv=intentVerbDir(vb); if(!dv) return null; const d=dv.dir, sec=n!=null?(u&&/%/.test(u)?n+"%":n+"s"):"?s"; const L=/^dot$/i.test(l)?{names:["DOT"],rest:""}:stList(l); if(!L.names.length||L.rest) return null;
+    return put(L.names.map(nm=>`${nm==="DOT"?"DOT":"["+nm+"]"} duration ${d>0?"increased":"reduced"} by ${sec}`).join(" and "),"support",`Your unit's ${L.names.join(", ")}: duration ${d>0?"+":"−"}${sec} (${d>0?"stronger":"weaker"})`); };
+   R(`${H}\\b${VB}\\s+(?:the\\s+|its\\s+|their\\s+)?(dot|${SWN}(?:\\s*(?:,|and|&|\\+|\\/)\\s*${SWN})*)(?:'s|’s)?\\s+durations?(?:\\s+by)?(?:\\s+(\\d+(?:\\.\\d+)?)\\s*(s|secs?|seconds?|%))?`,(a,vb,l,n,u)=>du(a,vb,l,n,u));
+   R(`${H}\\b${VB}\\s+(?:the\\s+)?durations?\\s+of\\s+(?:the\\s+|its\\s+)?(dot|${SWN}(?:\\s*(?:,|and|&|\\+|\\/)\\s*${SWN})*)(?:\\s+by)?(?:\\s+(\\d+(?:\\.\\d+)?)\\s*(s|secs?|seconds?|%))?`,(a,vb,l,n,u)=>du(a,vb,l,n,u));
+   R(`(?<![\\w\\]])(dot|${SWN})(?:'s|’s)?\\s+durations?\\s+(?:is\\s+|are\\s+|gets\\s+)?${ED}(?:\\s+by)?(?:\\s+(\\d+(?:\\.\\d+)?)\\s*(s|secs?|seconds?|%))?`,(a,l,vb,n,u)=>du(a,vb,l,n,u));
+   R(`${H}\\b${VB}\\s+(?:the\\s+|its\\s+|their\\s+|this\\s+unit'?s?\\s+|your\\s+unit'?s?\\s+|own\\s+)?${SWL}${TAIL}(?!\\s+(?:duration|chance|rate|stacks?|time|units?|category|allies|enemies|passive)\\b)(?:\\s+${MAG})?`,(a,vb,sw,v)=>sb(a,vb,sw,v,false));
+   R(`(?<![\\w\\]])${SWL}${TAIL}\\s+(?:is\\s+|are\\s+|gets\\s+|get\\s+|now\\s+|will\\s+be\\s+)*(not\\s+|no\\s+longer\\s+)?${ED}(?:\\s+${MAG})?`,(a,sw,ng,vb,v)=>sb(a,vb,sw,v,!!ng));
    R(`\\b(?:an?\\s+)?${MAG}\\s+${SW}\\s+${NU}\\b`,(a,v,sw,nn)=>sb(a,new RegExp("^(?:"+INTENT_LEX.nounDown+")$","i").test(nn)?"reduce":"increase",sw,v,false));
    R(`(?<![\\w\\]])${SW}\\s+${NU}\\s+(?:of\\s+)?${MAG}`,(a,sw,nn,v)=>sb(a,new RegExp("^(?:"+INTENT_LEX.nounDown+")$","i").test(nn)?"reduce":"increase",sw,v,false)); }
   // --- own stats (R5 speed / SPA first, then R6 damage, range, cost...)
-  const self=(a,d,st,m,owned)=>{ const sn=intentStatName(st), speed=/speed|rate/i.test(st||""); if(mode==="note"&&m.unk&&!neg){ out.unk.push(a.trim()); return " "; }
+  const self=(a,d,st,m,owned,lem)=>{ const sn=intentStatName(st), speed=/speed|rate/i.test(st||""), ev=INT_EVAL[lem]||0; if(mode==="note"&&m.unk&&!neg){ out.unk.push(a.trim()); return " "; }
+   if(ev&&(sn==="SPA"||sn==="cost")) d=-ev; else if(ev) d=ev; // buff = better, nerf = worse: lower SPA / cost is better
+   if(m.flat!=null&&sn==="range") return put(`range ${d>0?"+":"-"}${m.flat} flat`,"self",`Your unit: ${d>0?"+":"−"}${m.flat} range (flat)${d<0?" (nerf)":""}`);
    if(sn==="SPA"){ const P=intentP(m,1,true), lab=m.unk?"?":intentP(m,1,true);
     if(speed) return d>0?put(`reduce SPA by ${P}`,"self",`Your unit: attacks faster (SPA −${lab})`):put(`SPA increased by ${P}`,"self",`Your unit: attacks slower (SPA +${lab}, nerf)`);
-    if(d<0) return put(`reduce SPA by ${P}`,"self",`Your unit: SPA −${lab} (faster attacks)`);
-    const alt=choose("spa",a,[{label:`SPA +${lab} (slower attacks, nerf)`,text:`SPA increased by ${P}`,kind:"self"},{label:`faster attacks (SPA −${lab})`,text:`reduce SPA by ${P}`,kind:"self"}],0); return put(alt.text,alt.kind,"Your unit: "+alt.label); }
+    if(d<0||ev) return d<0?put(`reduce SPA by ${P}`,"self",`Your unit: SPA −${lab} (faster attacks)`):put(`SPA increased by ${P}`,"self",`Your unit: SPA +${lab} (slower attacks, nerf)`);
+    const alt=choose("spa",a,[{label:`SPA +${lab} (slower attacks, nerf)`,text:`SPA increased by ${P}`,kind:"self"},{label:`faster attacks (SPA −${lab})`,text:`reduce SPA by ${P}`,kind:"self"}],INT_HELP.has(lem)?1:0); return put(alt.text,alt.kind,"Your unit: "+alt.label); }
    const word={damage:"damage","crit damage":"crit damage","crit chance":"crit chance","DOT damage":"DOT damage",cost:"cost",range:"range"}[sn]||sn, P=intentP(m,d,pctOnly);
    const txt=(d>0?"increase ":"reduce ")+(word==="damage"?"damage":word)+" by "+P, lab=intentLab(m,d);
    const sayS=`Your unit: ${lab} ${word}${sn==="cost"?(d<0?" (cheaper: buff)":" (pricier: nerf)"):""}${mode==="note"&&sn==="damage"?" on every upgrade":""}`;
    if(sn==="damage"&&d>0&&!owned&&allies){ const alt=choose("who",a,[{label:`your unit's damage ${lab}`,text:txt,kind:"self"},{label:`allies' damage ${lab}`,text:`buff ATK of units in range by ${intentP(m,1,false)}`,kind:"support"}],0);
     return put(alt.text,alt.kind,alt.kind==="self"?sayS:`Allies in range: ${lab} damage (support)`); }
-   if(mode==="note"&&sn!=="damage"&&sn!=="SPA") return put(txt,"other",sayS); return put(txt,"self",sayS); };
+   if(mode==="note"&&!/^(?:damage|SPA|range|cost)$/.test(sn)) return put(txt,"other",sayS); return put(txt,"self",sayS); };
   const isOwned=w=>/\b(?:this|your|its|their|own|my|units?'?s?|unit's)\b/i.test(w||"");
+  // --- v7.3.1 self (no stat word): "weakens itself by 10%", "empowers itself"
+  R(`${H}\\b${VB}\\s+(?:itself|themselves|herself|himself|this\\s+unit|the\\s+unit|self)\\b(?!\\s*(?:'|’))(?!\\s+(?:attack|atk|damage|dmg|spa|range|cost|crit))(?:\\s+${MAG})?`,(a,vb,v)=>{ const dv=intentVerbDir(vb); if(!dv) return null; return self(a,INT_EVAL[dv.lemma]||dv.dir,"damage",dv.mul?magOf(null,dv.mul):intentMag(v),true); });
   const known=/^(?:increas|boost|buff|reduc|lower|decreas|cut)/i; // words the parsers already read as written ("raise damage by" was not: rewritten)
   // attack speed / faster / slower
-  R(`${H}\\b${VB}\\s+${OWN}(attack\\s+speed|atk\\s+speed|attack\\s+rate|fire\\s+rate)(?:\\s+${MAG})?`,(a,vb,ow,st,v)=>{ const dv=intentVerbDir(vb); if(!dv) return null; return self(a,dv.dir,st,dv.mul?magOf(null,dv.mul):intentMag(v),true); });
+  R(`${H}\\b${VB}\\s+${OWN}(attack\\s+speed|atk\\s+speed|attack\\s+rate|fire\\s+rate)(?:\\s+${MAG})?`,(a,vb,ow,st,v)=>{ const dv=intentVerbDir(vb); if(!dv) return null; return self(a,dv.dir,st,dv.mul?magOf(null,dv.mul):intentMag(v),true,dv.lemma==="buff"||dv.lemma==="nerf"?null:dv.lemma); });
   R(`\\b(?:attacks?|hits?|shoots?|strikes?|swings?)\\s+(?:${MAG}\\s+)?(${INTENT_LEX.speedUp}|${INTENT_LEX.speedDown})(?:\\s+${MAG})?`,(a,v,sp,v2)=>self(a,new RegExp(INTENT_LEX.speedDown,"i").test(sp)?-1:1,"attack speed",intentMag(v||v2),true));
   R(`\\b(?:${MAG}\\s+)?(${INTENT_LEX.speedUp}|${INTENT_LEX.speedDown})\\s+(?:attacks?|attack\\s+speed|hits?)(?:\\s+${MAG})?`,(a,v,sp,v2)=>self(a,new RegExp(INTENT_LEX.speedDown,"i").test(sp)?-1:1,"attack speed",intentMag(v||v2),true));
-  R(`${H}\\b${VB}\\s+${OWN}${ST}(?!\\s*(?:of|for|to)\\s+(?:all\\s+|the\\s+|your\\s+|other\\s+|\\d+\\s+|random\\s+)*(?:units|allies|teammates|summons|enem))(?!\\s+(?:taken|received|dealt\\s+to|enem|units|allies)\\b)(?:\\s+${MAG})?(?:\\s+(${INTENT_LEX.hedge}))?`,(a,vb,ow,st,v,hg)=>{ const dv=intentVerbDir(vb); if(!dv) return null; if(/^(?:upgrad|cut|drop|multipl)/i.test(vb)&&!v) return null;
-   const sn=intentStatName(st), spaAmb=sn==="SPA"&&!/speed|rate/i.test(st)&&dv.dir>0&&!dv.mul, whoAmb=sn==="damage"&&dv.dir>0&&!isOwned(ow)&&allies, hedged=!v&&new RegExp("\\b(?:"+INTENT_LEX.hedge+")\\b","i").test(a);
-   if(!v&&!hedged&&!dv.mul&&known.test(vb)) return null; if(sn==="cost"&&v) return self(a,dv.dir,st,intentMag(v),true); // "increase ATK by [50% of ...]", "increase damage and range": left to the parser
+  R(`${H}\\b${VB}\\s+${OWN}${ST}(?!\\s*(?:of|for|to)\\s+(?:all\\s+|the\\s+|your\\s+|other\\s+|\\d+\\s+|random\\s+)*(?:units|allies|teammates|summons|enem))(?!\\s+(?:taken|received|dealt\\s+to|enem|units|allies)\\b)(?:\\s+${MAG}|\\s+by\\s+(\\d+(?:\\.\\d+)?)(?![\\d.%x]))?(?:\\s+(${INTENT_LEX.hedge}))?`,(a,vb,ow,st,v,flat,hg)=>{ const dv=intentVerbDir(vb); if(!dv) return null;
+   if(flat!=null){ if(intentStatName(st)==="range") return self(a,dv.dir,st,{flat:+flat},true,dv.lemma); return null; } // "increase range by 10" = +10 range; other plain numbers: left to the parser
+   if(/^(?:upgrad|cut|drop|multipl)/i.test(vb)&&!v) return null;
+   const sn=intentStatName(st), spaAmb=sn==="SPA"&&!/speed|rate/i.test(st)&&(dv.dir>0||INT_EVAL[dv.lemma])&&!dv.mul, whoAmb=sn==="damage"&&dv.dir>0&&!isOwned(ow)&&allies, hedged=!v&&new RegExp("\\b(?:"+INTENT_LEX.hedge+")\\b","i").test(a);
+   if(!v&&!hedged&&!dv.mul&&known.test(vb)) return null; if(sn==="cost"&&v) return self(a,dv.dir,st,intentMag(v),true,dv.lemma); // "increase ATK by [50% of ...]", "increase damage and range": left to the parser
    if(known.test(vb)&&!dv.mul&&!spaAmb&&!whoAmb&&!(mode==="note"&&v&&intentMag(v).x!=null)&&!hedged){ if(v) out.said.push({src:s0.trim(),say:`Your unit: ${intentLab(intentMag(v),dv.dir)} ${sn}${mode==="note"&&(sn==="damage"||sn==="SPA")?" on every upgrade":""}`,kind:"self"}); return null; } // already plain: read as written
-   return self(a,dv.dir,st,dv.mul?magOf(null,dv.mul):intentMag(v,/multipl/i.test(vb)),isOwned(ow)); });
-  R(`\\b${OWN}${ST}\\s+(?:is\\s+|are\\s+|gets\\s+|get\\s+|will\\s+be\\s+|now\\s+)*(not\\s+|no\\s+longer\\s+)?${ED}(?:\\s+${MAG})?`,(a,ow,st,ng,vb,v)=>{ const dv=intentVerbDir(vb); if(!dv) return null; if(/^(?:increased|reduced|decreased|raised|lowered|boosted|cut)$/i.test(vb)&&v&&intentStatName(st)!=="SPA"&&mode!=="note") return null; const r=self(a,dv.dir,st,dv.mul?magOf(null,dv.mul):intentMag(v),true); return ng&&mode!=="note"?" not "+r:r; });
+   return self(a,dv.dir,st,dv.mul?magOf(null,dv.mul):intentMag(v,/multipl/i.test(vb)),isOwned(ow),dv.lemma); });
+  R(`\\b${OWN}${ST}\\s+(?:is\\s+|are\\s+|gets\\s+|get\\s+|will\\s+be\\s+|now\\s+)*(not\\s+|no\\s+longer\\s+)?${ED}(?:\\s+${MAG}|\\s+by\\s+(\\d+(?:\\.\\d+)?)(?![\\d.%x]))?`,(a,ow,st,ng,vb,v,flat)=>{ const dv=intentVerbDir(vb); if(!dv) return null; if(flat!=null){ if(intentStatName(st)!=="range") return null; const r=self(a,dv.dir,st,{flat:+flat},true,dv.lemma); return ng&&mode!=="note"?" not "+r:r; } if(/^(?:increased|reduced|decreased|raised|lowered|boosted|cut)$/i.test(vb)&&v&&intentStatName(st)!=="SPA"&&mode!=="note") return null; const r=self(a,dv.dir,st,dv.mul?magOf(null,dv.mul):intentMag(v),true,dv.lemma); return ng&&mode!=="note"?" not "+r:r; });
   // noun forms: "a 30% damage boost", "+50% boost to damage", "an amplification of 50%", "damage boost of 50%", "a 30% dampening"
   const nd=nn=>new RegExp("^(?:"+INTENT_LEX.nounDown+")$","i").test(nn)?-1:1;
   R(`(?:^|[\\s(])(?:an?\\s+)?${MAG}\\s+${ST}\\s+${NU}\\b`,(a,v,st,nn)=>{ const lead=a.match(/^[\s(]*/)[0]; return lead+self(a,nd(nn),st,intentMag(v),true); });
@@ -10879,6 +10953,7 @@ function uqParse(text,unit,picks){ const src0=String(text||""); if(!src0.trim())
   R(/\b(?:after|from|at|before|until|above)\s+wave\s+(\d+)\s*\+?|\bif\s+(?:the\s+)?current\s+wave\s+(?:is\s+)?(?:higher|greater|above)\s+than\s+(\d+)/gi,(a,n,n2)=>{ cond.push({t:"req",v:"wave "+(n||n2)+"+"}); });
   R(/\b(?:if|when)\s+this\s+unit\s+(?:has|have)\s+(?:at\s+least\s+)?\d+\s+§[NS]\d+§|\b(?:if|when)\s+this\s+unit\s+is\s+targeting\s+(?:an?\s+)?§[SNU]\d+§|\bwhen\s+(?:it\s+)?reaches\s+\d+%|\bwhen\s+this\s+unit\s+(?:is\s+)?above\s+upgrade\s+\d+/gi,(a)=>{ cond.push({t:"scale",v:a.trim()}); });
   R(/\b(?:its|this\s+unit'?s?)\s+last\s+move\b|\b(?:when|after)\s+used\b|\bafter\s+use\b|\bafter\s+the\s+(?:effect|duration)\s+ends\b|\bwhen\s+condition\s+met\b/gi,()=>{});
+  R(/\ba\s+random\s+chance\s+to\b/gi,()=>{ cond.push({t:"chance",p:25}); unknown.push({t:"chance"}); }); // v7.3.1 "might / may / sometimes": chance unknown, counted at 25%
   R(/\b(?:with\s+)?a\s+(?:rare|small|low|tiny)\s+chance\s+(?:of|to)\b/gi,()=>{ cond.push({t:"chance",p:2}); unknown.push({t:"chance"}); });
   R(/\bcall\s+forth\s+the\b/gi,()=>{});
   R(/\b(?:per|each|every)\s+seconds?\s+(?:over|for)\s+(\d+(?:\.\d+)?)\s*(?:seconds|s)\b|\b(\d+)\s+times\s+over\s+(\d+(?:\.\d+)?)\s*(?:seconds|s)\b/gi,(a,n1,n2)=>{ ctx.over=+(n1||n2); });
@@ -10925,11 +11000,15 @@ function uqParse(text,unit,picks){ const src0=String(text||""); if(!src0.trim())
   R(/\bevery\s+-\s*\d+(?:\.\d+)?\s*(?:seconds|secs?|s|minutes?|mins?|m)?\b/gi,()=>"everyminus");
   R(/\bonce\b(?!\s+per)/gi,()=>{ ctx.meta.one=true; ctx.once=1; });
   R(new RegExp(`\\b(?:remove[sd]?|removing)\\s+(?:its\\s+|their\\s+|the\\s+|this\\s+unit'?s?\\s+)?(${SL})\\s+(?:passives?|effects?)\\b|\\b(?:lose[s]?|lost|losing)\\s+(?:its\\s+|their\\s+|the\\s+|this\\s+unit'?s?\\s+)?(${SL})(?:\\s+(?:passives?|effects?))?`,"gi"),(a,l1,l2)=>{ slOf(l1||l2).forEach(n=>add("losepass",{name:n,tgt:"self"})); });
+  R(new RegExp(`\\b(?:this\\s+unit|it)\\s+(?:takes?|receives?)\\s+(${V})\\s+less\\s+damage\\b`,"gi"),(a,v)=>{ add("selfprot",Object.assign({tgt:"self"},pv(v))); }); // v7.3.1 tankier
+  R(new RegExp(`\\b(?:all\\s+)?(?:enem(?:y|ies)|bosses)(?:\\s+in\\s+range)?\\s+(?:deal|deals|do)\\s+(${V})\\s+more\\s+damage\\b`,"gi"),(a,v)=>{ add("enbuff",pv(v)); }); // v7.3.1 "strengthens enemies": a drawback
   R(new RegExp(`\\b(?:this\\s+unit\\s+|it\\s+)?(?:takes?|receives?)\\s+(${V})\\s+(?:more|extra|increased)\\s+damage\\s+from\\s+enem(?:y|ies)\\b`,"gi"),(a,v)=>{ add("selfvuln",pv(v)); });
   R(new RegExp(`\\b(?:enem(?:y|ies)|bosses)(?:\\s+in\\s+range)?\\s+(?:deal|do|deals|does)\\s+(${V})\\s+less\\s+damage\\b|\\b(?:lower[s]?|reduce[sd]?|decrease[sd]?|weaken[s]?|cut[s]?)\\s+(?:the\\s+)?enem(?:y|ies)'?\\s*(?:atk|attack|damage)\\s+(?:by\\s+)?(${V})`,"gi"),(a,v1,v2)=>{ add("weaken",Object.assign({tgt:/range/i.test(a)?"range":"single"},pv(v1||v2))); });
   R(new RegExp(`\\b(?:allies|units|teammates)(?:\\s+in\\s+range)?\\s+(?:take|receive)\\s+(${V})\\s+less\\s+damage\\b`,"gi"),(a,v)=>{ add("protect",Object.assign({ally:true,tgt:"allies"},pv(v))); });
   R(new RegExp(`\\benem(?:y|ies)(?:\\s+in\\s+range)?\\s+(?:take|receive)\\s+(${V})\\s+less\\s+damage\\b`,"gi"),()=>false);
   R(new RegExp(`\\b(?:deals?|do(?:es)?)\\s+(${V})\\s+less\\s+damage\\b`,"gi"),(a,v)=>{ const q=pv(v); add("self",{stat:"atk",pct:-(q.pct||0),x:1-(q.pct||0)/100}); });
+  R(new RegExp(`(§S\\d+§|\\bDOT\\b)\\s+duration\\s+(increased|reduced)\\s+by\\s+(\\d+(?:\\.\\d+)?|\\?)\\s*(s|%)`,"gi"),(a,s1,vb,n,u)=>{ const nm=/§S/.test(s1)?slOf(s1)[0]:"DOT"; if(!nm) return false; const sg=/reduc/i.test(vb)?-1:1; add("stdur",n==="?"?{name:nm,dir:sg,unk:true}:u==="%"?{name:nm,dir:sg,pct:sg*Number(n)}:{name:nm,dir:sg,sec:sg*Number(n)}); }); // v7.3.1 a status' duration
+  R(/\brange\s+([+-]\d+(?:\.\d+)?)\s+flat\b/gi,(a,n)=>{ add("self",{stat:"range",add:Number(n)}); }); // v7.3.1 "increase range by 10" = +10 range
   R(new RegExp(`(?:^|\\s)(§S\\d+§|[A-Z][a-z]+)\\s+(?:now\\s+)?(?:deals?|does)\\s+(${V})\\s+(more\\s+|less\\s+|weaker\\s+)?damage\\b`,"g"),(a,s1,v,ls)=>{ const nm=/§S/.test(s1)?slOf(s1)[0]:uqStatusName(s1); if(!nm||nm==="-") return false; const q=pv(v), less=/less|weaker/i.test(ls||""); // v7.3: "?x" (no number) and "less" (a weaker status)
    const x=q.unk?(less?0.9:1.1):less?(q.pct!=null?1-q.pct/100:1/(q.x||1)):(q.pct!=null?1+q.pct/100:q.x); add("stboost",{name:nm,x,unk:!!q.unk}); });
   R(new RegExp(`\\b(?:(?:its|their|this\\s+unit'?s?|the)\\s+)?${STAT}\\s+(?:is\\s+|are\\s+|gets\\s+)?(increased|raised|boosted|reduced|decreased|lowered|cut)\\s+(?:by\\s+)?(${V})`,"gi"),(a,st,vb,v)=>{ const neg=/reduc|decreas|lower|cut/i.test(vb), q=pv(v), k=stK(st), p=q.pct!=null?q.pct:(q.x-1)*100; add("self",{stat:k,pct:neg?-Math.abs(p):Math.abs(p),x:1+(neg?-1:1)*Math.abs(p)/100}); });
@@ -10956,6 +11035,7 @@ function uqParse(text,unit,picks){ const src0=String(text||""); if(!src0.trim())
   R(/\buse\s+abilities\s+from\s+other\b|\beach\s+form\s+has\s+a\s+different\s+element\s+and\s+passive\b/gi,()=>{ add("switch",{}); });
   R(/\(\s*max\s*:[^)]*\)/gi,(a)=>{ ctx.cap=a; });
   R(/\bmake[s]?\s+(?:all\s+)?units\s+(?:in\s+(?:the\s+)?(?:field|map|range)\s+)?immune\s+to\s+(?:enemy\s+)?effects\b|\bgive[s]?\s+immunity\s+to\s+(?:everyone|all\s+units|units)(?:\s*\([^)]{0,20}\))?|\b(?:&\s*)?units\s+in\s+range\s+cannot\s+be\s+stunned\b/gi,()=>{ add("resist",{tgt:"allies"}); });
+  R(new RegExp(`\\b(?:is\\s+|becomes?\\s+)?immune\\s+to\\s+(${SL})`,"gi"),(a,l)=>{ slOf(l).forEach(n=>add("resist",{name:n,tgt:"self"})); }); // v7.3.1 "not weakened by [Stun]"
   R(/\b(?:is\s+)?immune\s+to\s+(?:almost\s+)?(?:every|all|any)?\s*(?:enemy\s+)?(?:effects?|debuffs?|stuns?)\b/gi,()=>{ add("resist",{tgt:"self"}); });
   R(/\bnullif(?:y|ies|ied)\b(?:\s+(?:the\s+)?(?:passives?|abilities)(?:\s+of)?)?|\b(?:temporarily\s+)?cancels?\s+the\s+abilities\s+of\s+the\s+attacked\s+enemy\b/gi,()=>{ add("status",{name:"Nullify"}); });
   R(/\bcancel[s]?\s+(?:enemy\s+)?(?:regen(?:eration)?|healing|heals?)\b/gi,()=>{ add("antiheal",{}); });
@@ -11068,7 +11148,7 @@ function uqParse(text,unit,picks){ const src0=String(text||""); if(!src0.trim())
   R(/\b(?:to|on)\s+(?:them|it|the\s+(?:enemy|target))\b|\b(?:the\s+)?(?:targeted\s+enemy|single\s+target|one\s+enemy)\b/gi,()=>{ ctx.tgt=ctx.tgt||"single"; });
   R(/\b(?:units?|allies)\s+in\s+range\b/gi,()=>{ ctx.allies=1; });
   // --- what is left
-  if(ctx.neg){ const keep=[]; fx.forEach(f=>{ if(f.t==="status"||f.t==="selfstatus"||f.t==="guar") keep.push({t:"losepass",name:f.name,tgt:"self",neg:1}); else if(f.t==="cc"||f.t==="dmg"||f.t==="vuln"||f.t==="buff"||f.t==="heal"||f.t==="cleanse"||f.t==="protect"||f.t==="summon"||f.t==="execute"||f.t==="resist"||f.t==="self"||f.t==="stboost"||f.t==="weaken") keep.push({t:"negated",what:f.t,k:f.k||f.stat||f.name||""}); else keep.push(f); }); fx.length=0; keep.forEach(f=>fx.push(f)); }
+  if(ctx.neg){ const keep=[]; fx.forEach(f=>{ if(f.t==="status"||f.t==="selfstatus"||f.t==="guar") keep.push({t:"losepass",name:f.name,tgt:"self",neg:1}); else if(f.t==="cc"||f.t==="dmg"||f.t==="vuln"||f.t==="buff"||f.t==="heal"||f.t==="cleanse"||f.t==="protect"||f.t==="summon"||f.t==="execute"||f.t==="resist"||f.t==="self"||f.t==="stboost"||f.t==="weaken"||f.t==="stdur"||f.t==="selfprot"||f.t==="enbuff") keep.push({t:"negated",what:f.t,k:f.k||f.stat||f.name||""}); else keep.push(f); }); fx.length=0; keep.forEach(f=>fx.push(f)); }
   c=c.replace(/§GRANT§/g," ").replace(/§[CNUV](\d+)§/g,(a,i)=>" ");
   const rest=c.replace(/[^\wÀ-ÿ%?'§-]+/g," ").split(/\s+/).filter(x=>x&&!UQ_STOP.has(x.toLowerCase().replace(/^'+|'+$/g,""))&&!/^[-']+$/.test(x));
   if(!fx.length&&!hit&&!rest.length) return null;
@@ -11084,6 +11164,7 @@ function uqParse(text,unit,picks){ const src0=String(text||""); if(!src0.trim())
  const real=clauses.filter(C=>!(C.meta&&C.ok==="full"));
  const stats={n:real.length,full:real.filter(C=>C.ok==="full").length,part:real.filter(C=>C.ok==="part").length,none:real.filter(C=>C.ok==="none").length};
  const unparsed=clauses.filter(C=>C.ok!=="full"||C.rest.length).map(C=>C.ok==="none"?C.src:C.rest.join(" ")).filter(Boolean);
+ (IR.flags||[]).forEach(f=>unknown.push(f)); // "might", a slow with no number...: flagged as unknown
  const out={title,kind,clauses,fx:fxAll,unparsed,unknown,stats,intent:IR.items};
  if(_uqCache.size>400) _uqCache.delete(_uqCache.keys().next().value); _uqCache.set(ck,out); return out; }
 /* ===== uqEffects -> scoring inputs =====
@@ -11107,7 +11188,7 @@ function uqUptime(f,ownSt){ let w=1; (f.cond||[]).forEach(c=>{ if(c.t==="chance"
   else if(c.t==="ally") w*=0.8; else if(c.t==="leader") w*=0.5; else if(c.t==="boss") w*=0.3; else if(c.t==="base") w*=0.1; else if(c.t==="req") w*=0.9; }); return w; }
 function uqBuffUp(f){ const tr=f.trig||{}, D=f.dur, C=f.cd; if(D===Infinity) return 1; if(tr.t==="passive"||tr.t==="upgrade"||tr.t==="placement") return D!=null&&C?Math.min(1,D/C):1;
  if(tr.t==="every"&&D!=null) return Math.min(1,D/tr.T); if(f.durAtk) return 0.1; if(D!=null&&C) return Math.min(1,D/C); if(f.one) return 0.3; if(tr.t==="kill") return 0.8; if(tr.t==="after") return 0.5; if(tr.t==="manual"&&D==null&&C==null) return 0.3; return 0.5; }
-function uqModel(P,u){ const out={pulses:[],dmgX:1,spaX:1,apply:[],kit:{},dkit:{},feat:{},slowPct:0,nukeG:null,roles:[],notes:[],unk:P.unknown.length,remove:[],addPass:[],pulseCap:UQ_X_CAP-1};
+function uqModel(P,u){ const out={pulses:[],dmgX:1,spaX:1,rngX:1,rngAdd:0,costX:1,apply:[],kit:{},dkit:{},feat:{},slowPct:0,nukeG:null,roles:[],notes:[],unk:P.unknown.length,remove:[],addPass:[],pulseCap:UQ_X_CAP-1};
  if(!P||!P.fx.length) return out;
  const w0=(u&&wikiInfoFor(u))||{}, ownSt=new Set(); P.fx.forEach(f=>{ if(f.t==="status"&&f.tgt!=="allies") ownSt.add(f.name); if(f.t==="cc"){ const n=Object.keys(UQ_CC_STATUS).find(k=>UQ_CC_STATUS[k]===f.k); if(n) ownSt.add(n); } });
  String(w0.p||"").split(/[,/&+]|\band\b/).map(x=>notePassiveName(x)).filter(Boolean).forEach(n=>ownSt.add(n));
@@ -11137,14 +11218,19 @@ function uqModel(P,u){ const out={pulses:[],dmgX:1,spaX:1,apply:[],kit:{},dkit:{
   else if(f.t==="losepass"){ if(f.name&&f.name!=="-"&&!out.remove.includes(f.name)) out.remove.push(f.name); role("lp:"+f.name,"Loses "+f.name); }
   else if(f.t==="negated") role("ng:"+f.what+f.k,"No longer: "+(f.k||f.what));
   else if(f.t==="selfvuln"){ out.dkit.vuln="yes"; role("sv","Takes more damage (drawback)"); }
-  else if(f.t==="weaken"){ keyN++; out.feat.prot=1; role("wk","Weakens enemies"+(f.pct?" (−"+f.pct+"% damage)":"")); }
+  else if(f.t==="weaken"){ keyN++; out.feat.prot=1; role("wk","Weakens enemies"+(f.pct?" (−"+f.pct+"% damage)":"")+((f.cond||[]).some(c=>c.t==="boss")?" (bosses only)":"")); }
+  else if(f.t==="enbuff"){ out.dkit.vuln="yes"; role("enb","Strengthens enemies (drawback)"); }
+  else if(f.t==="selfprot"){ role("sp","Takes less damage (self)"); }
+  else if(f.t==="stdur"){ const q=peRule(peCanon(f.name)||f.name), own=ownSt.has(f.name)||f.name==="DOT"; const dot=f.name==="DOT"||(q&&q.model==="dot");
+   if(dot&&!f.unk){ const k=f.sec!=null?Math.max(-0.3,Math.min(0.3,0.05*f.sec)):Math.max(-0.3,Math.min(0.3,(f.pct||0)/200)); out.dmgX*=1+k*(own?1:0.5); }
+   role("sd:"+f.name,f.name+" duration "+(f.dir>0?"longer":"shorter")); }
   else if(f.t==="stboost"){ const own=ownSt.has(f.name)||(u&&String(((u&&wikiInfoFor(u))||{}).p||"").includes(f.name)); out.dmgX*=Math.max(0.1,1+((f.x||1)-1)*0.3*(own?1:0.5)); role("sb:"+f.name,f.name+((f.x||1)<1?" weakened":" boosted")); }
   else if(f.t==="cc"){ keyN++; if(f.one) keyOne.push(f);
    if(f.k==="stun"||f.k==="freeze"){ kit("stun",f.k==="freeze"?"Freeze":"Stun"); apply(f.k==="freeze"?"Freeze":"Stun"); }
    else if(f.k==="slow"){ kit("slow","Slow"+(f.pct?" "+f.pct+"%":"")); const p=f.pct||25; out.slowPct=Math.max(out.slowPct,p>=75?75:p>=50?50:25); apply("Slow"); }
    else if(f.k==="timestop") kit("tstop","Timestop"); else if(f.k==="rewind"||f.k==="displace") kit("rewind",f.k==="rewind"?"Rewind":"Displace (shambles-style)");
    else if(f.k==="knockback"){ apply("Knockback"); role("kb","Knockback"); } else role(f.k,f.k==="pull"?"Pull":f.k==="confuse"?"Confuses enemies":"Blocks the path"); }
-  else if(f.t==="vuln"){ keyN++; kit("vulnerable","Enemies take more damage"+(f.pct?" (+"+f.pct+"%)":f.x?" ("+f.x+"x)":"")); }
+  else if(f.t==="vuln"){ keyN++; kit("vulnerable","Enemies take more damage"+(f.pct?" (+"+f.pct+"%)":f.x?" ("+f.x+"x)":"")+((f.cond||[]).some(c=>c.t==="boss")?" (bosses only)":"")); }
   else if(f.t==="buff"){ const good=(f.stat==="spa"||f.stat==="cost")?(!!f.neg||(f.pct||0)<0):!f.neg; if(!good){ role("bb:"+f.stat,"Ally "+f.stat.toUpperCase()+" worse (no support value)"); return; } keyN++; if(f.one) keyOne.push(f); const big=f.stat!=="spa"&&f.stat!=="cost"&&((f.x||1)>=2||(f.pct||0)>=100);
    if(f.stat==="range"){ out.feat.rbuf=1; role("rbuf","Range buff for allies"); }
    if(f.scope==="map") kit("ubuff","Buffs every unit"); else if(f.scope==="cat"){ let top=[]; try{ top=renownedCats(10); }catch(e){} if((f.cats||[]).some(c=>top.includes(String(c).toLowerCase()))) kit("cbuff","Top-10 category buff"); else { out.feat.buf=1; role("buf","Category buff"); } }
@@ -11154,7 +11240,8 @@ function uqModel(P,u){ const out={pulses:[],dmgX:1,spaX:1,apply:[],kit:{},dkit:{
    if(f.stat==="atk"&&f.set==null){ let m=f.x!=null?f.x:1+(f.pct||0)/100; const cp=f.cap&&String(f.cap).match(/(\d+(?:\.\d+)?)\s*(%|x)?/); // a stacking buff with a cap ("+5% per kill up to 50%") is counted at 70% of the way to its cap
     if(cp&&((f.cond||[]).some(c=>c.t==="scale"||c.t==="stack")||tr.t==="kill")){ const cm=cp[2]==="x"?Number(cp[1]):1+Number(cp[1])/100; if(cm>m) m=m+0.7*(cm-m); } if(m>0) out.dmgX*=1+(m-1)*up; }
    else if(f.stat==="spa"&&f.set==null&&(f.pct!=null||f.x!=null)){ const m=Math.max(0.05,f.pct!=null?1+f.pct/100:f.x); out.spaX*=1+(1/m-1)*up; }
-   else if(f.stat==="cost"&&f.set==null&&((f.pct||0)<0||(f.x!=null&&f.x<1))) role("econ","Economy (cheaper to place / upgrade)");
+   else if(f.stat==="range"&&f.set==null&&(f.add!=null||f.pct!=null||f.x!=null)){ if(f.add!=null) out.rngAdd+=f.add*up; else { const m=f.pct!=null?1+f.pct/100:f.x; out.rngX*=1+(Math.max(0.1,m)-1)*up; } } // v7.3.1 range now counts (rwUnit)
+   else if(f.stat==="cost"&&f.set==null&&(f.pct!=null||f.x!=null)){ const m=Math.max(0.05,f.pct!=null?1+f.pct/100:f.x); out.costX*=m; if(m<1) role("econ","Economy (cheaper to place / upgrade)"); else if(m>1) role("cst","Costs more (nerf)"); } // v7.3.1 cost now counts (rwUnit)
    else if(f.set!=null) out.notes.push("sets "+f.stat.toUpperCase()+" to "+f.set+(f.setPct?"%":"")+" (not added: needs the base value)"); }
   else if(f.t==="execute"){ keyN++; out.feat.nuke=1; role("exec",f.pct?"Executes below "+f.pct+"% HP":"Removes enemies"); if(f.all&&f.one) out.kit.oneuse="yes"; }
   else if(f.t==="heal") kit("heal","Heal"); else if(f.t==="cleanse") kit("cleanse","Cleanse"); else if(f.t==="protect"&&f.ally){ keyN++; out.feat.prot=1; role("ap","Allies take less damage"); } else if(f.t==="protect") kit("protect","Base protect");
@@ -11236,12 +11323,13 @@ function uqWhoOf(f){ const T=({range:"Enemies in range",all:"All enemies",aoe:"E
  if(t==="protect") return f.ally?"Allies in range":"The base"; if(t==="heal") return "The base / allies"; if(t==="cleanse") return "Allies in range";
  if(t==="resist"||t==="dodge") return f.tgt==="allies"?"Allies in range":"Your unit"; if(t==="status") return f.tgt==="allies"?"Allies in range":T;
  if(/^(?:vuln|weaken|cc|execute|mark|antiheal|element|antiair)$/.test(t)&&!(t==="element"&&f.mult)) return T;
- if(t==="stboost") return `Your unit's <b class="uq-st" style="color:${passiveColor(f.name)}">${esc(f.name)}</b>`; return "Your unit"; }
+ if(t==="stboost"||t==="stdur") return f.name==="DOT"?"Your unit's DOT":`Your unit's <b class="uq-st" style="color:${passiveColor(f.name)}">${esc(f.name)}</b>`; return "Your unit"; }
 function uqSayOf(f){ const n=uqNum(f), pc=p=>(p>0?"+":p<0?"−":"")+Math.abs(+(+p).toFixed(2))+"%", st=x=>`<b class="uq-st" style="color:${passiveColor(x)}">${esc(x)}</b>`;
  const NM={atk:"damage",spa:"SPA",range:"range",cost:"cost",crit:"crit",dot:"DOT damage",aoe:"AOE",effect:"effect chance",duration:"duration",summon:"summon damage",cash:"cash",exp:"EXP",stamina:"stamina",upgrades:"max upgrades"};
  switch(f.t){
   case "self": { const nm=NM[f.stat]||f.stat; if(f.set!=null) return "its "+nm+" is set to "+f.set+(f.setPct?"%":""); if(f.note) return "more "+nm;
    const p=f.pct!=null?f.pct:f.x!=null?(f.x-1)*100:null, val=f.unk?"+?%":f.pct==null&&f.x!=null?(+f.x.toFixed(3))+"x":p!=null?pc(p):"more";
+   if(f.add!=null) return (f.add>0?"+":"−")+Math.abs(f.add)+" "+nm+" (flat)"; if(f.cap&&p===0) return "up to +"+esc(String(f.cap).replace(/^\+/,""))+" "+nm+" (ramps up: counted 70% of the way)";
    if(f.stat==="spa") return "SPA "+val+(p>0?" (slower attacks: nerf)":p<0?" (faster attacks)":""); if(f.stat==="cost") return val+" cost"+(p<0?" (cheaper: buff)":p>0?" (pricier: nerf)":"");
    return val+" "+nm+(p<0?" (nerf)":""); }
   case "vuln": return "take "+(f.unk?"+?%":f.pct!=null?"+"+(+f.pct.toFixed(2))+"%":f.x?f.x+"x":"more")+" damage (debuff)";
@@ -11250,7 +11338,8 @@ function uqSayOf(f){ const n=uqNum(f), pc=p=>(p>0?"+":p<0?"−":"")+Math.abs(+(+
   case "protect": return f.ally?"take "+(f.pct?"−"+f.pct+"%":"less")+" damage (support)":"protected";
   case "stboost": { const x=f.x||1; return x>=1?(f.unk?"stronger (no number: ?)":(+x.toFixed(2))+"x stronger"):(f.unk?"weaker (no number: ?)":(+x.toFixed(2))+"x (weaker)"); }
   case "status": return "get "+st(f.name)+(f.tgt==="allies"?"":" (debuff)");
-  case "selfvuln": return "takes "+(n||"more")+" more damage (drawback)";
+  case "selfvuln": return "takes "+(n||"more")+" more damage (drawback)"; case "selfprot": return "takes "+(f.pct?"−"+f.pct+"%":"less")+" damage (tankier)"; case "enbuff": return "enemies deal "+(f.pct?"+"+f.pct+"%":"more")+" damage (drawback)";
+  case "stdur": return "duration "+(f.unk?(f.dir>0?"+?":"−?"):f.sec!=null?(f.sec>0?"+":"−")+Math.abs(f.sec)+"s":(f.pct>0?"+":"−")+Math.abs(f.pct)+"%")+(f.dir>0?" (stronger)":" (weaker)");
   case "negated": return "<i>no longer</i> "+esc(({atk:"damage",spa:"SPA"})[f.k]||f.k||f.what);
   default: return uqFxLabel(f); } }
 function uqUnderstoodHTML(P,o){ o=o||{}; if(!P||(!P.clauses.length&&!P.unparsed.length)) return ""; const rows=[];
@@ -11274,23 +11363,30 @@ function rwUniqUndHTML(u,t,rw){ try{ const M=rwUniqParse(t,u,rw,{noNote:1}); ret
 //    A value typed into one row's box afterwards wins for that row (rw.rwMan). The Unique passive box is separate (rwUniqParse), never read here.
 const RW_PL_RE=/\bplacements?(?:\s+limits?)?(?:\s*(?:changed?|goes|going|reduced|increased|lowered|raised|set))?(?:\s+(?:from|to|=|:|is|becomes?|of))?\s*:?\s*(\d+)(?:\s*(?:-+>|>|→|➜|=>|⇒|\bto\b)\s*(\d+))?/gi;
 const RW_DMG_W="damage|dmg|atk|attack|spa";
-function rwCmdParse(note,picks){ const out={plim:null,plFrom:null,atk:null,spa:null,items:[],support:[],unk:[],said:[]}; if(!note) return out; let m;
- const IR=intentRewrite(String(note),{mode:"note",picks:picks||{}}), src=IR.text; out.items=IR.items; out.support=IR.support; out.unk=IR.unk; out.said=IR.said; // v7.3: the owner's wording first (amplify / dampen / double / attack speed...)
+function rwCmdParse(note,picks){ const out={plim:null,plFrom:null,atk:null,spa:null,rng:null,rngAdd:null,cost:null,items:[],support:[],unk:[],said:[],removed:[],left:[]}; if(!note) return out; let m;
+ const IR=intentRewrite(String(note),{mode:"note",picks:picks||{}}), src=IR.text; out.items=IR.items; out.support=IR.support; out.unk=IR.unk; out.said=IR.said; out.removed=IR.removed; const used=[]; // v7.3: the owner's wording first (amplify / dampen / double / attack speed...)
  RW_PL_RE.lastIndex=0; while((m=RW_PL_RE.exec(src))){ const pre=src.slice(Math.max(0,m.index-12),m.index), hasLim=/limit|placements/i.test(m[0]);
-  if(m[2]){ out.plFrom=+m[1]; out.plim=+m[2]; } else if(hasLim&&!/%/.test(src.slice(m.index+m[0].length,m.index+m[0].length+2))&&!/\bon\s*$/i.test(pre)) { out.plim=+m[1]; out.plFrom=null; } }
+  used.push([m.index,m.index+m[0].length]); if(m[2]){ out.plFrom=+m[1]; out.plim=+m[2]; } else if(hasLim&&!/%/.test(src.slice(m.index+m[0].length,m.index+m[0].length+2))&&!/\bon\s*$/i.test(pre)) { out.plim=+m[1]; out.plFrom=null; } }
  if(out.plim!=null&&!(out.plim>=1&&out.plim<=20)) out.plim=null;
- const add=(st,v)=>{ st=/spa/i.test(st)?"spa":"atk"; out[st]=(out[st]||0)+v; };
+ const add=(st,v)=>{ st=/spa/i.test(st)?"spa":/^r/i.test(st)?"rng":/cost/i.test(st)?"cost":"atk"; out[st]=(out[st]||0)+v; };
  const VB="increase[sd]?|boost(?:s|ed)?|raise[sd]?|buff(?:s|ed)?|reduce[sd]?|lower(?:s|ed)?|decrease[sd]?|nerf(?:s|ed)?|cut",
-  NG=/^(reduc|lower|decreas|nerf|cut)/i, N="([+-]?\\d+(?:\\.\\d+)?)\\s*%", ST=`(${RW_DMG_W})`, OPT="(?:(?:the|their|its|his|her|overall|total|all|base|unit'?s?)\\s+)*";
+  NG=/^(reduc|lower|decreas|nerf|cut|less|fewer)/i, N="([+-]?\\d+(?:\\.\\d+)?)\\s*%", ST=`(${RW_DMG_W}|range|rng|cost)`, OPT="(?:(?:the|their|its|his|her|overall|total|all|base|unit'?s?)\\s+)*";
  const pats=[ // [regex, verbGroup, statGroup, numGroup]
   [new RegExp(`\\b(${VB})\\s+${OPT}${ST}\\s+(?:by\\s+|of\\s+)?${N}`,"gi"),1,2,3],               // increase (overall) damage by 600%
   [new RegExp(`\\b${OPT}${ST}\\s+(${VB}|increase|decrease|reduction|boost|buff|nerf)\\s+(?:by\\s+|of\\s+)?${N}`,"gi"),2,1,3], // DMG increase (by) 600%
   [new RegExp(`(?:^|[^\\w%])${N}\\s*${OPT}${ST}\\s+(increase|decrease|reduction|boost|buff|nerf)\\b`,"gi"),3,2,1], // 600% damage increase
   [new RegExp(`(?:^|[^\\w%.])([+-]\\d+(?:\\.\\d+)?)\\s*%\\s*${OPT}${ST}\\b`,"gi"),0,2,1],              // +600% DMG
-  [new RegExp(`\\b${ST}\\s*([+-]\\d+(?:\\.\\d+)?)\\s*%`,"gi"),0,1,2]];                               // SPA -10%
- const used=[]; pats.forEach(([re,vg,sg,ng])=>{ re.lastIndex=0; while((m=re.exec(src))){ const a=m.index, b=a+m[0].length; if(used.some(([x,y])=>a<y&&b>x)) continue;
+  [new RegExp(`\\b${ST}\\s*([+-]\\d+(?:\\.\\d+)?)\\s*%`,"gi"),0,1,2],                                // SPA -10%
+  [new RegExp(`\\b${ST}\\s*:\\s*([+-]?\\d+(?:\\.\\d+)?)\\s*%`,"gi"),0,1,2],                             // v7.3.1 Damage: +600%
+  [new RegExp(`(?:^|[^\\w%.])${N}\\s+(more|extra|bonus|additional|less|fewer)\\s+${OPT}${ST}\\b`,"gi"),2,3,1]]; // v7.3.1 600% more damage
+ pats.forEach(([re,vg,sg,ng])=>{ re.lastIndex=0; while((m=re.exec(src))){ const a=m.index, b=a+m[0].length; if(used.some(([x,y])=>a<y&&b>x)) continue;
    let v=Number(m[ng]); if(!isFinite(v)) continue; const vb=vg?String(m[vg]||""):""; if(vb&&NG.test(vb)) v=-Math.abs(v); else if(vb) v=Math.abs(v);
    used.push([a,b]); add(m[sg],v); } });
+ { const re=/\brange\s+([+-]\d+(?:\.\d+)?)\s+flat\b/gi; while((m=re.exec(src))){ used.push([m.index,m.index+m[0].length]); out.rngAdd=(out.rngAdd||0)+Number(m[1]); } } // "increase range by 10"
+ // v7.3.1 nothing is dropped silently: a number (%, x) the note gives that no command used is listed under "Not applied"
+ { const re=/[+-]?\d+(?:\.\d+)?\s*%|\b\d+(?:\.\d+)?x\b|\bx\d+(?:\.\d+)?\b/gi; while((m=re.exec(src))){ const a=m.index, b=a+m[0].length; if(used.some(([x,y])=>a<y&&b>x)) continue;
+   const st=Math.max(...[",",";","\n",". "," and "].map(t=>{ const i=src.lastIndexOf(t,a-1); return i<0?0:i+t.length; }));
+   let en=src.slice(b).search(/[,;\n]|\.\s|\band\b/); en=en<0?src.length:b+en; const c=src.slice(st,en).trim(); if(c&&!out.left.includes(c)&&!/^(?:guarant|g(?:u?ara?n|aru?n)t)/i.test(c)) out.left.push(c); } }
  return out; }
 // Writes the parsed command words into the draft. Returns true if anything changed. Rows typed by hand (rw.rwMan) keep their own value.
 function rwApplyCmds(u,rw){ const C=rwCmdParse(rw.note,rw.intent), R=rwRows(u); let ch=false; rw.rwMan=rw.rwMan||{atk:{},spa:{}}; rw.cmdAuto=rw.cmdAuto||{atk:{},spa:{}};
