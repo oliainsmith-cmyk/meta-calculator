@@ -1058,6 +1058,32 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center;
 .cmp-pick{flex:1;min-width:0;display:flex;align-items:center;gap:10px;padding:8px 12px;border:1px solid var(--border);border-radius:12px;background:rgba(255,255,255,.03);color:inherit;cursor:pointer;text-align:left;} .cmp-pick b{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;} .cmp-pick:hover{border-color:#a78bfa;} .cmp-plus{display:flex;align-items:center;justify-content:center;font-size:22px;color:var(--text-dim);border:1px dashed var(--border);}
 .cmp-r{display:grid;grid-template-columns:minmax(90px,1fr) 1.4fr 1.4fr;gap:10px;padding:8px 0;border-bottom:1px solid var(--border);align-items:center;} .cmp-l{font-size:12px;color:var(--text-dim);} .cmp-c{display:flex;flex-direction:column;gap:4px;min-width:0;} .cmp-c b{font-size:13px;overflow-wrap:anywhere;} .cmp-c.win b{color:#4ade80;} .cmp-h{display:flex;align-items:center;gap:8px;background:transparent;border:0;color:inherit;font-weight:800;text-align:left;cursor:pointer;padding:0;min-width:0;} .cmp-hd{border-bottom:2px solid var(--border);margin-top:12px;}
 @media(max-width:600px){.cmp-r{grid-template-columns:1fr 1fr;} .cmp-l{grid-column:1/-1;}}
+.bal-wrap{display:flex;flex-direction:column;gap:12px;}
+.bal-sum{display:flex;gap:14px;align-items:flex-start;} .bal-hn{flex-shrink:0;width:64px;height:64px;border:2px solid;border-radius:16px;display:flex;align-items:center;justify-content:center;font:800 24px var(--font-display);flex-direction:column;line-height:1;} .bal-hn small{font-size:10px;opacity:.7;margin-top:2px;}
+.bal-line{font-size:13px;line-height:1.45;margin-top:2px;}
+.bal-cnt{font-size:12px;color:var(--text-dim);font-weight:600;}
+.bal-u{display:flex;align-items:center;gap:10px;width:100%;padding:7px 2px;border:0;border-bottom:1px solid var(--border);background:none;color:inherit;text-align:left;cursor:pointer;font:inherit;}
+.bal-u .sim-ic{width:32px;height:32px;border-radius:8px;} .bal-u .bn{flex:1;min-width:0;display:flex;flex-direction:column;} .bal-u .bn b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;} .bal-u .bn small{font-size:11px;color:var(--text-dim);display:flex;align-items:center;gap:3px;flex-wrap:wrap;}
+.bal-u .bs{text-align:right;font-size:11px;color:var(--text-dim);white-space:nowrap;} .bal-u .bs b{font-size:15px;display:block;}
+.bal-more{margin-top:8px;width:100%;}
+.bal-chips{display:flex;flex-wrap:wrap;gap:6px;}
+.bal-chip{display:inline-flex;align-items:center;gap:4px;font:inherit;font-size:11.5px;padding:3px 9px;border-radius:999px;border:1px solid var(--border);background:rgba(255,255,255,.03);color:inherit;cursor:pointer;max-width:100%;}
+.bal-chip b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.bal-el{padding:8px 0;border-bottom:1px solid var(--border);} .bal-elh{display:flex;align-items:center;gap:6px;flex-wrap:wrap;} .bal-elh span{font-size:11.5px;color:var(--text-dim);margin-left:auto;}
+.bal-tb{display:flex;height:10px;border-radius:5px;overflow:hidden;background:rgba(255,255,255,.05);margin:6px 0;} .bal-tb i{display:block;height:100%;}
+.bal-best{display:flex;flex-direction:column;gap:5px;align-items:flex-start;}
+.bal-flag{font-size:12px;margin-top:5px;padding:5px 8px;border-radius:8px;} .bal-flag.warn{background:rgba(251,191,36,.08);color:#fcd34d;border-left:3px solid #f59e0b;} .bal-flag.hot{background:rgba(248,113,113,.08);color:#fca5a5;border-left:3px solid #f87171;}
+.bal-sh{font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:var(--text-dim);margin:12px 0 4px;font-weight:700;}
+.bal-role{display:grid;grid-template-columns:1fr auto 62px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);} .bal-rl{min-width:0;} .bal-rl b{font-size:13px;display:block;} .bal-rl small{font-size:11px;color:var(--text-dim);display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.bal-rbar{position:relative;height:5px;border-radius:3px;background:rgba(255,255,255,.04);margin-top:4px;} .bal-rbar i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:rgba(255,255,255,.18);} .bal-rbar i.m{background:var(--accent);}
+.bal-rm{text-align:center;font-weight:800;font-size:15px;line-height:1;} .bal-rm small{display:block;font-size:9.5px;color:var(--text-dim);font-weight:600;}
+.bal-tag{font-size:10.5px;text-align:center;padding:2px 6px;border-radius:999px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;} .bal-tag.crowded{background:rgba(248,113,113,.14);color:#fca5a5;} .bal-tag.empty{background:rgba(156,163,175,.16);color:#d1d5db;} .bal-tag.thin{background:rgba(251,191,36,.12);color:#fcd34d;}
+.bal-cr{display:grid;grid-template-columns:1.3fr 1fr 60px 52px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--border);font-size:13px;} .bal-cr small{display:block;font-size:10.5px;color:var(--text-dim);} .bal-crh{font-size:11px;color:var(--text-dim);}
+.why-sent{margin:12px 0 4px;font-size:14px;line-height:1.5;padding:10px 12px;border-radius:12px;background:rgba(0,224,198,.06);border:1px solid rgba(0,224,198,.2);}
+.why-r{display:grid;grid-template-columns:1fr 48px 48px 50px;gap:6px;padding:7px 0;border-bottom:1px solid var(--border);align-items:center;font-size:13px;} .why-r>span{text-align:right;font-variant-numeric:tabular-nums;}
+.why-l{min-width:0;} .why-l b{font-size:12.5px;} .why-l small{display:block;font-size:10.5px;color:var(--text-dim);} .why-l details summary{font-size:10.5px;color:var(--accent);cursor:pointer;} .why-l details small{margin-top:3px;}
+.why-d{font-weight:800;} .why-d small{font-size:9px;font-weight:600;margin-left:1px;} .why-tot{font-weight:800;border-bottom:2px solid var(--border);} .why-tot>span{font-size:15px;}
+.why-h{display:flex;flex-direction:column;align-items:flex-end;background:none;border:0;color:inherit;cursor:pointer;padding:0;font:inherit;} .why-h b{font-size:18px;line-height:1;} .why-h small{font-size:9.5px;color:var(--text-dim);text-align:right;}
 .h2h-smb{font-size:10px;font-weight:800;letter-spacing:.04em;text-transform:uppercase;padding:3px 7px;border-radius:999px;background:rgba(167,139,250,.16);color:#c4b5fd;border:1px solid rgba(167,139,250,.35);flex-shrink:0;}
 .h2h-smwrap{margin:6px 0;} .h2h-smwrap .sm-card{margin:0;box-shadow:none;}
 .h2h-smr>div{display:flex;align-items:center;gap:8px;margin-top:5px;} .h2h-smr img{width:24px;height:24px;border-radius:7px;object-fit:cover;} .h2h-smr span{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
@@ -6146,6 +6172,8 @@ const NV_IC={
  updates:'<path d="M4 10v4a1 1 0 0 0 1 1h2l5 4V5L7 9H5a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/>',
  updatelog:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
  teambuilder:'<rect x="3" y="4" width="5" height="7" rx="1.5"/><rect x="9.5" y="4" width="5" height="7" rx="1.5"/><rect x="16" y="4" width="5" height="7" rx="1.5"/><rect x="3" y="13" width="5" height="7" rx="1.5"/><rect x="9.5" y="13" width="5" height="7" rx="1.5"/><rect x="16" y="13" width="5" height="7" rx="1.5"/>',
+ balance:'<path d="M12 3v18M7 21h10M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/>',
+ why:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.2v.3"/>',
  compare:'<rect x="3" y="5" width="7" height="14" rx="2"/><rect x="14" y="5" width="7" height="14" rx="2"/><path d="M12 9v6"/>',
  timeline:'<path d="M12 3v18"/><circle cx="12" cy="7" r="2"/><circle cx="12" cy="17" r="2"/><path d="M14 7h6M4 17h6"/>',
  profiles:'<rect x="4" y="3" width="16" height="18" rx="3"/><circle cx="12" cy="10" r="3"/><path d="M7.5 17.5a4.5 4.5 0 0 1 9 0"/>',
@@ -6166,6 +6194,8 @@ const NAV=[
  {id:"teambuilder",label:"Team Builder",g:"Tools"},
  {id:"compare",label:"Compare",g:"Tools"},
  {id:"abyss",label:"Abyss",g:"Tools"},
+ {id:"balance",label:"Balance Report",g:"Balance"},
+ {id:"why",label:"Why A above B",g:"Balance"},
  {id:"updates",label:"Content Updates",g:"App"},
  {id:"timeline",label:"Patch Timeline",g:"App"},
  {id:"updatelog",label:"Update Log",g:"App"},
@@ -6222,7 +6252,7 @@ function renderContent(resetScroll){
  c.innerHTML="";
  const map={
   home:buildHome, calculator:buildCalculator, units:buildUnits, roles:buildOfficialTiers, categories:buildCategories,
-  passives:buildPassives, abyss:buildAbyss, stats:buildStats, tierlist:buildTierList, h2h:buildH2H, updates:buildContentUpdates, wikiunit:buildWikiUnit, updatelog:buildUpdateLogView, settings:buildSettings, profiles:buildProfiles, traits:buildTraits, teambuilder:buildTeamBuilder, timeline:buildTimeline, compare:buildCompare
+  passives:buildPassives, abyss:buildAbyss, stats:buildStats, tierlist:buildTierList, h2h:buildH2H, updates:buildContentUpdates, wikiunit:buildWikiUnit, updatelog:buildUpdateLogView, settings:buildSettings, profiles:buildProfiles, traits:buildTraits, teambuilder:buildTeamBuilder, timeline:buildTimeline, compare:buildCompare, balance:buildBalance, why:buildWhy
  };
  const fn=map[state.tab]||buildHome;
  c.appendChild(fn());
@@ -11494,11 +11524,163 @@ function buildCompare(){
   const bar=(v,mx,c)=>`<i style="display:block;height:6px;border-radius:3px;background:${c};width:${mx>0?Math.max(3,Math.round(100*v/mx)):0}%;"></i>`;
   const tbl=A&&B?rowsDef.map(([l,v,f])=>{ const a=v?v(A):0, b=v?v(B):0, mx=Math.max(a,b); return `<div class="cmp-r"><div class="cmp-l">${l}</div><div class="cmp-c ${v&&a>b?"win":""}"><b>${esc(f(A))}</b>${v?bar(a,mx,"#a78bfa"):""}</div><div class="cmp-c ${v&&b>a?"win":""}"><b>${esc(f(B))}</b>${v?bar(b,mx,"#38bdf8"):""}</div></div>`; }).join(""):"";
   const head=x=>x?`<button type="button" class="cmp-h" data-unit="${x.u.id}"><span class="sim-ic">${unitIconInner(x.u,"duo-img","duo-gl")}</span><b>${esc(x.u.name)}</b></button>`:`<div class="cmp-h"></div>`;
-  wrap.innerHTML=`<div class="card"><h3 style="margin:0 0 8px;">Compare</h3><div class="row" style="gap:8px;">${sel(0)}${sel(1)}</div>${A&&B?`<div class="cmp-r cmp-hd"><div class="cmp-l"></div>${head(A)}${head(B)}</div>${tbl}`:`<div class="wk-note" style="margin-top:10px;">Pick two units to put their stats side by side. The greener side wins each row.</div>`}<div class="row" style="gap:8px;margin-top:10px;"><button type="button" class="btn" id="cmpShare">Copy share link</button></div></div>`;
+  wrap.innerHTML=`<div class="card"><h3 style="margin:0 0 8px;">Compare</h3><div class="row" style="gap:8px;">${sel(0)}${sel(1)}</div>${A&&B?`<div class="cmp-r cmp-hd"><div class="cmp-l"></div>${head(A)}${head(B)}</div>${tbl}`:`<div class="wk-note" style="margin-top:10px;">Pick two units to put their stats side by side. The greener side wins each row.</div>`}<div class="row" style="gap:8px;margin-top:10px;"><button type="button" class="btn" id="cmpShare">Copy share link</button>${A&&B&&A.o&&B.o?`<button type="button" class="btn" id="cmpWhy">Why is ${esc((A.o.total>=B.o.total?A:B).u.name)} above?</button>`:""}</div></div>`;
   wrap.querySelectorAll("[data-cs]").forEach(s=>s.addEventListener("click",()=>{ const i=+s.dataset.cs; unitPickModal(i?"Second unit":"First unit",units,_cmp.filter(Boolean),id=>{ _cmp[i]=id; draw(); }); }));
   wrap.querySelectorAll(".cmp-h[data-unit]").forEach(b=>b.addEventListener("click",()=>openProfile(state.units.find(x=>x.id===b.dataset.unit))));
-  wrap.querySelector("#cmpShare").addEventListener("click",e=>shareCopy(e.currentTarget)); };
+  wrap.querySelector("#cmpShare").addEventListener("click",e=>shareCopy(e.currentTarget));
+  const wb=wrap.querySelector("#cmpWhy"); if(wb) wb.addEventListener("click",()=>{ const hi=A.o.total>=B.o.total; openWhy((hi?A:B).u.id,(hi?B:A).u.id); }); };
  draw(); return wrap; }
+/* ================= BALANCE REPORT + WHY A ABOVE B ================= */
+// Everything here reads the live scores from objAll(), so it moves whenever a score, override or stat changes.
+function balTierIdx(o){ const k=o&&o.tier&&o.tier.key, i=state.tiers.findIndex(t=>t.key===k); return i<0?0:i; }
+function balFam(r){ return String(r||"").replace(/\+/g,""); }
+function balQ(a,p){ if(!a.length) return 0; const i=(a.length-1)*p, lo=Math.floor(i), hi=Math.ceil(i); return a[lo]+(a[hi]-a[lo])*(i-lo); }
+function balProg(o){ const c=o.raw.rub&&o.raw.rub.cmp; return c?{v:c.prog,est:false}:{v:Math.max(0,Math.min(5,((o.raw.rub&&o.raw.rub.raw)||0)/20)),est:true}; }
+function balInf(o){ const r=o.raw.rub&&o.raw.rub.rows.find(z=>z.k==="inf"); return r?r.v*5:0; }
+function balRanks(a){ const ix=a.map((v,i)=>i).sort((x,y)=>a[x]-a[y]), r=new Array(a.length); for(let i=0;i<ix.length;){ let j=i; while(j+1<ix.length&&a[ix[j+1]]===a[ix[i]]) j++; const av=(i+j)/2; for(let k=i;k<=j;k++) r[ix[k]]=av; i=j+1; } return r; }
+function balSpearman(x,y){ const n=x.length; if(n<3) return 0; const rx=balRanks(x), ry=balRanks(y), mx=(n-1)/2; let sxy=0,sxx=0,syy=0; for(let i=0;i<n;i++){ const a=rx[i]-mx,b=ry[i]-mx; sxy+=a*b; sxx+=a*a; syy+=b*b; } return sxx&&syy?sxy/Math.sqrt(sxx*syy):0; }
+// Release order: the data has no release dates. The best proxy is the order units appear in the wiki export (new pages are appended at the end).
+let _balOrd=null;
+function balOrderOf(u){ if(!_balOrd){ _balOrd=new Map(); Object.keys(WIKI_INFO).forEach((k,i)=>_balOrd.set(WIKI_INFO[k],i)); } const w=wikiInfoFor(u); return w&&_balOrd.has(w)?{i:_balOrd.get(w),ed:Number(w.u)||0}:null; }
+const BAL_ROLES=[
+ ["Late carry (45M+ late DPS)",r=>!r.o.raw.nodmg&&(r.o.raw.field||0)>=45e6],
+ ["Early game (1.2M+ on placement)",r=>!r.o.raw.nodmg&&!r.o.raw.earlyUnknown&&(r.o.raw.place||0)>=1.2e6],
+ ["Nuker",r=>balKit(r,"nuke")],["Timestop",r=>balKit(r,"tstop")],["Rewind",r=>balKit(r,"rewind")],
+ ["Universal buffer",r=>balKit(r,"ubuff")],["Category buffer",r=>balKit(r,"cbuff")],
+ ["Debuffer",r=>!!(r.o.kit&&r.o.kit.dbf&&r.o.kit.dbf.length)],
+ ["Heal / cleanse / base protect",r=>balKit(r,"heal")||balKit(r,"cleanse")||balKit(r,"protect")],
+ ["Farm",r=>{ const ri=roleInfoFor(r.u); return !!(ri&&ri.place.some(p=>p.row==="farms")); }],
+ ["Leader (130%+ lead)",r=>(featFor(r.u).lb||0)>=130]];
+function balKit(r,k){ const it=r.o.kit&&r.o.kit.items&&r.o.kit.items[k]; return !!(it&&it.on); }
+const BAL_CROWD=12; // Meta-or-better units in one role before it counts as crowded: two full teams of 6, so a new Meta unit there fights for a slot
+let _balCache={map:null,key:"",r:null}, _balUi={minN:8,all:{},proxy:"order"};
+function balReport(minN,proxy){
+ proxy=proxy==="edit"?"edit":"order"; const m=objAll(), key=minN+"|"+proxy; if(_balCache.map===m&&_balCache.key===key&&_balCache.r) return _balCache.r;
+ const t0=performance.now(), metaI=state.tiers.findIndex(t=>t.key==="meta"), byId=new Map(state.units.map(u=>[u.id,u]));
+ const L=[]; Object.keys(m).forEach(id=>{ const u=byId.get(id); if(!u||u.archived) return; const o=m[id];
+  L.push({u,o,id,s:Math.round(o.total*PTS_K),ti:balTierIdx(o),el:elKey(u)||"neutral",prog:balProg(o),inf:balInf(o),est:!!(o.raw.est||o.raw.incomplete),lock:o.raw.override?"manual score":o.raw.numberOne?"number-one lock":ascLocked(u)?"Ascendant lock":""}); });
+ const N=L.length, metaN=L.filter(r=>r.ti>=metaI).length;
+ // 1. Outliers by rarity: robust z (median and IQR) plus Tukey fences, within the exact rarity (or its family when the rarity has under 8 units).
+ const byR={}, byF={}; L.forEach(r=>{ (byR[r.u.rarity]=byR[r.u.rarity]||[]).push(r); (byF[balFam(r.u.rarity)]=byF[balFam(r.u.rarity)]||[]).push(r); });
+ const gStat={}, stat=arr=>{ const a=arr.map(r=>r.s).sort((x,y)=>x-y), q1=balQ(a,.25), md=balQ(a,.5), q3=balQ(a,.75); return {n:a.length,q1,md,q3,iqr:q3-q1}; };
+ L.forEach(r=>{ const k=r.u.rarity, fam=byR[k].length<8, gk=fam?balFam(k)+" family":k; if(!gStat[gk]) gStat[gk]=stat(fam?byF[balFam(k)]:byR[k]); const g=gStat[gk], sd=Math.max(4,g.iqr/1.349);
+  r.gk=gk; r.md=Math.round(g.md); r.dev=r.s-g.md; r.z=(r.s-g.md)/sd; r.out=(r.s>g.q3+1.5*g.iqr||r.z>=2)&&r.dev>=10?1:(r.s<g.q1-1.5*g.iqr||r.z<=-2)&&r.dev<=-10?-1:0; });
+ const over=L.filter(r=>r.out===1).sort((a,b)=>b.z-a.z), under=L.filter(r=>r.out===-1).sort((a,b)=>a.z-b.z);
+ // 2. Element health
+ const els=ELEMENTS.map(e=>{ const rs=L.filter(r=>r.el===e.key), tc=state.tiers.map(()=>0); rs.forEach(r=>tc[r.ti]++);
+  const meta=rs.filter(r=>r.ti>=metaI), bp=rs.slice().sort((a,b)=>b.prog.v-a.prog.v||b.s-a.s)[0], bi=rs.slice().sort((a,b)=>b.inf-a.inf||b.s-a.s)[0];
+  const mInf=meta.filter(r=>r.inf>=3.25), mProg=meta.filter(r=>r.prog.v>=3.5), gaps=[], share=N?rs.length/N:0, mshare=metaN?meta.length/metaN:0;
+  if(rs.length){ if(!meta.length) gaps.push(`${e.label} has no Meta-or-better unit`); else { if(!mInf.length) gaps.push(`${e.label} has no Meta-or-better Infinite unit (Infinite 3.25/5+)`); if(!mProg.length) gaps.push(`${e.label} has no Meta-or-better Progressive unit (3.5/5+)`); } }
+  const dom=rs.length>=10&&meta.length>=4&&mshare>=1.6*share;
+  return {e,rs,tc,meta,mInf,bp,bi,gaps,share,mshare,dom}; });
+ const elGaps=els.reduce((a,x)=>a+x.gaps.length,0);
+ // 3. Role crowding: kit roles plus categories with at least minN units
+ const roleRow=(l,rs)=>{ const mt=rs.filter(r=>r.ti>=metaI).sort((a,b)=>b.s-a.s); return {l,n:rs.length,mt,top:rs.slice().sort((a,b)=>b.s-a.s)[0],flag:mt.length>=BAL_CROWD?"crowded":!mt.length?"empty":mt.length===1?"thin":""}; };
+ const roles=BAL_ROLES.map(([l,f])=>roleRow(l,L.filter(f))).filter(x=>x.n>=minN);
+ const catMembers={}; L.forEach(r=>{ unitCatNames(r.u).forEach(c=>{ (catMembers[c]=catMembers[c]||[]).push(r); }); });
+ const live=new Set(state.categories.filter(c=>!c.archived).map(c=>c.name));
+ const cats=Object.keys(catMembers).filter(c=>live.has(c)&&catMembers[c].length>=minN).map(c=>roleRow(c,catMembers[c])).sort((a,b)=>b.mt.length-a.mt.length||b.n-a.n);
+ const emptyRoles=roles.filter(x=>x.flag==="empty").length+cats.filter(x=>x.flag==="empty").length;
+ // 4. Power creep against release order (proxy)
+ const ord=L.map(r=>{ const q=balOrderOf(r.u); return q?Object.assign({},r,{ord:q.i,ed:q.ed}):null; }).filter(Boolean).sort(proxy==="edit"?(a,b)=>a.ed-b.ed||a.ord-b.ord:(a,b)=>a.ord-b.ord);
+ const NB=5, med=a=>{ const s=a.slice().sort((x,y)=>x-y); return balQ(s,.5); }, buckets=[];
+ for(let b=0;b<NB;b++){ const sl=ord.slice(Math.floor(b*ord.length/NB),Math.floor((b+1)*ord.length/NB)); if(!sl.length) continue;
+  buckets.push({b,n:sl.length,med:med(sl.map(r=>r.s)),mean:sl.reduce((a,r)=>a+r.s,0)/sl.length,meta:sl.filter(r=>r.ti>=metaI).length,adj:med(sl.map(r=>r.dev)),ed:med(sl.map(r=>r.ed))}); }
+ const pos=ord.map((r,i)=>i), rho=balSpearman(pos,ord.map(r=>r.s)), rhoAdj=balSpearman(pos,ord.map(r=>r.dev));
+ const creep=buckets.length>1?buckets[buckets.length-1].med-buckets[0].med:0, creepAdj=buckets.length>1?buckets[buckets.length-1].adj-buckets[0].adj:0;
+ const newest=ord.slice(-8).reverse();
+ // 5. Health: a transparent penalty sum, shown under the number
+ const outPct=N?(over.length+under.length)/N:0, pen={out:Math.round(150*outPct),gap:3*elGaps,empty:2*emptyRoles,creep:Math.max(0,Math.round(creepAdj/2))};
+ const health=Math.max(0,Math.min(100,100-pen.out-pen.gap-pen.empty-pen.creep));
+ const r={L,N,metaN,gStat,over,under,els,elGaps,roles,cats,emptyRoles,ord,buckets,rho,rhoAdj,creep,creepAdj,newest,health,pen,ms:0,minN,proxy};
+ r.ms=Math.round(performance.now()-t0); _balCache={map:m,key,r}; return r; }
+function balUnitRow(r,right){ const t=r.o.tier; return `<button type="button" class="bal-u" data-unit="${r.u.id}"><span class="sim-ic">${unitIconInner(r.u,"duo-img","duo-gl")}</span><span class="bn"><b>${esc(r.u.name)}</b><small>${elIco(r.el,12)} ${esc(r.u.rarity||"")} · <span style="color:${t.color}">${esc(t.label)}</span>${r.lock?" · "+r.lock:""}${r.est?" · estimated":""}</small></span><span class="bs">${right}</span></button>`; }
+function buildBalance(){
+ const wrap=document.createElement("div"); wrap.className="bal-wrap";
+ const draw=()=>{ const R=balReport(_balUi.minN,_balUi.proxy), sgn=v=>(v>0?"+":"")+(Math.round(v*10)/10), lim=(k,a,n)=>_balUi.all[k]?a:a.slice(0,n);
+  const more=(k,a,n)=>a.length>n?`<button type="button" class="btn bal-more" data-more="${k}">${_balUi.all[k]?"Show fewer":"Show all "+a.length}</button>`:"";
+  const hcol=R.health>=75?"#34d399":R.health>=55?"#fbbf24":"#f87171", verdict=R.health>=75?"Healthy":R.health>=55?"Strained":"Unbalanced";
+  const top=R.over[0], bot=R.under[0];
+  const sum=`<div class="card bal-sum"><div class="bal-hn" style="color:${hcol};border-color:${hcol};">${R.health}<small>/100</small></div><div style="min-width:0;"><b style="color:${hcol};">${verdict}</b><div class="bal-line">${R.over.length} overtuned and ${R.under.length} undertuned for their rarity · ${R.elGaps} element gap${R.elGaps===1?"":"s"} · ${R.emptyRoles} role${R.emptyRoles===1?"":"s"} with no Meta unit · power creep ${sgn(Math.round(R.creepAdj))} pts (newest vs oldest fifth, rarity-adjusted, proxy order)</div>
+   <div class="wk-note" style="margin-top:4px;">${R.N} scored units, ${R.metaN} Meta or better.${top?` Most overtuned: ${esc(top.u.name)} (${top.s} vs ${esc(top.gk)} median ${top.md}).`:""}${bot?` Most undertuned: ${esc(bot.u.name)} (${bot.s} vs ${bot.md}).`:""}</div>
+   <div class="wk-note" style="margin-top:4px;">Health = 100 − ${R.pen.out} (outliers, 150 × share) − ${R.pen.gap} (3 per element gap) − ${R.pen.empty} (2 per empty role) − ${R.pen.creep} (half the rarity-adjusted creep).</div></div></div>`;
+  const outCard=(k,title,a,desc)=>`<div class="card"><h3 style="margin:0 0 4px;">${title} <span class="bal-cnt">${a.length}</span></h3><div class="wk-note" style="margin:0 0 6px;">${desc}</div>${a.length?lim(k,a,10).map(r=>balUnitRow(r,`<b style="color:${r.o.tier.color}">${r.s}</b>vs ${r.md} med · <span style="color:${r.dev>0?"#34d399":"#f87171"}">${sgn(Math.round(r.dev))}</span>`)).join(""):`<div class="wk-note">None.</div>`}${more(k,a,10)}</div>`;
+  const outDesc=`Score against the median of the same rarity (rarities with under 8 units use their family, e.g. all LR). Flagged when outside the Tukey fences (1.5 × IQR) or 2 robust SDs from the median, and at least 10 points off.`;
+  const grp=Object.keys(R.gStat).sort((a,b)=>R.gStat[b].md-R.gStat[a].md).map(k=>`<span class="bal-chip" title="${R.gStat[k].n} units, IQR ${Math.round(R.gStat[k].q1)}–${Math.round(R.gStat[k].q3)}">${esc(k)} <b>${Math.round(R.gStat[k].md)}</b></span>`).join("");
+  const tierBar=tc=>{ const n=tc.reduce((a,b)=>a+b,0)||1; return `<div class="bal-tb">${tc.map((c,i)=>c?`<i style="width:${100*c/n}%;background:${state.tiers[i].color};" title="${esc(state.tiers[i].label)}: ${c}"></i>`:"").join("")}</div>`; };
+  const elCard=`<div class="card"><h3 style="margin:0 0 4px;">Element health</h3><div class="wk-note" style="margin:0 0 8px;">Units per tier (bar, worst to best left to right), the best Progressive and Infinite pick, and gaps. An Infinite unit is 3.25/5+ Infinite; a Progressive unit 3.5/5+.</div>
+   ${R.els.filter(x=>x.rs.length).map(x=>`<div class="bal-el"><div class="bal-elh">${elIco(x.e.key,18)}<b style="color:${x.e.color}">${esc(x.e.label)}</b><span>${x.rs.length} units · ${x.meta.length} Meta+ · ${x.mInf.length} Meta+ Infinite</span></div>${tierBar(x.tc)}
+    <div class="bal-best">${x.bp?`<button type="button" class="bal-chip" data-unit="${x.bp.u.id}">Progressive: <b>${esc(x.bp.u.name)}</b> ${x.bp.prog.v.toFixed(1)}/5${x.bp.prog.est?" est":""}</button>`:""}${x.bi?`<button type="button" class="bal-chip" data-unit="${x.bi.u.id}">Infinite: <b>${esc(x.bi.u.name)}</b> ${x.bi.inf.toFixed(1)}/5</button>`:""}</div>
+    ${x.gaps.map(g=>`<div class="bal-flag warn">⚠ ${esc(g)}</div>`).join("")}${x.dom?`<div class="bal-flag hot">${esc(x.e.label)} holds ${Math.round(x.mshare*100)}% of Meta+ units with ${Math.round(x.share*100)}% of the roster</div>`:""}</div>`).join("")}
+   <div class="wk-note" style="margin-top:6px;">Tier colours: ${state.tiers.map(t=>`<span style="color:${t.color}">${esc(t.label)}</span>`).join(" · ")}</div></div>`;
+  const roleTbl=(k,a)=>{ const mx=Math.max(1,...a.map(x=>x.n)); return lim(k,a,12).map(x=>`<div class="bal-role"><div class="bal-rl"><b>${esc(x.l)}</b><small>${x.n} units${x.mt.length?` · best ${esc(x.mt[0].u.name)} ${x.mt[0].s}`:x.top?` · best ${esc(x.top.u.name)} ${x.top.s}`:""}</small><div class="bal-rbar"><i style="width:${100*x.n/mx}%"></i><i class="m" style="width:${100*x.mt.length/mx}%"></i></div></div><span class="bal-rm">${x.mt.length}<small>Meta+</small></span>${x.flag?`<span class="bal-tag ${x.flag}">${x.flag}</span>`:`<span></span>`}</div>`).join("")+more(k,a,12); };
+  const roleCard=`<div class="card"><h3 style="margin:0 0 4px;">Role crowding</h3><div class="wk-note" style="margin:0 0 6px;">Roles with at least <select id="balMinN">${[5,8,12,20].map(n=>`<option value="${n}"${n===_balUi.minN?" selected":""}>${n}</option>`).join("")}</select> units. Crowded = ${BAL_CROWD}+ Meta-or-better units (two full teams) competing for it; thin = 1; empty = none. Grey bar = units, teal = Meta+.</div>
+   <div class="bal-sh">By kit role</div>${roleTbl("roles",R.roles)}
+   <div class="bal-sh">By category <span class="bal-cnt">${R.cats.length}</span> · ${R.cats.filter(x=>x.flag==="crowded").length} crowded, ${R.cats.filter(x=>x.flag==="empty").length} empty</div>${roleTbl("cats",R.cats)}</div>`;
+  const B=R.buckets, bmx=Math.max(1,...B.map(b=>b.med)), dt=ms=>ms?new Date(ms).toLocaleDateString(undefined,{month:"short",year:"2-digit"}):"?";
+  const creepCard=`<div class="card"><h3 style="margin:0 0 4px;">Power creep</h3><div class="bal-flag warn" style="margin:0 0 8px;">The data has no release dates or release order, so this uses a proxy and is weak evidence. ${R.proxy==="edit"?"Last wiki edit date: a page edited recently is not always a new unit.":"Wiki export order: new pages tend to land at the end, but not always (the starter Charuto sits near the end)."} ${R.ord.length} of ${R.N} units matched.</div>
+   <div class="wk-note" style="margin:0 0 6px;">Order by <select id="balProxy"><option value="order"${R.proxy==="order"?" selected":""}>wiki export order</option><option value="edit"${R.proxy==="edit"?" selected":""}>last wiki edit date</option></select></div>
+   <div class="bal-cr bal-crh"><span>Fifth</span><span>Median</span><span>vs rarity</span><span>Meta+</span></div>
+   ${B.map((b,i)=>`<div class="bal-cr"><span>${i===0?"Oldest":i===B.length-1?"Newest":"#"+(i+1)}<small>${b.n} units · edited ~${dt(b.ed)}</small></span><span><b>${Math.round(b.med)}</b><div class="bal-rbar"><i class="m" style="width:${100*b.med/bmx}%"></i></div></span><span style="color:${b.adj>0?"#34d399":b.adj<0?"#f87171":"inherit"}">${sgn(Math.round(b.adj))}</span><span>${b.meta}<small>${Math.round(100*b.meta/b.n)}%</small></span></div>`).join("")}
+   <div class="wk-note" style="margin-top:6px;">Newest fifth vs oldest: <b>${sgn(Math.round(R.creep))}</b> median points (${sgn(Math.round(R.creepAdj))} after taking out rarity). Rank correlation of order with score ρ = ${R.rho.toFixed(2)} (rarity-adjusted ${R.rhoAdj.toFixed(2)}): ${Math.abs(R.rhoAdj)<0.1?"no real creep":R.rhoAdj>0?"newer units tend to score higher":"newer units tend to score lower"}.</div>
+   <div class="bal-sh">Latest 8 by this order</div>${R.newest.map(r=>balUnitRow(r,`<b style="color:${r.o.tier.color}">${r.s}</b>${sgn(Math.round(r.dev))} vs rarity`)).join("")}</div>`;
+  wrap.innerHTML=sum+outCard("over","Overtuned",R.over,outDesc)+outCard("under","Undertuned",R.under,"The same test, below the median. High rarities that score like low ones.")+`<div class="card"><h3 style="margin:0 0 6px;">Rarity medians</h3><div class="bal-chips">${grp}</div></div>`+elCard+roleCard+creepCard+`<div class="wk-note" style="text-align:center;">Built from live scores in ${R.ms} ms. Tap any unit to open it.</div>`;
+  wrap.querySelectorAll("[data-unit]").forEach(b=>b.addEventListener("click",()=>openWikiUnit(b.dataset.unit)));
+  wrap.querySelectorAll("[data-more]").forEach(b=>b.addEventListener("click",()=>{ _balUi.all[b.dataset.more]=!_balUi.all[b.dataset.more]; draw(); }));
+  const mn=wrap.querySelector("#balMinN"); if(mn) mn.addEventListener("change",()=>{ _balUi.minN=+mn.value; draw(); });
+  const px=wrap.querySelector("#balProxy"); if(px) px.addEventListener("change",()=>{ _balUi.proxy=px.value; draw(); }); };
+ draw(); return wrap; }
+// ----- Why A above B -----
+let _why=[null,null];
+function whyData(u){ const o=objAll()[u.id]; if(!o||!o.raw.rub) return null; const x=o.raw, rub=x.rub, fin=Math.round(o.total*PTS_K), cmp=rub.cmp;
+ // Exact split of the final score: the first 90 points are (rubric parts x 30% + Progressive x 70%, plus pillars) x 65% when blended with the official
+ // role score (35%), then the Infinite points go on top. Whatever is left is caps, locks, manual scores and rounding.
+ const K=rub.blend?RUB_OWN:1, pf=cmp?1-COMP_W:1, add=[];
+ rub.rows.filter(r=>r.k!=="inf").forEach(r=>add.push({k:r.k,l:r.l,w:r.w,raw:r.pts,v:r.pts*pf*K,why:`${Math.round(r.pts*10)/10}/${r.w} on the rubric, counts ×${Math.round(pf*K*100)/100} · `+(r.why||r.d)}));
+ add.push({k:"prog",l:"Progressive rating",v:cmp?COMP_W*cmp.prog*20*BASE_K*K:0,why:cmp?`${cmp.prog.toFixed(1)}/5 carries ${Math.round(COMP_W*100)}% of the first 90 points · ${cmp.why}`:"No competition rating: the rubric parts carry the first 90 points"});
+ add.push({k:"inf",l:"Infinite",w:10,v:x.infPts||0,why:(rub.rows.find(r=>r.k==="inf")||{}).why||""});
+ add.push({k:"pil",l:"Ascendant pillars",v:(rub.pilB||0)*BASE_K*K,why:`${o.pil.count}/5 pillars${o.pil.p5&&o.pil.p5.on?" incl. Game-changer":""} (+2 each, +9 for a game-changer)`});
+ add.push({k:"off",l:"Official role score",v:rub.blend&&o.role!=null?(1-RUB_OWN)*o.role*10*BASE_K:0,why:rub.blend?`${Math.round((1-RUB_OWN)*100)}% of the official ${o.role}/10`:"Not on the official list"});
+ const rest=fin-add.reduce((a,r)=>a+r.v,0), rw=[]; if(x.override) rw.push(`manual score ${x.override.score}, auto ${x.override.auto}`); if(x.numberOne) rw.push("number-one lock"); if(ascLocked(u)) rw.push("never below Ascendant");
+ if((rub.raw+(rub.pilB||0))*RUB_STRETCH>100.5) rw.push("first 90 capped at 100%"); if(x.capWhy) rw.push("element cap below Meta"); else if(!rub.blend&&rub.adj>(cmp&&cmp.prog>=4?85:75)) rw.push("off the official list: capped below Meta");
+ add.push({k:"rest",l:"Caps, locks and rounding",v:rest,why:rw.join(" · ")||"rounding to whole points"});
+ return {u,o,x,fin,add}; }
+function balFmt(v){ v=Number(v)||0; const a=Math.abs(v), f=(x,u)=>(x>=100?Math.round(x):x>=10?Math.round(x*10)/10:Math.round(x*100)/100)+u; return a>=1e9?f(v/1e9,"B"):a>=1e6?f(v/1e6,"M"):a>=1e3?f(v/1e3,"K"):String(Math.round(v)); }
+let _whyPct=null;
+function whyPct(k,v){ const m=objAll(); if(!_whyPct||_whyPct.m!==m){ _whyPct={m,s:{}}; } if(!_whyPct.s[k]) _whyPct.s[k]=Object.values(m).map(o=>Number(o.raw[k])||0).sort((a,b)=>a-b);
+ const a=_whyPct.s[k]; let lo=0,hi=a.length; while(lo<hi){ const md=(lo+hi)>>1; if(a[md]<v) lo=md+1; else hi=md; } return a.length?Math.round(100*lo/a.length):0; }
+function buildWhy(){
+ const wrap=document.createElement("div"), m=objAll(), units=state.units.filter(u=>!u.archived&&m[u.id]&&m[u.id].raw.rub).sort((a,b)=>a.name.localeCompare(b.name));
+ const draw=()=>{ let A=_why[0]&&units.find(u=>u.id===_why[0]), B=_why[1]&&units.find(u=>u.id===_why[1]); let a=A&&whyData(A), b=B&&whyData(B);
+  if(a&&b&&b.fin>a.fin){ [a,b]=[b,a]; _why=[a.u.id,b.u.id]; A=a.u; B=b.u; }
+  const sel=i=>{ const x=i?B:A; return `<button type="button" class="cmp-pick" data-ws="${i}">${x?`<span class="sim-ic">${unitIconInner(x,"duo-img","duo-gl")}</span><b>${esc(x.name)}</b>`:`<span class="sim-ic cmp-plus">+</span><b>${i?"Lower unit":"Higher unit"}</b>`}<i>\u25be</i></button>`; };
+  const f1=v=>(Math.round(v*10)/10).toFixed(Math.abs(v)>=10||Number.isInteger(Math.round(v*10)/10)?0:1), dc=(d,inv,suf)=>{ const g=inv?-d:d; return `<span class="why-d" style="color:${g>0.05?"#34d399":g<-0.05?"#f87171":"var(--text-dim)"}">${Math.round(d*10)>0?"+":""}${f1(d)}${suf?`<small>${suf}</small>`:""}</span>`; };
+  let body="";
+  if(a&&b){ const gap=a.fin-b.fin, rows=a.add.map((r,i)=>({l:r.l,k:r.k,w:r.w,ra:r.raw,rb:b.add[i].raw,a:r.v,b:b.add[i].v,d:r.v-b.add[i].v,wa:r.why,wb:b.add[i].why}));
+   const pos=rows.filter(r=>r.d>=0.5).sort((p,q)=>q.d-p.d).slice(0,3), neg=rows.filter(r=>r.d<=-0.5).sort((p,q)=>p.d-q.d)[0];
+   const nm=x=>`<b>${esc(x.u.name)}</b>`, lst=pos.map(r=>`${esc(r.l)} (+${f1(r.d)})`), joinL=l=>l.length>1?l.slice(0,-1).join(", ")+" and "+l[l.length-1]:l[0]||"";
+   const sentence=gap===0?`${nm(a)} and ${nm(b)} are tied on ${a.fin}.`+(pos.length?` ${nm(a)} is ahead on ${joinL(lst)}, which ${nm(b)} makes back elsewhere.`:""):`${nm(a)} is <b>${gap}</b> point${gap===1?"":"s"} above ${nm(b)}${pos.length?`, mainly from ${joinL(lst)}`:""}.`+(neg?(neg.k==="rest"?` Caps, locks and rounding take ${f1(-neg.d)} back (${esc(a.add.find(r=>r.k==="rest").why)}).`:` ${nm(b)} claws back ${f1(-neg.d)} on ${esc(neg.l)}.`):"");
+   const hd=x=>`<button type="button" class="why-h" data-unit="${x.u.id}"><b style="color:${x.o.tier.color}">${x.fin}</b><small>${esc(x.o.tier.label)}</small></button>`;
+   const prow=r=>`<div class="why-r"><div class="why-l"><b>${esc(r.l)}</b>${r.ra!=null?`<small>rubric ${f1(r.ra)} vs ${f1(r.rb)} /${r.w}</small>`:r.w?`<small>out of ${r.w}</small>`:""}<details><summary>why</summary><small>${esc(a.u.name)}: ${esc(r.wa)}</small><small>${esc(b.u.name)}: ${esc(r.wb)}</small></details></div><span>${f1(r.a)}</span><span>${f1(r.b)}</span>${dc(r.d)}</div>`;
+   const xa=a.x, xb=b.x, cA=xa.rub.cmp, cB=xb.rub.cmp, pa=balProg(a.o), pbb=balProg(b.o);
+   const det=[["Progressive /5",pa.v,pbb.v,v=>v.toFixed(1)],["Infinite /5",balInf(a.o),balInf(b.o),v=>v.toFixed(1)],
+    ["Late DPS (field)",xa.field,xb.field,balFmt,"field"],["Early DPS (on placement)",xa.place,xb.place,balFmt,"place"],["Range",xa.rng,xb.rng,v=>String(Math.round(v)),"rng"],
+    ["DPS per cost",xa.eff,xb.eff,balFmt,"eff"],["Cost to max",xa.cost,xb.cost,balFmt,"cost",1],["Placements",xa.pl,xb.pl,v=>String(v||0)],
+    ["Damage score /10",a.o.dmg/10,b.o.dmg/10,v=>v.toFixed(1)],["Support kit /10",a.o.kit.score/10,b.o.kit.score/10,v=>v.toFixed(1)],["Multi-purpose /10",a.o.mp==null?0:a.o.mp,b.o.mp==null?0:b.o.mp,v=>v?String(v):"-"],
+    ["Pillars /5",a.o.pil.count,b.o.pil.count,v=>String(v)],["Synergy bonus",(xa.syn&&xa.syn.pts||0)/10,(xb.syn&&xb.syn.pts||0)/10,v=>v.toFixed(1)],["Official role score /10",a.o.role==null?0:a.o.role,b.o.role==null?0:b.o.role,v=>v?String(v):"-"],
+    ["Element value ×",xa.elemV,xb.elemV,v=>"×"+v]];
+   const drow=([l,va,vb,fm,pk,inv])=>{ va=Number(va)||0; vb=Number(vb)||0; const d=va-vb, pc=pk?[whyPct(pk,va),whyPct(pk,vb)]:null; return `<div class="why-r"><div class="why-l"><b>${esc(l)}</b>${pc?`<small>${inv?"pricier than":"beats"} ${pc[0]}% / ${pc[1]}%</small>`:""}</div><span>${fm(va)}</span><span>${fm(vb)}</span>${pc&&pk!=="rng"?dc(pc[0]-pc[1],inv,"pct"):dc(d,inv)}</div>`; };
+   body=`<div class="why-sent">${sentence}</div>
+    <div class="why-r why-hd"><div class="why-l"></div>${hd(a)}${hd(b)}<span class="why-d">gap</span></div>
+    <div class="bal-sh">Points that make the score (they add up to it)</div><div class="wk-note" style="margin:0 0 4px;">Rubric parts count at 30% (the Progressive rating carries 70%), and at 65% of that for units on the official list. Tap "why" for each side&#39;s reason.</div>${rows.map(prow).join("")}
+    <div class="why-r why-tot"><div class="why-l"><b>Final score</b><small>out of ${PTS_MAX}</small></div><span>${a.fin}</span><span>${b.fin}</span>${dc(gap)}</div>
+    <div class="bal-sh">Underlying numbers (inputs, not added)</div>${det.map(drow).join("")}
+    <div class="wk-note" style="margin-top:8px;">${cA?"":esc(a.u.name)+" has no competition rating, so its Progressive is estimated from the rubric. "}${cB?"":esc(b.u.name)+" has no competition rating, so its Progressive is estimated from the rubric. "}Percentiles are against every scored unit; for DPS, range and DPS per cost the gap column shows the percentile gap.</div>`; }
+  wrap.innerHTML=`<div class="card"><h3 style="margin:0 0 8px;">Why is one unit above another?</h3><div class="row" style="gap:8px;">${sel(0)}${sel(1)}</div>${body||`<div class="wk-note" style="margin-top:10px;">Pick two units. The higher scorer goes first, and every part of the score is split out with the gap on each row.</div>`}</div>`;
+  wrap.querySelectorAll("[data-ws]").forEach(s=>s.addEventListener("click",()=>{ const i=+s.dataset.ws; unitPickModal(i?"Lower unit":"Higher unit",units,_why.filter(Boolean),id=>{ _why[i]=id; draw(); }); }));
+  wrap.querySelectorAll(".why-h[data-unit]").forEach(b=>b.addEventListener("click",()=>openWikiUnit(b.dataset.unit))); };
+ draw(); return wrap; }
+function openWhy(a,b){ _why=[a,b]; state.tab="why"; renderNav(); renderTop(); renderContent(true); }
 // Share links: the Team Builder team, its leader and the Compare pair travel in the URL hash by unit NAME, so they work on any device.
 function shareEncode(){ const TB=state.tb||{ids:[]}, nm=id=>{ const u=state.units.find(x=>x.id===id); return u?u.name:null; };
  const d={t:(TB.ids||[]).map(nm),l:TB.lead,c:_cmp.map(nm),s:state.sim||null}; return btoa(unescape(encodeURIComponent(JSON.stringify(d)))); }
