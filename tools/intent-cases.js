@@ -11,6 +11,8 @@ const self=(r,x)=>near(r.M.dmgX,x), noDmg=r=>r.M.dmgX===1, spaFaster=r=>r.M.spaX
 const buffA=(r,p)=>r.has("buff",f=>f.stat==="atk"&&!f.neg&&(p==null||near(f.pct,p)))&&noDmg(r), weak=(r,p)=>r.has("weaken",f=>p==null||near(f.pct,p))&&r.M.feat.prot===1&&noDmg(r);
 const vuln=(r,p)=>r.M.kit.vulnerable==="yes"&&r.has("vuln",f=>p==null||near(f.pct,p))&&noDmg(r), prot=(r,p)=>r.has("protect",f=>f.ally&&(p==null||near(f.pct,p)))&&r.M.feat.prot===1;
 const stb=(r,nm,x)=>r.has("stboost",f=>f.name===nm&&near(f.x,x,1e-3)), noAlts=r=>!r.alts.length, alt=(r,rule,n)=>r.alts.some(i=>i.rule===rule&&i.alts.length===(n||2)&&i.pick===i.def);
+const OWNER_FQ="[Thoughtform] Increase the damage of all summons by 6% within her range.\n\n[UPG 16]\nsummons passives are now guarnteed to hit.", FQU={name:"Fairy Queen"};
+const FQ=t=>{ const P=uqParse(t,FQU), M=uqModel(P,FQU); return {P,M,txt:uqUnderstoodHTML(P,{model:M}).replace(/<[^>]+>/g," ").replace(/\s+/g," ").replace(/ :/g,":")}; };
 const OWNER_GATE="After 300 takedowns grant cosmic and 100% dmg increase, after 500 takedowns make cosmics guaranteed and do 75% dmg every 5s";
 const CASES=[
  // ---- UP verbs, own stats (Unique passive)
@@ -241,6 +243,35 @@ const CASES=[
  ["note: a gated idea goes to the unique, not the ATK rows",()=>{ const C=N("after 300 takedowns 100% dmg increase"); return C.atk==null&&C.supportRaw.length===1; }],
  ["note gate scores via rwUniqParse",()=>{ const M=rwUniqParse("",UNIT,{note:"after 300 takedowns 100% dmg increase"}); return near(M.dmgX,1.5,1e-6); }],
  ["real wiki gate: guaranteed [Superpower] after wave 50",()=>U("This unit will have guaranteed [Superpower] after wave 50.").has("guar",f=>f.gate&&f.gate.g==="wave"&&f.gate.n===50)],
+ // ---- v7.4.2 summons + upgrade gates (Fairy Queen, the owner's text)
+ ["FQ owner text: readout",()=>{ const r=FQ(OWNER_FQ); return /Summons in range: \+6% damage \(summon buff\) — always/.test(r.txt)&&/From upgrade 16 → Your summons: passives guaranteed/.test(r.txt)&&!r.P.unparsed.length; }],
+ ["FQ owner text: not 'Allies in range'",()=>!/Allies in range/.test(FQ(OWNER_FQ).txt)],
+ ["FQ owner text: title is Thoughtform, not a gate",()=>{ const r=FQ(OWNER_FQ); return r.P.title==="Thoughtform"&&!r.P.fx.some(f=>f.gate&&f.t==="buff"); }],
+ ["FQ owner text: summon passives never join its own passives",()=>{ const r=FQ(OWNER_FQ); return !r.M.guarPass.length&&r.M.sm&&r.M.sm.g===1&&r.M.feat.sum===1; }],
+ ["FQ owner text: summon buff role + not-modelled note",()=>{ const r=FQ(OWNER_FQ); return r.M.roles.some(l=>/^Summon buff/.test(l))&&r.M.roles.some(l=>/Summons' passives guaranteed/.test(l))&&r.M.notes.some(n=>/summon passive procs are not added to DPS/.test(n)); }],
+ ["within range / in her range consumed",()=>["within range","within her range","in her range","in his range","in its range","in their range","in range"].every(w=>{ const r=FQ("Increase the damage of all summons by 6% "+w); return !r.P.unparsed.length&&r.P.fx.some(f=>f.t==="buff"&&f.sum&&f.pct===6); })],
+ ["summons' damage up (possessive)",()=>FQ("Buff summons' damage by 10% in range").P.fx.some(f=>f.t==="buff"&&f.sum&&f.pct===10)],
+ ["units in range stay allies (no summon flag)",()=>FQ("Increase the damage of all units by 6% within her range").P.fx.some(f=>f.t==="buff"&&!f.sum)],
+ ["[UPG 16] alone gates the next lines",()=>{ const r=FQ("Increase damage by 10%\n[UPG 16]\nIncrease range by 10%\nIncrease SPA by -10%"); const g=r.P.fx.filter(f=>f.gate&&f.gate.g==="upg"&&f.gate.n===16); return g.length===2&&!r.P.fx.find(f=>f.stat==="atk").gate; }],
+ ["[UPG16] / [Upg 16] / [upg16] / [U16] / [Up 16] / [Upgrade 16]",()=>["[UPG16]","[Upg 16]","[upg16]","[U16]","[Up 16]","[Upgrade 16]","[UPG 16+]"].every(g=>FQ(g+"\nincrease damage by 10%").P.fx.some(f=>f.gate&&f.gate.g==="upg"&&f.gate.n===16))],
+ ["UPG 16: header",()=>FQ("UPG 16: increase damage by 10%").P.fx.some(f=>f.gate&&f.gate.n===16&&f.t==="self")],
+ ["Upgrade 16+: header",()=>FQ("Upgrade 16+: increase damage by 10%").P.fx.some(f=>f.gate&&f.gate.n===16)],
+ ["at upgrade 16 (inline)",()=>{ const r=FQ("at upgrade 16, increase damage by 10%"); return r.P.fx.some(f=>f.gate&&f.gate.n===16)&&!r.P.unparsed.length; }],
+ ["from upg 16 (inline)",()=>{ const r=FQ("from upg 16 increase damage by 10%"); return r.P.fx.some(f=>f.gate&&f.gate.n===16)&&!r.P.unparsed.length; }],
+ ["upgrade 16+ (inline)",()=>{ const r=FQ("increase damage by 10% upgrade 16+"); return r.P.fx.some(f=>f.gate&&f.gate.n===16)&&!r.P.unparsed.length; }],
+ ["a second gate ends the first",()=>{ const r=FQ("[UPG 5]\nincrease damage by 10%\n[UPG 10]\nincrease range by 10%"); return r.P.fx.find(f=>f.stat==="atk").gate.n===5&&r.P.fx.find(f=>f.stat==="range").gate.n===10; }],
+ ["gate label 'From upgrade N'",()=>/From upgrade 16 →/.test(FQ("[UPG 16]\nincrease damage by 10%").txt)],
+ ["upgrade gate weight: Progressive 1-0.5·N/max, Infinite 1",()=>near(uqGateW({g:"upg",n:10,max:20}),0.75)&&uqGateW({g:"upg",n:10,max:20},1)===1&&near(uqGateW({g:"upg",n:20,max:20}),0.5)],
+ ["gated self damage: full at max, off on rows below",()=>{ const P=uqParse("[UPG 16]\nincrease damage by 50%",UNIT); return near(uqModel(P,UNIT).dmgX,1.5)&&near(uqModel(P,UNIT,{row:15}).dmgX,1)&&near(uqModel(P,UNIT,{row:16}).dmgX,1.5); }],
+ ["gated pulse carries its upgrade",()=>FQ("[UPG 8]\ndeal 200% damage every 5s").M.pulses.some(p=>p.upg===8)],
+ ["summon passives always proc",()=>FQ("summon passives always proc").P.fx.some(f=>f.t==="guar"&&f.sum)],
+ ["summons' passives guaranteed to trigger",()=>FQ("summons' passives are guaranteed to trigger").P.fx.some(f=>f.t==="guar"&&f.sum)],
+ ["summon passives now 100% chance",()=>{ const r=FQ("summon passives now 100% chance"); return r.P.fx.some(f=>f.t==="guar"&&f.sum)&&!r.P.unparsed.length; }],
+ ["typos guarenteed / garanteed / guarnteed",()=>["guarenteed","garanteed","guarnteed"].every(w=>{ const r=FQ("summons passives are now "+w+" to hit"); return r.P.fx.some(f=>f.t==="guar"&&f.sum)&&!r.P.unparsed.length; })],
+ ["guaranteed summon passives (verb first)",()=>FQ("guaranteed summon passives").P.fx.some(f=>f.t==="guar"&&f.sum)],
+ ["its own passives still guaranteed normally",()=>{ const r=FQ("guaranteed [Superpower]"); return r.M.guarPass.includes("Superpower")&&!r.M.sm; }],
+ ["owner text with Windows line breaks",()=>/From upgrade 16 → Your summons: passives guaranteed/.test(FQ(OWNER_FQ.replace(/\n/g,"\r\n")).txt)],
+ ["title with a status name is not a status",()=>{ const r=FQ("[Despair] Increase damage by 20%"); return r.P.title==="Despair"&&!r.P.fx.some(f=>f.name==="Despair"); }],
 ];
 let fail=0; CASES.forEach(([l,chk])=>{ let ok=false; try{ ok=!!chk(); }catch(e){ console.log("  CRASH "+l+": "+e.message); } if(!ok){ fail++; console.log("FAIL  intent: "+l); } });
 console.log(`${CASES.length-fail}/${CASES.length} intent cases pass`); if(fail) process.exitCode=1;
