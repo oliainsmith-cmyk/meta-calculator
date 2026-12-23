@@ -21,38 +21,60 @@
   "kind": "rework",
   "data": {
    "by": "Glyph",
-   "l1": false,
-   "ts": 1796774981243,
+   "l1": true,
+   "ts": 1797994221527,
    "atk": {
-    "0": 50,
-    "2": 50,
-    "3": 50,
-    "4": 50,
-    "5": 50,
-    "6": 50,
-    "7": 150,
-    "8": 150,
-    "9": 150,
-    "10": 290,
-    "11": 365,
-    "12": 440,
-    "13": 600
+    "0": 650,
+    "2": 650,
+    "3": 650,
+    "4": 650,
+    "5": 650,
+    "6": 650,
+    "7": 650,
+    "8": 650,
+    "9": 650,
+    "10": 650,
+    "11": 650,
+    "12": 650,
+    "13": 650
    },
    "spa": {},
-   "note": "- Minor damage increases in early upgrades\n- 600% damage increase on upgrade 13\n- 30% cost increase for upgrade 13\n- Passive change: Vulnerable -> [Fate]",
-   "uniq": "Deal 100% of her damage every 6s and apply [Vulnerable]",
-   "pcase": "best",
-   "setup": {
-    "buf": 3,
-    "cat": 1.54,
-    "lead": 130,
-    "trait": "honored_one"
+   "note": " - +650% damage increase\n- 30% cost increase for upgrade 13\n- Passive change: Vulnerable -> [Fate]",
+   "uniq": "[Earths blessing] \nDeal 150% of her damage every 6s and apply [Vulnerable]  to all enemies \n",
+   "pcase": "avg",
+   "rwMan": {
+    "atk": {},
+    "spa": {}
    },
-   "title": "Moon Princess Rework"
+   "setup": {
+    "buf": 1
+   },
+   "title": "Moon Princess Rework",
+   "cmdAuto": {
+    "atk": {
+     "0": 650,
+     "2": 650,
+     "3": 650,
+     "4": 650,
+     "5": 650,
+     "6": 650,
+     "7": 650,
+     "8": 650,
+     "9": 650,
+     "10": 650,
+     "11": 650,
+     "12": 650,
+     "13": 650
+    },
+    "spa": {}
+   },
+   "cmdLast": {
+    "atk": 650
+   }
   },
   "author": "Glyph",
   "created_at": "2026-12-08T21:36:43.650561+00:00",
-  "updated_at": "2026-12-11T05:44:52.544+00:00"
+  "updated_at": "2026-12-23T02:50:21.625+00:00"
  },
  {
   "id": "c9c88ee3-438d-4e59-8835-0ed9c5a342b9",
@@ -85,34 +107,56 @@
   "kind": "rework",
   "data": {
    "by": "Glyph",
-   "ts": 1796782244792,
+   "ts": 1797961753117,
    "atk": {
-    "0": 130,
-    "2": 130,
-    "3": 180,
-    "4": 230,
-    "5": 380,
-    "6": 600,
-    "7": 800,
-    "8": 1100,
-    "9": 1400,
-    "10": 2000
+    "0": 400,
+    "2": 400,
+    "3": 400,
+    "4": 400,
+    "5": 400,
+    "6": 400,
+    "7": 400,
+    "8": 400,
+    "9": 400,
+    "10": 400
    },
    "spa": {},
-   "note": "Increase damage of late upgrades by 600% \npassive change: [Overpower] -> [Void + overpower]\nincrease cost by 25% on Upgrades  [8,9 and 10]\n",
-   "uniq": "deal 100% of his attack and apply [Cosmic] every 6s to all enemies in range",
+   "note": "Increase damage by 400%\npassive change: [Overpower] -> [Void]\nincrease cost by 25% on Upgrades  [8,9 and 10]\n",
+   "uniq": "[Cosmic frenzy]\ndeal 100% of his attack and apply [Cosmic] every 6s to all enemies in range",
    "pcase": "avg",
+   "rwMan": {
+    "atk": {},
+    "spa": {}
+   },
    "setup": {
     "buf": 2,
     "cat": 1.54,
     "lead": 130,
     "trait": "honored_one"
    },
-   "title": "LR+ Boros rework "
+   "title": "LR+ Boros rework ",
+   "cmdAuto": {
+    "atk": {
+     "0": 400,
+     "2": 400,
+     "3": 400,
+     "4": 400,
+     "5": 400,
+     "6": 400,
+     "7": 400,
+     "8": 400,
+     "9": 400,
+     "10": 400
+    },
+    "spa": {}
+   },
+   "cmdLast": {
+    "atk": 400
+   }
   },
   "author": "Glyph",
   "created_at": "2026-12-09T02:02:26.782825+00:00",
-  "updated_at": "2026-12-11T05:44:53.058+00:00"
+  "updated_at": "2026-12-22T17:49:13.234+00:00"
  },
  {
   "id": "93812659-d164-4d1e-9995-99b5b3c9cbd9",
@@ -147,13 +191,30 @@
   "kind": "rework",
   "data": {
    "by": "Glyph",
-   "ts": 1797248279005,
+   "ts": 1798012658816,
    "atk": {},
-   "spa": {}
+   "spa": {},
+   "note": "[painful + ",
+   "pcase": "best",
+   "rwMan": {
+    "atk": {},
+    "spa": {}
+   },
+   "setup": {
+    "buf": 3,
+    "cat": 1.54,
+    "lead": 130,
+    "trait": "honored_one"
+   },
+   "cmdAuto": {
+    "atk": {},
+    "spa": {}
+   },
+   "cmdLast": {}
   },
   "author": "Glyph",
   "created_at": "2026-12-14T11:37:59.958316+00:00",
-  "updated_at": "2026-12-14T11:37:59.958316+00:00"
+  "updated_at": "2026-12-23T07:57:38.879+00:00"
  },
  {
   "id": "e117a07c-cf78-4ebe-a1af-0d267ee60174",
@@ -946,5 +1007,282 @@
   "author": "Glyph",
   "created_at": "2026-12-22T07:28:19.930072+00:00",
   "updated_at": "2026-12-22T07:28:19.930072+00:00"
+ },
+ {
+  "id": "94b80c24-ae07-4af1-a1e9-1a5c50e4533c",
+  "unit": "__meta_tiers__",
+  "kind": "profile",
+  "data": {
+   "at": "2026-12-22T13:08:49.583Z",
+   "by": "Glyph",
+   "mins": {},
+   "labels": {
+    "unusable": "Unviable"
+   }
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T13:08:50.399524+00:00",
+  "updated_at": "2026-12-22T13:08:50.399524+00:00"
+ },
+ {
+  "id": "94350f3e-f27c-4d74-a747-47972314f83d",
+  "unit": "Ice Shinigami++",
+  "kind": "rework",
+  "data": {
+   "by": "Glyph",
+   "l1": false,
+   "ts": 1797951426925,
+   "atk": {
+    "0": 500,
+    "2": 500,
+    "3": 500,
+    "4": 500,
+    "5": 500,
+    "6": 650,
+    "7": 650,
+    "8": 650
+   },
+   "spa": {},
+   "note": "Increase DMG by 750% Across upgrades.\nChange passive from [Freeze] -> [Shatter]",
+   "uniq": "[Absolute Zero] \nEnemies inflicted with [Freeze] in Ice shinigamis RNG\nTake 2x her DMG every 2s.",
+   "pcase": "avg",
+   "rwMan": {
+    "atk": {
+     "0": 1,
+     "2": 1,
+     "3": 1,
+     "4": 1,
+     "5": 1,
+     "6": 1,
+     "7": 1,
+     "8": 1
+    },
+    "spa": {}
+   },
+   "setup": {
+    "buf": 1
+   },
+   "title": "Ice Shinigami1++ Rework",
+   "cmdAuto": {
+    "atk": {},
+    "spa": {}
+   }
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T13:31:08.02495+00:00",
+  "updated_at": "2026-12-22T14:57:07.133+00:00"
+ },
+ {
+  "id": "d3e84318-c697-4557-854c-8cf128f28736",
+  "unit": "Moon Princess",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 37
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T14:56:26.204599+00:00",
+  "updated_at": "2026-12-22T14:56:26.204599+00:00"
+ },
+ {
+  "id": "82cdf018-e4f4-4c2a-b3b6-3af5bd29c711",
+  "unit": "Royal Girl[Water Armor]",
+  "kind": "rework",
+  "data": {
+   "by": "Glyph",
+   "l1": true,
+   "ts": 1797960672807,
+   "atk": {
+    "0": 1500,
+    "2": 1500,
+    "3": 1500,
+    "4": 1500,
+    "5": 1500,
+    "6": 1500,
+    "7": 1500,
+    "8": 1500,
+    "9": 1500,
+    "10": 1500,
+    "11": 1500
+   },
+   "spa": {},
+   "note": "Change Placement Limit 4 > 3\nIncrease damage by 1500%\nincrease overall cost by 35%\nchange passive [drown] -> [pressure]",
+   "plim": 3,
+   "uniq": "[World Of tears]\nDeal 200% of damage to all enemies in range every 5s and apply [Drown]\nincrease slow by +20% for all enemies inflicted with [drowning]",
+   "pcase": "avg",
+   "rwMan": {
+    "atk": {},
+    "spa": {}
+   },
+   "setup": {
+    "buf": 1
+   },
+   "title": "[SR++] Noelle rework",
+   "plFrom": 4,
+   "cmdAuto": {
+    "atk": {
+     "0": 1500,
+     "2": 1500,
+     "3": 1500,
+     "4": 1500,
+     "5": 1500,
+     "6": 1500,
+     "7": 1500,
+     "8": 1500,
+     "9": 1500,
+     "10": 1500,
+     "11": 1500
+    },
+    "spa": {}
+   },
+   "cmdLast": {
+    "atk": 1500
+   }
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T16:15:52.375139+00:00",
+  "updated_at": "2026-12-22T17:31:12.981+00:00"
+ },
+ {
+  "id": "813b6638-c2ff-4047-81d7-3816b3691b28",
+  "unit": "Kroly [LSSJ]",
+  "kind": "rework",
+  "data": {
+   "by": "Glyph",
+   "ts": 1797961226086,
+   "atk": {},
+   "spa": {},
+   "uniq": "[Legendary Saiyan]\nThis unit can attack even without stamina.\n\nEvery 5 stamina used from max stamina, increases damage by 15%. Whenever this unit gets stunned, remove stun and guarantee superpower for 12 seconds [Not Stackable]\n\nThis unit doesn't restore stamina",
+   "rwMan": {
+    "atk": {},
+    "spa": {}
+   },
+   "cmdAuto": {
+    "atk": {},
+    "spa": {}
+   },
+   "cmdLast": {}
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T17:38:04.901599+00:00",
+  "updated_at": "2026-12-22T17:40:26.205+00:00"
+ },
+ {
+  "id": "ee71b4e9-39f3-4a04-92b1-f22d26b69506",
+  "unit": "White Reaper [Abyssal Limb]",
+  "kind": "rework",
+  "data": {
+   "by": "Glyph",
+   "ts": 1797961654777,
+   "atk": {
+    "0": 60,
+    "2": 60,
+    "3": 60,
+    "4": 60,
+    "5": 60,
+    "6": 60,
+    "7": 60,
+    "8": 60,
+    "9": 60
+   },
+   "spa": {},
+   "note": "Increase ATK by 60% \nIncrease cost by 35% \n",
+   "uniq": "[Black reaper]\nDeal 150% of this units damage to all enemies in range every 6s and inflict [Fear] and [despair] to all enemies.",
+   "pcase": "best",
+   "rwMan": {
+    "atk": {},
+    "spa": {}
+   },
+   "setup": {
+    "buf": 2,
+    "cat": 1.54,
+    "lead": 130,
+    "trait": "honored_one"
+   },
+   "title": "[LR+] Arima rework",
+   "cmdAuto": {
+    "atk": {
+     "0": 60,
+     "2": 60,
+     "3": 60,
+     "4": 60,
+     "5": 60,
+     "6": 60,
+     "7": 60,
+     "8": 60,
+     "9": 60
+    },
+    "spa": {}
+   },
+   "cmdLast": {
+    "atk": 60
+   }
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T17:41:38.044137+00:00",
+  "updated_at": "2026-12-22T17:47:34.867+00:00"
+ },
+ {
+  "id": "272fda0e-7a88-4c2a-922e-fb5aafb48e88",
+  "unit": "Spiral Driller",
+  "kind": "rework",
+  "data": {
+   "by": "Glyph",
+   "ts": 1797996178978,
+   "atk": {},
+   "spa": {},
+   "uniq": "",
+   "rwMan": {
+    "atk": {},
+    "spa": {}
+   },
+   "cmdAuto": {
+    "atk": {},
+    "spa": {}
+   },
+   "cmdLast": {}
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-23T02:54:01.254861+00:00",
+  "updated_at": "2026-12-23T03:22:59.095+00:00"
+ },
+ {
+  "id": "b29feee0-25fc-4f2d-9cc7-5acda21b0e0a",
+  "unit": "Fairy Queen",
+  "kind": "rework",
+  "data": {
+   "by": "Glyph",
+   "ts": 1797997774492,
+   "atk": {},
+   "spa": {},
+   "uniq": "[Thoughtform]\nIncrease the damage of all summons by 6% within her range. \n\n[UPG 16]\nsummons passives are now guarnteed to hit."
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-23T03:42:31.306397+00:00",
+  "updated_at": "2026-12-23T03:49:34.569+00:00"
+ },
+ {
+  "id": "a9500d46-4915-4d17-80a2-c493a2d4cb99",
+  "unit": "True Saint",
+  "kind": "rework",
+  "data": {
+   "by": "Glyph",
+   "ts": 1798011800926,
+   "atk": {},
+   "spa": {},
+   "rwMan": {
+    "atk": {},
+    "spa": {}
+   },
+   "title": "[LR] True saint changes",
+   "cmdAuto": {
+    "atk": {},
+    "spa": {}
+   },
+   "cmdLast": {}
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-23T07:43:06.471464+00:00",
+  "updated_at": "2026-12-23T07:43:21.053+00:00"
  }
 ]
