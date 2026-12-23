@@ -5497,7 +5497,7 @@ function pillarsAuto(u,x){
  else if(/two debuffs|random (set )?debuff|several debuffs/i.test(wt)) why.p4="applies multiple debuffs";
  if(!why.p4&&x.kit&&x.kit.score>=45) why.p4="support kit "+score10(x.kit.score)+"/10";
  const ki=x.kit&&x.kit.items||{};
- if(!why.p1&&ki.ubuff&&ki.ubuff.on) why.p1="universal buff (support kit)"; else if(!why.p1&&ki.cbuff&&ki.cbuff.on) why.p1="buffs a top-4 category (support kit)";
+ if(!why.p1&&ki.ubuff&&ki.ubuff.on) why.p1="universal buff (support kit)"; else if(!why.p1&&ki.cbuff&&ki.cbuff.on&&!(ki.cbuff.w!=null&&ki.cbuff.w<0.5)) why.p1=ki.cbuff.w!=null?"strong category buff (unique passive)":"buffs a top-4 category (support kit)"; /* v7.6 a weaker category buff read from a unique is no Buffer pillar */
  if(x.kit&&x.kit.nuke&&x.kit.nuke.r>=9.5) why.p5="uncapped nuke (support kit)"; else if(ki.rewind&&ki.rewind.on&&ki.rewind.src!=="auto") why.p5="rewind (support kit)";
  if(!why.p5&&x.field>=300e6) why.p5="game-changing damage ("+fmtNum(x.field)+")";
  if(!why.p5&&x.kit&&x.kit.score>=95) why.p5="game-changing support kit";
@@ -5571,8 +5571,15 @@ function kitAuto(u,x){
  if(leaderInfo(u)) a.lead=1;
  return a;
 }
+// v7.6 a category buff read from a unique passive (uqModel feat.cbufW = category strength x magnitude, 0-1) is worth that share of the 14-point
+// category-buffer role. Only when the unique is the reason the role is on: a preset, the wiki-text auto check or your own Yes keep the full 14.
+const _cbYou=new Map(); // real unit id -> your own Yes on "category buff" (what-if copies merge the unique's roles into their kit)
+function uqCbufW(u,src,def,auto){ if(def&&def.cbuff||auto&&auto.cbuff) return null; let F=null; if(src==="unique"){ const R=uqRealFor(u); F=R&&R.feat; }
+ else if(src==="you"&&u&&u._uqFeat&&u._uqFeat.cbufW!=null){ if(u._wiOf==null||_cbYou.get(u._wiOf)) return null; F=u._uqFeat; } // a what-if copy: its kit holds the unique's Yes, so your own Yes on the real unit is looked up
+ return F&&F.cbufW!=null?Math.max(0.1,Math.min(1,Number(F.cbufW)||0)):null; }
 function kitFor(u,x){
  const auto=kitAuto(u,x), k0=Object.keys(KIT_DEFAULT).find(n=>normUnitName(n)===normUnitName(u.name)), def=k0?KIT_DEFAULT[k0]:{}, ov=u.kit||{}, out={items:{},pts:0,dbf:[]};
+ if(u._wiOf==null&&u.id!=null) _cbYou.set(u.id,ov.cbuff==="yes");
  const UR=uqRealFor(u), uk=UR?UR.kit:{}; // v7.2: roles read from the unique ability (a flag, so never counted twice)
  const lv=leadValue(u); out.lead=lv;
  const slowR=SLOW_R[u.slowPct||(UR&&UR.slowPct)||25]||4;
@@ -5580,6 +5587,7 @@ function kitFor(u,x){
   const o=ov[it.k], on=o==="yes"?true:o==="no"?false:!!(def[it.k]||auto[it.k]||uk[it.k]); out.items[it.k]={on,src:o?"you":def[it.k]?"preset":auto[it.k]?"auto":uk[it.k]?"unique":""}; if(!on) return;
   if(it.k==="nuke"){ const g=NUKE_G.find(n=>n.k===(u.nukeG||(typeof def.nuke==="string"?def.nuke:null)||(uk.nuke&&UR.nukeG)||(typeof auto.nuke==="string"?auto.nuke:"c3")))||NUKE_G[5]; out.nuke=g; out.items.nuke.p=g.r*1.8; out.pts+=g.r*1.8; return; }
   if(it.dbf){ const r=it.k==="slow"?slowR:it.r; out.dbf.push({k:it.k,l:it.l,r}); return; }
+  if(it.k==="cbuff"){ const cw=uqCbufW(u,out.items.cbuff.src,def,auto); if(cw!=null){ out.items.cbuff.w=cw; out.items.cbuff.p=+(it.p*cw).toFixed(2); out.pts+=it.p*cw; return; } }
   out.pts+=it.k==="lead"?Math.max(2,lv.pts):it.p; });
  out.dbf.sort((a,b)=>b.r-a.r); out.dbfPts=out.dbf.reduce((a,d,i)=>a+d.r*1.6*(i===0?1:0.5),0); out.dbfPts=Math.min(26,out.dbfPts); out.pts+=out.dbfPts;
  // Official tier list placements: #1 = 8, top 3 = 5, top 10 = 2 (max 24)
@@ -5978,8 +5986,9 @@ function compRoles(u,x,kit,dk,F,pn){ const o={}, W=k=>{ if(COMP_ROLE_W[k]) o[k]=
  (kit.dbf||[]).forEach(d=>{ o["dbf:"+d.k]=[COMP_DBF_W[0]*d.r/10,(d.k==="stun"||d.k==="slow"?0.1:COMP_DBF_W[1])*d.r/10]; });
  const on=k=>kit.items[k]&&kit.items[k].on; if(on("nuke")&&kit.nuke) o.nuke=[0.15+0.15*kit.nuke.r/10,0.2+0.6*kit.nuke.r/10]; else if(F.nuke) o.nuke=[0.2,0.4];
  ["tstop","rewind","ubuff","cbuff","sbuff","heal","cleanse","protect","oneuse","shortbuff","narrow"].forEach(k=>{ if(on(k)) W(k); });
+ { const cw=on("cbuff")&&kit.items.cbuff.w; if(cw!=null&&cw!==false&&o.cbuff){ const B=COMP_ROLE_W.buf, C=COMP_ROLE_W.cbuff; o.cbuff=[B[0]+(C[0]-B[0])*cw,B[1]+(C[1]-B[1])*cw]; o._cbw=1; } } // v7.6 a category buff read from a unique: between an ally buff and a full category buffer, by category strength
  if(F.ts) W("tstop"); if(F.rw) W("rewind"); if(F.sham||nameIn(u,RUB_SHAMBLES)) W("sham"); ["buf","rbuf","prot","elc","ah","heal"].forEach(k=>{ if(F[k]) W(k); });
- if(/bleed/.test(pn)) W("ah");
+ if(/bleed/.test(pn)) W("ah"); if(o._cbw){ delete o._cbw; delete o.buf; } // the weighted category buff already starts from the ally-buff weight
  Object.keys(dk&&dk.items||{}).forEach(k=>{ if(dk.items[k].on&&k!=="range"&&k!=="cheap"&&k!=="lowrng"&&k!=="costly") W(k==="slow"?"slow":k); });
  const dotP=(x.pnames||[]).some(n=>{ const q=peRule(peCanon(n)||n); return q&&q.model==="dot"; }); if(dotP||u._uqDot||(uqRealFor(u)||{}).dot) W("dot");
  if(u._uqHp||((uqRealFor(u)||{}).roles||[]).includes("% enemy HP damage")) W("hp");
@@ -6042,7 +6051,7 @@ function rubricFor(u,x,kit,dk,ri,pil){
   const sham=nameIn(u,RUB_SHAMBLES)||F.sham; if(sham) add(16,"shambles");
   if(on("rewind")||F.rw) add(sham?4:9,"rewind");
   if(on("tstop")||F.ts){ if(nameIn(u,RUB_QUICK_TS)) add(18,"quick, spammable timestop"); else add(11,"timestop"); }
-  [["ubuff",18,"universal buff",0],["cbuff",12,"category buff",cb],["sbuff",9,"ally buff",F.buf&&!on("ubuff")&&!on("cbuff")&&!cb],["cleanse",6,"cleanse",F.cln],["heal",6,"heal",F.heal],["protect",6,"base protect",F.prot]].forEach(([k,pt,l,f])=>{ if(on(k)||f) add(pt,l); });
+  [["ubuff",18,"universal buff",0],["cbuff",cb?12:Math.max(F.buf?9:0,Math.round(12*((kit.items&&kit.items.cbuff&&kit.items.cbuff.w)||1))),"category buff",cb],["sbuff",9,"ally buff",F.buf&&!on("ubuff")&&!on("cbuff")&&!cb],["cleanse",6,"cleanse",F.cln],["heal",6,"heal",F.heal],["protect",6,"base protect",F.prot]].forEach(([k,pt,l,f])=>{ if(on(k)||f) add(pt,l); });
   const sp=place.filter(q=>ROLE_ROW_META[q.row]&&/^(support|buffers|catbuff)$/.test(ROLE_ROW_META[q.row].cls)).sort((a,b)=>rel(a)-rel(b))[0];
   if(sp) add(sp.pos===1?14:sp.pos<=3?9:rel(sp)<0.5?5:2,`#${sp.pos} ${sp.label}`);
   if(on("narrow")){ p-=6; got.push("narrow −"); } if(on("shortbuff")){ p-=10; got.push("short-lived −"); }
@@ -10653,6 +10662,37 @@ function uqStatusName(s){ s=String(s||"").trim(); if(!s) return null; if(/^-+$/.
 let _uqUnits=null;
 function uqUnitName(s){ const L=state.units||[]; if(!_uqUnits||_uqUnits.n!==L.length){ const m=new Map(); L.forEach(u=>{ if(u&&u.name) m.set(normUnitName(u.name),u.name); }); try{ Object.keys(UQ_DATA).forEach(n=>{ const k=normUnitName(n); if(!m.has(k)) m.set(k,n); }); }catch(e){} _uqUnits={n:L.length,m}; }
  const k=normUnitName(String(s||"").trim()); return k&&k.length>1?_uqUnits.m.get(k)||null:null; }
+// v7.6 Categories in unique text: "[Fury Incarnate] units", "units that belong to the [Fury incarnate] category", "non-[Youth] allies"...
+// uqCatName(s) resolves a written name against the app's category list (state.categories, then the wiki list WIKI_CAT_LIST and CATBUFF_DATA):
+// case-insensitive, punctuation-free, with or without "category" / "tag", singular / plural ("Fighters" = Fighter), and one-letter typos
+// ("Fury Incarnte") for names of 5+ letters when only one category is that close. Returns {name, fuzzy} or null (an unknown category).
+let _uqCats=null;
+function uqCatKey(s){ return String(s||"").toLowerCase().replace(/\b(?:categor(?:y|ies)|tags?)\b/g,"").replace(/[^a-z0-9]/g,""); }
+function uqCatList(){ const C=(typeof state!=="undefined"&&state.categories)||[], sig=C.length+"|"+(C[0]&&C[0].name||""); if(_uqCats&&_uqCats.sig===sig) return _uqCats; const m=new Map();
+ C.forEach(c=>{ if(c&&c.name&&!c.archived) m.set(uqCatKey(c.name),c.name); });
+ try{ if(typeof WIKI_CAT_LIST!=="undefined") WIKI_CAT_LIST.forEach(n=>{ const k=uqCatKey(n); if(!m.has(k)) m.set(k,n); }); }catch(e){}
+ try{ if(typeof CATBUFF_DATA!=="undefined") Object.keys(CATBUFF_DATA).forEach(n=>{ const k=uqCatKey(n); if(!m.has(k)) m.set(k,n); }); }catch(e){}
+ try{ if(typeof CAT_ALIAS!=="undefined") Object.keys(CAT_ALIAS).forEach(a=>{ const k=uqCatKey(a); if(!m.has(k)) m.set(k,CAT_ALIAS[a]); }); }catch(e){}
+ _uqCats={sig,m}; return _uqCats; }
+function uqLev1(a,b){ if(a===b) return true; const la=a.length, lb=b.length; if(Math.abs(la-lb)>1) return false; let i=0,j=0,e=0; while(i<la&&j<lb){ if(a[i]===b[j]){ i++; j++; continue; } if(++e>1) return false; if(la>lb) i++; else if(lb>la) j++; else if(a[i+1]===b[j]&&a[i]===b[j+1]){ i+=2; j+=2; } else { i++; j++; } } return e+(la-i)+(lb-j)<=1; }
+function uqCatName(s){ const k=uqCatKey(s); if(!k||k.length<3) return null; const {m}=uqCatList(); if(m.has(k)) return {name:m.get(k),fuzzy:false};
+ for(const v of [k.replace(/s$/,""),k.replace(/es$/,""),k+"s"]) if(v!==k&&m.has(v)) return {name:m.get(v),fuzzy:false}; // Fighters, Mages
+ if(k.length<5) return null; const near=[...m.keys()].filter(x=>x.length>=5&&(uqLev1(k,x)||uqLev1(k.replace(/s$/,""),x))); return near.length===1?{name:m.get(near[0]),fuzzy:true}:null; }
+// How much a buff to these categories is worth: size = units in the category (your roster: units whose catIds hold it; else the wiki count
+// CATBUFF_DATA.n; else WIKI_CAT_ASSIGN), quality = the category's weight (0-10, the same weight that scores category membership; 5 when unrated).
+//   one category:  s = clamp( sqrt(min(n,100)/100) · (0.5 + 0.05·weight), 0.15, 1 )     (100+ units and weight 10 = a full category buffer)
+//   several:       s = 1 - Π(1 - s_i)  (the union)      excluded ("non-[X]"): s = 0.9 · (1 - share of the roster in X)      unknown: 0.4
+function uqCatSize(name){ const lc=String(name||"").toLowerCase(); let c=null; try{ c=((typeof state!=="undefined"&&state.categories)||[]).find(x=>x.name&&x.name.toLowerCase()===lc)||null; }catch(e){}
+ let n=0; if(c){ try{ (state.units||[]).forEach(u=>{ if((u.catIds||[]).includes(c.id)) n++; }); }catch(e){} }
+ if(!n){ try{ if(typeof CATBUFF_DATA!=="undefined"){ const k=Object.keys(CATBUFF_DATA).find(x=>x.toLowerCase()===lc); if(k&&CATBUFF_DATA[k].n) n=CATBUFF_DATA[k].n; } }catch(e){} }
+ if(!n){ try{ if(typeof WIKI_CAT_ASSIGN!=="undefined"){ const k=Object.keys(WIKI_CAT_ASSIGN).find(x=>x.toLowerCase()===lc); if(k) n=WIKI_CAT_ASSIGN[k].length; } }catch(e){} }
+ return {n,weight:c&&c.weight!=null?Number(c.weight):5,known:!!(c||n),color:c&&c.color||null}; }
+function uqCatStrength(f,u){ const one=nm=>{ const z=uqCatSize(nm); if(!z.known) return 0.4; return Math.max(0.15,Math.min(1,Math.sqrt(Math.min(z.n,100)/100)*(0.5+0.05*Math.max(0,Math.min(10,z.weight))))); };
+ let inc=(f.cats||[]).slice(); if(f.catSame){ try{ (typeof unitCatNames==="function"&&u&&u.id!=null?unitCatNames(u):[]).forEach(c=>{ if(!inc.includes(c)) inc.push(c); }); }catch(e){} }
+ let s=inc.length?1-inc.reduce((p,c)=>p*(1-one(c)),1):(f.catSame?0.5:1);
+ if((f.catEx||[]).length){ let tot=0; try{ tot=(state.units||[]).length; }catch(e){} const ex=f.catEx.reduce((a,c)=>a+uqCatSize(c).n,0); s=Math.min(s,0.9*(tot>0?Math.max(0.1,1-Math.min(1,ex/tot)):0.8)); }
+ return Math.max(0.15,Math.min(1,s)); }
+function uqCatChip(nm,unk){ const z=uqCatSize(nm); let col=z.color; if(!col){ try{ col=typeof catColor==="function"?catColor(null):null; }catch(e){} } col=col||"#4dd9ec"; return `<b class="uq-cat" style="color:${col};border:1px solid ${col};border-radius:6px;padding:0 4px;">[${esc(nm)}]</b>${unk?` <small class="uq-unk" title="Not one of the app's categories">(unknown category)</small>`:""}`; }
 function uqBrackets(s){ const out=[]; let d=0,st=-1; for(let i=0;i<s.length;i++){ const c=s[i]; if(c==="["){ if(d===0) st=i; d++; } else if(c==="]"&&d>0){ d--; if(d===0) out.push({a:st,b:i+1,inner:s.slice(st+1,i)}); } } return out; }
 function uqUnwrap(t){ for(let k=0;k<4;k++){ const x=t.trim(); if(x[0]==="["&&x[x.length-1]==="]"){ const g=uqBrackets(x); if(g.length===1&&g[0].a===0&&g[0].b===x.length){ t=g[0].inner; continue; } } break; } return t.trim(); }
 // A value: "100%", "3x", "x3", "2 times", "?x", "x?", "?%" (unknown) or a bracketed list "[50%; 100%; 150%]" (token V, the last value counts)
@@ -10798,7 +10838,10 @@ function intentRewrite(text,o){ o=o||{}; const mode=o.mode==="note"?"note":"uq",
   s=s.replace(/\b(?:by\s+)?(two|three|four|five|six|seven|eight|nine|ten|twenty|hundred|\d+)[\s-]?fold\b/gi,(a,n)=>"by "+(INTENT_LEX.fold[n.toLowerCase()]||+n)+"x").replace(/(\d)\s*(?:percent|pct)\b/gi,"$1%").replace(/\bby\s+(?:x\s*(0?\.\d+)|(0?\.\d+)\s*x)(?![a-z])/gi,(a,x1,x2)=>"by "+(+(Number(x1||x2)*100).toFixed(2))+"%");
   s=intentFuzzy(s);
   s=s.replace(/\btake\s*-?\s*d(?:ows|ons|wons|onws|owsn|owns)\b/gi,"takedowns").replace(/\bkils\b/gi,"kills"); // typos of the gate words
-  if(INT_GATE_RE.test(s)){ INT_GATE_RE.lastIndex=0; if(mode==="note"){ out.supportRaw.push(s0.trim()); return ""; } s=intentGates(s); } INT_GATE_RE.lastIndex=0; // a gated idea in the Changes note is read as part of the unique
+  if(INT_GATE_RE.test(s)){ INT_GATE_RE.lastIndex=0; if(mode==="note"){ out.supportRaw.push(s0.trim()); return ""; } s=intentGates(s); } INT_GATE_RE.lastIndex=0;
+  // v7.6 an ally buff with a category target or a per-upgrade scale, written in the Changes note: read whole by the unique parser (so "[X] units",
+  // "that belong to the [X] category", "non-[X]", "per upgrade" are kept) instead of being cut down to "buff ATK of units in range by 8%"
+  if(mode==="note"&&!neg&&/\b(?:units|allies|teammates|towers|unit\s+is\s+an?)\b/i.test(s0)&&(/\]\s*(?:categor(?:y|ies)|tags?|units?|allies)\b|\bbelong(?:s|ing)?\s+to\b|\bnon-\s*\[|\bsame\s+categor|\bsharing\s+(?:a|any|the)?\s*categor|\bper\s+upgrade\b/i.test(s0))&&/\d|\b(?:double|triple|half)/i.test(s0)){ out.supportRaw.push(s0.trim()); return ""; } // a gated idea in the Changes note is read as part of the unique
   s=intentGainGuar(s);
   s=s.replace(/\b(enem(?:y|ies)|targets?|foes)\s+(?:hit|struck|attacked)\b(?!\s+by)/gi,"$1"); // "enemies hit take ..." = enemies take ...
   s=s.replace(/\b(?:might|may|could|sometimes|occasionally|can\s+sometimes)\s+(?!be\b|not\b|have\b)(?=[a-z])/gi,()=>{ out.flags.push({t:"chance"}); return "a random chance to "; }); // a maybe: chance unknown (flagged, counted at 25%)
@@ -10959,7 +11002,7 @@ function uqParse(text,unit,picks){ const src0=String(text||""); if(!src0.trim())
  let s=IR.text.replace(/\r/g,"").replace(/\(https?:\/\/[^)\s]*\)/g," ").replace(/\]\]\(\/[^)\s]*\)/g,"]]").replace(/\]\(\/[^)\s]*\)/g,"]").replace(/[`´]+([^`´\[\]]{2,30})[`´]+/g,"[$1]").replace(/\[deal\s+(?:dmg|damage)\]\s*statistic/gi,"total damage").replace(/\[deal\s+(?:dmg|damage)\]/gi,"deal");
  let title="", kind=""; { const P=s.split(/\s+·\s+/); if(P.length>=3){ title=P[0].trim(); kind=P[1].trim(); s=P.slice(2).join(" · "); } else if(P.length===2&&P[0].length<40){ kind=P[0].trim(); s=P[1]; } s=s.replace(/\s+·\s+(?:Manual|Passive|Unique Ability|Special Ability|Ability|Shop)\s+·\s+/g,": ").replace(/\s+·\s+/g," "); }
  // v7.4.2 the first [bracketed] words at the very start, followed by text on the same line, are the passive's title (as on its card), not a status / unit
- if(!title&&!kind){ const tre=/^\s*\[([^\[\]\n]{1,60})\][^\S\n]+(?=[^\s:\-–—])/, r0=src0.match(tre), m0=r0&&s.match(tre), t0=m0&&m0[1].trim(); if(t0&&r0[1].trim()===t0&&!/\d|^(?:gate|req|requires?|requirement|max(?:imum)?|passive|pasive|manual|ability|sub-?passive|unique|special|upgrade|upg|every|once|on\s+placement|when\s+placed|after|stack|one\s+use|usage|usable|cd|cooldown)\b/i.test(t0)&&!/\b(?:cd|cooldown|chance|stack|duration)\b/i.test(t0)){ title=t0; s=s.slice(m0[0].length); } }
+ if(!title&&!kind){ const tre=/^\s*\[([^\[\]\n]{1,60})\][^\S\n]+(?=[^\s:\-–—])/, r0=src0.match(tre), m0=r0&&s.match(tre), t0=m0&&m0[1].trim(); if(t0&&r0[1].trim()===t0&&!(uqCatName(t0)&&/^\s*(?:units?|allies|ally|teammates|towers|summons?|members?|categor(?:y|ies)|tags?)\b/i.test(s.slice(m0[0].length)))&&!/\d|^(?:gate|req|requires?|requirement|max(?:imum)?|passive|pasive|manual|ability|sub-?passive|unique|special|upgrade|upg|every|once|on\s+placement|when\s+placed|after|stack|one\s+use|usage|usable|cd|cooldown)\b/i.test(t0)&&!/\b(?:cd|cooldown|chance|stack|duration)\b/i.test(t0)){ title=t0; s=s.slice(m0[0].length); } }
  // 1) bracket groups -> tokens
  const T=[], unknown=[]; let w=""; { const G=uqBrackets(s); let last=0; G.forEach((g,gi)=>{ w+=s.slice(last,g.a); const inner=uqUnwrap(g.inner), after=s.slice(g.b,g.b+30), before=s.slice(Math.max(0,g.a-30),g.a);
    let tk=null; const t=inner, i=T.length;
@@ -10989,14 +11032,27 @@ function uqParse(text,unit,picks){ const src0=String(text||""); if(!src0.trim())
    else if(/^(?:this\s+unit|units?'?s?\s+name|unit\s+name|name\s+of\s+(?:the\s+)?unit|unit)$/i.test(t)) tk={k:"U",raw:t,name:unit&&unit.name||"this unit",self:true,ph:true};
    else if(/^(?:status(?:\s+effect)?|effect|debuff|status\s+name|x|passive|passive\s+name|g(?:u?ar[ae]?n|aru?n)t\w*\s+passive)$/i.test(t)){ tk={k:"S",raw:t,names:[t],unk:true}; unknown.push({t:"status",name:t}); }
    else { const parts=t.split(/\s*(?:\/|&|\+|,|\band\b)\s*/i).filter(Boolean), sn=parts.map(uqStatusName);
-    const un=uqUnitName(t), cat=/^\s*\]?\s*(?:category|categories|tag)\b/i.test(after)||/categor(?:y|ies)\s*:?\s*$/i.test(before);
-    if(cat) tk={k:"C",raw:t,name:t};
+    const un=uqUnitName(t), cn=uqCatName(t), stK0=sn.length&&sn.every(Boolean), cat0=/^\s*\]?\s*(?:category|categories|tags?)\b/i.test(after)||/categor(?:y|ies)\s*:?\s*$/i.test(before);
+    // v7.6 a category by its context ("[X] units / allies", "non-[X]", "belong to the [X]", "if the unit is a [X]") or by its name (an exact category that is no status / unit)
+    const ctxU=/^\s*\]?\s*(?:units?|allies|ally|teammates|towers|summons?|members?)\b/i.test(after), ctxP=/(?:\bnon\s*-?\s*|\bbelong(?:s|ing)?\s+to\s+(?:the\s+|an?\s+)?|\b(?:unit|it|they|ally|target)\s+(?:is|are)\s+(?:an?\s+|the\s+)?|\b(?:that|which|who)\s+(?:are|is)\s+(?:not\s+)?(?:an?\s+|the\s+)?|\b(?:of|in|from)\s+the\s+|\bexcept\s+(?:for\s+)?|\bexcluding\s+)$/i.test(before);
+    const allyWith=/\b(?:units?|allies|ally|teammates|towers)\s+(?:that\s+(?:have|has)|with|having)\s+(?:the\s+|an?\s+)?$/i.test(before), exCat=cn&&!cn.fuzzy;
+    let cat=cat0||((ctxU||ctxP)&&!!(cn||(!stK0&&!un)))||(allyWith&&exCat&&!stK0&&!un);
+    if(!cat&&allyWith&&exCat&&stK0&&!un){ // "units with [Immortal]": the Immortal category or the Immortal status - ask (default: the category)
+     const key="u:catamb:"+intentHash(src0+"|"+t), alts=[{label:"the ["+cn.name+"] category"},{label:"the ["+sn[0]+"] status"}]; let pk=picks&&picks[key]!=null&&+picks[key]>=0&&+picks[key]<2?+picks[key]:0;
+     IR.items.push({key,rule:"catamb",src:"["+t+"]",alts,pick:pk,def:0,saved:!!(picks&&picks[key]!=null)}); cat=pk===0; }
+    if(cat){ tk={k:"C",raw:t,name:cn?cn.name:t,unk:!cn,fuzzy:!!(cn&&cn.fuzzy)}; if(!cn) unknown.push({t:"category",name:t}); }
     else if(sn.length&&sn.every(Boolean)&&!(un&&parts.length===1&&!uqStatusName(t))) tk={k:"S",raw:t,names:sn.filter(n=>n!=="-"),none:sn.includes("-")};
     else if(un) tk={k:"U",raw:t,name:un,self:!!(self&&normUnitName(un)===self)};
     else tk={k:"N",raw:t,name:t}; }
    T.push(tk); w+=` §${tk.k}${i}§ `; last=g.b; }); w+=s.slice(last); }
  // category runs: "[Youth];[Fighter] Category" -> both are categories
- for(let k=0;k<3;k++) w=w.replace(/§[SNU](\d+)§(\s*(?:[;,&\/]|and|or)?\s*)(?=§C\d+§)/g,(a,i,sep)=>{ const t=T[+i]; t.k="C"; t.name=t.raw; return ` §C${i}§ `+sep; });
+ for(let k=0;k<3;k++) w=w.replace(/§[SNU](\d+)§(\s*(?:[;,&\/]|and|or)?\s*)(?=§C\d+§)/g,(a,i,sep)=>{ const t=T[+i], cn=uqCatName(t.raw); t.k="C"; t.name=cn?cn.name:t.raw; t.unk=!cn; t.fuzzy=!!(cn&&cn.fuzzy); return ` §C${i}§ `+sep; });
+ for(let k=0;k<8;k++) w=w.replace(/(§C\d+§\s*(?:[;,&\/]|and|or)\s*)§([SNU])(\d+)§/g,(a,pre,kk,i)=>{ const t=T[+i], cn=uqCatName(t.raw); if(!cn||cn.fuzzy&&kk!=="N") return a; t.k="C"; t.name=cn.name; return pre+` §C${i}§ `; }); // v7.6 "...categories: [Youth];[Fighter];[Genius]" (a list after a category)
+ // v7.6 a category written without brackets, when the words around it say so: "Fury Incarnate units", "non-Youth allies", "the Fighter category"
+ { const {m}=uqCatList(), names=[...new Set(m.values())].filter(n=>n.length>=4).sort((a,b)=>b.length-a.length);
+  if(names.length){ const alt=names.map(n=>n.replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/\s+/g,"\\s+")).join("|"), re=new RegExp(`(^|[^\\w§\\[-]|\\bnon-)(${alt})(?=\\s*(?:categor(?:y|ies)|tags?)\\b|\\s+(?:units?|allies|ally|teammates|towers)\\b)`,"gi");
+   w=w.replace(re,(a,pre,nm,off,all)=>{ const cn=uqCatName(nm); if(!cn) return a; const catW=/^\s*(?:categor|tag)/i.test(all.slice(off+a.length,off+a.length+12)); if(!catW&&(!/^[A-Z]/.test(nm)||!/\s/.test(nm.trim())&&pre!=="non-")) return a; /* one-word names (Sacrifice, Hero, Silver) only before "category" / after "non-" */ const i=T.length; T.push({k:"C",raw:nm,name:cn.name}); return pre+` §C${i}§ `; }); } }
+ w=w.replace(/(§C\d+§)\s*(categor(?:y|ies)|tags?)\s*:(?!\d)/gi,"$1 $2 "); w=w.replace(/(§C\d+§)\s*;\s*(?=§C\d+§)/g,"$1 / "); // "[Youth];[Fighter] Category" is one list // "[Fighter] Category: +25% ATK" is one line, not a move called "Category"
  // 2) words: typos and short forms (outside brackets only)
  w=w.replace(/\b(enem(?:y|ies)|targets?|them|those|units?)(\s+(?:that|which|who)\s+(?:are|is|were|was|have\s+been|has\s+been))?\s+applied\s+(with|by)\b/gi,(m,a1,a2,a3)=>a1+(a2||"")+" inflicted "+a3); // "applied with" as a condition = "inflicted with" (apply and inflict mean the same)
  w=w.replace(/\b(?:evry|evrey|evey|ervy|eveyr|evrry|everey)\b/gi,"every").replace(/\bevery(?=\d)/gi,"every ").replace(/\bever\s+(?=\d)/gi,"every ").replace(/\beach\s+(?=\d+(?:\.\d+)?\s*(?:s|sec|secs|seconds?)\b)/gi,"every ").replace(/\brecie?ve/gi,"receive").replace(/\benemie'?s\b/gi,"enemies").replace(/\benemys\b/gi,"enemies")
@@ -11038,14 +11094,14 @@ function uqParse(text,unit,picks){ const src0=String(text||""); if(!src0.trim())
   else if(m.k==="placement") ctx.trig={t:"placement"}; else if(m.k==="stack") ctx.meta.stack=m.v; else if(m.k==="after") ctx.trig={t:"after",v:m.v}; else if(m.k==="dur") ctx.dur=m.v; else if(m.k==="label"&&/passive/i.test(m.lab||"")) ctx.trig={t:"passive"}; else if(m.k==="label"&&/manual|ability/i.test(m.lab||"")) ctx.trig={t:"manual"}; }
  function uqClause(p,bctx){ let c=" "+p+" "; const fx=[], cond=[], ctx={trig:null,cond:cond,meta:bctx.meta,tgt:null,dur:null}; let hit=0;
   c=c.replace(/§M(\d+)§/g,(a,i)=>{ applyMeta(ctx,T[+i].m); hit++; return " "; });
-  c=c.replace(/^\s*(?:-\s*)?((?:[A-Z][\w'-]*|§N\d+§)(?:\s+(?:[A-Za-z][\w'-]*|§N\d+§)){0,5}?)\s*(?:\([^)]{0,30}\))?\s*:(?!\d)\s*/,(a,nm)=>{ if(/^(?:deal|buff|increase|apply|inflict|when|if|every|after)\b/i.test(nm)) return a; ctx.move=nm; hit++; return " "; });
+  c=c.replace(/^\s*(?:-\s*)?((?:[A-Z][\w'-]*|§N\d+§)(?:\s+(?:[A-Za-z][\w'-]*|§N\d+§)){0,5}?)\s*(?:\([^)]{0,30}\))?\s*:(?!\d)\s*/,(a,nm)=>{ if(/^(?:deal|buff|increase|apply|inflict|when|if|every|after)\b/i.test(nm)||/^(?:all\s+)?(?:units|allies)\s+(?:in|within)\b/i.test(nm)) return a; ctx.move=nm; hit++; return " "; });
   c=c.replace(/\(\s*(?:[+-]?\d+(?:\.\d+)?\s*(?:%|x)|x\s*\d+(?:\.\d+)?)\s*(?:total)?\s*\)/gi," ");
   const R=(re,fn)=>{ c=c.replace(re,function(){ const r=fn.apply(null,arguments); if(r===false) return arguments[0]; hit++; return " "+(typeof r==="string"?r:"")+" "; }); };
   const add=(t,o)=>{ const f=Object.assign({t},o||{}); fx.push(f); if(f.unk) unknown.push(f); return f; };
   const own=i=>{ const t=unitOf(i); return t&&(t.self)?"self":t?t.name:null; };
   const SCOPE=`(?:\\s+(?:in|within|inside)\\s+(?:its\\s+|her\\s+|his\\s+|their\\s+|this\\s+unit'?s?\\s+|the\\s+)?(?:range|the\\s+map|map|the\\s+world|world|your\\s+team)|\\s+on\\s+the\\s+(?:map|field)|\\s+in\\s+(?:[A-Z][\\w]*\\s+){0,3}[A-Z][\\w]*'s\\s+range)?`;
   const CATW=`(?:\\s+with\\s+(?:the\\s+)?(?:categor(?:y|ies)\\s*:?\\s*)?(?:${CL}|${SL})\\s*(?:categor(?:y|ies)|tags?|passives?)?)?`;
-  const sc=(a,l)=>{ const cats=clOf(a); return {scope:cats.length?"cat":/map|world|all\s+(?:your\s+)?units|all\s+units/i.test(a)?"map":/range/i.test(a)?"range":"range",cats}; };
+  const sc=(a,l)=>{ const cats=clOf(a), mp=/map|world|all\s+(?:your\s+)?units|all\s+units/i.test(a); return Object.assign({scope:cats.length?"cat":mp?"map":/range/i.test(a)?"range":"range",cats},cats.length?{area:mp&&!/range/i.test(a)?"map":"range"}:{}); };
   const stK=st=>{ st=String(st||"").toLowerCase(); return /spa/.test(st)?"spa":/range/.test(st)?"range":/aoe/.test(st)?"aoe":/crit/.test(st)?"crit":/summon/.test(st)?"summon":/cash/.test(st)?"cash":/cost/.test(st)?"cost":/exp/.test(st)?"exp":/stamina/.test(st)?"stamina":/dot/.test(st)?"dot":/effect/.test(st)?"effect":/duration/.test(st)?"duration":"atk"; };
   const bv=(v,neg)=>{ const q=v?pv(v):{unk:true}; neg=neg||!!q.neg; if(q.unk){ q.pct=10; q.x=1.1; } else if(q.pct!=null) q.x=1+(neg?-1:1)*q.pct/100; if(neg&&q.pct==null&&q.x) q.x=1/q.x; return q; };
   const smOnly=a=>/\bsummon/i.test(a)&&!/\b(?:units?|allies|ally|teammates|towers)\b/i.test(a)?{sum:1}:{}; // v7.4.2 a buff for summons only ("increase the damage of all summons by 6%")
@@ -11094,6 +11150,37 @@ function uqParse(text,unit,picks){ const src0=String(text||""); if(!src0.trim())
   R(/\bwhen\s+(?:the\s+)?base\s+(?:hp|health)\s+(?:reaches|hits|is|falls?\s+(?:below|under|to))\s+(?:0|zero|\d+%?)/gi,()=>{ cond.push({t:"base"}); });
   R(new RegExp(`\\bper\\s+(?:upgrade|card(?:\\s+changed)?|stack|enemy(?:\\s+killed)?|kill|takedown|placement|wave|second|§[NS]\\d+§(?:\\s+(?:it|this\\s+unit)\\s+has)?|unit(?:\\s+(?:with\\s+(?:the\\s+)?${CL}\\s*(?:categor(?:y|ies)|tags?)?|in\\s+range|placed))?(?:\\s+in\\s+(?:your\\s+)?(?:team|map|the\\s+map))?)`,"gi"),(a)=>{ cond.push({t:"scale",v:a.trim()}); });
   R(/\b(?:according\s+to|based\s+on|depending\s+on)\s+(?:the\s+|their\s+|its\s+)?(?:current\s+)?[^,.;&]{1,50}?(?=\s+(?:&|and)\s|[,.;&]|$)/gi,(a)=>{ cond.push({t:"scale",v:a.trim()}); });
+  // v7.6 CATEGORY TARGETS: who an ally effect is for. Every phrasing below is taken out of the clause and kept in catR; after the rules have run,
+  // the clause's ally buffs (and a plain "increase damage by 10% for [X] units", which reads like a self buff) become category buffs:
+  //   inc  "units in range that belong to the [X] category", "that are [X] units", "[X] units", "[X] category units", "[X] allies", "units with the [X] tag",
+  //        "allies of the [X] category", "units in the [X] category", "for [X] units", "if the unit is a [X]"
+  //   same "same category", "sharing a category with this unit" (this unit's own categories)      each "for each / every category" (a per-category scale)
+  //   exc  "non-[X] units", "units that are not [X]", "except [X] units", "without the [X] category"
+  const catR={inc:[],exc:[],same:false,each:false,unk:[],area:null};
+  { const takeC=(str,arr)=>{ String(str||"").replace(/§C(\d+)§/g,(a,i)=>{ const t=T[+i]; if(!arr.includes(t.name)) arr.push(t.name); if(t.unk&&!catR.unk.includes(t.name)) catR.unk.push(t.name); return a; }); };
+   const CW="(?:\\s*(?:categor(?:y|ies)|tags?|class(?:es)?|group)(?:'s)?)?", NN="(units?|allies|ally|teammates|towers|summons?|members?)", AR="((?:\\s+(?:in|within|inside)\\s+(?:its\\s+|her\\s+|his\\s+|their\\s+|this\\s+unit'?s?\\s+|the\\s+)?(?:range|map|world|team|your\\s+team))?)", ar=s=>{ if(s&&/map|world|team/i.test(s)) catR.area="map"; else if(s&&/range/i.test(s)) catR.area=catR.area||"range"; };
+   R(new RegExp(`\\b(?:how\\s+many|the\\s+number\\s+of|number\\s+of|amount\\s+of|for\\s+each|for\\s+every|per)\\s+(?:the\\s+|other\\s+)?(${CL})${CW}\\s+${NN}(?:\\s+(?:that\\s+)?(?:are|is)?\\s*(?:placed\\s+)?(?:in|on)\\s+(?:the\\s+|your\\s+)?(?:map|team|field|range))?`,"gi"),(a)=>{ cond.push({t:"scale",v:a.trim().replace(/§C(\d+)§/g,(z,i)=>"["+T[+i].name+"]")}); return ""; }); // a count ("per [X] unit in your team"), not a target
+   R(new RegExp(`\\bnon\\s*-?\\s*(${CL})${CW}(?=\\s+${NN}\\b)`,"gi"),(a,l)=>{ takeC(l,catR.exc); return ""; });
+   R(new RegExp(`\\b(?:that|which|who)\\s+(?:are\\s+not|aren't|is\\s+not|isn't|do\\s+not|don't|does\\s+not|doesn't)\\s+(?:belong\\s+to\\s+|have\\s+)?(?:the\\s+|an?\\s+)?(${CL})${CW}(?:\\s+${NN})?`,"gi"),(a,l)=>{ takeC(l,catR.exc); return ""; });
+   R(new RegExp(`\\b(?:except(?:\\s+for)?|excluding|other\\s+than|but\\s+not|without)\\s+(?:the\\s+|an?\\s+)?(${CL})${CW}(?:\\s+${NN})?`,"gi"),(a,l)=>{ takeC(l,catR.exc); return ""; });
+   R(new RegExp(`\\b(?:(?:that|which|who)\\s+(?:belongs?|are\\s+part\\s+of|is\\s+part\\s+of)|belonging)\\s+to\\s+(?:the\\s+|an?\\s+)?(${CL})${CW}`,"gi"),(a,l)=>{ takeC(l,catR.inc); return ""; });
+   R(new RegExp(`\\b(?:that|which|who)\\s+(?:are|is|have|has)\\s+(?:an?\\s+|the\\s+)?(${CL})${CW}(?:\\s+${NN})?`,"gi"),(a,l)=>{ takeC(l,catR.inc); return ""; });
+   R(new RegExp(`\\bif\\s+(?:the\\s+)?(?:unit|ally|target|it|they|units|allies)\\s+(?:is|are|has|have)\\s+(?:an?\\s+|the\\s+)?(${CL})${CW}(?:\\s+${NN})?`,"gi"),(a,l)=>{ takeC(l,catR.inc); catR.forU=1; return ""; });
+   R(new RegExp(`\\bfor\\s+(?:all\\s+|every\\s+|each\\s+)?(?:the\\s+|your\\s+)?(${CL})${CW}\\s+${NN}${AR}`,"gi"),(a,l,n,s)=>{ takeC(l,catR.inc); ar(s); catR.forU=1; return ""; });
+   R(new RegExp(`\\b(?:with|having)\\s+(?:the\\s+|an?\\s+)?(?:categor(?:y|ies)\\s*:?\\s*)?(${CL})${CW}`,"gi"),(a,l)=>{ takeC(l,catR.inc); return ""; });
+   R(new RegExp(`\\b(?:of|in|from)\\s+(?:the\\s+)?(${CL})${CW}`,"gi"),(a,l)=>{ takeC(l,catR.inc); return ""; });
+   R(new RegExp(`(${CL})${CW}\\s+${NN}\\b`,"gi"),(a,l,n)=>{ takeC(l,catR.inc); return n; });
+   R(/\b(?:that|which|who)\s+(?:share|shares)\s+(?:a|any|one|the|at\s+least\s+one)?\s*(?:categor(?:y|ies)|tags?)\s+with\s+(?:this\s+unit|it|itself|them|him|her)\b|\bsharing\s+(?:a|any|one|the|at\s+least\s+one)?\s*(?:categor(?:y|ies)|tags?)\s+with\s+(?:this\s+unit|it|itself|them|him|her)\b|\b(?:of|in|with|from|sharing)\s+(?:the\s+|its\s+)?same\s+(?:categor(?:y|ies)|tags?)(?:\s+as\s+(?:this\s+unit|it|itself|them))?|\b(?:the\s+)?same[-\s]+categor(?:y|ies)\s+(?=units?\b|allies\b|ally\b)/gi,()=>{ catR.same=true; return ""; });
+   R(/\b(?:for\s+|per\s+)?(?:each|every)\s+(?:categor(?:y|ies)|tags?)(?:\s+(?:it|they|this\s+unit|the\s+unit|the\s+ally)\s+(?:has|have|shares?))?(?:\s+(?:in\s+common|shared|with\s+this\s+unit))?|\bper\s+(?:shared\s+)?categor(?:y|ies)(?:\s+(?:shared|in\s+common))?/gi,()=>{ catR.each=true; cond.push({t:"scale",v:"per category"}); return ""; }); }
+  R(new RegExp(`\\b(buff|buffs|boost(?:s)?|empower(?:s)?|strengthen(?:s)?)\\s+(?:all\\s+)?(?:the\\s+|your\\s+|other\\s+)?(units|allies|teammates)${SCOPE}\\s+(?:by|to)\\s+(${V})(?![\\w%]*\\s*(?:atk|attack|damage|spa|range))`,"gi"),(a,vb,n,v)=>{ add("buff",Object.assign({stat:"atk"},sc(a),bv(v),{tgt:"allies"})); }); // "buff units in range by 30%" (no stat = damage)
+  // v7.6 more ally wordings (with or without a category): "units in range reduce SPA by 20%" (= "attack 20% faster"), "give units in range +20% damage",
+  // "units in range: +20% damage", "the damage of every unit"
+  c=c.replace(/\b(?:every|each)\s+(?=(?:other\s+)?(?:unit|ally|teammate)\b)/gi,"all ");
+  R(new RegExp(`\\b(?:all\\s+)?(?:the\\s+)?(?:units|allies|teammates|towers)${SCOPE}\\s+(reduce|reduces|lower|lowers|decrease|decreases|increase|increases|raise|raises|gain|gains|get|gets)\\s+(?:their\\s+)?${STAT}\\s+by\\s+(${V})`,"gi"),(a,vb,st,v)=>{ const neg=/reduc|lower|decreas/i.test(vb); add("buff",Object.assign({stat:stK(st)},sc(a),bv(v,neg&&stK(st)!=="cost"),{neg,tgt:"allies"},smOnly(a))); });
+  R(new RegExp(`\\b(?:give|gives|grant|grants|giving|granting)\\s+(?:all\\s+)?(?:the\\s+|your\\s+|other\\s+)?(?:units|allies|teammates|towers|summons)${SCOPE}\\s+(?:an?\\s+)?(${V})\\s+(?:more\\s+|extra\\s+|bonus\\s+)?${STAT}`,"gi"),(a,v,st)=>{ add("buff",Object.assign({stat:stK(st)},sc(a),bv(v),{tgt:"allies"},smOnly(a))); });
+  R(new RegExp(`^\\s*(?:all\\s+)?(?:the\\s+)?(?:units|allies|teammates|towers|summons)${SCOPE}\\s*:\\s*(${V})\\s+${STAT}`,"gi"),(a,v,st)=>{ add("buff",Object.assign({stat:stK(st)},sc(a),bv(v),{tgt:"allies"},smOnly(a))); });
+  // Leader-style lines: "[X] category ATK +30%", "[X] Category: +30% ATK", "[X]: ATK +30%"
+  R(new RegExp(`^\\s*(${CL})\\s*(?:categor(?:y|ies)|tags?)?\\s*:?\\s*(?:${STAT}\\s*(${V})|(${V})\\s*${STAT})`,"gi"),(a,l,st1,v1,v2,st2)=>{ const st=stK(st1||st2); add("buff",Object.assign({stat:st,scope:"cat",cats:clOf(l),area:"map",tgt:"allies",lead:1},bv(v1||v2,(st==="spa"||st==="cost")?false:false))); });
   R(/,?\s*\b(?:(?:at|on|from|starting\s+(?:on|at|from)|after|unlocks?\s+(?:at|on)|once\s+(?:it\s+)?reach(?:es|ing)?)\s+(?:upgrade|upgarde|upgrde|upg|up)\s*\.?\s*(\d+)\s*\+?(?:\s+(?:and\s+(?:above|up)|onwards?|or\s+(?:higher|above|more)))?|(?:upgrade|upg)\s*(\d+)\s*\+(?:\s+(?:and\s+(?:above|up)|onwards?))?|(?:upgrade|upg)\s*(\d+)\s+(?:and\s+(?:above|up)|onwards?|or\s+(?:higher|above|more)))\s*,?/gi,(a,n1,n2,n3)=>{ ctx.gate={g:"upg",n:+(n1||n2||n3)}; }); // v7.4.2 inline upgrade gate
   R(/\b(?:at\s+)?(?:the\s+)?(?:end|start|beginning)\s+(?:of\s+)?(?:every|each|the)\s+wave\b|\b(?:every|each|per)\s+wave\b|\bat\s+wave\s+(\d+)/gi,()=>{ ctx.trig={t:"wave"}; });
   R(/\b(?:on|upon)\s+(?:first\s+)?placement\b|\bwhen\s+(?:this\s+unit\s+is\s+|it\s+is\s+)?(?:first\s+)?placed(?:\s+for\s+the\s+first\s+time)?\b|\bupon\s+(?:activation|use)\b/gi,(a)=>{ if(/activation|use/i.test(a)){ ctx.trig=ctx.trig||{t:"manual"}; return; } ctx.trig={t:"placement"}; });
@@ -11131,7 +11218,7 @@ function uqParse(text,unit,picks){ const src0=String(text||""); if(!src0.trim())
   R(new RegExp(`\\b(?:deal|deals|dealing)\\s+(\\d+(?:\\.\\d+)?)\\s*([kmbt])?\\s+(?:true\\s+)?damage\\b`,"gi"),(a,n,m)=>{ const f={k:1e3,m:1e6,b:1e9,t:1e12}[String(m||"").toLowerCase()]||1; add("dmg",{of:"flat",flat:a.replace(/^\S+\s+/,"").replace(/\s*(?:true\s+)?damage$/i,""),amount:Number(n)*f}); });
   R(new RegExp(`^\\s*(${SL})\\s+(?:to\\s+(?:every|all|each)\\s+(?:attacked\\s+)?enem(?:y|ies)|(?=(?:all\\s+)?enem))`,"gi"),(a,l)=>{ slOf(l).forEach(n=>add("status",{name:n})); if(/attacked/i.test(a)) ctx.trig={t:"hit"}; });
   R(new RegExp(`^\\s*(\\d+(?:\\.\\d+)?)%\\s+(${SL})`,"gi"),(a,n,l)=>{ cond.push({t:"chance",p:+n}); slOf(l).forEach(x=>add("status",{name:x})); });
-  R(new RegExp(`^\\s*${CL}\\s*(?:categor(?:y|ies))?\\s+by\\s+(${V})`,"gi"),(a,v)=>{ add("buff",Object.assign({stat:"atk",scope:"cat",cats:clOf(a),tgt:"allies"},bv(v))); });
+  R(new RegExp(`^\\s*${CL}\\s*(?:categor(?:y|ies))?\\s+by\\s+(${V})`,"gi"),(a,v)=>{ add("buff",Object.assign({stat:"atk",scope:"cat",cats:clOf(a),area:"map",tgt:"allies"},bv(v))); });
   R(new RegExp(`\\b(?:but\\s+)?double[sd]?\\s+(?:its\\s+|their\\s+)?${STAT}`,"gi"),(a,st)=>{ add("self",{stat:stK(st),x:2,pct:100}); });
   R(/\bincrease[sd]?\s+(?:the\s+)?duration\s+(?:of\s+§N\d+§\s+)?by\s+\+?\d+\s*s\b/gi,()=>{ add("self",{stat:"duration"}); });
   R(new RegExp(`\\braise[sd]?\\s+${STAT}\\b|\\bgain[s]?\\s+bonus\\s+${STAT}|\\bto\\s+increase\\s+${STAT}(?:\\s+and\\s+(?:max\\s+)?stamina)?|\\bincrease\\s+${OWN}${STAT}\\s+by\\s+a\\s+different\\s+amount|\\bgain[s]?\\s+a\\s+certain\\s+amount\\s+of\\s+exp\\b`,"gi"),()=>{ add("self",{stat:"atk",unk:true,x:1.1,pct:10}); });
@@ -11264,6 +11351,13 @@ function uqParse(text,unit,picks){ const src0=String(text||""); if(!src0.trim())
   R(/\b(?:to|on)\s+(?:them|it|the\s+(?:enemy|target))\b|\b(?:the\s+)?(?:targeted\s+enemy|single\s+target|one\s+enemy)\b/gi,()=>{ ctx.tgt=ctx.tgt||"single"; });
   R(/\b(?:units?|allies)\s+in\s+range\b/gi,()=>{ ctx.allies=1; });
   // --- what is left
+  // v7.6 apply the category targets (catR) to the clause's ally effects; per-upgrade buffs keep their per-upgrade value (perUpg)
+  { const perU=cond.some(q=>q.t==="scale"&&/^per\s+upgrade/i.test(q.v||"")), hasC=catR.inc.length||catR.exc.length||catR.same;
+   fx.forEach((f,ix)=>{ if(hasC&&catR.forU&&f.t==="self"&&f.set==null&&f.add==null&&/^(atk|spa|range|crit|cost|dot|effect)$/.test(f.stat)&&(f.pct!=null||f.x!=null||f.unk)){ // "increase damage by 10% for [X] units": the buff is for them
+      const p=f.pct!=null?f.pct:f.x!=null?(f.x-1)*100:null, b=Object.assign({},f,{t:"buff",tgt:"allies",neg:p!=null&&p<0,scope:"range"}); if(p!=null){ b.pct=Math.abs(p); b.x=1+p/100; } fx[ix]=f=b; }
+    if(f.t==="buff"){ if(perU){ f.perUpg=1; const cm=String(ctx.meta&&ctx.meta.cap||f.cap||"").match(/(\d+(?:\.\d+)?)\s*%/); if(cm) f.capPct=Number(cm[1]); } if(hasC||f.scope==="cat"){ f.area=f.area||catR.area||(f.scope==="map"?"map":"range"); f.scope="cat"; f.cats=[...new Set((f.cats||[]).concat(catR.inc))]; if(catR.exc.length) f.catEx=catR.exc.slice(); if(catR.same) f.catSame=1; const uk=catR.unk.concat((f.cats||[]).filter(n=>T.some(t=>t.k==="C"&&t.unk&&t.name===n))); if(uk.length) f.catUnk=[...new Set(uk)]; } }
+    else if(hasC&&((f.t==="protect"&&f.ally)||(f.t==="dodge"&&f.tgt!=="self")||(f.t==="resist"&&f.tgt==="allies")||(f.t==="status"&&f.tgt==="allies"))){ f.cats=catR.inc.slice(); if(catR.exc.length) f.catEx=catR.exc.slice(); if(catR.same) f.catSame=1; } });
+   if(perU) fx.forEach(f=>{ if(f.t==="self"&&f.set==null) f.perUpg=1; }); }
   if(ctx.neg){ const keep=[]; fx.forEach(f=>{ if(f.t==="status"||f.t==="selfstatus"||f.t==="guar") keep.push({t:"losepass",name:f.name,tgt:"self",neg:1}); else if(f.t==="cc"||f.t==="dmg"||f.t==="vuln"||f.t==="buff"||f.t==="heal"||f.t==="cleanse"||f.t==="protect"||f.t==="summon"||f.t==="execute"||f.t==="resist"||f.t==="self"||f.t==="stboost"||f.t==="weaken"||f.t==="stdur"||f.t==="selfprot"||f.t==="enbuff") keep.push({t:"negated",what:f.t,k:f.k||f.stat||f.name||""}); else keep.push(f); }); fx.length=0; keep.forEach(f=>fx.push(f)); }
   c=c.replace(/§GRANT§/g," ").replace(/§[CNUV](\d+)§/g,(a,i)=>" ");
   const rest=c.replace(/[^\wÀ-ÿ%?'§-]+/g," ").split(/\s+/).filter(x=>x&&!UQ_STOP.has(x.toLowerCase().replace(/^'+|'+$/g,""))&&!/^[-']+$/.test(x));
@@ -11307,6 +11401,13 @@ function uqUptime(f,ownSt,inf,o){ let w=f&&f.gate?(o&&o.dps&&f.gate.g==="upg"?(o
 function uqBuffUp(f){ const tr=f.trig||{}, D=f.dur, C=f.cd; if(D===Infinity) return 1; if(tr.t==="passive"||tr.t==="upgrade"||tr.t==="placement") return D!=null&&C?Math.min(1,D/C):1;
  if(tr.t==="every"&&D!=null) return Math.min(1,D/tr.T); if(f.durAtk) return 0.1; if(D!=null&&C) return Math.min(1,D/C); if(f.one) return 0.3; if(tr.t==="kill") return 0.8; if(tr.t==="after") return 0.5; if(tr.t==="manual"&&D==null&&C==null) return 0.3; return 0.5; }
 function uqUpgMax(u){ try{ const R=typeof rwRows==="function"&&u&&u.id!=null?rwRows(u):((u&&u.upgrades)||[]); let m=0; R.forEach(r=>{ const n=Number(r.n); if(n>m) m=n; }); return m||null; }catch(e){ return null; } } // the unit's last upgrade number (null when unknown)
+// v7.6 "+8% per upgrade": at upgrade N the buff is N x 8%. Shown at the unit's max upgrade; scored with the average over its upgrade rows
+// (Progressive: the buff grows while you upgrade) or the max (Infinite: the unit sits maxed for most of the run). Max unknown -> 10.
+function uqPerUpg(f,u,inf){ const per=f.pct!=null?f.pct:f.x!=null?(f.x-1)*100:10; let mx=uqUpgMax(u), ns=[]; try{ const R=typeof rwRows==="function"&&u&&u.id!=null?rwRows(u):((u&&u.upgrades)||[]); ns=R.map(r=>Number(r.n)).filter(n=>isFinite(n)); }catch(e){}
+ const known=!!mx; mx=mx||10; const avgN=ns.length?ns.reduce((a,b)=>a+b,0)/ns.length:mx/2, cap=f.capPct>0?f.capPct:Infinity, at=n=>Math.min(cap,per*n);
+ const avg=ns.length?ns.reduce((a,n)=>a+at(n),0)/ns.length:(cap<Infinity?(()=>{ let t=0; for(let n=0;n<=mx;n++) t+=at(n); return t/(mx+1); })():per*avgN); // "[Max: 70%]" caps it
+ return {per,max:mx,known,cap:cap<Infinity?cap:null,maxPct:+at(mx).toFixed(2),avgPct:+avg.toFixed(2),eff:+(inf?at(mx):avg).toFixed(2)}; }
+function uqCatRoleL(f){ const L=(f.cats||[]).map(c=>"["+c+"]"); if(f.catSame) L.push("its own categories"); let s=L.join(" / "); if((f.catEx||[]).length) s=(s?s+", ":"all ")+"but "+f.catEx.map(c=>"["+c+"]").join(" / "); return s||"a category"; }
 function uqModel(P,u,mo){ mo=mo||{}; const out={guarPass:[],gates:[],pulses:[],dmgX:1,spaX:1,rngX:1,rngAdd:0,costX:1,apply:[],kit:{},dkit:{},feat:{},slowPct:0,nukeG:null,roles:[],notes:[],unk:P.unknown.length,remove:[],addPass:[],pulseCap:UQ_X_CAP-1};
  if(!P||!P.fx.length) return out;
  const w0=(u&&wikiInfoFor(u))||{}, ownSt=new Set(); P.fx.forEach(f=>{ if(f.t==="status"&&f.tgt!=="allies") ownSt.add(f.name); if(f.t==="cc"){ const n=Object.keys(UQ_CC_STATUS).find(k=>UQ_CC_STATUS[k]===f.k); if(n) ownSt.add(n); } });
@@ -11361,8 +11462,13 @@ function uqModel(P,u,mo){ mo=mo||{}; const out={guarPass:[],gates:[],pulses:[],d
     if(f.stat==="atk"&&!f.unk){ out.sm=out.sm||{x:1,g:0,n:null}; out.sm.x*=1+((f.x||1+(f.pct||0)/100)-1)*wD; if(!(typeof smFor==="function"&&u&&smFor(u))&&!out.notes.some(x=>/summon damage/.test(x))) out.notes.push("the summon damage buff is not added to DPS: this unit has no summon stats on file (counted as an ally buff)"); }
     return; }
    if(f.stat==="range"){ out.feat.rbuf=1; role("rbuf","Range buff for allies"); }
-   if(f.scope==="map") kit("ubuff","Buffs every unit"); else if(f.scope==="cat"){ let top=[]; try{ top=renownedCats(10); }catch(e){} if((f.cats||[]).some(c=>top.includes(String(c).toLowerCase()))) kit("cbuff","Top-10 category buff"); else { out.feat.buf=1; role("buf","Category buff"); } }
-   else { out.feat.buf=1; role("buf","Ally buff"); } if(big) kit("sbuff","2x+ buff"); }
+   const pu=f.perUpg?uqPerUpg(f,u,mo.inf):null, eff=pu?pu.eff:(f.pct!=null?f.pct:f.x!=null?(f.x-1)*100:10), big2=f.stat!=="spa"&&f.stat!=="cost"&&(big||eff>=100);
+   if(pu){ out.perUpg=out.perUpg||pu; f._pu={maxPct:pu.maxPct,max:pu.max,known:pu.known,avgPct:pu.avgPct}; }
+   if(f.scope==="map") kit("ubuff","Buffs every unit"); else if(f.scope==="cat"){ // v7.6 a category buff = the category-buffer role (kit cbuff), worth 14 x strength (see uqCatStrength / uqCatW)
+    const sN=uqCatStrength(f,u), mag=Math.max(0.4,Math.min(1,0.4+Math.abs(eff)/100)), wv=+(sN*mag).toFixed(3), lab=uqCatRoleL(f);
+    kit("cbuff","Category buff ("+lab+")"); if(!rk.has("cb:"+lab)){ rk.add("cb:"+lab); if(out.roles[out.roles.length-1]!=="Category buff ("+lab+")") out.roles.push("Category buff ("+lab+")"); }
+    out.feat.buf=1; out.feat.cbufW=+Math.min(1,1-(1-(out.feat.cbufW||0))*(1-wv)).toFixed(3); out.cbuf=out.cbuf||[]; out.cbuf.push({cats:f.cats||[],ex:f.catEx||[],same:!!f.catSame,unk:f.catUnk||[],s:+sN.toFixed(3),w:wv,pu}); }
+   else { out.feat.buf=1; role("buf","Ally buff"); } if(big2) kit("sbuff","2x+ buff"); }
   else if(f.t==="dodge"){ if(f.tgt==="self") role("dg","Dodges attacks (self)"); else { out.feat.buf=1; role("buf","Ally dodge"); } } // a self dodge is no buff for the team
   else if(f.t==="self"){ const up=uqBuffUp(f)*w;
    if(f.stat==="atk"&&f.set==null){ let m=f.x!=null?f.x:1+(f.pct||0)/100; const cp=f.cap&&String(f.cap).match(/(\d+(?:\.\d+)?)\s*(%|x)?/); // a stacking buff with a cap ("+5% per kill up to 50%") is counted at 70% of the way to its cap
@@ -11453,9 +11559,14 @@ function uqFxLabel(f){ const n=uqNum(f), st=x=>`<b class="uq-st" style="color:${
 function uqCondL(c){ return c.t==="status"?"enemy has ["+esc(c.name)+"]":c.t==="inRange"?(c.unit==="self"||!c.unit?"in this unit's range":"in ["+esc(c.unit)+"]'s range"):c.t==="ally"?"["+esc(c.unit||"?")+"] on the field":c.t==="chance"?c.p+"% chance":c.t==="req"?"req: "+esc(c.v):c.t==="leader"?"as team leader":c.t==="boss"?"bosses":c.t==="base"?"base HP hits 0":c.t==="scale"?esc(c.v):c.t==="stack"?"stacks":esc(c.t); }
 function uqTgtL(t){ return ({single:"one enemy",range:"enemies in range",all:"all enemies",aoe:"enemies in an area",allies:"allies",self:"self"})[t]||""; }
 // v7.3: each understood clause reads as a sentence, "Who: what — when, if ..., for ..." ("Your unit: +50% damage", "Enemies in range: take +20% damage (debuff)")
+// v7.6 "Allies in range in the [Fury Incarnate] category", "All units outside the [Youth] category", "Allies in range sharing a category with this unit"
+function uqCatWho(f){ const unk=new Set(f.catUnk||[]), ch=L=>L.map(c=>uqCatChip(c,unk.has(c))).join(" / "), C=f.cats||[], E=f.catEx||[], n=f.sum?"summons":"units";
+ const base=f.lead?"Your team's "+n:f.area==="map"?"All "+n:f.sum?"Summons in range":"Allies in range"; let s=base;
+ if(C.length) s+=" in the "+ch(C)+" categor"+(C.length>1?"ies":"y"); if(f.catSame) s+=(C.length?" or":"")+" sharing a category with this unit"; if(E.length) s+=(C.length||f.catSame?", except the ":" outside the ")+ch(E)+" categor"+(E.length>1?"ies":"y");
+ return s; }
 function uqWhoOf(f){ const T=({range:"Enemies in range",all:"All enemies",aoe:"Enemies in an area",single:"The enemy it hits"})[f.tgt]||"Enemies", t=f.t;
- if(t==="buff"&&f.sum) return f.scope==="map"?"All summons":f.scope==="cat"?(f.cats||[]).map(c=>"["+esc(c)+"]").join(" ")+" summons":"Summons in range"; if(t==="guar"&&f.sum) return "Your summons";
- if(t==="buff") return f.scope==="map"?"All units":f.scope==="cat"?(f.cats||[]).map(c=>"["+esc(c)+"]").join(" ")+" units":"Allies in range";
+ if(t==="buff"&&f.scope==="cat") return uqCatWho(f); if(t==="buff"&&f.sum) return f.scope==="map"?"All summons":"Summons in range"; if(t==="guar"&&f.sum) return "Your summons";
+ if(t==="buff") return f.scope==="map"?"All units":"Allies in range";
  if(t==="protect") return f.ally?"Allies in range":"The base"; if(t==="heal") return "The base / allies"; if(t==="cleanse") return "Allies in range";
  if(t==="resist"||t==="dodge") return f.tgt==="allies"?"Allies in range":"Your unit"; if(t==="status") return f.tgt==="allies"?"Allies in range":T;
  if(/^(?:vuln|weaken|cc|execute|mark|antiheal|element|antiair)$/.test(t)&&!(t==="element"&&f.mult)) return T;
@@ -11470,7 +11581,9 @@ function uqSayOf(f){ const n=uqNum(f), pc=p=>(p>0?"+":p<0?"−":"")+Math.abs(+(+
    return val+" "+nm+(p<0?" (nerf)":""); }
   case "vuln": return "take "+(f.unk?"+?%":f.pct!=null?"+"+(+f.pct.toFixed(2))+"%":f.x?f.x+"x":"more")+" damage (debuff)";
   case "weaken": return "deal "+(f.pct?"−"+(+f.pct.toFixed(2))+"%":"less")+" damage (debuff)";
-  case "buff": { const nm=NM[f.stat]||String(f.stat).toUpperCase(), good=(f.stat==="spa"||f.stat==="cost")?(!!f.neg||(f.pct||0)<0):!f.neg; return (f.neg?"−"+String(n||"?").replace(/^\+/,""):(n||"+?"))+" "+nm+(good?(f.sum?" (summon buff)":" (support)"):" (no support value)")+(f.cap?" (up to "+esc(f.cap)+")":""); }
+  case "buff": { const nm=NM[f.stat]||String(f.stat).toUpperCase(), good=(f.stat==="spa"||f.stat==="cost")?(!!f.neg||(f.pct||0)<0):!f.neg, cat=f.scope==="cat";
+   const pu=f.perUpg?" per upgrade"+(f._pu?" (up to "+(f.neg?"−":"+")+(+Math.abs(f._pu.maxPct).toFixed(2))+"% at "+(f._pu.known?"max upgrade "+f._pu.max:"upgrade "+f._pu.max+" (max not on file)")+")":""):"";
+   return (f.neg?"−"+String(n||"?").replace(/^\+/,""):(n||"+?"))+" "+nm+pu+(good?(cat?"":f.sum?" (summon buff)":" (support)"):" (no support value)")+(f.cap?" (up to "+esc(f.cap)+")":""); }
   case "protect": return f.ally?"take "+(f.pct?"−"+f.pct+"%":"less")+" damage (support)":"protected";
   case "stboost": { const x=f.x||1; return x>=1?(f.unk?"stronger (no number: ?)":(+x.toFixed(2))+"x stronger"):(f.unk?"weaker (no number: ?)":(+x.toFixed(2))+"x (weaker)"); }
   case "status": return "get "+st(f.name)+(f.tgt==="allies"?"":" (debuff)"); case "guar": return f.sum?"passives guaranteed":st(f.name)+" guaranteed"; case "selfstatus": return (f.gain?"gains ":"has ")+st(f.name);
@@ -11483,7 +11596,8 @@ function uqUnderstoodHTML(P,o){ o=o||{}; if(!P||(!P.clauses.length&&!P.unparsed.
   const conds=(C.cond||[]).filter(c=>c.t!=="scale").map(uqCondL), dur=f0.dur===Infinity?"permanent":f0.dur?f0.dur+"s":"";
   const ap=new Set(); C.fx.forEach(f=>{ if(f.t==="dmg") (f.apply||[]).forEach(a=>ap.add(a)); }); const G=[];
   C.fx.filter(f=>!(f.t==="status"&&ap.has(f.name))).forEach(f=>{ const w=uqWhoOf(f); let g=G.find(x=>x.w===w); if(!g){ g={w,s:[]}; G.push(g); } let say=uqSayOf(f); if(f.t==="dmg"&&f.tgt&&f.tgt!=="self") say+=" to "+uqTgtL(f.tgt); g.s.push(say); });
-  const when=[tl&&tr.t!=="passive"?tl.charAt(0).toLowerCase()+tl.slice(1)+cd+one:tr.t==="passive"&&!conds.length&&!C.fx.some(f=>f.gate)?"always (passive)"+cd+one:cd+one].filter(x=>x&&x.trim());
+  const catB=C.fx.some(f=>f.t==="buff"&&f.scope==="cat"&&!f.neg);
+  const when=[tl&&tr.t!=="passive"?tl.charAt(0).toLowerCase()+tl.slice(1)+cd+one:tr.t==="passive"&&!conds.length&&!C.fx.some(f=>f.gate)?(catB?"category buff":"always (passive)")+cd+one:cd+one].filter(x=>x&&x.trim()); if(catB&&tr.t!=="passive") when.push("(category buff)");
   const gt=C.fx.find(f=>f.gate), gl=gt?`<b class="uq-gate">${esc(uqGateLabel(gt.gate))}${gt.gate.instead?" (instead)":""} →</b> `:"", gw=gt?` <small class="uq-gw" title="Estimated share of a run this gate is active (Progressive · Infinite)">≈ active ${Math.round((gt.gate._w!=null?gt.gate._w:uqGateW(gt.gate))*100)}% of a run · Infinite ${Math.round((gt.gate._wi!=null?gt.gate._wi:uqGateW(gt.gate,1))*100)}%</small>`:"";
   rows.push(`<li>${gl}${G.map(g=>`<b class="uq-who">${g.w}:</b> ${g.s.join(", ")}`).join(" · ")}${when.length?` <span class="uq-tr">— ${esc(when.join(" "))}</span>`:""}${conds.length?` <span class="uq-if">if ${conds.join(", ")}</span>`:""}${dur?` <span class="uq-du">for ${esc(dur)}</span>`:""}${C.fx.some(f=>f.unk)?` <span class="uq-unk" title="An unknown value (?): counted conservatively">? assumed ${C.fx.some(f=>f.t==="dmg"&&f.unk)?"1x":"+10%"}</span>`:""}${gw}</li>`); });
  const M=o.model, nu=P.unparsed;

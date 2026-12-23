@@ -4,8 +4,8 @@
 // runs uqParse over every UQ_DATA wiki text plus the test phrasings below, and reports how many clauses were fully understood.
 const fs=require("fs"), path=require("path"); const H=fs.readFileSync(path.join(__dirname,"..","index.html"),"utf8");
 const grab=name=>{ const i=H.indexOf("const "+name+"="); const j=H.indexOf("\n",i); return eval("("+H.slice(i+name.length+7,j).replace(/;\s*$/,"")+")"); };
-global.PASSIVE_DEFAULTS=grab("PASSIVE_DEFAULTS"); global.UQ_DATA=grab("UQ_DATA");
-global.state={units:Object.keys(UQ_DATA).map((n,i)=>({id:"u"+i,name:n})),passives:[],passRules:{}};
+global.PASSIVE_DEFAULTS=grab("PASSIVE_DEFAULTS"); global.UQ_DATA=grab("UQ_DATA"); global.WIKI_CAT_LIST=grab("WIKI_CAT_LIST"); global.CATBUFF_DATA=grab("CATBUFF_DATA");
+global.state={units:Object.keys(UQ_DATA).map((n,i)=>({id:"u"+i,name:n})),passives:[],passRules:{},categories:WIKI_CAT_LIST.map((n,i)=>({id:"c"+i,name:n,weight:n==="Fury Incarnate"?8:5}))}; // v7.6: the category list (uqCatName); sizes come from CATBUFF_DATA.n
 global.normUnitName=s=>String(s||"").toLowerCase().replace(/[()\[\]]/g,"#").replace(/[^a-z0-9+#]/g,"");
 global.NOTE_PASSIVES=()=>Object.keys(PASSIVE_DEFAULTS).sort((a,b)=>b.length-a.length);
 global.notePassiveName=w=>{ const k=String(w).trim().toLowerCase(); return NOTE_PASSIVES().find(p=>p.toLowerCase()===k)||null; };
