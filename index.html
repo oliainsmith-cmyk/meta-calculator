@@ -5697,6 +5697,7 @@ function objRaw(u,catMap){
           feat merges into featFor() (ally buff, range buff, anti-heal, nuke), pulses are folded into ATK per upgrade as 1 + w·x·SPA/T
    plim:  number                 new placement limit (feeds Honored One / Fallen One and every "× placements" total)
    swap:  {from:[],to:[],guar:[]} passive swap, as rwSwaps() returns
+   smRw:  {set,s,del,add,pct}     v7.5.5 the draft's summons (rw.summons), laid over the live set on the copy only (copy._rwSm → smFor/smTierDps)
  reworkMods(u[,rw])   -> mods for a saved/draft rework (the per-upgrade grid, note command words, unique-passive multipliers, passive swaps)
  rwUnit(u,mods)       -> the hypothetical copy (never stored anywhere)
  whatIfAll(over)      -> {unitId: mods | ready-made copy}: the full hypothetical map, same shape as objAll() (cached by signature)
@@ -5719,6 +5720,7 @@ function rwUnit(u,mods){ mods=mods||{}; const c=Object.assign({},u), aA=1+(Numbe
  if(!(u.upgrades&&u.upgrades.length)&&c.upgrades.length) c.stats=Object.assign({},u.stats||{},{atk:c.upgrades[0].atk,spa:c.upgrades[0].spa});
  const pl=parseInt(mods.plim); if(pl>0){ c.game=Object.assign({},u.game||{},{plim:pl}); c._plOv=pl; c.build=Object.assign({},u.build||bdDefaults(u),{pl:pl}); }
  if(mods.swap&&((mods.swap.from||[]).length||(mods.swap.to||[]).length||(mods.swap.guar||[]).length)) c._passSwap=mods.swap;
+ if(mods.smRw&&!smRwEmpty(mods.smRw)) c._rwSm=mods.smRw; /* v7.5.5 the draft's summons (smFor on this copy merges them) */
  if(mods.uqRepl) c._uqRepl=1; c._wiOf=u.id; return c; }
 function reworkMods(u,rw){ rw=rw||(state.reworks||{})[u.name]||ADMIN_SHARED.reworks[u.name]; if(!rw) return null;
  const num=o=>{ const r={}; Object.keys(o||{}).forEach(k=>{ const v=Number(o[k]); if(isFinite(v)&&v) r[k]=v; }); return r; };
@@ -5733,6 +5735,7 @@ function reworkMods(u,rw){ rw=rw||(state.reworks||{})[u.name]||ADMIN_SHARED.rewo
  sw=uqSwap(sw,UQ); // lasting effects from the unique count as applied by the unit, passives it gains / loses (same as the rework grid)
  if(sw) m.swap=sw;
  const R=uqRoleMods(UQ); if(R) m.uq=R; // what the unique now does for the team (debuffs, CC, buffs...) and its timed pulses
+ if(!smRwEmpty(rw.summons)) m.smRw=JSON.parse(JSON.stringify(rw.summons)); // v7.5.5 summons changed by the draft (part of the what-if cache key)
  return m; }
 // v7.4.2: per-row factors for upgrade-gated self damage / SPA: {n: {d, s}} for the rows below a gate (d, s = that row's model ÷ the full model)
 function uqRowM(UQ,u,n){ const P=UQ&&UQ.parse; if(!P||!P.fx.some(f=>f.gate&&f.gate.g==="upg")) return UQ; return uqModel(P,u,{row:n}); }
@@ -5748,7 +5751,7 @@ function uqRoleMods(M){ if(!M) return null; const o={}; if(M.gateInf>1) o.gateIn
  if(M.sm&&(Math.abs(M.sm.x-1)>1e-9||M.sm.g>0)) o.sm={x:+M.sm.x.toFixed(4),g:M.sm.g}; /* v7.4.2 own summons: damage x, passives guaranteed (smTierDps on the what-if copy) */ return Object.keys(o).length?o:null; }
 const _wiCache=new Map();
 function whatIfAll(over){ const base=objAll(), P=_objPristine; if(!over||!Object.keys(over).length) return base;
- const ids=Object.keys(over).sort(), key=P.sig+"|"+ids.map(id=>{ const v=over[id]; return id+":"+(v&&v._wiOf?"copy"+JSON.stringify(v.upgrades||0)+(v._plOv||""):JSON.stringify(v||{})); }).join("|");
+ const ids=Object.keys(over).sort(), key=P.sig+"|"+ids.map(id=>{ const v=over[id]; return id+":"+(v&&v._wiOf?"copy"+JSON.stringify(v.upgrades||0)+(v._plOv||"")+(v._rwSm?JSON.stringify(v._rwSm):""):JSON.stringify(v||{})); }).join("|");
  if(_wiCache.has(key)) return _wiCache.get(key);
  const real=state.units, cq=_catLead.q, cu=_catLead.u, clones={}, flag={}, noOv={};
  ids.forEach(id=>{ const u=real.find(z=>z.id===id); if(!u) return; let c=over[id]; if(!c||!c._wiOf) c=rwUnit(u,c||{});
@@ -11633,10 +11636,11 @@ function openMetaTierEditor(){ if(!isAuditOwner()){ showToast("Only Glyph can ch
 function openAdminExport(){ const prevBody=document.querySelector(".axp-ov .axp-body"), keepY=prevBody?prevBody.scrollTop:0; document.querySelectorAll(".axp-ov").forEach(e=>e.remove()); const RO=expRoundOpt();
  const names=new Set([].concat(Object.keys(state.buffNotes||{}),Object.keys(state.profileEdits||{}),Object.keys(state.reworks||{}),Object.keys(ADMIN_SHARED.buffNotes),Object.keys(ADMIN_SHARED.reworks),Object.keys(ADMIN_SHARED.profileEdits)));
  const parts=[], txt=[]; [...names].sort().forEach(n=>{ const u=state.units.find(x=>x.name===n); if(!u) return; const rw=(state.reworks||{})[n]||ADMIN_SHARED.reworks[n], notes=sharedNotes(n).concat((state.buffNotes||{})[n]||[]), pe=(state.profileEdits||{})[n]||ADMIN_SHARED.profileEdits[n];
-  const D=rw?rwData(u):null, changed=D&&(D.some(r=>r.pa||r.ps)||rwPlChanged(D)); if(!notes.length&&!pe&&!(rw&&(changed||rw.note||rw.uniq||rw.title))) return; let h=`<section class="axp-u"><h2>${esc(n)}${rw&&rw.title?` <small>${esc(rw.title)}</small>`:""}</h2>`; txt.push(n+(rw&&rw.title?" — "+rw.title:""));
+  const D=rw?rwData(u):null, changed=D&&(D.some(r=>r.pa||r.ps)||rwPlChanged(D)); if(!notes.length&&!pe&&!(rw&&(changed||rw.note||rw.uniq||rw.title||!smRwEmpty(rw.summons)))) return; let h=`<section class="axp-u"><h2>${esc(n)}${rw&&rw.title?` <small>${esc(rw.title)}</small>`:""}</h2>`; txt.push(n+(rw&&rw.title?" — "+rw.title:""));
   if(rw&&rw.note){ h+=`<p class="axp-note">${noteHTML(rw.note,200)}</p>`; txt.push(rw.note); }
   if(rw&&rw.uniq){ h+=`<div class="axp-uq">${uqCardHTML(u,rw.uniq)}</div>`; txt.push("Unique passive: "+rw.uniq); }
   if(changed||rwSwaps(rw.note)||(rw.uniq&&(()=>{ const q=rwUniqParse(rw.uniq,u,rw); return q.pulses.length||q.dmgX!==1||q.spaX!==1||q.apply.length; })())){ const Lo=rwLines(D,true,RO); h+=rwBlockHTML(D,RO)+`<div class="axp-pe">${esc(rwSetupText(rw))}${rw.pcase==="best"?" · uneven passives at best case":""}</div>`; txt.push(rwSetupText(rw)); txt.push("ATK = "+Lo.atk,"SPA = "+Lo.spa,"DPS = "+Lo.dps); if(rwPlChanged(D)) txt.push("Placements = "+D[0].pl0+" -> "+D[0].pl1,"Team DPS = "+Lo.team); }
+  if(rw&&!smRwEmpty(rw.summons)){ const SR=rwSmRows(u,rw); if(SR){ h+=rwSmBlockHTML(SR,RO); rwSmLines(SR,RO).forEach(l=>txt.push(l)); } } // v7.5.5 the draft's summon changes (old -> new)
   if(notes.length){ h+=`<ul class="axp-notes">${notes.map(x=>`<li>${noteHTML(x.t,200)}${x.by?` <em>— ${esc(x.by)}</em>`:""}</li>`).join("")}</ul>`; notes.forEach(x=>txt.push("• "+x.t+(x.by?" ("+x.by+")":""))); }
   if(pe){ h+=`<div class="axp-pe">Profile text edited${pe.who?` · character: ${esc(pe.who)}`:""}${pe.series?` · series: ${esc(pe.series)}`:""}</div>`; }
   parts.push(h+"</section>"); txt.push(""); });
@@ -11953,7 +11957,12 @@ function openProfile(u,keepForm){
     <div class="wk-note" id="rwSetupTxt" style="margin:4px 0 0;">${esc(rwSetupText(rw))}</div>
     <div class="rw-grid"><div class="rw-h">Upg</div><div class="rw-h">ATK</div><div class="rw-h">ATK %</div><div class="rw-h">SPA</div><div class="rw-h">SPA %</div><div class="rw-h">DPS</div>
     ${D.map(r=>`<div class="rw-n">${r.n===0?"Place":r.n}</div><div class="rw-v" data-rwa="${r.n}">${rwFmt(r.na)}</div><input type="number" step="5" data-rwp="atk" data-n="${r.n}" value="${r.pa||""}" placeholder="0"><div class="rw-v" data-rws="${r.n}">${+r.ns.toFixed(2)}</div><input type="number" step="1" data-rwp="spa" data-n="${r.n}" value="${r.ps||""}" placeholder="0"><div class="rw-v" data-rwd="${r.n}">${rwFmt(r.d1)}</div>`).join("")}</div>
-    <div class="wk-note" style="margin:8px 0 0;">ATK and SPA are the game stats (level 100 includes the 1.15x stat boost; level 1 is ÷3 without it). % changes apply to that upgrade only. DPS uses the setup above (unbuffed if none) and any passive swaps written above.</div>
+     <div class="wk-note" style="margin:8px 0 0;">ATK and SPA are the game stats (level 100 includes the 1.15x stat boost; level 1 is ÷3 without it). % changes apply to that upgrade only. DPS uses the setup above (unbuffed if none) and any passive swaps written above.</div>
+     ${(()=>{ const S0=smFor(u), sd=rw.summons, on=!smRwEmpty(sd), P=(sd&&sd.pct)||{}; return `<div class="rw-sum" id="rwSmSum">${on?rwSmBlockHTML(rwSmRows(u,rw)):""}</div>
+     <details class="adm-edit sm-ed rw-smed" data-smscope="rw" id="rwSmD"${ov._rwsmOpen||(on&&ov._rwsmOpen!==false)?" open":""}><summary>Summons (rework)${S0?" · "+S0.s.length+" now":" · give this unit summons"}${on?" · changed":""}</summary>
+      <div class="wk-note" style="margin:8px 0;">Only this draft changes: the real summons stay as they are. Every field, passive, chance, summon and set rule can change; Preview on tier list, Patch Preview and the export use them.</div>
+      <div class="sm-edg"><label class="field" title="Every summon's base ATK (or × owner's ATK), on top of its own fields">All summons ATK %<input type="number" step="5" data-rwsmp="atk" value="${Number(P.atk)||""}" placeholder="0"></label><label class="field" title="Every summon's SPA; negative = faster">All summons SPA %<input type="number" step="1" data-rwsmp="spa" value="${Number(P.spa)||""}" placeholder="0"></label></div>
+      <div class="sm-edbody">${smEditHTML(u,smCtxRw(u,()=>state.reworks[u.name]||{}))}</div></details>`; })()}
     <div class="row" style="gap:8px;justify-content:flex-end;margin-top:8px;flex-wrap:wrap;"><button class="btn" id="rwClear">Clear draft</button><button class="btn" id="rwExport">Export all changes</button><button class="btn btn-accent" id="rwPreview" title="Score this draft against the real roster and show where it would land. Nothing is changed.">Preview on tier list</button></div></details>`; })()}
    <details class="adm-edit sm-ed" id="smEdD"${ov._smeOpen?" open":""}><summary>Summons${smFor(u)?" ("+smFor(u).s.length+")":""} · stats, passives, buffs, pictures</summary><div class="sm-edbody">${smEditHTML(u)}</div></details>
    <details class="adm-edit"><summary>Edit profile text</summary><div class="st-grid" style="grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;"><label class="field">Character<input id="admWho" value="${esc(PEx.who||"")}" placeholder="${esc(who)}"></label><label class="field">Series<input id="admSeries" value="${esc(PEx.series||"")}" placeholder="${esc(series)}"></label></div>
@@ -11985,7 +11994,7 @@ function openProfile(u,keepForm){
     pasLine();
     box.querySelectorAll("[data-rwc]").forEach(b=>b.addEventListener("click",()=>{ const r=RW(); r.pcase=b.dataset.rwc==="best"?"best":"avg"; box.querySelectorAll("[data-rwc]").forEach(x=>x.classList.toggle("on",x===b)); upd(); sv(); }));
     let lt=0; const labRw=()=>{ if(!(u.ulab&&u.ulab.rw)||!ov._drawLab) return; clearTimeout(lt); lt=setTimeout(()=>{ try{ ov._drawLab(); }catch(e){} },300); }; // Upgrade Lab showing the draft follows it
-    const upd=()=>{ labRw(); const D=rwData(u); pasLine(); box.querySelector("#rwSum").innerHTML=rwBlockHTML(D); D.forEach(r=>{ const q=(a)=>box.querySelector(`[${a}="${r.n}"]`); q("data-rwa").textContent=rwFmt(r.na); q("data-rws").textContent=+r.ns.toFixed(2); q("data-rwd").textContent=rwFmt(r.d1); }); };
+    const upd=()=>{ labRw(); const D=rwData(u); pasLine(); box.querySelector("#rwSum").innerHTML=rwBlockHTML(D); { const sd=box.querySelector("#rwSmD"); if(sd&&sd._smeB) smEditLive(sd,u,smCtxRw(u,RW)); } D.forEach(r=>{ const q=(a)=>box.querySelector(`[${a}="${r.n}"]`); q("data-rwa").textContent=rwFmt(r.na); q("data-rws").textContent=+r.ns.toFixed(2); q("data-rwd").textContent=rwFmt(r.d1); }); };
     let pt=0; const sv=()=>{ _cloudDirty.add(u.name); clearTimeout(pt); pt=setTimeout(()=>{ const r=state.reworks[u.name]; if(r){ r.ts=Date.now(); r.by=adminUser(); persist(); cloudUpsert("rework",u.name,r); } },700); };
     box.querySelectorAll("[data-rwp]").forEach(el=>el.addEventListener("input",()=>{ const r=RW(), k=el.dataset.rwp, n=el.dataset.n; r[k]=r[k]||{}; r.rwMan=r.rwMan||{atk:{},spa:{}}; const man=r.rwMan[k]=r.rwMan[k]||{};
      if(el.value===""||isNaN(Number(el.value))){ delete r[k][n]; delete man[n]; if(r.cmdAuto&&r.cmdAuto[k]) delete r.cmdAuto[k][n]; } else { r[k][n]=Number(el.value); man[n]=1; } upd(); cmdShow(); sv(); })); // a typed row wins over the note's command words
@@ -11993,6 +12002,8 @@ function openProfile(u,keepForm){
     const cmdShow=()=>{ const c=box.querySelector("#rwCmd"); if(c){ const h=rwCmdHTML(u,RW()); if(c.innerHTML!==h) c.innerHTML=h; } };
     let nt=0; box.querySelector("#rwNote").addEventListener("input",e=>{ RW().note=e.target.value; box.querySelector("#rwPrev").innerHTML=e.target.value?noteHTML(e.target.value,hue):""; clearTimeout(nt); nt=setTimeout(()=>{ const r=RW(); if(rwApplyCmds(u,r)) syncRw(); cmdShow(); upd(); },250); sv(); }); // command words parse once typing pauses (no per-key redraws)
     if(rwCh) sv();
+     { const sd=box.querySelector("#rwSmD"); if(sd){ sd.addEventListener("toggle",()=>{ ov._rwsmOpen=sd.open; }); const X=smCtxRw(u,RW,()=>sv()); smEditLive(sd,u,X); smEditBind(sd,u,()=>{},X); // v7.5.5 the draft's summons: written to rw.summons only, synced with the draft
+       let pt2=0; sd.querySelectorAll("[data-rwsmp]").forEach(el=>el.addEventListener("input",()=>{ const d=X.doc(); d.pct=d.pct||{}; const k=el.dataset.rwsmp, v=Number(el.value); if(el.value===""||!isFinite(v)||!v) delete d.pct[k]; else d.pct[k]=v; if(!Object.keys(d.pct).length) delete d.pct; X.save(); clearTimeout(pt2); pt2=setTimeout(()=>smEditLive(sd,u,X),200); })); } }
     { const pb=box.querySelector("#rwPreview"); if(pb) pb.addEventListener("click",()=>{ clearTimeout(nt); const r=RW(); if(rwApplyCmds(u,r)){ syncRw(); upd(); sv(); } pb.disabled=true; pb.textContent="Scoring…";
       setTimeout(()=>{ try{ rwPreviewStart(u); const cl=ov.querySelector('[data-pf="close"]'); if(cl) cl.click(); } catch(e){ console.error(e); showToast("Couldn't preview this rework"); } finally{ pb.disabled=false; pb.textContent="Preview on tier list"; } },30); }); }
     box.querySelector("#rwTitle").addEventListener("input",e=>{ RW().title=e.target.value; sv(); });
@@ -12545,14 +12556,26 @@ function smEditKey(name){ return Object.keys(state.summonEdits||{}).find(n=>norm
 function smEditOf(name){ const k=smEditKey(name); return k?state.summonEdits[k]:null; }
 // Built-in SUMMON_SETS stay the defaults; an admin's edit doc (state.summonEdits[unit], cloud kind "summon") lays over them:
 // {set:{lead,dt,dtL,tamer,noMark,lvlMax,ext}, s:{key:full summon}, del:[keys removed], by, ts}
+// Lays an overlay doc {set,s,del[,add]} over a summon set B (built-in, or for a rework draft the live set): returns a new set, B untouched.
+function smOverlay(B,ed,keepEmpty){ const S=Object.assign({},B); if(ed&&ed.set) SM_SET_KEYS.forEach(k=>{ if(ed.set[k]!==undefined&&ed.set[k]!==null) S[k]=ed.set[k]; });
+ const del=new Set((ed&&ed.del)||[]), E=(ed&&ed.s)||{}; const list=(B.s||[]).filter(x=>!del.has(x.key)).map(x=>E[x.key]?Object.assign({},E[x.key],{key:x.key,_ed:1}):x);
+ Object.keys(E).forEach(k=>{ if(!(B.s||[]).some(x=>x.key===k)&&!del.has(k)) list.push(Object.assign({},E[k],{key:k,_ed:1,_new:1})); });
+ ((ed&&ed.add)||[]).forEach((x,i)=>{ if(x&&typeof x==="object"){ const k=x.key||("a"+i); if(!list.some(y=>y.key===k)&&!del.has(k)) list.push(Object.assign({},x,{key:k,_ed:1,_new:1})); } });
+ S.s=list; return S; }
 function smEffective(name){ const c=_smEC[name]; if(c&&c.v===_smEV) return c.S;
  const bk=smBaseKey(name), ed=smEditOf(name), has=ed&&((ed.s&&Object.keys(ed.s).length)||(ed.set&&Object.keys(ed.set).length)||(ed.del&&ed.del.length));
- let S=null; if(bk||has){ const B=bk?SUMMON_SETS[bk]:SM_BLANK; S=Object.assign({},B); if(ed&&ed.set) SM_SET_KEYS.forEach(k=>{ if(ed.set[k]!==undefined&&ed.set[k]!==null) S[k]=ed.set[k]; });
-  const del=new Set((ed&&ed.del)||[]), E=(ed&&ed.s)||{}; const list=B.s.filter(x=>!del.has(x.key)).map(x=>E[x.key]?Object.assign({},E[x.key],{key:x.key,_ed:1}):x);
-  Object.keys(E).forEach(k=>{ if(!B.s.some(x=>x.key===k)&&!del.has(k)) list.push(Object.assign({},E[k],{key:k,_ed:1,_new:1})); });
-  S.s=list; S._bk=bk; S._ed=!!has; if(!S.s.length&&!bk) S=null; }
+ let S=null; if(bk||has){ const B=bk?SUMMON_SETS[bk]:SM_BLANK; S=smOverlay(B,ed); S._bk=bk; S._ed=!!has; if(!S.s.length&&!bk) S=null; }
  _smEC[name]={v:_smEV,S}; return S; }
-function smFor(u){ return u?smEffective(u.name):null; }
+/* v7.5.5 Rework drafts can change summons: rw.summons = {set:{lead,dt,dtL,dotX,tamer,noMark,lvlMax,ext}, s:{key: full summon}, del:[keys], add:[summons], pct:{atk,spa}}
+ laid over the LIVE set (built-in + admin summon edits) for the what-if copy only (rwUnit puts it on the copy as _rwSm; smFor(copy) merges it).
+ pct: +X% base ATK (and "× owner's ATK") / SPA ±X% on every summon of the draft, on top of the per-summon fields. Real units and state.summonEdits are never touched. */
+function smRwEmpty(d){ return !d||typeof d!=="object"||(!Object.keys(d.set||{}).length&&!Object.keys(d.s||{}).length&&!(d.del||[]).length&&!(d.add||[]).length&&!Number((d.pct||{}).atk)&&!Number((d.pct||{}).spa)); }
+const _smRwC=new Map();
+function smRwSet(name,d,noPct){ const E=smEffective(name); if(smRwEmpty(d)) return E; const key=_smEV+"|"+(noPct?1:0)+"|"+name+"|"+JSON.stringify(d); if(_smRwC.has(key)) return _smRwC.get(key);
+ const S=smOverlay(E||SM_BLANK,d), pa=Number((d.pct||{}).atk)||0, ps=Number((d.pct||{}).spa)||0;
+ if(!noPct&&(pa||ps)) S.s=S.s.map(x=>{ const o=Object.assign({},x); if(pa){ if(o.own) o.own=Number(o.own)*(1+pa/100); else o.base=(Number(o.base)||0)*(1+pa/100); } if(ps&&Number(o.spa)>0) o.spa=Math.max(0.01,Number(o.spa)*(1+ps/100)); return o; });
+ S._rw=1; S._bk=E?E._bk:null; if(_smRwC.size>80) _smRwC.delete(_smRwC.keys().next().value); _smRwC.set(key,S); return S; }
+function smFor(u){ return u?(u._rwSm?smRwSet(u.name,u._rwSm):smEffective(u.name)):null; }
 function smBuiltIn(name,key){ const bk=smBaseKey(name); return bk?(SUMMON_SETS[bk].s.find(x=>x.key===key)||null):null; }
 // A unit-like summon's buffs. std: leader, best universal buffer and Leader [Mastermind] category buff for its categories (its own list if set, else its owner's).
 function smUnitBuffs(u,S,x,c){ if(c.bare) return {lead:1,x:1,buf:1,cat:1,ex:1}; if(c.teamX!=null) return {lead:1,x:Number(c.teamX)||1,buf:1,cat:1,ex:1,team:true};
@@ -12616,7 +12639,15 @@ function smEditSave(u,after){ const k=smEditKey(u.name)||u.name; smBump(); _clou
   else { d.by=adminUser(); d.ts=Date.now(); persist(); cloudUpsert("summon",k,d); }
   if(after) after(); },700); }
 function smEdClean(x){ const o=JSON.parse(JSON.stringify(x||{})); delete o._ed; delete o._new; return o; }
-function smEdSummon(u,key){ const d=smEditDoc(u); if(!d.s[key]){ const S=smFor(u), x=S&&S.s.find(y=>y.key===key); d.s[key]=smEdClean(x||{key}); } return d.s[key]; }
+// Editor context: the real editor writes state.summonEdits (kind "summon"); a rework draft's editor writes rw.summons (smCtxRw), never real data.
+function smCtxReal(u){ return {rw:false,S:()=>smFor(u),peek:()=>smEditOf(u.name),doc:()=>smEditDoc(u),B:()=>{ const bk=smBaseKey(u.name); return bk?SUMMON_SETS[bk]:SM_BLANK; },bi:k=>smBuiltIn(u.name,k),save:after=>smEditSave(u,after),empty:smEditEmpty}; }
+function smCtxRw(u,getRw,onSave){ const X={rw:true,getRw,S:()=>smRwSet(u.name,(getRw()||{}).summons,true),peek:()=>(getRw()||{}).summons||null,
+  doc:()=>{ const r=getRw(); const d=r.summons=(r.summons&&typeof r.summons==="object")?r.summons:{}; d.set=d.set||{}; d.s=d.s||{}; d.del=d.del||[]; return d; },
+  B:()=>smFor(u)||SM_BLANK,bi:k=>{ const E=smFor(u); return E?(E.s.find(x=>x.key===k)||null):null; },
+  save:after=>{ const r=getRw(); if(r&&smRwEmpty(r.summons)) delete r.summons; try{ if(X.onSave) X.onSave(); }catch(e){} if(after) after(); },empty:smRwEmpty,onSave}; return X; }
+// First element matching sel that belongs to this editor (a rework draft's editor is a [data-smscope] box inside the profile's admin box).
+function smQ(box,sel,X){ for(const el of box.querySelectorAll(sel)){ const sc=el.closest("[data-smscope]"); if(X&&X.rw?sc===box:!sc) return el; } return null; }
+function smEdSummon(u,key,X){ X=X||smCtxReal(u); const d=X.doc(); if(!d.s[key]){ const S=X.S(), x=S&&S.s.find(y=>y.key===key); d.s[key]=smEdClean(x||{key}); } return d.s[key]; }
 function smEdPath(o,path,v){ const p=path.split("."); let t=o; for(let i=0;i<p.length-1;i++){ if(!t[p[i]]||typeof t[p[i]]!=="object") t[p[i]]={}; t=t[p[i]]; } if(v===undefined) delete t[p[p.length-1]]; else t[p[p.length-1]]=v; }
 function smEdGet(o,path){ return path.split(".").reduce((t,k)=>t==null?undefined:t[k],o); }
 const SM_ED_NUM=new Set(["base","spa","rng","trait","lvMax","own","pm.ch","pm.mult","bl.pct","bl.max","bl.ramp2","ex.ch","ex.pct","ex.ticks","ex.tch","ex.tx","lead","dt","tamer","lvlMax","dotX"]);
@@ -12627,79 +12658,111 @@ function smProfileHTML(u){ const S=smFor(u); if(!S) return ""; const c={mark:tru
  return `<h3>Summons</h3><div class="sm-pf">${R.map(({x,r})=>`<div class="sm-pfr" style="--sc:${x.col||"#a78bfa"}"><img src="${esc(x.img||"")}" alt="" onerror="this.style.visibility='hidden'"><div><b>${esc(x.name)}</b>${x.unit?`<span class="sm-unitb">Counts as a unit</span>`:""}<small>${x.own?x.own+"× owner ATK":(Number(x.base)||0)>0?(Number(x.base)||0).toLocaleString("en-GB")+" ATK (level 1)":"ATK not on file"} · SPA ${Number(x.spa)>0?x.spa:"?"}${Number(x.rng)>0?" · RNG "+x.rng:""}${x.upg?" · "+esc(x.upg):""}</small><small>${(x.pas||[]).length?(x.pas||[]).map(n=>{ const e=(x.ex&&x.ex.nm===n)?x.ex:(x.pm&&(x.pm.nm===n||x.pm.lbl===n))?x.pm:null; return esc(n)+(e?" "+(Number(e.ch)||0)+"%":""); }).join(" & "):"No passive"}</small></div><div class="sm-pfd"><small>DPS</small><b>${r.dps!=null?fmtBig(r.dps):"—"}</b></div></div>`).join("")}</div>
  ${m&&m.dps?`<div class="sm-tot"><span>${esc((duoFor(u)||{a:{}}).a.short||u.name)} + summons</span><b>${fmtBig(m.dps+tot)}</b><small>${fmtBig(m.dps)} own + ${fmtBig(tot)} summons · max potential, one placement</small></div>`:tot>0?`<div class="sm-tot"><span>Summons together</span><b>${fmtBig(tot)}</b><small>DPS at the tier standard</small></div>`:""}
  <div class="wk-note">Tier standard: summons at level ${SM_STD_LV}, default buffers on${S.noMark?"":", Tamer marked"}.${S.s.some(x=>x.unit)?" Summons that count as units get the leader, universal and category buffers like a unit and never Tamer.":""}</div>`; }
-function smEditHTML(u){ const S=smFor(u), d=smEditOf(u.name)||{}, bk=smBaseKey(u.name), B=bk?SUMMON_SETS[bk]:null, adm=isAdmin(); if(!adm) return "";
+function smEditHTML(u,X){ X=X||smCtxReal(u); const S=X.S(), d=X.peek()||{}, B=X.B(), adm=isAdmin(), RWm=!!X.rw, dl=RWm?"smePasL2":"smePasL"; if(!adm) return "";
  const v=x=>x==null?"":esc(String(x));
  const num=(lbl,f,val,step,ph,key,tip)=>`<label class="field"${tip?` title="${esc(tip)}"`:""}>${lbl}<input type="number" step="${step||"any"}" data-sme="${key?"s":"set"}" ${key?`data-k="${esc(key)}"`:""} data-f="${f}" value="${v(val)}" placeholder="${esc(ph==null?"":String(ph))}"></label>`;
  const txt=(lbl,f,val,ph,key,cls)=>`<label class="field${cls?" "+cls:""}">${lbl}<input type="text" data-sme="${key?"s":"set"}" ${key?`data-k="${esc(key)}"`:""} data-f="${f}" value="${v(val)}" placeholder="${esc(ph||"")}"></label>`;
  const chk=(lbl,f,on,key,tip)=>`<label class="sm-tg"${tip?` title="${esc(tip)}"`:""}><input type="checkbox" data-sme="${key?"s":"set"}" ${key?`data-k="${esc(key)}"`:""} data-f="${f}" ${on?"checked":""}> ${lbl}</label>`;
- if(!S) return `<div class="wk-note" style="margin:8px 0">No summons on file for this unit.</div><button type="button" class="btn" data-sme-act="add">＋ Add a summon</button>`;
+ if(!S) return `<div class="wk-note" style="margin:8px 0">${RWm?"This unit has no summons now: add one to give the draft summons.":"No summons on file for this unit."}</div><button type="button" class="btn" data-sme-act="add">＋ Add a summon</button>`;
  const setEd=d.set&&Object.keys(d.set).length, removed=(d.del||[]).map(k=>B&&B.s.find(x=>x.key===k)).filter(Boolean);
  const pasList=[...new Set(peAllNames().concat((state.passives||[]).map(p=>p&&p.name).filter(Boolean)))].sort();
- const card=x=>{ const k=x.key, bi=smBuiltIn(u.name,k), edited=!!(d.s&&d.s[k]), cats=(x.cats||[]).join(", ");
+ const card=x=>{ const k=x.key, bi=X.bi(k), edited=!!(d.s&&d.s[k]), cats=(x.cats||[]).join(", ");
   return `<div class="sm-edc" data-smek="${esc(k)}" style="--sc:${x.col||"#a78bfa"}">
-   <div class="sm-edh"><img src="${esc(x.img||"")}" alt="" data-smeimg="${esc(k)}" onerror="this.style.visibility='hidden'"><div><b>${esc(x.name||"Summon")}</b><small>${bi?(edited?"Edited · built-in default kept":"Built-in default"):"Added by an admin"}${x.unit?" · counts as a unit":""}</small></div>
-    <div class="sm-eda">${bi&&edited?`<button type="button" class="btn" data-sme-act="reset" data-k="${esc(k)}">Reset to default</button>`:""}<button type="button" class="btn" data-sme-act="del" data-k="${esc(k)}">Remove</button></div></div>
+   <div class="sm-edh"><img src="${esc(x.img||"")}" alt="" data-smeimg="${esc(k)}" onerror="this.style.visibility='hidden'"><div><b>${esc(x.name||"Summon")}</b><small>${RWm?(bi?(edited?"Changed in this draft":"Same as now"):"Added in this draft"):bi?(edited?"Edited · built-in default kept":"Built-in default"):"Added by an admin"}${x.unit?" · counts as a unit":""}</small></div>
+    <div class="sm-eda">${bi&&edited?`<button type="button" class="btn" data-sme-act="reset" data-k="${esc(k)}">${RWm?"Reset to current":"Reset to default"}</button>`:""}<button type="button" class="btn" data-sme-act="del" data-k="${esc(k)}">Remove</button></div></div>
    <div class="sm-edo" data-smeo="${esc(k)}"></div>
    <div class="sm-edg">${txt("Name","name",x.name,"",k)}${txt("Short name","short",x.short,"chip label",k)}${num("Base ATK (level 1, no buffs)","base",x.base,"1","0",k)}${num("SPA","spa",x.spa||"","0.05","unknown",k)}${num("Range","rng",x.rng||"","1","unknown",k)}${txt("Appears at","upg",x.upg,"e.g. Upgrade 6",k)}${num("Level cap","lvMax",x.lvMax||"","1",S.lvlMax,k,"This summon's own level cap (blank = the set's cap)")}${x.own!=null?num("× owner's ATK","own",x.own,"0.1","",k):""}${x.unit?num("Trait ×","trait",x.trait||1,"0.05","1",k,"Trait multiplier on this unit-like summon (Pollux uses x2)"):""}</div>
    <div class="sm-edf">${chk("Counts as a unit (gets universal &amp; category buffs, no Tamer)","unit",!!x.unit,k,"Buffed like a unit: leader, universal buffers (Purify Guardian, Useless Goddess) and category buffers (Leader [Mastermind]); never Tamer, Divine Treasure or summon-only buffers")}${chk("No summon levels","noLv",!!x.noLv,k,"Spawns at full damage: the +5% per level does not apply")}</div>
    ${x.unit?`<div class="sm-edg">${txt("Categories (unit only)","cats",cats,(unitCatNames(u).slice(0,4).join(", "))+"… (owner's)",k,"sm-edw")}</div>`:""}
    <div class="sm-edp"><span class="wk-note" style="margin:0">Passives:</span>${(x.pas||[]).map((n,i)=>`<span class="bd-chip on sm-edpc" style="color:${passiveColor(n)}">${esc(n)} <button type="button" data-sme-act="pdel" data-k="${esc(k)}" data-i="${i}" aria-label="Remove ${esc(n)}">✕</button></span>`).join("")||`<span class="wk-note" style="margin:0">none</span>`}
-    <input type="text" list="smePasL" data-smepadd="${esc(k)}" placeholder="Add a passive" style="width:150px"><button type="button" class="btn" data-sme-act="padd" data-k="${esc(k)}">Add</button></div>
+    <input type="text" list="${dl}" data-smepadd="${esc(k)}" placeholder="Add a passive" style="width:150px"><button type="button" class="btn" data-sme-act="padd" data-k="${esc(k)}">Add</button></div>
    <div class="sm-edm">
     <div class="sm-edmb">${chk("<b>Hit multiplier</b> (Critical, Superpower, Void…)","_pm",!!x.pm,k)}${x.pm?`<div class="sm-edg">${txt("Label","pm.lbl",x.pm.lbl,"e.g. Critical 100%",k)}${txt("Passive","pm.nm",x.pm.nm,"name",k)}${num("Chance %","pm.ch",x.pm.ch,"1","0",k)}${num("Damage ×","pm.mult",x.pm.mult,"0.1","1",k)}</div>`:""}</div>
     <div class="sm-edmb">${chk("<b>Bleed</b> (ramping DOT)","_bl",!!x.bl,k)}${x.bl?`<div class="sm-edg">${txt("Name","bl.nm",x.bl.nm,"Bleed",k)}${num("Start %","bl.pct",x.bl.pct,"1","50",k)}${num("Max %","bl.max",x.bl.max,"1","150",k)}${num("+% per hit","bl.ramp2",x.bl.ramp2,"1","5",k)}</div>`:""}</div>
     <div class="sm-edmb">${chk("<b>DOT</b> (Burn, Explosion, Blue Flames…)","_ex",!!x.ex,k)}${x.ex?`<div class="sm-edg">${txt("Name","ex.nm",x.ex.nm,"Burn",k)}${num("Chance %","ex.ch",x.ex.ch,"1","50",k)}${num("Tick %","ex.pct",x.ex.pct,"1","25",k)}${num("Ticks","ex.ticks",x.ex.ticks,"1","5",k)}${num("Tick crit %","ex.tch",x.ex.tch,"1","0",k)}${num("Tick crit ×","ex.tx",x.ex.tx,"0.1","1",k)}</div>${chk("Use the app's passive rule for tick % and ticks when one exists","ex.rule",!!x.ex.rule,k,"Passives page rules win over the numbers above; the chance above is still used")}`:""}</div></div>
    <div class="sm-edg">${txt("Picture","img",x.img,"portraits/… or upload",k,"sm-edw")}<label class="field">Upload<input type="file" accept="image/*" data-smefile="${esc(k)}"></label><label class="field">Colour<input type="color" data-sme="s" data-k="${esc(k)}" data-f="col" value="${/^#[0-9a-f]{6}$/i.test(x.col||"")?x.col:"#a78bfa"}"></label>${txt("Note","note",x.note,"shown on the card",k,"sm-edw")}</div></div>`; };
- return `<datalist id="smePasL">${pasList.map(n=>`<option value="${esc(n)}">`).join("")}</datalist>
-  <div class="sm-edset"><div class="sm-edh"><div><b>Set rules</b><small>${setEd?"Edited":"Built-in default"} · apply to every summon of ${esc(u.name)}${S.s.some(x=>x.unit)?" (unit-like summons only use the leader)":""}</small></div><div class="sm-eda">${setEd?`<button type="button" class="btn" data-sme-act="sreset">Reset to default</button>`:""}</div></div>
+ return `<datalist id="${dl}">${pasList.map(n=>`<option value="${esc(n)}">`).join("")}</datalist>
+  <div class="sm-edset"><div class="sm-edh"><div><b>Set rules</b><small>${RWm?(setEd?"Changed in this draft":"Same as now"):setEd?"Edited":"Built-in default"} · apply to every summon of ${esc(u.name)}${S.s.some(x=>x.unit)?" (unit-like summons only use the leader)":""}</small></div><div class="sm-eda">${setEd?`<button type="button" class="btn" data-sme-act="sreset">${RWm?"Reset to current":"Reset to default"}</button>`:""}</div></div>
    <div class="sm-edg">${num("Leader ×","lead",S.lead,"0.05","2.3")}${num("Summon trait ×","dt",S.dt,"0.05","1",null,"Divine Treasure x1.5, Dark Summoner x1.3; 1 = none")}${txt("Trait label","dtL",S.dtL,"Divine Treasure +50%")}${num("Tamer ×","tamer",S.tamer,"0.1","2.5")+num("DOT buff × (unit-like summons' DOT only)","dotX",S.dotX||1,"0.05","1")}${num("Level cap","lvlMax",S.lvlMax,"1","75")}</div>
    <div class="sm-edf">${chk("No Tamer mark (Tamer never applies)","noMark",!!S.noMark)}</div>
    <div class="sm-edx"><span class="wk-note" style="margin:0">External summon buffers (never reach unit-like summons):</span>${(S.ext||[]).map((e,i)=>`<div class="sm-edxr"><input type="text" data-smext="1" data-i="${i}" data-j="1" value="${v(e[1])}" placeholder="Name"><input type="number" step="0.01" data-smext="1" data-i="${i}" data-j="2" value="${v(e[2])}" placeholder="×"><input type="text" data-smext="1" data-i="${i}" data-j="3" value="${v(e[3])}" placeholder="What it does"><label class="sm-tg" title="On by default (counts for the tier rating)"><input type="checkbox" data-smext="1" data-i="${i}" data-j="4" ${e[4]?"checked":""}> on</label><button type="button" class="btn" data-sme-act="xdel" data-i="${i}">✕</button></div>`).join("")}<button type="button" class="btn" data-sme-act="xadd">＋ Buffer</button></div></div>
   ${S.s.map(card).join("")}
   ${removed.length?`<div class="wk-note">Removed: ${removed.map(x=>`${esc(x.name)} <button type="button" class="btn" data-sme-act="restore" data-k="${esc(x.key)}">Restore</button>`).join(" ")}</div>`:""}
   <div class="sm-edtot" data-smeo="__tot"></div>
-  <div class="row" style="gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:8px;"><button type="button" class="btn" data-sme-act="add">＋ Add a summon</button>${!smEditEmpty(d)?`<button type="button" class="btn" data-sme-act="rall">Reset all summons to default</button>`:""}</div>`; }
+  <div class="row" style="gap:8px;justify-content:flex-end;flex-wrap:wrap;margin-top:8px;"><button type="button" class="btn" data-sme-act="add">＋ Add a summon</button>${!X.empty(d)?`<button type="button" class="btn" data-sme-act="rall">${RWm?"Reset all summons to current":"Reset all summons to default"}</button>`:""}</div>`; }
 // Live numbers in the editor (no redraw while typing): each summon's buffed ATK and DPS at the tier standard, and the unit's score.
-function smEditLive(box,u){ const S=smFor(u); if(!S) return; const c={mark:true,lvl:{},ext:{},spa:{}}; S.ext.forEach(e=>{ if(e[4]) c.ext[e[0]]=true; });
- S.s.forEach(x=>{ const el=box.querySelector(`[data-smeo="${CSS.escape(x.key)}"]`); if(!el) return; const r=smCalc(S,x,c,u);
+function smEditLive(box,u,X){ X=X||smCtxReal(u); if(X.rw) return smRwLive(box,u,X); const S=smFor(u); if(!S) return; const c={mark:true,lvl:{},ext:{},spa:{}}; S.ext.forEach(e=>{ if(e[4]) c.ext[e[0]]=true; });
+ S.s.forEach(x=>{ const el=smQ(box,`[data-smeo="${CSS.escape(x.key)}"]`,X); if(!el) return; const r=smCalc(S,x,c,u);
   el.innerHTML=`Tier standard: <b>${fmtBig(r.atk)}</b> ATK · hit ${fmtBig(r.hit)}${r.exm>0?` · DOT +${Math.round(r.exm*100)}%`:""}${r.bld>0?` · bleed ${fmtBig(r.bld)}/s`:""} · <b>${r.dps!=null?fmtBig(r.dps):"—"}</b> DPS${r.dps==null?" (set SPA)":""}${r.UB?` · unit buffs: leader ×${r.UB.lead}, universal ×${r.UB.buf}, category ×${+r.UB.cat.toFixed(2)}, no Tamer`:S.noMark?"":` · Tamer ×${x.tm!=null?x.tm:S.tamer}`}${r.X&&r.X._rule?` · DOT from the ${esc(r.X._rule)} rule`:""}`; });
- const t=box.querySelector('[data-smeo="__tot"]'); if(t){ const o=objAll()[u.id]; t.innerHTML=`Summons add <b>${fmtBig(smTierDps(u))}</b> DPS to ${esc(u.name)}'s tier rating${o?` · score now <b>${score75(o.total)}/${PTS_MAX}</b> (${esc(o.tier.label)})`:""}.`; } }
-function smEditBind(box,u,onChange){ if(!box||box._smeB) return; box._smeB=1;
- const redraw=()=>{ const body=box.querySelector(".sm-edbody"); if(body){ body.innerHTML=smEditHTML(u); smEditLive(body,u); } };
- let lt=0; const changed=(full)=>{ smEditSave(u,()=>{ try{ if(onChange) onChange(true); }catch(e){} }); if(full) redraw(); else { clearTimeout(lt); lt=setTimeout(()=>{ smEditLive(box,u); try{ if(onChange) onChange(false); }catch(e){} },250); } };
+ const t=smQ(box,'[data-smeo="__tot"]',X); if(t){ const o=objAll()[u.id]; t.innerHTML=`Summons add <b>${fmtBig(smTierDps(u))}</b> DPS to ${esc(u.name)}'s tier rating${o?` · score now <b>${score75(o.total)}/${PTS_MAX}</b> (${esc(o.tier.label)})`:""}.`; } }
+function smEditBind(box,u,onChange,X){ X=X||smCtxReal(u); if(!box||box._smeB) return; box._smeB=1; const Q=sel=>smQ(box,sel,X), mine=e=>{ const P=e.composedPath?e.composedPath():[]; let sc=null; for(const n of P){ if(n===box&&!X.rw) break; if(n.dataset&&n.dataset.smscope!==undefined){ sc=n; break; } } return X.rw?sc===box:!sc; }; // the path is fixed at dispatch, so a redraw by the draft editor (detached target) never leaks into the real editor
+ const redraw=()=>{ const body=Q(".sm-edbody"); if(body){ body.innerHTML=smEditHTML(u,X); smEditLive(X.rw?box:body,u,X); } };
+ let lt=0; const changed=(full)=>{ X.save(()=>{ try{ if(onChange) onChange(true); }catch(e){} }); if(full) redraw(); else { clearTimeout(lt); lt=setTimeout(()=>{ smEditLive(box,u,X); try{ if(onChange) onChange(false); }catch(e){} },250); } };
  const val=(el,f)=>{ if(el.type==="checkbox") return el.checked; if(SM_ED_NUM.has(f)){ if(el.value===""||isNaN(Number(el.value))) return undefined; return Number(el.value); } return el.value; };
  const onIn=e=>{ const el=e.target;
-  if(el.dataset.smext){ const d=smEditDoc(u), S=smFor(u); if(!d.set.ext) d.set.ext=JSON.parse(JSON.stringify(S.ext||[])); const row=d.set.ext[+el.dataset.i]; if(!row) return; const j=+el.dataset.j; row[j]=j===4?el.checked:j===2?(Number(el.value)||1):el.value; changed(false); return; }
+  if(el.dataset.smext){ const d=X.doc(), S=X.S(); if(!d.set.ext) d.set.ext=JSON.parse(JSON.stringify(S.ext||[])); const row=d.set.ext[+el.dataset.i]; if(!row) return; const j=+el.dataset.j; row[j]=j===4?el.checked:j===2?(Number(el.value)||1):el.value; changed(false); return; }
   const kind=el.dataset.sme, f=el.dataset.f; if(!kind||!f) return;
-  if(kind==="set"){ const d=smEditDoc(u), w=val(el,f), bk=smBaseKey(u.name), def=(bk?SUMMON_SETS[bk]:SM_BLANK)[f]; if(w===undefined||w===def||(f==="noMark"&&!!w===!!def)) delete d.set[f]; else d.set[f]=w; changed(f==="noMark"); return; }
-  const k=el.dataset.k, x=smEdSummon(u,k);
+  if(kind==="set"){ const d=X.doc(), w=val(el,f), def=X.B()[f]; if(w===undefined||w===def||(f==="noMark"&&!!w===!!def)) delete d.set[f]; else d.set[f]=w; changed(f==="noMark"); return; }
+  const k=el.dataset.k, x=smEdSummon(u,k,X);
   if(f==="_pm"||f==="_bl"||f==="_ex"){ const m=f.slice(1); if(el.checked){ const n=(x.pas||[])[0]||"", q=smEdRule(n); x[m]=m==="pm"?{lbl:"",nm:n,ch:q&&q.model==="hit"?Number(q.chance)||0:100,mult:q&&q.model==="hit"?Number(q.mult)||2:2}:m==="bl"?{nm:"Bleed",pct:50,max:150,ramp:5,ramp2:5}:{nm:n,ch:q&&q.model==="dot"?Number(q.chance)||0:50,pct:q&&q.model==="dot"?Number(q.pct)||0:25,ticks:q&&q.model==="dot"?Number(q.ticks)||5:5,tch:0,tx:1,rule:q&&q.model==="dot"?1:0}; } else x[m]=null; changed(true); return; }
   if(f==="cats"){ const l=el.value.split(",").map(t=>t.trim()).filter(Boolean); if(l.length) x.cats=l; else delete x.cats; changed(false); return; }
   const w=val(el,f); if(f==="unit"||f==="noLv"){ x[f]=!!w; changed(true); return; } if(f==="ex.rule"){ smEdPath(x,f,w?1:0); changed(false); return; }
   smEdPath(x,f,w===undefined?(f==="spa"||f==="rng"?0:undefined):w); if(f==="base"&&w===undefined) x.base=0;
-  if(f==="img"){ const im=box.querySelector(`[data-smeimg="${CSS.escape(k)}"]`); if(im){ im.style.visibility=""; im.src=el.value; } }
+  if(f==="img"){ const im=Q(`[data-smeimg="${CSS.escape(k)}"]`); if(im){ im.style.visibility=""; im.src=el.value; } }
   if(f==="name"){ const h=el.closest(".sm-edc"); const b=h&&h.querySelector(".sm-edh b"); if(b) b.textContent=el.value||"Summon"; }
   changed(false); };
- box.addEventListener("input",e=>{ if(e.target.type!=="checkbox"&&e.target.type!=="file"&&e.target.type!=="color"&&!e.target.dataset.smepadd) onIn(e); });
- box.addEventListener("change",e=>{ const el=e.target; if(el.dataset.smefile){ const fl=el.files&&el.files[0]; if(!fl) return; const k=el.dataset.smefile, rd=new FileReader();
-   rd.onload=()=>{ const im=new Image(); im.onload=()=>{ const s=Math.min(im.width,im.height), cv=document.createElement("canvas"), N=Math.min(256,s); cv.width=cv.height=N; cv.getContext("2d").drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,N,N); let url=""; try{ url=cv.toDataURL("image/webp",0.82); }catch(e){} if(!/^data:image\/webp/.test(url)) url=cv.toDataURL("image/jpeg",0.82); smEdSummon(u,k).img=url; changed(true); }; im.src=rd.result; }; rd.readAsDataURL(fl); return; }
+ box.addEventListener("input",e=>{ if(!mine(e)) return; if(e.target.type!=="checkbox"&&e.target.type!=="file"&&e.target.type!=="color"&&!e.target.dataset.smepadd) onIn(e); });
+ box.addEventListener("change",e=>{ if(!mine(e)) return; const el=e.target; if(el.dataset.smefile){ const fl=el.files&&el.files[0]; if(!fl) return; const k=el.dataset.smefile, rd=new FileReader();
+   rd.onload=()=>{ const im=new Image(); im.onload=()=>{ const s=Math.min(im.width,im.height), cv=document.createElement("canvas"), N=Math.min(256,s); cv.width=cv.height=N; cv.getContext("2d").drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,N,N); let url=""; try{ url=cv.toDataURL("image/webp",0.82); }catch(e){} if(!/^data:image\/webp/.test(url)) url=cv.toDataURL("image/jpeg",0.82); smEdSummon(u,k,X).img=url; changed(true); }; im.src=rd.result; }; rd.readAsDataURL(fl); return; }
   if(el.type==="checkbox"||el.type==="color") onIn(e); });
- box.addEventListener("click",e=>{ const b=e.target.closest("[data-sme-act]"); if(!b) return; e.preventDefault(); const a=b.dataset.smeAct, k=b.dataset.k, d=smEditDoc(u);
-  if(a==="add"){ const key="s"+Date.now().toString(36); d.s[key]={key,name:"New summon",short:"New summon",base:0,spa:0,rng:0,col:"#a78bfa",img:portraitFor(u)||"",pas:[],pm:null}; changed(true); setTimeout(()=>{ const i=box.querySelector(`[data-k="${key}"][data-f="name"]`); if(i){ i.focus(); i.select(); } },30); return; }
-  if(a==="del"){ if(smBuiltIn(u.name,k)){ if(!d.del.includes(k)) d.del.push(k); } delete d.s[k]; changed(true); return; }
+ box.addEventListener("click",e=>{ if(!mine(e)) return; const b=e.target.closest("[data-sme-act]"); if(!b) return; e.preventDefault(); const a=b.dataset.smeAct, k=b.dataset.k, d=X.doc();
+  if(a==="add"){ const key="s"+Date.now().toString(36); d.s[key]={key,name:"New summon",short:"New summon",base:0,spa:0,rng:0,col:"#a78bfa",img:portraitFor(u)||"",pas:[],pm:null}; changed(true); setTimeout(()=>{ const i=Q(`[data-k="${key}"][data-f="name"]`); if(i){ i.focus(); i.select(); } },30); return; }
+  if(a==="del"){ if(X.bi(k)){ if(!d.del.includes(k)) d.del.push(k); } delete d.s[k]; changed(true); return; }
   if(a==="restore"){ d.del=d.del.filter(z=>z!==k); changed(true); return; }
   if(a==="reset"){ delete d.s[k]; d.del=d.del.filter(z=>z!==k); changed(true); return; }
   if(a==="sreset"){ d.set={}; changed(true); return; }
   if(a==="rall"){ d.set={}; d.s={}; d.del=[]; changed(true); return; }
-  if(a==="xadd"){ const S=smFor(u); if(!d.set.ext) d.set.ext=JSON.parse(JSON.stringify(S.ext||[])); d.set.ext.push(["x"+Date.now().toString(36),"New buffer",1.3,"",false]); changed(true); return; }
-  if(a==="xdel"){ const S=smFor(u); if(!d.set.ext) d.set.ext=JSON.parse(JSON.stringify(S.ext||[])); d.set.ext.splice(+b.dataset.i,1); changed(true); return; }
-  if(a==="pdel"){ const x=smEdSummon(u,k), n=(x.pas||[])[+b.dataset.i], ln=String(n||"").toLowerCase(), m=(o,def)=>!!o&&(o.nm?o.nm===n:String(o.lbl||def||"").toLowerCase().startsWith(ln)||(def&&ln.startsWith(def.toLowerCase())));
+  if(a==="xadd"){ const S=X.S(); if(!d.set.ext) d.set.ext=JSON.parse(JSON.stringify(S.ext||[])); d.set.ext.push(["x"+Date.now().toString(36),"New buffer",1.3,"",false]); changed(true); return; }
+  if(a==="xdel"){ const S=X.S(); if(!d.set.ext) d.set.ext=JSON.parse(JSON.stringify(S.ext||[])); d.set.ext.splice(+b.dataset.i,1); changed(true); return; }
+  if(a==="pdel"){ const x=smEdSummon(u,k,X), n=(x.pas||[])[+b.dataset.i], ln=String(n||"").toLowerCase(), m=(o,def)=>!!o&&(o.nm?o.nm===n:String(o.lbl||def||"").toLowerCase().startsWith(ln)||(def&&ln.startsWith(def.toLowerCase())));
    x.pas=(x.pas||[]).filter((_,i)=>i!==+b.dataset.i); if(m(x.pm,"")) x.pm=null; if(m(x.ex,"Explosion")) x.ex=null; if(m(x.bl,"Bleed")) x.bl=null; changed(true); return; }
-  if(a==="padd"){ const inp=box.querySelector(`[data-smepadd="${CSS.escape(k)}"]`), n=(inp&&inp.value||"").trim(); if(!n) return; const x=smEdSummon(u,k), c=peCanon(n)||n; x.pas=(x.pas||[]).concat(x.pas&&x.pas.includes(c)?[]:[c]); const q=smEdRule(c);
+  if(a==="padd"){ const inp=Q(`[data-smepadd="${CSS.escape(k)}"]`), n=(inp&&inp.value||"").trim(); if(!n) return; const x=smEdSummon(u,k,X), c=peCanon(n)||n; x.pas=(x.pas||[]).concat(x.pas&&x.pas.includes(c)?[]:[c]); const q=smEdRule(c);
    if(q&&q.model==="hit"&&!x.pm) x.pm={lbl:c+" "+(Number(q.chance)||0)+"%",nm:c,ch:Number(q.chance)||0,mult:Number(q.mult)||1};
    else if(q&&q.model==="dot"&&!x.ex&&!/bleed|hemorrhage|poison/i.test(c)) x.ex={nm:c,ch:Number(q.chance)||0,pct:Number(q.pct)||0,ticks:Number(q.ticks)||0,tch:Number(q.tickCritCh)||0,tx:Number(q.tickCritX)||1,rule:1};
    changed(true); return; } });
- box.addEventListener("keydown",e=>{ if(e.key==="Enter"&&e.target.dataset.smepadd){ e.preventDefault(); const b=box.querySelector(`[data-sme-act="padd"][data-k="${CSS.escape(e.target.dataset.smepadd)}"]`); if(b) b.click(); } }); }
+ box.addEventListener("keydown",e=>{ if(!mine(e)) return; if(e.key==="Enter"&&e.target.dataset.smepadd){ e.preventDefault(); const b=Q(`[data-sme-act="padd"][data-k="${CSS.escape(e.target.dataset.smepadd)}"]`); if(b) b.click(); } }); }
+/* ===== v7.5.5 Rework drafts' summons: old (live) vs new (draft) per summon, at the tier standard (same setup as smTierDps) ===== */
+function smStdCfg(S,uu){ const c={mark:true,lvl:{},ext:{},spa:{},adapt:S.adapt?S.adapt.def:0}; (S.ext||[]).forEach(e=>{ if(e[4]) c.ext[e[0]]=true; }); if(uu&&uu._uqSm&&uu._uqSm.g) c.guar=true; return c; }
+const RW_SM_F=[["name","name"],["base","base ATK"],["own","× owner ATK"],["spa","SPA"],["rng","range"],["upg","appears at"],["lvMax","level cap"],["trait","trait ×"],["unit","counts as a unit"],["noLv","no levels"],["pas","passives"],["pm.ch","hit passive chance %"],["pm.mult","hit passive ×"],["ex.nm","DOT"],["ex.ch","DOT chance %"],["ex.pct","DOT tick %"],["ex.ticks","DOT ticks"],["bl.pct","bleed start %"],["bl.max","bleed max %"],["cats","categories"]];
+const RW_SM_SETF=[["lead","leader ×"],["dt","summon trait ×"],["dotX","DOT buff ×"],["tamer","Tamer ×"],["noMark","no Tamer mark"],["lvlMax","level cap"],["ext","external buffers"]];
+function rwSmFmtV(v){ if(v==null||v==="") return "—"; if(Array.isArray(v)) return v.length?v.map(z=>Array.isArray(z)?(z[1]+" ×"+z[2]):String(z)).join(", "):"none"; if(typeof v==="boolean") return v?"yes":"no"; if(typeof v==="number") return Math.abs(v)>=1000?Math.round(v).toLocaleString("en-GB"):String(+v.toFixed(3)); return String(v); }
+function rwSmRows(u,rw){ const d=rw&&rw.summons, S0=smFor(u); if(!S0&&smRwEmpty(d)) return null;
+ let C; try{ C=rwUnit(u,reworkMods(u,rw)||{}); }catch(e){ C=Object.assign({},u); if(!smRwEmpty(d)) C._rwSm=d; }
+ const S1=smFor(C), c0=S0?smStdCfg(S0,u):null, c1=S1?smStdCfg(S1,C):null, keys=[]; [S0,S1].forEach(S=>S&&S.s.forEach(x=>{ if(!keys.includes(x.key)) keys.push(x.key); }));
+ const g=(o,f)=>f.split(".").reduce((t,k)=>t==null?undefined:t[k],o), rows=keys.map(k=>{ const x0=S0&&S0.s.find(x=>x.key===k), x1=S1&&S1.s.find(x=>x.key===k);
+  const r0=x0?smCalc(S0,x0,c0,u):null, r1=x1?smCalc(S1,x1,c1,C):null, fl=[];
+  if(x0&&x1) RW_SM_F.forEach(([f,l])=>{ let a=g(x0,f), b=g(x1,f); if(f==="unit"||f==="noLv"){ a=!!a; b=!!b; } if(JSON.stringify(a==null?null:a)!==JSON.stringify(b==null?null:b)&&!((a==null||a===0||a==="")&&(b==null||b===0||b===""))) fl.push({l,a,b}); });
+  const dn=(a,b)=>Math.abs((a||0)-(b||0))>1e-6*Math.max(1,Math.abs(a||0));
+  const st=!x0?"add":!x1?"del":(fl.length||dn(r0.atk,r1.atk)||dn(r0.dps,r1.dps))?"chg":"same";
+  return {key:k,name:(x1||x0).name||"Summon",st,x0,x1,a0:r0?r0.atk:null,a1:r1?r1.atk:null,d0:r0?r0.dps:null,d1:r1?r1.dps:null,s0:x0?Number(x0.spa)||0:null,s1:x1?Number(x1.spa)||0:null,fl}; });
+ const setF=[]; if(S0||S1) RW_SM_SETF.forEach(([f,l])=>{ const a=(S0||SM_BLANK)[f], b=(S1||SM_BLANK)[f]; if(JSON.stringify(a==null?null:a)!==JSON.stringify(b==null?null:b)) setF.push({l,a,b}); });
+ return {rows,setF,t0:smTierDps(u),t1:smTierDps(C),pct:(d&&d.pct)||{},changed:!smRwEmpty(d)}; }
+function rwSmBlockHTML(R,ro){ if(!R||!R.changed) return ""; const cls=(a,b,lowGood)=>a==null||b==null||Math.abs(a-b)<1e-9*Math.max(1,Math.abs(a))?"":(lowGood?b<a:b>a)?"rw-buff":"rw-nerf";
+ const at=v=>v==null?"—":expRound(v,ro).toLocaleString("en-GB"), dp=v=>v==null?"—":dpsExact(v), sp=v=>v==null||!(v>0)?"?":+Number(v).toFixed(2);
+ const P=R.pct, pl=[Number(P.atk)?`all summons ATK ${P.atk>0?"+":""}${P.atk}%`:"",Number(P.spa)?`all summons SPA ${P.spa>0?"+":""}${P.spa}%`:""].filter(Boolean);
+ const L=R.rows.filter(o=>o.st!=="same").map(o=>`<div><b>${esc(o.name)}</b> ${o.st==="add"?"<small class=\"rw-buff\">(added)</small>":o.st==="del"?"<small class=\"rw-nerf\">(removed)</small>":""}: ATK ${at(o.a0)} ➜ <span class="${cls(o.a0,o.a1)}">${at(o.a1)}</span> · SPA ${sp(o.s0)} ➜ <span class="${cls(o.s0,o.s1,true)}">${sp(o.s1)}</span> · DPS ${dp(o.d0)} ➜ <span class="${cls(o.d0,o.d1)}">${dp(o.d1)}</span>${o.fl.length?`<small> (${o.fl.map(f=>esc(f.l)+" "+esc(rwSmFmtV(f.a))+" → "+esc(rwSmFmtV(f.b))).join("; ")})</small>`:""}</div>`);
+ return `<div class="rw-block rw-smb"><div><b>Summons</b> <small>(tier standard${pl.length?" · "+pl.join(", "):""})</small></div>${R.setF.length?`<div><small>Set rules: ${R.setF.map(f=>esc(f.l)+" "+esc(rwSmFmtV(f.a))+" → "+esc(rwSmFmtV(f.b))).join("; ")}</small></div>`:""}${L.join("")}<div><b>Summon DPS</b> = ${dp(R.t0)} ➜ <span class="${cls(R.t0,R.t1)}">${dp(R.t1)}</span></div></div>`; }
+function rwSmLines(R,ro){ if(!R||!R.changed) return []; const at=v=>v==null?"—":expRound(v,ro).toLocaleString("en-GB"), dp=v=>v==null?"—":dpsExact(v), sp=v=>v==null||!(v>0)?"?":+Number(v).toFixed(2), P=R.pct, out=[];
+ if(Number(P.atk)||Number(P.spa)) out.push("Summons: "+[Number(P.atk)?"ATK "+(P.atk>0?"+":"")+P.atk+"%":"",Number(P.spa)?"SPA "+(P.spa>0?"+":"")+P.spa+"%":""].filter(Boolean).join(", ")+" on every summon");
+ if(R.setF.length) out.push("Summon rules: "+R.setF.map(f=>f.l+" "+rwSmFmtV(f.a)+" -> "+rwSmFmtV(f.b)).join("; "));
+ R.rows.filter(o=>o.st!=="same").forEach(o=>out.push(o.name+(o.st==="add"?" (added)":o.st==="del"?" (removed)":"")+": ATK "+at(o.a0)+" -> "+at(o.a1)+", SPA "+sp(o.s0)+" -> "+sp(o.s1)+", DPS "+dp(o.d0)+" -> "+dp(o.d1)+(o.fl.length?" ("+o.fl.map(f=>f.l+" "+rwSmFmtV(f.a)+" -> "+rwSmFmtV(f.b)).join("; ")+")":"")));
+ out.push("Summon DPS = "+dp(R.t0)+" -> "+dp(R.t1)); return out; }
+// Live numbers in a rework draft's summon editor (no redraw while typing)
+function smRwLive(box,u,X){ const rw=X.getRw()||{}, R=rwSmRows(u,rw); if(!R) return; const f=v=>v==null?"—":fmtBig(v), up=(a,b,lo)=>a==null||b==null||Math.abs(a-b)<1e-9*Math.max(1,Math.abs(a))?"":(lo?b<a:b>a)?"rw-buff":"rw-nerf";
+ R.rows.forEach(o=>{ const el=smQ(box,`[data-smeo="${CSS.escape(o.key)}"]`,X); if(!el) return;
+  el.innerHTML=o.st==="add"?`Added in the draft: <b>${f(o.a1)}</b> ATK · <b>${f(o.d1)}</b> DPS${o.d1==null?" (set SPA)":""}`:`Now <b>${f(o.a0)}</b> ATK · <b>${f(o.d0)}</b> DPS ➜ draft <b class="${up(o.a0,o.a1)}">${f(o.a1)}</b> ATK · <b class="${up(o.d0,o.d1)}">${f(o.d1)}</b> DPS${o.d1==null?" (set SPA)":""}`; });
+ const t=smQ(box,'[data-smeo="__tot"]',X); if(t){ const dd=R.t1-R.t0; t.innerHTML=`Summon DPS on the tier rating: <b>${fmtBig(R.t0)}</b> now ➜ <b class="${up(R.t0,R.t1)}">${fmtBig(R.t1)}</b> in the draft${R.t0>0&&Math.abs(dd)>0?` (${dd>0?"+":""}${(dd/R.t0*100).toFixed(1)}%)`:""}. Press "Preview on tier list" to score it.${R.rows.filter(o=>o.st==="del").length?" Removed: "+R.rows.filter(o=>o.st==="del").map(o=>esc(o.name)).join(", ")+".":""}`; }
+ const sm=document.getElementById("rwSmSum"); if(sm) sm.innerHTML=rwSmBlockHTML(R); }
 /* ===== MAHORAGA (v4.6.0): Tamer Fuko [Divine] ===== */
 function mahoAwake(u){ const S=smFor(u); if(!S) return false; const c=smCfg(u,S); return S.s.some(x=>x.solo&&c.sel[x.key]); }
 const MH_WHEEL=`<svg class="mh-wheel" viewBox="-100 -100 200 200" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"><circle r="62"/><circle r="22"/><circle r="92" stroke-width="1.5" stroke-dasharray="2 7"/>${[0,45,90,135,180,225,270,315].map(a=>`<g transform="rotate(${a})"><line x1="0" y1="-22" x2="0" y2="-62"/><line x1="0" y1="-62" x2="0" y2="-80" stroke-width="7"/><circle cy="-88" r="6" fill="currentColor"/></g>`).join("")}</g></svg>`;
