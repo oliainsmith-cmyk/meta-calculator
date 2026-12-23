@@ -11,6 +11,7 @@ const self=(r,x)=>near(r.M.dmgX,x), noDmg=r=>r.M.dmgX===1, spaFaster=r=>r.M.spaX
 const buffA=(r,p)=>r.has("buff",f=>f.stat==="atk"&&!f.neg&&(p==null||near(f.pct,p)))&&noDmg(r), weak=(r,p)=>r.has("weaken",f=>p==null||near(f.pct,p))&&r.M.feat.prot===1&&noDmg(r);
 const vuln=(r,p)=>r.M.kit.vulnerable==="yes"&&r.has("vuln",f=>p==null||near(f.pct,p))&&noDmg(r), prot=(r,p)=>r.has("protect",f=>f.ally&&(p==null||near(f.pct,p)))&&r.M.feat.prot===1;
 const stb=(r,nm,x)=>r.has("stboost",f=>f.name===nm&&near(f.x,x,1e-3)), noAlts=r=>!r.alts.length, alt=(r,rule,n)=>r.alts.some(i=>i.rule===rule&&i.alts.length===(n||2)&&i.pick===i.def);
+const OWNER_GATE="After 300 takedowns grant cosmic and 100% dmg increase, after 500 takedowns make cosmics guaranteed and do 75% dmg every 5s";
 const CASES=[
  // ---- UP verbs, own stats (Unique passive)
  ["increase damage by 50%",()=>self(U("Increase damage by 50%"),1.5)],
@@ -204,6 +205,42 @@ const CASES=[
  ["enemies hit take 20% more damage (no leftover 'hit')",()=>{ const r=U("enemies hit take 20% more damage"); return vuln(r,20)&&r.full; }],
  ["might amplify damage by 50% = chance unknown",()=>{ const r=U("might amplify damage by 50%"); return r.M.dmgX>1&&r.M.dmgX<1.5&&r.P.unknown.length>0&&r.full; }],
  ["may stun enemies",()=>{ const r=U("may stun enemies"); return r.M.kit.stun==="yes"&&r.P.unknown.length>0&&r.full; }],
+ // ---- v7.3.5 GATES (effects that unlock after a threshold)
+ ["owner: Spiral Driller gated sentence -> two gates",()=>{ const r=U(OWNER_GATE); const g=new Set(r.fx.filter(f=>f.gate).map(f=>f.gate.n)); return g.has(300)&&g.has(500)&&r.full&&r.M.gates.length===2; }],
+ ["owner: gate 1 gains [Cosmic] (resolved from 'cosmic')",()=>U(OWNER_GATE).has("selfstatus",f=>f.name==="Cosmic"&&f.gain&&f.gate.n===300)&&U(OWNER_GATE).M.addPass.includes("Cosmic")],
+ ["owner: gate 1 +100% damage weighted ~0.5",()=>{ const r=U(OWNER_GATE); return r.has("self",f=>f.stat==="atk"&&f.pct===100&&f.gate.n===300)&&near(r.M.dmgX,1.5,1e-6); }],
+ ["owner: gate 2 [Cosmic] guaranteed (cosmics plural)",()=>{ const r=U(OWNER_GATE); return r.has("guar",f=>f.name==="Cosmic"&&f.gate.n===500)&&r.M.guarPass.includes("Cosmic"); }],
+ ["owner: gate 2 pulse has its 5s timer",()=>{ const r=U(OWNER_GATE); const p=r.M.pulses[0]; return r.M.pulses.length===1&&near(p.x,0.75)&&p.T===5&&near(p.w,0.375,1e-6)&&!r.M.notes.length; }],
+ ["owner: nothing left over",()=>!U(OWNER_GATE).P.unparsed.length],
+ ["owner: Infinite weights are higher",()=>{ const M=rwUniqParse(OWNER_GATE,UNIT,{}); return M.gateInf>1; }],
+ ["gate weights 300 kills 0.5 / 500 0.375 / Infinite 0.8",()=>near(uqGateW({g:"kills",n:300}),0.5)&&near(uqGateW({g:"kills",n:500}),0.375)&&near(uqGateW({g:"kills",n:300},1),0.8)],
+ ["template: after 300s gain [damage] or [passive]",()=>{ const r=U("after 300s gain [damage] or [passive]"); return r.fx.length>0&&r.fx.every(f=>f.gate&&f.gate.g==="time"&&f.gate.n===300)&&r.P.unknown.length>0; }],
+ ["template: after 300 takedowns gain [damage] or [passive] or [guaranteed passive]",()=>{ const r=U("after 300 takedowns gain [damage] or [passive] or [guaranteed passive]"); return r.fx.length>0&&r.fx.every(f=>f.gate&&f.gate.g==="kills")&&r.P.unknown.length>0; }],
+ ["after 200 kills gain 50% damage",()=>{ const r=U("after 200 kills gain 50% damage"); return r.has("self",f=>f.gate&&f.gate.g==="kills"&&f.gate.n===200)&&near(r.M.dmgX,1+0.5*0.6,1e-6); }],
+ ["after 1k eliminations +100% damage",()=>U("after 1k eliminations +100% damage").has("self",f=>f.gate&&f.gate.n===1000)],
+ ["once reaching 400 defeated enemies gain [Superpower]",()=>U("once reaching 400 defeated enemies gain [Superpower]").has("selfstatus",f=>f.name==="Superpower"&&f.gate.n===400)],
+ ["upon 300 enemies killed deal 2x damage every 4s",()=>{ const r=U("upon 300 enemies killed deal 2x damage every 4s"); return r.M.pulses[0]&&r.M.pulses[0].T===4&&near(r.M.pulses[0].w,0.5); }],
+ ["typo: after 300 takedows",()=>U("after 300 takedows gain 50% damage").has("self",f=>f.gate&&f.gate.g==="kills")],
+ ["typo: after 300 kils",()=>U("after 300 kils gain 50% damage").has("self",f=>f.gate&&f.gate.g==="kills")],
+ ["after 5 minutes gain 50% damage (time 300s)",()=>U("after 5 minutes gain 50% damage").has("self",f=>f.gate&&f.gate.g==="time"&&f.gate.n===300)],
+ ["after 120 secs on the field gain [Superpower]",()=>U("after 120 secs on the field gain [Superpower]").has("selfstatus",f=>f.gate&&f.gate.n===120)],
+ ["after 5s (short) stays a delay, not a gate",()=>!U("after 5s deal 2x damage").fx.some(f=>f.gate)],
+ ["sacrifice this unit after 100 seconds: a delay",()=>!U("Increase ATK to x10 and sacrifice this unit after 100 seconds").fx.some(f=>f.gate)],
+ ["after wave 30 gain 100% damage",()=>{ const r=U("after wave 30 gain 100% damage"); return r.has("self",f=>f.gate&&f.gate.g==="wave"&&f.gate.n===30)&&near(r.M.dmgX,1+1/3,1e-6); }],
+ ["from wave 20 enemies take 20% more damage",()=>U("from wave 20 enemies take 20% more damage").has("vuln",f=>f.gate&&f.gate.g==="wave")],
+ ["after 100 attacks gain 50% damage",()=>U("after 100 attacks gain 50% damage").has("self",f=>f.gate&&f.gate.g==="attacks"&&f.gate.n===100)],
+ ["after 3 attacks stays 'every 3 attacks'",()=>!U("after 3 attacks deal 3x damage").fx.some(f=>f.gate)],
+ ["every 10 kills is not a gate",()=>!U("every 10 kills gain 5% damage up to 50%").fx.some(f=>f.gate)],
+ ["guarnteed typo: after 300 takedowns guarnteed superpower",()=>U("after 300 takedowns guarnteed superpower").has("guar",f=>f.name==="Superpower"&&f.gate)],
+ ["X becomes guaranteed",()=>U("after 500 kills superpower becomes guaranteed").has("guar",f=>f.name==="Superpower")],
+ ["guarantee X",()=>U("after 500 kills guarantee Superpower").has("guar",f=>f.name==="Superpower")],
+ ["gates are cumulative",()=>{ const r=U("after 100 kills gain 50% damage, after 300 kills gain 50% damage"); return near(r.M.dmgX,(1+0.5*0.75)*(1+0.5*0.5),1e-6); }],
+ ["'instead' ends the earlier gate",()=>{ const r=U("after 100 kills gain 50% damage, after 300 kills gain 100% damage instead"); return near(r.M.dmgX,(1+0.5*(0.75-0.5))*(1+1*0.5),1e-6); }],
+ ["gate + then",()=>U("after 100 kills gain 20% damage then after 200 kills gain 20% range").M.gates.length===2],
+ ["late passive gain (5000 kills) is listed, not counted",()=>{ const r=U("after 5000 kills gain [Superpower]"); return !r.M.addPass.includes("Superpower")&&r.M.roles.some(l=>/too late/.test(l)); }],
+ ["note: a gated idea goes to the unique, not the ATK rows",()=>{ const C=N("after 300 takedowns 100% dmg increase"); return C.atk==null&&C.supportRaw.length===1; }],
+ ["note gate scores via rwUniqParse",()=>{ const M=rwUniqParse("",UNIT,{note:"after 300 takedowns 100% dmg increase"}); return near(M.dmgX,1.5,1e-6); }],
+ ["real wiki gate: guaranteed [Superpower] after wave 50",()=>U("This unit will have guaranteed [Superpower] after wave 50.").has("guar",f=>f.gate&&f.gate.g==="wave"&&f.gate.n===50)],
 ];
 let fail=0; CASES.forEach(([l,chk])=>{ let ok=false; try{ ok=!!chk(); }catch(e){ console.log("  CRASH "+l+": "+e.message); } if(!ok){ fail++; console.log("FAIL  intent: "+l); } });
 console.log(`${CASES.length-fail}/${CASES.length} intent cases pass`); if(fail) process.exitCode=1;

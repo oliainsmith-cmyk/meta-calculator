@@ -549,7 +549,7 @@ input[type=range]:not(.slider)::-moz-range-track{background:transparent;}
 .rw-prev{font-size:13.5px;line-height:1.6;margin-top:6px}
 .uq-und{font-size:12.5px;line-height:1.5;margin:6px 0 8px;padding:8px 10px;border:1px solid var(--border);border-radius:10px;background:rgba(255,255,255,.03)}
 .uq-und ul{margin:2px 0 4px;padding-left:18px}.uq-und li{margin:2px 0}.uq-h{font-weight:700;font-size:12px;opacity:.85}
-.uq-who{color:#e5e7eb;font-weight:700}.int-dym{margin:6px 0 4px;display:flex;flex-direction:column;gap:4px}.int-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:12px}.int-q{color:#fbbf24;font-weight:700;margin-right:2px}.int-q i{color:#9ca3af;font-weight:400}
+.uq-who{color:#e5e7eb;font-weight:700}.uq-gate{color:#c4b5fd}.uq-gw{color:#9ca3af;font-size:11px;margin-left:4px}.int-dym{margin:6px 0 4px;display:flex;flex-direction:column;gap:4px}.int-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:12px}.int-q{color:#fbbf24;font-weight:700;margin-right:2px}.int-q i{color:#9ca3af;font-weight:400}
 .int-chip{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:var(--text-dim);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;cursor:pointer;touch-action:manipulation}.int-chip.on{border-color:#fbbf24;color:#fde68a;background:rgba(251,191,36,.12)}
 .int-say{margin:1px 0}.int-unk{color:#fca5a5;font-size:12px;margin-top:2px}
 .uq-tr{color:#93c5fd;font-weight:600}.uq-if{color:#fcd34d}.uq-tg{color:#86efac}.uq-du{opacity:.75}.uq-unk{color:#fbbf24;font-size:11px;border:1px solid #fbbf2466;border-radius:6px;padding:0 4px}
@@ -5691,7 +5691,7 @@ function rwUnit(u,mods){ mods=mods||{}; const c=Object.assign({},u), aA=1+(Numbe
   if((mods.rngX||mods.rngAdd)&&Number(o.rng)>0) o.rng=Math.max(1,Number(o.rng)*(Number(mods.rngX)||1)+(Number(mods.rngAdd)||0)); if(mods.costX&&Number(o.cost)>0) o.cost=Math.round(Number(o.cost)*Number(mods.costX)); return o; }); // v7.3.1 range / cost // a pulse of x × one hit every T s = x·SPA/T more damage per attack, folded into ATK
  if(UQ){ if(UQ.kit){ c.kit=Object.assign({},u.kit||{},UQ.kit); if(UQ.kit.nuke&&UQ.nukeG&&!u.nukeG){ const k0=Object.keys(KIT_DEFAULT).find(n=>normUnitName(n)===normUnitName(u.name)); if(!(k0&&KIT_DEFAULT[k0].nuke)) c.nukeG=UQ.nukeG; } }
   if(UQ.slowPct&&!(u.kit&&u.kit.slow==="yes"&&u.slowPct)) c.slowPct=Math.max(Number(u.slowPct)||0,UQ.slowPct);
-  if(UQ.dkit) c.dkit=Object.assign({},u.dkit||{},UQ.dkit); if(UQ.feat) c._uqFeat=UQ.feat; if(UQ.dot) c._uqDot=1; if(UQ.hp) c._uqHp=1; }
+  if(UQ.dkit) c.dkit=Object.assign({},u.dkit||{},UQ.dkit); if(UQ.feat) c._uqFeat=UQ.feat; if(UQ.gateInf>1) c._uqGateInf=UQ.gateInf; if(UQ.dot) c._uqDot=1; if(UQ.hp) c._uqHp=1; }
  if(!(u.upgrades&&u.upgrades.length)&&c.upgrades.length) c.stats=Object.assign({},u.stats||{},{atk:c.upgrades[0].atk,spa:c.upgrades[0].spa});
  const pl=parseInt(mods.plim); if(pl>0){ c.game=Object.assign({},u.game||{},{plim:pl}); c._plOv=pl; c.build=Object.assign({},u.build||bdDefaults(u),{pl:pl}); }
  if(mods.swap&&((mods.swap.from||[]).length||(mods.swap.to||[]).length||(mods.swap.guar||[]).length)) c._passSwap=mods.swap;
@@ -5704,7 +5704,7 @@ function reworkMods(u,rw){ rw=rw||(state.reworks||{})[u.name]||ADMIN_SHARED.rewo
   if(Math.abs(rx-1)>1e-9) m.rngX=rx; if(ra) m.rngAdd=ra; if(Math.abs(cx-1)>1e-9) m.costX=Math.max(0.05,cx); }
  const pl=parseInt(rw.plim); if(pl>0) m.plim=pl;
  if(String(rw.uniq||"").trim()) m.uqRepl=1; // the draft writes the unit's unique passive: it replaces the real one (uqRealFor is skipped on the copy)
- let sw=rwSwaps((rw.note||"")+(rw.uniq&&rwGuarList(rw.uniq).length?"\n"+rwGuarList(rw.uniq).map(n=>"guaranteed ["+n+"]").join("\n"):""));
+ const G0=[...new Set(rwGuarList(rw.uniq||"").concat(UQ.guarPass||[]))]; let sw=rwSwaps((rw.note||"")+(G0.length?"\n"+G0.map(n=>"guaranteed ["+n+"]").join("\n"):""));
  sw=uqSwap(sw,UQ); // lasting effects from the unique count as applied by the unit, passives it gains / loses (same as the rework grid)
  if(sw) m.swap=sw;
  const R=uqRoleMods(UQ); if(R) m.uq=R; // what the unique now does for the team (debuffs, CC, buffs...) and its timed pulses
@@ -5713,7 +5713,7 @@ function reworkMods(u,rw){ rw=rw||(state.reworks||{})[u.name]||ADMIN_SHARED.rewo
 function uqLasting(M){ return (M.apply||[]).filter(n=>{ const q=peRule(peCanon(n)||n); return q&&q.model!=="dot"&&q.model!=="hit"; }); }
 function uqSwap(sw,M){ const to=uqLasting(M).concat(M.addPass||[]), from=M.remove||[]; if(!to.length&&!from.length) return sw; sw=sw||{from:[],to:[],guar:[]};
  const T2=sw.to.concat(to.filter(n=>!sw.to.includes(n))).filter(n=>!from.includes(n)), F2=sw.from.concat(from.filter(n=>!sw.from.includes(n))); return {from:F2,to:T2,guar:sw.guar||[]}; }
-function uqRoleMods(M){ if(!M) return null; const o={}; if(Object.keys(M.kit).length) o.kit=M.kit; if(Object.keys(M.dkit).length) o.dkit=M.dkit; if(Object.keys(M.feat).length) o.feat=M.feat;
+function uqRoleMods(M){ if(!M) return null; const o={}; if(M.gateInf>1) o.gateInf=+M.gateInf.toFixed(3); // v7.3.5 gated effects last longer in Infinite if(Object.keys(M.kit).length) o.kit=M.kit; if(Object.keys(M.dkit).length) o.dkit=M.dkit; if(Object.keys(M.feat).length) o.feat=M.feat;
  if(M.slowPct) o.slowPct=M.slowPct; if(M.nukeG) o.nukeG=M.nukeG; if(M.roles.some(l=>/ DOT$/.test(l))) o.dot=1; if(M.roles.includes("% enemy HP damage")) o.hp=1; /* v7.2: read by compRoles */ const P=M.pulses.filter(p=>p.T>0&&(p.x>0||p.flat>0||(p.apply||[]).length)).map(p=>Object.assign({x:p.x||0,T:p.T,w:p.w==null?1:p.w,apply:p.apply||[]},p.flat?{flat:p.flat}:{})); if(P.length) o.pulses=P; return Object.keys(o).length?o:null; }
 const _wiCache=new Map();
 function whatIfAll(over){ const base=objAll(), P=_objPristine; if(!over||!Object.keys(over).length) return base;
@@ -5965,6 +5965,7 @@ function compWhatIf(u,x,c0,rv){ const B=_objCache.map, b=B&&B[u._wiOf]; if(!b||!
   if(s0!=null&&s1!=null){ const d=s1-s0; dD=d>0?(5-P0)*Math.min(0.75,d):d<0?P0*Math.max(-0.75,d):0; if(Math.abs(d)>=0.01) why.push(`DPS ${d>0?"above":"below"} ${Math.round(Math.min(1,s1)*100)}% of ${elKey(u)||"its"} rivals (was ${Math.round(Math.min(1,s0)*100)}%)`); } }
  let rP=0, rI=0; const gain=[], lost=[]; new Set(Object.keys(rv).concat(Object.keys(rv0))).forEach(k=>{ const a=rv0[k]||[0,0], c=rv[k]||[0,0], dp=c[0]-a[0], di=c[1]-a[1]; if(Math.abs(dp)<1e-9&&Math.abs(di)<1e-9) return; rP+=dp; rI+=di; ((dp+di)>=0?gain:lost).push(k.replace(/^dbf:/,"")); });
  rP=Math.max(-1.2,Math.min(1.2,rP)); rI=Math.max(-1.5,Math.min(1.5,rI)); if(gain.length) why.push("gains "+gain.join(", ")); if(lost.length) why.push("loses "+lost.join(", "));
+ if(u._uqGateInf>1){ const gi=Math.min(0.6,1.5*Math.log2(u._uqGateInf)); rI+=gi; if(gi>=0.05) why.push("gated effects stay active longer in Infinite"); } // v7.3.5
  let dP=dD+rP, dI=0.2*dD+rI; if(dP>0) dP=Math.min(dP,0.85*(5-P0)); if(dI>0) dI=Math.min(dI,0.85*(5-I0)); // never more than 85% of the way to 5/5
  const r1=v=>Math.round(v*10)/10, fin=(v0,d)=>{ if(Math.abs(d)<1e-9) return v0; const v=r1(Math.max(0,Math.min(5,v0+d))); return d>0?Math.max(v0,v):Math.min(v0,v); };
  return Object.assign({},c0,{prog:fin(P0,dP),inf:fin(I0,dI),prog0:P0,inf0:I0,wi:true,dP,dI,infYou:I0!==c0.inf,wiWhy:why.join("; ")}); }
@@ -10704,7 +10705,41 @@ function intentLab(m,dir){ if(!m||m.unk) return dir<0?"−?":"+?"; if(m.pct!=nul
 function intentStatusOf(w){ w=String(w||"").trim(); const inner=w.replace(/^\[|\]$/g,"").trim(); if(!inner||INT_NOT_ST.has(inner.toLowerCase())) return null; const a=INT_STATUS_ADJ[inner.toLowerCase()]; if(a) return a;
  let n=null; try{ n=uqStatusName(inner); }catch(e){} if(!n||n==="-") return null; if(!/^\[/.test(w)&&/^[a-z]/.test(inner)&&!UQ_STATUS_X[inner.toLowerCase()]&&!/^(?:burn|bleed|poison|freeze|stun|slow|despair|fear|horror|vulnerable|drown|nullify|paralyze|timestop|knockback|curse|decay|karma)$/i.test(inner)) return null; return n; }
 function intentStatName(st){ st=String(st||"").toLowerCase(); return /speed|rate|spa/.test(st)?"SPA":/crit/.test(st)?"crit "+(/chance|rate/.test(st)?"chance":"damage"):/dot/.test(st)?"DOT damage":/placement\s+cost|upgrade\s+cost|cost/.test(st)?"cost":/range|rng/.test(st)?"range":"damage"; }
-function intentRewrite(text,o){ o=o||{}; const mode=o.mode==="note"?"note":"uq", picks=o.picks||{}, out={text:"",items:[],support:[],unk:[],said:[],removed:[],flags:[]}; text=String(text||""); if(!text.trim()){ out.text=text; return out; }
+/* ===== v7.3.5 GATES: effects that unlock after a threshold ("After 300 takedowns grant cosmic and 100% dmg increase, after 500 takedowns ...") =====
+ intentGates turns every gate opener into a bracket meta token "[Gate: kills 300]" (a 2nd, 3rd... gate in the same sentence also starts a new clause with "; ").
+ uqParse reads the token as clause meta (ctx.gate) and every effect of that clause carries f.gate = {g, n, instead}. Openers:
+   after / at / once / upon / when / on (+ reaching / getting / it reaches ...) N takedowns | kills | eliminations | defeated enemies | enemies killed  -> kills
+   after N s / secs / seconds / minutes (N >= 60 s, or "placed / on the field / have passed")                                                       -> time
+   after / from / at / starting at wave N                                                                                                            -> wave
+   after N attacks / hits (N >= 20; smaller N stays the parser's "every N attacks")                                                                  -> attacks
+   ("every N kills" repeats and is not a gate; [Upgrade N] / "at upgrade N" keep their own trigger.) Typos: takedows, takedons, kils, secs...
+ Uptime weight (the share of a run the gate is active), w = K / (K + N), K = the point where half of a typical run is still left:
+   kills K 300 (Progressive) / 1200 (Infinite)   time K 300 s / 1500 s   wave K 15 / 60   attacks K 100 / 400
+   e.g. 300 takedowns ≈ 0.5, 500 ≈ 0.375 (Progressive); Infinite runs are long: 300 ≈ 0.8, 500 ≈ 0.71.
+ Gates are cumulative: gate 1 effects stay after gate 2, unless gate 2 says "instead" (then gate 1 counts w1 − w2).
+ Passive gains and guarantees can't be partly counted: they count when w >= 0.35 (UQ_REAL_MINW), else they are listed only.
+ The Infinite weights feed the what-if Infinite rating (rwUnit c._uqGateInf -> compWhatIf). */
+const UQ_GATE_K={kills:[300,1200],time:[300,1500],wave:[15,60],attacks:[100,400]};
+function uqGateW(g,inf){ if(!g) return 1; const K=(UQ_GATE_K[g.g]||[300,1200])[inf?1:0]; return K/(K+Math.max(0,Number(g.n)||0)); }
+function uqGateLabel(g){ const n=Number(g.n)||0; return g.g==="kills"?"After "+n+" takedowns":g.g==="time"?"After "+(n>=60&&n%60===0?n/60+" min":n+"s"):g.g==="wave"?"From wave "+n:"After "+n+" attacks"; }
+const INT_GATE_RE=new RegExp("(,?\\s*(?:\\band\\s+|\\bthen\\s+)?)\\b(?:after|at|once|upon|when|on)\\s+(?:(?:reaching|getting|hitting|having|achieving|you\\s+(?:get|reach|have)|it\\s+(?:gets|reaches|has)|this\\s+unit\\s+(?:gets|reaches|has))\\s+)?(\\d[\\d,]*(?:\\.\\d+)?)\\s*(k\\b)?\\s*(take\\s*-?\\s*d\\w{0,5}|tkds?|kills?|kils|klls|elim\\w*|defeated\\s+enem(?:y|ies)|enem(?:y|ies)\\s+(?:killed|defeated|taken\\s+down)|attacks?|hits?|seconds?|secs?|sec|s|minutes?|mins?|min|m)\\b(\\s+(?:of\\s+being\\s+placed|being\\s+placed|placed|on\\s+the\\s+field|on\\s+field|in\\s+(?:the\\s+)?(?:match|game)|(?:have|has)\\s+passed|passed))?"
+ +"|(,?\\s*(?:\\band\\s+|\\bthen\\s+)?)\\b(?:after|from|at|on|starting\\s+(?:at|from|on)|once\\s+(?:you\\s+)?reach(?:ing)?)\\s+wave\\s+(\\d+)\\s*\\+?","gi");
+function intentGates(s){ let n=0; return s.replace(INT_GATE_RE,function(a,sep,num,k,unit,plc,sep2,wv){ const off=arguments[arguments.length-2], pre=String(arguments[arguments.length-1]).slice(0,off); if((pre.match(/\[/g)||[]).length>(pre.match(/\]/g)||[]).length) return a;
+  let g, N; if(wv!=null){ g="wave"; N=+wv; sep=sep2; } else { N=Number(String(num).replace(/,/g,""))*(k?1000:1); const u=String(unit).toLowerCase();
+   if(/^(?:take|tkd|kil|kll|elim|defeat|enem)/.test(u)) g="kills"; else if(/^(?:attack|hit)/.test(u)){ if(N<20) return a; g="attacks"; } else { if(/^m/.test(u)) N*=60; if(N<60&&!plc) return a; if(!plc&&!/(?:^|[,;:.])\s*$/.test(pre.replace(/^[^·]*·[^·]*·/,"")+(sep||""))&&!/^\s*$/.test(pre)) return a; g="time"; } } // a time gate opens its clause ("after 300s gain ..."); "sacrifice this unit after 100 seconds" is a delay
+  n++; return (n>1?"; ":(sep&&/,/.test(sep)?", ":" "))+`[Gate: ${g} ${N}] `; }); }
+// passive names written plainly ("grant cosmic", "make cosmics guaranteed"): the longest passive name at the start of the words (plural / lowercase OK)
+function intentPassAt(words){ const W=String(words).split(/\s+/).filter(Boolean); for(let k=Math.min(3,W.length);k>=1;k--){ const t=W.slice(0,k).join(" ").replace(/[,.;:]+$/,""); if(INT_NOT_ST.has(t.toLowerCase())) continue;
+  for(const c of [t,t.replace(/'?s$/i,"")]){ let nm=null; try{ nm=notePassiveName(c)||peCanon(c)||UQ_STATUS_X[c.toLowerCase()]||null; }catch(e){} if(nm) return {name:nm,k}; } } return null; }
+function intentGainGuar(s){ const GU="\\bg(?:u?ara?n|aru?n)t\\w*"; // = GUAR_RE_SRC
+ s=s.replace(new RegExp(`\\b(?:make[s]?|making|set[s]?)\\s+(?:the\\s+|its\\s+|their\\s+)?((?:[A-Za-z']+\\s+){1,3}?)(?:passives?\\s+)?${GU}`,"gi"),(a,w)=>{ const r=intentPassAt(w); return r&&r.k===w.trim().split(/\s+/).length?`guaranteed [${r.name}]`:a; });
+ s=s.replace(new RegExp(`(?<![\\w\\]])((?:[A-Za-z']+\\s+){1,3}?)(?:passives?\\s+)?(?:becomes?|is|are|now|will\\s+be|gets?)\\s+(?:now\\s+)?${GU}`,"gi"),(a,w)=>{ const r=intentPassAt(w); return r&&r.k===w.trim().split(/\s+/).length?`guaranteed [${r.name}]`:a; });
+ s=s.replace(new RegExp(`(${GU})\\s+(?:the\\s+)?(?!\\[)([A-Za-z][A-Za-z' ]{1,40})`,"gi"),(a,gv,w)=>{ const r=intentPassAt(w); if(!r) return a; const rest=w.trim().split(/\s+/).slice(r.k).join(" "); return `guaranteed [${r.name}]`+(rest?" "+rest:"")+((w.match(/\s+$/)||[""])[0]); });
+ s=s.replace(/\b(gain|gains|gaining|grant|grants|granting|obtain|obtains|unlock|unlocks|get|gets|receive|receives|acquire|acquires)\s+(?:the\s+|a\s+|an\s+)?\[(?:damage|dmg|atk)\]/gi,"increase damage by ?%");
+ s=s.replace(/\b(gain|gains|gaining|grant|grants|granting|obtain|obtains|unlock|unlocks|get|gets|receive|receives|acquire|acquires)\s+(?:the\s+|a\s+|an\s+)?(?!\[)([A-Za-z][A-Za-z' ]{1,40})/gi,(a,v,w)=>{ if(/^(?:them|units|allies)\b/i.test(w)) return a; const r=intentPassAt(w); if(!r) return a; const rest=w.trim().split(/\s+/).slice(r.k).join(" ");
+  if(/^(?:to|for)\s+(?:all\s+)?(?:units|allies)/i.test(rest)) return a; return `gains [${r.name}]`+(rest?" "+rest:"")+((w.match(/\s+$/)||[""])[0]); });
+ return s; }
+function intentRewrite(text,o){ o=o||{}; const mode=o.mode==="note"?"note":"uq", picks=o.picks||{}, out={text:"",items:[],support:[],supportRaw:[],unk:[],said:[],removed:[],flags:[]}; text=String(text||""); if(!text.trim()){ out.text=text; return out; }
  const allies=/\b(?:allies|ally|teammates|other\s+units|all\s+units|every\s+unit|units\s+(?:in|within)\s+(?:its\s+)?(?:range|rng)|nearby\s+units|towers)\b/i.test(text.split("\n").filter(l=>l[0]!=="\u0004").join("\n")), pctOnly=mode==="note";
  const parts=text.split(/(\n+|(?<=[.;!?])\s+)/);
  out.text=parts.map((s,i)=>i%2||!s.trim()?s:(s[0]==="\u0004"?s.slice(1):intentSentence(s))).join("");
@@ -10723,6 +10758,9 @@ function intentRewrite(text,o){ o=o||{}; const mode=o.mode==="note"?"note":"uq",
   INTENT_LEX.frac.forEach(([w,p])=>{ s=s.replace(new RegExp("\\bby\\s+"+w.replace(/\s+/g,"\\s+")+"\\b","gi"),"by "+p+"%"); });
   s=s.replace(/\b(?:by\s+)?(two|three|four|five|six|seven|eight|nine|ten|twenty|hundred|\d+)[\s-]?fold\b/gi,(a,n)=>"by "+(INTENT_LEX.fold[n.toLowerCase()]||+n)+"x").replace(/(\d)\s*(?:percent|pct)\b/gi,"$1%").replace(/\bby\s+(?:x\s*(0?\.\d+)|(0?\.\d+)\s*x)(?![a-z])/gi,(a,x1,x2)=>"by "+(+(Number(x1||x2)*100).toFixed(2))+"%");
   s=intentFuzzy(s);
+  s=s.replace(/\btake\s*-?\s*d(?:ows|ons|wons|onws|owsn|owns)\b/gi,"takedowns").replace(/\bkils\b/gi,"kills"); // typos of the gate words
+  if(INT_GATE_RE.test(s)){ INT_GATE_RE.lastIndex=0; if(mode==="note"){ out.supportRaw.push(s0.trim()); return ""; } s=intentGates(s); } INT_GATE_RE.lastIndex=0; // a gated idea in the Changes note is read as part of the unique
+  s=intentGainGuar(s);
   s=s.replace(/\b(enem(?:y|ies)|targets?|foes)\s+(?:hit|struck|attacked)\b(?!\s+by)/gi,"$1"); // "enemies hit take ..." = enemies take ...
   s=s.replace(/\b(?:might|may|could|sometimes|occasionally|can\s+sometimes)\s+(?!be\b|not\b|have\b)(?=[a-z])/gi,()=>{ out.flags.push({t:"chance"}); return "a random chance to "; }); // a maybe: chance unknown (flagged, counted at 25%)
   const H=INT_HEDGE, MAG=INT_MAG, ST=INT_STAT, OWN=INT_OWN, AL=INT_ALLY, EN=INT_ENEMY, SW=INT_ST, VB=`(${INT_UP}|${INT_DN}|${INT_MU})`, ED=`(${INT_ED_UP}|${INT_ED_DN})`, NU=`(${INTENT_LEX.nounUp}|${INTENT_LEX.nounDown})`;
@@ -10868,6 +10906,7 @@ function uqParse(text,unit,picks){ const src0=String(text||""); if(!src0.trim())
  const T=[], unknown=[]; let w=""; { const G=uqBrackets(s); let last=0; G.forEach((g,gi)=>{ w+=s.slice(last,g.a); const inner=uqUnwrap(g.inner), after=s.slice(g.b,g.b+30), before=s.slice(Math.max(0,g.a-30),g.a);
    let tk=null; const t=inner, i=T.length;
    const meta=(()=>{ let m;
+    if((m=t.match(/^gate:\s*(kills|time|wave|attacks)\s+(\d+(?:\.\d+)?)$/i))) return {k:"gate",g:m[1].toLowerCase(),n:Number(m[2])}; // v7.3.5
     if((m=t.match(/^(?:req|requires?|requirement)\b\s*:?\s*([\s\S]*)$/i))){ const al=m[1].match(/^(.+?)\s+must\s+be\s+(?:placed|in\s+(?:your\s+)?team)/i); return {k:"req",v:m[1].trim(),ally:al?(uqUnitName(al[1])||al[1].trim()):null}; }
     if(/\b(?:cd|cooldown|gbcd|cool\s*down)\b/i.test(t)){ m=t.match(/(\d+(?:\.\d+)?)\s*(s|sec|secs|seconds?|m|min|mins|minutes?)?\b/i); return {k:"cd",v:m?Number(m[1])*(/^m/i.test(m[2]||"")?60:1):null,txt:t}; }
     if((m=t.match(/^max(?:imum)?\b\s*:?\s*(.*)$/i))) return {k:"cap",v:m[1].trim()};
@@ -10890,7 +10929,7 @@ function uqParse(text,unit,picks){ const src0=String(text||""); if(!src0.trim())
    else if(meta&&meta.k==="vals"){ tk={k:"V",raw:t,vals:meta.v}; }
    else if(meta){ tk={k:"M",raw:t,m:meta}; }
    else if(/^(?:this\s+unit|units?'?s?\s+name|unit\s+name|name\s+of\s+(?:the\s+)?unit|unit)$/i.test(t)) tk={k:"U",raw:t,name:unit&&unit.name||"this unit",self:true,ph:true};
-   else if(/^(?:status(?:\s+effect)?|effect|debuff|status\s+name|x)$/i.test(t)){ tk={k:"S",raw:t,names:[t],unk:true}; unknown.push({t:"status",name:t}); }
+   else if(/^(?:status(?:\s+effect)?|effect|debuff|status\s+name|x|passive|passive\s+name|g(?:u?ara?n|aru?n)t\w*\s+passive)$/i.test(t)){ tk={k:"S",raw:t,names:[t],unk:true}; unknown.push({t:"status",name:t}); }
    else { const parts=t.split(/\s*(?:\/|&|\+|,|\band\b)\s*/i).filter(Boolean), sn=parts.map(uqStatusName);
     const un=uqUnitName(t), cat=/^\s*\]?\s*(?:category|categories|tag)\b/i.test(after)||/categor(?:y|ies)\s*:?\s*$/i.test(before);
     if(cat) tk={k:"C",raw:t,name:t};
@@ -10936,7 +10975,7 @@ function uqParse(text,unit,picks){ const src0=String(text||""); if(!src0.trim())
   // a clause with only meta ("[45s Cooldown]", "[Req: 50M Total DMG]") belongs to the block's effects
   const bm=bctx.meta; BC.forEach(C=>C.fx.forEach(f=>{ if(bm.cd!=null&&f.cd==null) f.cd=bm.cd; if(bm.one) f.one=true; if(bm.req&&!f.cond.some(c=>c.t==="req")) f.cond.push({t:"req",v:bm.req}); if(bm.ally&&!f.cond.some(c=>c.t==="ally")) f.cond.push({t:"ally",unit:bm.ally}); if(bm.cdTxt&&f.cd==null) f.cdTxt=bm.cdTxt; }));
   BC.forEach(C=>clauses.push(C)); });
- function applyMeta(ctx,m){ if(m.k==="req"){ ctx.meta.req=m.v; if(m.ally) ctx.meta.ally=m.ally; } else if(m.k==="cd"){ if(m.v!=null) ctx.meta.cd=m.v; else ctx.meta.cdTxt=m.txt; } else if(m.k==="cap") ctx.meta.cap=m.v; else if(m.k==="chance") ctx.cond.push({t:"chance",p:m.v});
+ function applyMeta(ctx,m){ if(m.k==="gate"){ ctx.gate={g:m.g,n:m.n}; return; } if(m.k==="req"){ ctx.meta.req=m.v; if(m.ally) ctx.meta.ally=m.ally; } else if(m.k==="cd"){ if(m.v!=null) ctx.meta.cd=m.v; else ctx.meta.cdTxt=m.txt; } else if(m.k==="cap") ctx.meta.cap=m.v; else if(m.k==="chance") ctx.cond.push({t:"chance",p:m.v});
   else if(m.k==="upgrade") ctx.trig={t:"upgrade",n:m.v}; else if(m.k==="attacks") ctx.trig={t:"attacks",n:m.v}; else if(m.k==="every") ctx.trig={t:"every",T:m.v}; else if(m.k==="one") ctx.meta.one=true;
   else if(m.k==="placement") ctx.trig={t:"placement"}; else if(m.k==="stack") ctx.meta.stack=m.v; else if(m.k==="after") ctx.trig={t:"after",v:m.v}; else if(m.k==="dur") ctx.dur=m.v; else if(m.k==="label"&&/passive/i.test(m.lab||"")) ctx.trig={t:"passive"}; else if(m.k==="label"&&/manual|ability/i.test(m.lab||"")) ctx.trig={t:"manual"}; }
  function uqClause(p,bctx){ let c=" "+p+" "; const fx=[], cond=[], ctx={trig:null,cond:cond,meta:bctx.meta,tgt:null,dur:null}; let hit=0;
@@ -11131,7 +11170,7 @@ function uqParse(text,unit,picks){ const src0=String(text||""); if(!src0.trim())
   R(new RegExp(`\\b(?:apply|applies|applying|applied|inflict|inflicts|inflicting|give[s]?|giving|cause[s]?|causing|receive[s]?|will\\s+receive|get[s]?|mark[s]?|marking|leave[s]?)\\s+(?:enem(?:y|ies)\\s+with\\s+)?(?:the\\s+|an?\\s+)?(${SL})(?:\\s+(?:effects?|debuffs?|status(?:es)?|tags?))?(?:\\s+(?:to|on)\\s+(?:them|enemies|all\\s+enemies(?:\\s+in\\s+range)?|enemies\\s+in\\s+range|all\\s+units|units\\s+in\\s+range))?`,"gi"),(a,l)=>{ const al=/all\s+units|units\s+in\s+range/i.test(a); if(!al){ if(/all\s+enemies\s+in\s+range|enemies\s+in\s+range/i.test(a)) ctx.tgt=ctx.tgt||"range"; else if(/all\s+enemies/i.test(a)) ctx.tgt=ctx.tgt||"all"; } slOf(l).forEach(n=>{ if(/^(Resist|Immortal)$/.test(n)) add("resist",{name:n,tgt:al||ctx.grant?"allies":"self"}); else add("status",{name:n,tgt:al?"allies":null}); }); });
   R(new RegExp(`\\b(?:enem(?:y|ies)|target|the\\s+enemy)\\s+(?:gets?|becomes?|is|are)\\s+(?:the\\s+|an?\\s+)?(${SL})`,"gi"),(a,l)=>{ slOf(l).forEach(n=>add("status",{name:n})); });
   R(new RegExp(`(?:§GRANT§\\s*)(${SL})`,"gi"),(a,l)=>{ slOf(l).forEach(n=>add(/^(Resist|Immortal)$/.test(n)?"resist":"status",{name:n,tgt:"allies"})); });
-  R(new RegExp(`\\b(?:become[s]?|becoming|gain[s]?|gaining|is|has|get[s]?|turns?\\s+into)\\s+(?:the\\s+|an?\\s+)?(${SL})`,"gi"),(a,l)=>{ slOf(l).forEach(n=>add(/^(Resist|Immortal)$/.test(n)?"resist":/^(Timestop|Stun|Freeze|Slow|Knockback|Despair|Fear|Horror|Vulnerable|Nullify|Burn|Bleed|Poison|Drown)$/.test(n)&&!/become|gain|is\b|has/i.test(a)?"status":"selfstatus",{name:n,tgt:"self"})); });
+  R(new RegExp(`\\b(?:become[s]?|becoming|gain[s]?|gaining|is|has|get[s]?|turns?\\s+into)\\s+(?:the\\s+|an?\\s+)?(${SL})`,"gi"),(a,l)=>{ slOf(l).forEach(n=>add(/^(Resist|Immortal)$/.test(n)?"resist":/^(Timestop|Stun|Freeze|Slow|Knockback|Despair|Fear|Horror|Vulnerable|Nullify|Burn|Bleed|Poison|Drown)$/.test(n)&&!/become|gain|is\b|has/i.test(a)?"status":"selfstatus",{name:n,tgt:"self",gain:/^\s*(?:gain|get|becom|turns)/i.test(a)})); });
   R(new RegExp(`\\bwith\\s+(?:the\\s+|an?\\s+)?(${SL})(?:\\s+(?:effects?|status))?`,"gi"),(a,l)=>{ slOf(l).forEach(n=>add(/^(Resist|Immortal)$/.test(n)?"resist":"status",{name:n})); });
   R(new RegExp(`\\bignor(?:e|es|ing)\\s+(?:all\\s+)?(?:enemy\\s+)?(?:(?:${SL})\\s*(?:,|and)?\\s*)*(?:enem(?:y|ies)'?\\s*)?(?:defen[cs]es?|types?|abilities|enemies)?|\\bcan\\s+(?:damage|hit|attack)\\s+(?:any|all|every)\\s+(?:type|types|kind)\\s+of\\s+enem(?:y|ies)|\\bbypass\\w*(?:\\s+(?:${SL}|enemy\\s+defen[cs]es?))?`,"gi"),(a)=>{ if(/^\s*ignor\w+\s*$/i.test(a)) return false; add("pierce",{}); });
   R(new RegExp(`\\bsummon(?:s|ing|ed)?\\s+(?:an?\\s+|the\\s+|\\d+\\s+|x\\s+)?(?:path\\s+(?:summons?|units?|titans?)\\s*:?\\s*)?(§[UNS]\\d+§(?:\\s+path\\s+summons?)?|[A-Za-z][\\w'-]*)?(?:\\s+with\\s+(${V})\\s+(?:atk|attack)\\s+as\\s+(?:hp|health))?(?:\\s+(?:from|at)\\s+(?:the\\s+base|every\\s+path\\s+corner))?`,"gi"),(a,n)=>{ const tk=n&&/^§/.test(n)?T[+n.replace(/\D/g,"")]:null; add("summon",{name:tk?tk.raw:(n||"")}); });
@@ -11168,6 +11207,7 @@ function uqParse(text,unit,picks){ const src0=String(text||""); if(!src0.trim())
   if(!fx.length&&!hit&&!rest.length) return null;
   const trig=ctx.trig||bctx.trig||base, cnd=bctx.cond.concat(cond);
   fx.forEach(f=>{ f.trig=f.trig||trig; f.cond=(f.cond||[]).concat(cnd); if(f.tgt==null) f.tgt=f.t==="buff"?"allies":/^(self|resist|selfstatus|switch|econ|sacrifice|aoe|stamina|unlock|summon|guar)$/.test(f.t)?"self":/^(heal|protect|cleanse)$/.test(f.t)?"allies":(ctx.tgt||(trig.t==="manual"||cnd.some(q=>q.t==="inRange")?"range":"single"));
+   if(!f.gate&&(ctx.gate||bctx.gate)) f.gate=Object.assign({},ctx.gate||bctx.gate,/\binstead\b/i.test(p)?{instead:1}:{}); // v7.3.5 gated effect
    if(f.dur==null&&ctx.dur!=null) f.dur=ctx.dur; if(ctx.durTxt&&f.dur==null) f.durTxt=1; if(ctx.durAtk) f.durAtk=1; if(f.cd==null&&ctx.meta.cd!=null) f.cd=ctx.meta.cd; if(ctx.cap&&f.cap==null) f.cap=ctx.cap; if(bctx.name) f.move=bctx.name; });
   // statuses written in the same clause as a pulse travel with it ("deal 100% ... every 6s and apply [Despair]")
   { const g=fx.findIndex(f=>f.t==="dmg"&&f.extra&&f.x===1&&f.pct==null); if(g>=0&&fx.some((f,i)=>i!==g&&f.t==="dmg"&&f.trig===undefined&&f.x!=null)) fx.splice(g,1); }
@@ -11198,17 +11238,21 @@ function uqParse(text,unit,picks){ const src0=String(text||""); if(!src0.trim())
      damage of total / enemy HP % / 10x+ to all enemies -> kit.nuke (grade c3, c2 for HP % or 20x+, c4 for flat numbers); execute -> featFor nuke
      every key effect one use -> kit.oneuse. Lasting statuses (non-hit, non-DOT rules) are also added as passives (swap.to), like the rework grid.
 */
-function uqUptime(f,ownSt){ let w=1; (f.cond||[]).forEach(c=>{ if(c.t==="chance") w*=Math.max(0,Math.min(100,c.p))/100; else if(c.t==="status") w*=ownSt.has(c.name)?1:0.5; else if(c.t==="inRange") w*=(!c.unit||c.unit==="self")?1:0.6;
+function uqUptime(f,ownSt,inf){ let w=f&&f.gate?(f.gate._w!=null?(inf?f.gate._wi:f.gate._w):uqGateW(f.gate,inf)):1; (f.cond||[]).forEach(c=>{ if(c.t==="chance") w*=Math.max(0,Math.min(100,c.p))/100; else if(c.t==="status") w*=ownSt.has(c.name)?1:0.5; else if(c.t==="inRange") w*=(!c.unit||c.unit==="self")?1:0.6;
   else if(c.t==="ally") w*=0.8; else if(c.t==="leader") w*=0.5; else if(c.t==="boss") w*=0.3; else if(c.t==="base") w*=0.1; else if(c.t==="req") w*=0.9; }); return w; }
 function uqBuffUp(f){ const tr=f.trig||{}, D=f.dur, C=f.cd; if(D===Infinity) return 1; if(tr.t==="passive"||tr.t==="upgrade"||tr.t==="placement") return D!=null&&C?Math.min(1,D/C):1;
  if(tr.t==="every"&&D!=null) return Math.min(1,D/tr.T); if(f.durAtk) return 0.1; if(D!=null&&C) return Math.min(1,D/C); if(f.one) return 0.3; if(tr.t==="kill") return 0.8; if(tr.t==="after") return 0.5; if(tr.t==="manual"&&D==null&&C==null) return 0.3; return 0.5; }
-function uqModel(P,u){ const out={pulses:[],dmgX:1,spaX:1,rngX:1,rngAdd:0,costX:1,apply:[],kit:{},dkit:{},feat:{},slowPct:0,nukeG:null,roles:[],notes:[],unk:P.unknown.length,remove:[],addPass:[],pulseCap:UQ_X_CAP-1};
+function uqModel(P,u,mo){ mo=mo||{}; const out={guarPass:[],gates:[],pulses:[],dmgX:1,spaX:1,rngX:1,rngAdd:0,costX:1,apply:[],kit:{},dkit:{},feat:{},slowPct:0,nukeG:null,roles:[],notes:[],unk:P.unknown.length,remove:[],addPass:[],pulseCap:UQ_X_CAP-1};
  if(!P||!P.fx.length) return out;
  const w0=(u&&wikiInfoFor(u))||{}, ownSt=new Set(); P.fx.forEach(f=>{ if(f.t==="status"&&f.tgt!=="allies") ownSt.add(f.name); if(f.t==="cc"){ const n=Object.keys(UQ_CC_STATUS).find(k=>UQ_CC_STATUS[k]===f.k); if(n) ownSt.add(n); } });
  String(w0.p||"").split(/[,/&+]|\band\b/).map(x=>notePassiveName(x)).filter(Boolean).forEach(n=>ownSt.add(n));
  const rk=new Set(), role=(k,l)=>{ if(rk.has(k)) return; rk.add(k); out.roles.push(l); }, kit=(k,l)=>{ out.kit[k]="yes"; role(k,l); };
  const keyOne=[]; let keyN=0;
- P.fx.forEach(f=>{ const w=uqUptime(f,ownSt), tr=f.trig||{}, all=f.tgt==="all"||f.tgt==="range"||f.tgt==="aoe";
+ // v7.3.5 gate weights (cumulative; a later "instead" gate ends the earlier ones)
+ { const G=P.fx.filter(f=>f.gate).map(f=>f.gate); G.forEach(g=>{ g._w=uqGateW(g); g._wi=uqGateW(g,1); }); G.forEach(g=>{ const later=G.filter(h=>h.instead&&h.g===g.g&&h.n>g.n); if(later.length){ const h=later.sort((x,y)=>x.n-y.n)[0]; g._w=Math.max(0,g._w-uqGateW(h)); g._wi=Math.max(0,g._wi-uqGateW(h,1)); } });
+  G.forEach(g=>{ if(!out.gates.some(x=>x.g===g.g&&x.n===g.n)) out.gates.push({g:g.g,n:g.n,w:g._w,wi:g._wi}); }); }
+ const gS=f=>f.gate?" ("+uqGateLabel(f.gate).toLowerCase()+")":"";
+ P.fx.forEach(f=>{ const w=uqUptime(f,ownSt,mo.inf), tr=f.trig||{}, all=f.tgt==="all"||f.tgt==="range"||f.tgt==="aoe";
   const apply=st=>{ if(!st||st==="-") return; if(!out.apply.includes(st)) out.apply.push(st); const k=KIT_PN[st]; if(k) kit(k,st+" debuff"); if(st==="Bleed"){ out.feat.ah=1; role("ah","Bleed (cancels healing)"); }
    const q=peRule(peCanon(st)||st); if(q&&q.model==="dot") role("dot",st+" DOT"); if(st==="Timestop") kit("tstop","Timestop"); };
   if(f.t==="dmg"){ keyN++; if(f.one) keyOne.push(f);
@@ -11263,8 +11307,8 @@ function uqModel(P,u){ const out={pulses:[],dmgX:1,spaX:1,rngX:1,rngAdd:0,costX:
   else if(f.t==="pierce"){ out.dkit.pierce="yes"; role("pierce","Bypasses defences"); }
   else if(f.t==="sacrifice"){ out.dkit.selfhurt="yes"; role("sac","Sacrifices (self / base HP)"); }
   else if(f.t==="summon") role("sum","Summons"); else if(f.t==="econ") role("econ","Economy");
-  else if(f.t==="guar") role("guar","Guaranteed "+f.name);
-  else if(f.t==="antiheal"){ out.feat.ah=1; role("ah","Cancels enemy healing"); } else if(f.t==="element"){ if(f.mult) role("elm","Stronger element advantage"); else { out.feat.elc=1; role("elc","Changes enemy element"); } } else if(f.t==="selfstatus") role("ss:"+f.name,"Gains "+f.name); });
+  else if(f.t==="guar"){ role("guar:"+f.name,"Guaranteed "+f.name+gS(f)); if(w>=UQ_REAL_MINW&&f.name&&!out.guarPass.includes(f.name)) out.guarPass.push(f.name); }
+  else if(f.t==="antiheal"){ out.feat.ah=1; role("ah","Cancels enemy healing"); } else if(f.t==="element"){ if(f.mult) role("elm","Stronger element advantage"); else { out.feat.elc=1; role("elc","Changes enemy element"); } } else if(f.t==="selfstatus"){ role("ss:"+f.name,"Gains "+f.name+gS(f)+(f.gain&&f.gate&&w<UQ_REAL_MINW?" (too late to count)":"")); if(f.gain&&w>=UQ_REAL_MINW&&f.name&&peRule(peCanon(f.name)||f.name)&&!out.addPass.includes(f.name)) out.addPass.push(f.name); } });
  if(keyN&&keyOne.length===keyN) { out.kit.oneuse="yes"; role("one","One use"); }
  if(out.dmgX>6){ out.notes.push("damage multiplier capped at 6x (was "+(+out.dmgX.toFixed(2))+"x)"); out.dmgX=6; } if(out.spaX>3){ out.spaX=3; out.notes.push("attack-speed gain capped at 3x"); }
  return out; }
@@ -11272,8 +11316,12 @@ function uqModel(P,u){ const out={pulses:[],dmgX:1,spaX:1,rngX:1,rngAdd:0,costX:
 // v7.3: rw (optional) = the draft: rw.intent picks the "Did you mean" readings, and what the Changes note says about allies / enemies / statuses
 // (support lines, e.g. "amplify allies' damage by 50%") is read as part of the unique so it counts too. o.noNote: the unique box alone (its preview).
 function rwUniqParse(t,u,rw,o){ let txt=String(t||""); const picks=rw&&rw.intent||null;
- if(rw&&rw.note&&!(o&&o.noNote)){ const C=rwCmdParse(rw.note,picks); if(C.support.length) txt=(txt.trim()?txt.replace(/\s+$/,"")+"\n":"")+C.support.map(x=>"\u0004"+x).join("\n"); }
- const P=uqParse(txt,u,picks); return Object.assign(uqModel(P,u),{parse:P}); }
+ if(rw&&rw.note&&!(o&&o.noNote)){ const C=rwCmdParse(rw.note,picks); if(C.support.length) txt=(txt.trim()?txt.replace(/\s+$/,"")+"\n":"")+C.support.map(x=>"\u0004"+x).join("\n");
+  if(C.supportRaw&&C.supportRaw.length) txt=(txt.trim()?txt.replace(/\s+$/,"")+"\n":"")+C.supportRaw.join("\n"); } // gated ideas written in the note
+ const P=uqParse(txt,u,picks), M=uqModel(P,u);
+ if(M.gates.length){ const Mi=uqModel(P,u,{inf:1}), val=X=>X.dmgX+X.pulses.reduce((a,q)=>a+(q.w==null?1:q.w)*(q.x||0)*3/Math.max(0.5,q.T),0); // nominal 3s SPA
+  const g=val(Mi)/Math.max(1e-9,val(M)); if(g>1.005) M.gateInf=Math.min(3,g); }
+ return Object.assign(M,{parse:P}); }
 /* ===== v7.2 Unique abilities in REAL scores (Settings > Scoring > "Count unique abilities in scores", on by default) =====
  uqRealFor(u) reads the unit's wiki unique text (UQ_DATA) with uqParse/uqModel, the same reading the rework engine uses, and returns what the
  real score may add on top of what the app already knows:
@@ -11351,7 +11399,7 @@ function uqSayOf(f){ const n=uqNum(f), pc=p=>(p>0?"+":p<0?"−":"")+Math.abs(+(+
   case "buff": { const nm=NM[f.stat]||String(f.stat).toUpperCase(), good=(f.stat==="spa"||f.stat==="cost")?(!!f.neg||(f.pct||0)<0):!f.neg; return (f.neg?"−"+String(n||"?").replace(/^\+/,""):(n||"+?"))+" "+nm+(good?" (support)":" (no support value)")+(f.cap?" (up to "+esc(f.cap)+")":""); }
   case "protect": return f.ally?"take "+(f.pct?"−"+f.pct+"%":"less")+" damage (support)":"protected";
   case "stboost": { const x=f.x||1; return x>=1?(f.unk?"stronger (no number: ?)":(+x.toFixed(2))+"x stronger"):(f.unk?"weaker (no number: ?)":(+x.toFixed(2))+"x (weaker)"); }
-  case "status": return "get "+st(f.name)+(f.tgt==="allies"?"":" (debuff)");
+  case "status": return "get "+st(f.name)+(f.tgt==="allies"?"":" (debuff)"); case "guar": return st(f.name)+" guaranteed"; case "selfstatus": return (f.gain?"gains ":"has ")+st(f.name);
   case "selfvuln": return "takes "+(n||"more")+" more damage (drawback)"; case "selfprot": return "takes "+(f.pct?"−"+f.pct+"%":"less")+" damage (tankier)"; case "enbuff": return "enemies deal "+(f.pct?"+"+f.pct+"%":"more")+" damage (drawback)";
   case "stdur": return "duration "+(f.unk?(f.dir>0?"+?":"−?"):f.sec!=null?(f.sec>0?"+":"−")+Math.abs(f.sec)+"s":(f.pct>0?"+":"−")+Math.abs(f.pct)+"%")+(f.dir>0?" (stronger)":" (weaker)");
   case "negated": return "<i>no longer</i> "+esc(({atk:"damage",spa:"SPA"})[f.k]||f.k||f.what);
@@ -11361,8 +11409,9 @@ function uqUnderstoodHTML(P,o){ o=o||{}; if(!P||(!P.clauses.length&&!P.unparsed.
   const conds=(C.cond||[]).filter(c=>c.t!=="scale").map(uqCondL), dur=f0.dur===Infinity?"permanent":f0.dur?f0.dur+"s":"";
   const ap=new Set(); C.fx.forEach(f=>{ if(f.t==="dmg") (f.apply||[]).forEach(a=>ap.add(a)); }); const G=[];
   C.fx.filter(f=>!(f.t==="status"&&ap.has(f.name))).forEach(f=>{ const w=uqWhoOf(f); let g=G.find(x=>x.w===w); if(!g){ g={w,s:[]}; G.push(g); } let say=uqSayOf(f); if(f.t==="dmg"&&f.tgt&&f.tgt!=="self") say+=" to "+uqTgtL(f.tgt); g.s.push(say); });
-  const when=[tl&&tr.t!=="passive"?tl.charAt(0).toLowerCase()+tl.slice(1)+cd+one:tr.t==="passive"&&!conds.length?"always (passive)"+cd+one:cd+one].filter(x=>x&&x.trim());
-  rows.push(`<li>${G.map(g=>`<b class="uq-who">${g.w}:</b> ${g.s.join(", ")}`).join(" · ")}${when.length?` <span class="uq-tr">— ${esc(when.join(" "))}</span>`:""}${conds.length?` <span class="uq-if">if ${conds.join(", ")}</span>`:""}${dur?` <span class="uq-du">for ${esc(dur)}</span>`:""}${C.fx.some(f=>f.unk)?` <span class="uq-unk" title="An unknown value (?): counted conservatively">? assumed ${C.fx.some(f=>f.t==="dmg"&&f.unk)?"1x":"+10%"}</span>`:""}</li>`); });
+  const when=[tl&&tr.t!=="passive"?tl.charAt(0).toLowerCase()+tl.slice(1)+cd+one:tr.t==="passive"&&!conds.length&&!C.fx.some(f=>f.gate)?"always (passive)"+cd+one:cd+one].filter(x=>x&&x.trim());
+  const gt=C.fx.find(f=>f.gate), gl=gt?`<b class="uq-gate">${esc(uqGateLabel(gt.gate))}${gt.gate.instead?" (instead)":""} →</b> `:"", gw=gt?` <small class="uq-gw" title="Estimated share of a run this gate is active (Progressive · Infinite)">≈ active ${Math.round((gt.gate._w!=null?gt.gate._w:uqGateW(gt.gate))*100)}% of a run · Infinite ${Math.round((gt.gate._wi!=null?gt.gate._wi:uqGateW(gt.gate,1))*100)}%</small>`:"";
+  rows.push(`<li>${gl}${G.map(g=>`<b class="uq-who">${g.w}:</b> ${g.s.join(", ")}`).join(" · ")}${when.length?` <span class="uq-tr">— ${esc(when.join(" "))}</span>`:""}${conds.length?` <span class="uq-if">if ${conds.join(", ")}</span>`:""}${dur?` <span class="uq-du">for ${esc(dur)}</span>`:""}${C.fx.some(f=>f.unk)?` <span class="uq-unk" title="An unknown value (?): counted conservatively">? assumed ${C.fx.some(f=>f.t==="dmg"&&f.unk)?"1x":"+10%"}</span>`:""}${gw}</li>`); });
  const M=o.model, nu=P.unparsed;
  return `<div class="uq-und">${rows.length?`<div class="uq-h">Understood as:</div><ul>${rows.join("")}</ul>`:""}${M&&M.roles.length?`<div class="uq-roles"><span>${esc(o.roleL||"Counts as")}:</span> ${M.roles.map(r=>`<span class="wk-pill">${esc(r)}</span>`).join(" ")}</div>`:""}${M&&M.pulses.length?`<div class="uq-roles"><span>Extra damage:</span> ${M.pulses.map(p=>`${+p.x.toFixed(2)}x every ${p.T}s${p.w<1?` × ${Math.round(p.w*100)}% uptime`:""}`).join(", ")}</div>`:""}${nu.length?`<div class="uq-h uq-nuh">Not understood:</div><ul class="uq-nu">${nu.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}${o.note?`<div class="wk-note" style="margin-top:4px;">${o.note}</div>`:""}</div>`; }
 // "Did you mean" chips for phrases with two readings (intentRewrite items). Tapping one saves rw.intent[key] = reading (see the draft's click handler).
@@ -11377,8 +11426,8 @@ function rwUniqUndHTML(u,t,rw){ try{ const M=rwUniqParse(t,u,rw,{noNote:1}); ret
 //    A value typed into one row's box afterwards wins for that row (rw.rwMan). The Unique passive box is separate (rwUniqParse), never read here.
 const RW_PL_RE=/\bplacements?(?:\s+limits?)?(?:\s*(?:changed?|goes|going|reduced|increased|lowered|raised|set))?(?:\s+(?:from|to|=|:|is|becomes?|of))?\s*:?\s*(\d+)(?:\s*(?:-+>|>|→|➜|=>|⇒|\bto\b)\s*(\d+))?/gi;
 const RW_DMG_W="damage|dmg|atk|attack|spa";
-function rwCmdParse(note,picks){ const out={plim:null,plFrom:null,atk:null,spa:null,rng:null,rngAdd:null,cost:null,items:[],support:[],unk:[],said:[],removed:[],left:[]}; if(!note) return out; let m;
- const IR=intentRewrite(String(note),{mode:"note",picks:picks||{}}), src=IR.text; out.items=IR.items; out.support=IR.support; out.unk=IR.unk; out.said=IR.said; out.removed=IR.removed; const used=[]; // v7.3: the owner's wording first (amplify / dampen / double / attack speed...)
+function rwCmdParse(note,picks){ const out={plim:null,plFrom:null,atk:null,spa:null,rng:null,rngAdd:null,cost:null,items:[],support:[],supportRaw:[],unk:[],said:[],removed:[],left:[]}; if(!note) return out; let m;
+ const IR=intentRewrite(String(note),{mode:"note",picks:picks||{}}), src=IR.text; out.items=IR.items; out.support=IR.support; out.supportRaw=IR.supportRaw||[]; out.unk=IR.unk; out.said=IR.said; out.removed=IR.removed; const used=[]; // v7.3: the owner's wording first (amplify / dampen / double / attack speed...)
  RW_PL_RE.lastIndex=0; while((m=RW_PL_RE.exec(src))){ const pre=src.slice(Math.max(0,m.index-12),m.index), hasLim=/limit|placements/i.test(m[0]);
   used.push([m.index,m.index+m[0].length]); if(m[2]){ out.plFrom=+m[1]; out.plim=+m[2]; } else if(hasLim&&!/%/.test(src.slice(m.index+m[0].length,m.index+m[0].length+2))&&!/\bon\s*$/i.test(pre)) { out.plim=+m[1]; out.plFrom=null; } }
  if(out.plim!=null&&!(out.plim>=1&&out.plim<=20)) out.plim=null;
@@ -11417,7 +11466,7 @@ function rwPlOf(u,rw){ const w=wikiInfoFor(u)||{}, now=Math.max(1,parseInt((u.ga
 function rwData(u){ const R=rwRows(u); if(!R.length) return null; const rw=(state.reworks||{})[u.name]||ADMIN_SHARED.reworks[u.name]||{atk:{},spa:{}};
  const SU=rw.setup||{}, hasSU=rwSetupOn(SU), prof=hasSU?{profile:"custom",customB:SU,targets:Math.max(1,Number(SU.hits)||1)}:{profile:"bare"};
  let base=[]; try{ base=hasSU?ulRows(u,Object.assign({},UL_DEF,prof),false):ulRows(u,Object.assign({},UL_DEF,{profile:"bare"}),true); }catch(e){}
- const UQ=rwUniqParse(rw.uniq,u,rw); let sw=rwSwaps((rw.note||"")+(rw.uniq&&rwGuarList(rw.uniq).length?"\n"+rwGuarList(rw.uniq).map(n=>"guaranteed ["+n+"]").join("\n"):"")), pc=rw.pcase==="best"?"best":null; let nb=null;
+ const UQ=rwUniqParse(rw.uniq,u,rw), G0=[...new Set(rwGuarList(rw.uniq||"").concat(UQ.guarPass||[]))]; let sw=rwSwaps((rw.note||"")+(G0.length?"\n"+G0.map(n=>"guaranteed ["+n+"]").join("\n"):"")), pc=rw.pcase==="best"?"best":null; let nb=null;
  const uqLast=uqLasting(UQ); sw=uqSwap(sw,UQ); // lasting effects from the unique count as applied by the unit; passives it gains / loses change the passive set
  const uqOn=UQ.pulses.length||UQ.dmgX!==1||UQ.spaX!==1||(UQ.remove||[]).length||(UQ.addPass||[]).length, tg=Math.max(1,Number(prof.targets)||1);
  const PL=rwPlOf(u,rw), plCh=PL.nw!==PL.now, uN=plCh?rwUnit(u,{plim:PL.nw}):u; // a placement command: the new rows use the new limit (Honored One's ×placements etc.)
