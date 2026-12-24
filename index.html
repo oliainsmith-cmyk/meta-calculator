@@ -1043,6 +1043,7 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center;
 .plc-tier{font-size:11px;font-weight:800;letter-spacing:.06em;text-transform:uppercase;padding:3px 9px;border-radius:999px;border:1px solid;}
 .plc-h b{font-size:15px;} .plc-ov{margin-left:auto;font-size:11.5px;color:var(--text-dim);display:flex;align-items:center;gap:6px;} .plc-ov input{width:64px;padding:4px 6px;}
 .plc-t{margin:0;font-size:13.5px;line-height:1.6;color:var(--text);}
+.plc-off{margin-top:8px;font-size:12.5px;color:var(--text-dim);}.plc-off summary{cursor:pointer;font-weight:600;}.plc-off p{margin:6px 0 0;line-height:1.55;}
 .ub-y{color:#34d399;font-weight:800;font-size:15px;} .ub-n{color:var(--text-dim);opacity:.6;}
 .ub-tab td{vertical-align:middle;}
 .obj-mp2{margin:0 0 12px;}
@@ -12248,26 +12249,104 @@ function openProfile(u,keepForm){
  const ABS=profileAbilities(u); ov.addEventListener("click",e=>{ const ab=e.target.closest("[data-pfab]"); if(ab){ openAbilityPop(u,ABS[+ab.dataset.pfab]); return; } const t=e.target.closest("[data-pf]"); if(!t) return; const a=t.dataset.pf; if(a==="admin"){ if(isAdmin()){ if(confirmAdminOut()) { adminLogout(); openProfile(u); } } else openAdminLogin(()=>openProfile(u)); return; } if(a==="close") close(); else if(a==="about"){ close(); setTimeout(()=>openAbout(u,0),190); } else if(a==="unit"){ close(); if(state.tab!=="wikiunit"||state.wikiUnitId!==u.id) openWikiUnit(u.id); } });
 }
 function aboutTeaserHTML(u){ const A=aboutFor(u); if(!A) return ""; return `<button class="card ab-teaser" id="wkAbout" type="button"><div class="ab-strip">${A.forms.map((f,k)=>`<img src="${f.img}" alt="" data-abt="${k}" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`).join("")}</div><div class="ab-tt"><span class="ab-tag">✦ ${esc(aboutTag(u))}</span><b>About ${esc(A.name)}</b><small>${A.forms.length} ${A.name==="Amu"?"forms":"pages"} · ${esc(A.forms.map(f=>f.n).join(", "))}</small></div><span class="ab-go">Open →</span></button>`; }
-function placementText(u,o){
- const v=ROLE_V60[u.name]; if(v&&v[1]) return v[1];
- if(!o) return "";
- const x=o.raw, k=o.kit, bits=[], need=[];
- bits.push(`${x.lateG} late damage (${fmtNum(x.field)})`+(x.earlyUnknown?"":` and a ${x.earlyG.toLowerCase()} early game`));
- const kitOn=KIT.filter(it=>k.items[it.k]&&k.items[it.k].on&&it.p>0).map(it=>it.l.toLowerCase()); if(k.dbf.length) kitOn.push(k.dbf.map(d=>d.l).join("/"));
- if(kitOn.length) bits.push("support: "+kitOn.slice(0,4).join(", "));
- if((x.pnames||[]).length) bits.push("passives: "+x.pnames.slice(0,3).join(", "));
- if(x.costAdj<0) bits.push(x.costWhy);
- const gi=LATE_GRADES.findIndex(g=>g.l===x.lateG); if(gi>0){ const nx=LATE_GRADES[gi-1]; need.push(`reach ${nx.l} damage (${fmtNum(nx.min)}+)`); }
- if(k.score<35) need.push("bring a real support tool (buff, timestop, strong debuff)");
- if((x.rng||0)<120) need.push("more range");
- if(x.costAdj<-3) need.push("a cheaper path to max");
- return `Not on the official list, so it's placed by the model: ${bits.join("; ")}.${need.length?" To rank up it needs to "+need.slice(0,2).join(" or ")+".":""}`;
+// v7.6.4 Placement card: a reasoned verdict built from the real score split (whyData), not a list of facts. Leads with what decides the rank
+// (the part with the most points left on the table), sets it against its element rivals, flags a stale analyst rating, names the drawbacks
+// that actually cost points, and ends with the one change that reaches the next tier. Deterministic; reads only the cached objAll() map.
+let _plcEl={m:null,r:null};
+function plcElRank(u,m){ if(_plcEl.m!==m){ const by={}, r={}; state.units.forEach(z=>{ const o=m[z.id]; if(o) (by[elKey(z)]=by[elKey(z)]||[]).push([z.id,Number(o.raw.field)||0]); });
+  Object.keys(by).forEach(k=>{ const l=by[k].sort((a,b)=>b[1]-a[1]); l.forEach(([id],i)=>{ r[id]={n:i+1,of:l.length,best:l[0][1]}; }); }); _plcEl={m,r}; } return _plcEl.r[u.id]||null; }
+function plcFm(v){ v=Number(v)||0; const a=Math.abs(v), f=(x,s)=>(x>=1000?String(Math.round(x)):String(+x.toFixed(1)))+s; return a>=1e9?f(v/1e9,"B"):a>=1e6?f(v/1e6,"M"):a>=1e3?f(v/1e3,"K"):String(Math.round(v)); }
+const plcP=v=>{ const r=Math.round(v*10)/10; return Math.abs(r)>=10||Number.isInteger(r)?String(Math.round(r)):r.toFixed(1); };
+const PLC_EL={nature:"Nature",fire:"Fire",water:"Water",light:"Light",dark:"Dark",neutral:"Neutral"};
+const plcJoin=l=>l.length>1?l.slice(0,-1).join(", ")+" and "+l[l.length-1]:l[0]||"";
+// The analyst's note in plain words: its DPS figure is dropped (the card gives the live one), shorthand is spelled out, no he/she.
+function plcWhy(w){ let s=String(w||"").trim(); if(!s) return "";
+ s=s.replace(/\bstats unknown\s*(?:\([^)]*\))?\s*[:.,;]?\s*/gi,"").replace(/\((?:owner[^)]*|estimated?|\?)\)/gi,"").replace(/\s*\b(?:per|by) (?:the )?owner\b/gi,"").replace(/[^.;]*\bowner rates\b[^.;]*[.;]?/gi,"").replace(/;?\s*infinite\s*\d(?:\.\d)?\s*\.?$/i,"");
+ s=s.replace(/^(?:about\s*)?\d+(?:\.\d+)?\s*[MK](?:\s*DPS)?(?:\s*late)?\s*/i,"").replace(/^(?:for|at)\s+(?:only\s+)?(\d+(?:\.\d+)?M)(?:\s*cost)?\b/i,"costs $1").replace(/^(?:with|but)\s+/i,"").replace(/^[,;:.\s]+/,"");
+ s=s.replace(/\bcats\b/gi,"categories").replace(/\bcat\b/gi,"category").replace(/\btrash\b/gi,"outclassed").replace(/\bprog\b/gi,"progressive")
+  .replace(/\b(?:she|he)\b/gi,"they").replace(/\bher (?=\d)/gi,"them ").replace(/\b(?:his|her)\b/gi,"their").replace(/\bhim\b/gi,"them");
+ s=s.replace(/\s*;\s*|\.\s+(?=\S)/g,", ").replace(/\s+,/g,",").replace(/,\s*,/g,",").replace(/\s{2,}/g," ").replace(/[.,;\s]+$/,"").trim();
+ if(s.split(/\s+/).length>15){ let o=""; for(const p of s.split(/,\s*/)){ if((o+" "+p).split(/\s+/).length>15) break; o=o?o+", "+p:p; } s=o||s.split(/\s+/).slice(0,15).join(" "); }
+ return s?s[0].toLowerCase()+s.slice(1):""; }
+// DPS this unit would need for its Progressive rating to rise by dP, by the same rule the what-if engine uses (compElShare against the element's 12 best).
+function plcDpsFor(u,x,P0,dP){ try{ const L=compElFields(), list=L&&L[elKey(u)], f0=x.field||0; if(!list||!(f0>0)||x.nodmg) return null; const s0=compElShare(list,f0,f0); if(s0==null) return null;
+  const gain=f=>{ const d=compElShare(list,f,f0)-s0; return d>0?Math.min((5-P0)*Math.min(0.75,d),0.85*(5-P0)):0; };
+  if(gain(f0*64)<dP-1e-6) return null; let lo=f0, hi=f0*64; for(let i=0;i<40;i++){ const md=Math.sqrt(lo*hi); if(gain(md)>=dP-1e-6) hi=md; else lo=md; } return hi; }catch(e){ return null; } }
+function placementInfo(u,o){
+ const m=objAll(); if(!o) o=m[u.id]; if(!o||!o.raw||!o.raw.rub) return null; const W=whyData(u); if(!W) return null;
+ const x=o.raw, rub=x.rub, cmp=rub.cmp, fin=W.fin, nm=u.name, El=PLC_EL[elKey(u)]||"its element", er=plcElRank(u,m), K=rub.blend?RUB_OWN:1, pf=cmp?1-COMP_W:1;
+ const A=k=>W.add.find(r=>r.k===k)||{v:0}, cv=compFor(u)||{}, drift=cv.drift&&cv.drift.to!=null?cv.drift:null, isTop=!!x.numberOne, P=cmp?cmp.prog:0, I=cmp?cmp.inf:A("inf").v/2;
+ // the next tier up and the points it takes
+ const T=state.tiers||[], ti=T.findIndex(t=>t.key===o.tier.key), nx=ti>=0&&ti<T.length-1?T[ti+1]:null, nxMin=nx?Math.round(OBJ_TIER_MINS2[nx.key]*PTS_K):null, gap=nx?Math.max(1,nxMin-fin):0;
+ const tl=String(o.tier.label||"").replace(/\s*\((?:estimated|incomplete)\)$/,"");
+ // what each part could still add: its ceiling at real weight minus what it gives now
+ const pMax=COMP_W*5*20*BASE_K*K, room=[];
+ if(cmp) room.push({k:"prog",l:"Progressive rating",got:A("prog").v,max:pMax});
+ room.push({k:"inf",l:"Infinite",got:A("inf").v,max:10});
+ rub.rows.filter(r=>r.k!=="inf").forEach(r=>room.push({k:r.k,l:r.l,got:r.pts*pf*K,max:r.w*pf*K,row:r}));
+ if(rub.blend) room.push({k:"off",l:"Official score",got:A("off").v,max:(1-RUB_OWN)*100*BASE_K});
+ room.forEach(r=>r.left=r.max-r.got);
+ const rest=A("rest").v, capped=!isTop&&!x.override&&!ascLocked(u)&&rest<=-1.5&&(x.capWhy||(!rub.blend&&rub.adj>(P>=4?85:75)));
+ const drag=capped?{k:"cap",left:-rest}:room.slice().sort((a,b)=>b.left-a.left)[0];
+ // what lifts it
+ const lateTop=er&&(er.n<=3||er.n/er.of<=0.1), hiG=x.field>=107e6, kitOn=KIT.filter(it=>o.kit.items[it.k]&&o.kit.items[it.k].on&&it.p>0&&it.k!=="lead").map(it=>it.l.toLowerCase());
+ const ur=rub.rows.find(r=>r.k==="util"), supLift=(o.kit.score>=55||(ur&&ur.v>=0.6))&&kitOn.length;
+ const dps=`${plcFm(x.field)} DPS`+(er?` (#${er.n} of ${er.of} ${El} units)`:"")+(x.est?", estimated":"");
+ const lift=lateTop||hiG?dps:supLift?`a kit of ${plcJoin(kitOn.slice(0,3))}`:"";
+ const cw=cmp?plcWhy(cmp.why):"";
+ // stale analyst rating: the other agent's drift record, or the note's own DPS figure far from today's
+ let stale=""; if(drift){ const p0=Number(drift.prog0), p1=Number(drift.prog1); stale=`Its rating was set when it did ${plcFm(drift.from)} DPS; at ${plcFm(drift.to)} now, it was ${p1>p0?"raised":p1<p0?"lowered":"kept"} ${p1!==p0?"from "+p0.toFixed(1)+" ":""}to ${p1.toFixed(1)}/5.`; }
+ else if(cmp&&!cmp.progYou&&!x.nodmg){ const mm=String(cmp.why||"").match(/^(?:about\s*)?(\d+(?:\.\d+)?)\s*([MK])\b/i), was=mm?Number(mm[1])*(mm[2].toUpperCase()==="M"?1e6:1e3):0;
+  if(was>0&&x.field>0&&(x.field/was>=5||x.field/was<=0.2)) stale=`That rating dates from when it did ${plcFm(was)} DPS; at ${plcFm(x.field)} today, the rating, not the damage, is out of date.`; }
+ const S=[]; // [priority, text]: 0 always kept, then 1, 2, 3 dropped last-first to stay near 80 words
+ S.push([0,`${nm} sits at ${fin}/100 in ${tl}`+(isTop?", held at #1 by a standing rule.":nx?`, ${gap} point${gap===1?"":"s"} short of ${nx.label} (${nxMin}).`:", the top tier.")]);
+ const pq=cmp?`${P.toFixed(1)}/5 Progressive`+(cw&&!stale?` (${cw})`:""):"";
+ if(x.override) S.push([0,`The score is set by hand; the model alone gives ${x.override.auto}${x.override.note?" ("+String(x.override.note).slice(0,80)+")":""}.`]);
+ else if(isTop||ascLocked(u)) S.push([0,cmp?`It earns it: ${P.toFixed(1)}/5 Progressive gives ${plcP(A("prog").v)} of a possible ${plcP(pMax)} points and Infinite ${plcP(A("inf").v)} of 10${cw?", because it "+cw:""}.`:"The rubric and its pillars carry it, and a standing rule keeps it at Ascendant."]);
+ else if(drag.k==="cap") S.push([0,`${lift?"Despite "+lift+", a":"A"} cap takes ${plcP(drag.left)} points back: `+(x.capWhy?"it is low on both official element lists with no support to cover it, so it can't pass Meta.":`off the official list the first 90 points stop at ${P>=4?85:75}% unless Progressive is 4/5 (it is ${P.toFixed(1)}).`)]);
+ else if(drag.k==="prog") S.push([0,P>=3.5?`${lift?"With "+lift+", it":"It"} is carried by its ${pq}, worth ${plcP(drag.got)} of ${plcP(drag.max)} points.`
+   :`${lift?"Despite "+lift+", it":"It"} is held back by its ${El} competition rating: ${pq} gives only ${plcP(drag.got)} of ${plcP(drag.max)} points.`]);
+ else if(drag.k==="inf") S.push([0,`${lift?"With "+lift+", it":"It"} does its job in progressive (${P.toFixed(1)}/5); the biggest gap is Infinite, which adds only ${plcP(drag.got)} of 10 (${I.toFixed(1)}/5).`]);
+ else if(drag.k==="off") S.push([0,`${lift?"With "+lift+", it":"It"} is held to the official ${o.role}/10, which gives ${plcP(drag.got)} of ${plcP(drag.max)} points.`]);
+ else if(drag.row) S.push([0,`${lift?"With "+lift+", its":"Its"} weakest part is ${drag.l} (${plcP(drag.row.pts)}/${drag.row.w}: ${String(drag.row.why||"").split(" · ")[0]}), ${plcP(drag.left)} points left on the table.`]);
+ if(stale) S.push([0,stale]);
+ if(!lift&&er&&!x.nodmg&&er.n>1&&!isTop) S.push([2,`Its ${dps} trails ${El}'s best (${plcFm(er.best)}).`]);
+ if(rub.blend&&!isTop&&o.role!=null){ const d=(1-RUB_OWN)*(o.role*10-rub.adj)*BASE_K; S.push([0,`Official list: ${o.role}/10 vs the model's ${(rub.adj/10).toFixed(1)}`+(Math.abs(d)<1?", so it changes little.":` (${d>0?"+":"−"}${plcP(Math.abs(d))} points).`)]); }
+ if(drag.k!=="inf"&&A("inf").v>=3&&!isTop) S.push([2,`Infinite adds ${plcP(A("inf").v)} of 10 (${I.toFixed(1)}/5).`]);
+ { const dr=room.filter(r=>r.row&&r!==drag&&r.left>=2.2).sort((a,b)=>b.left-a.left).slice(0,1).map(r=>`${r.l} ${plcP(r.row.pts)}/${r.row.w} (−${plcP(r.left)})`), cr=String(cmp&&cmp.why||"");
+  if(x.pl===1&&/placement/i.test(cr)) dr.push("1 placement"); if((x.rng||0)<100&&/range/i.test(cr)) dr.push(`short range (${Math.round(x.rng)})`); if(x.costAdj<=-3) dr.push(x.costWhy);
+  if(dr.length&&!isTop&&!x.override) S.push([3,`What costs it: ${plcJoin(dr)}.`]); }
+ if(x.est) S.push([0,"Its stats are estimated, so treat this as provisional."]);
+ // the lever: the one change that reaches the next tier
+ let lv="";
+ if(x.override) lv="Only a new manual score moves it.";
+ else if(isTop) lv="Nothing to gain: every other unit is measured against it.";
+ else if(!nx) lv="Nothing above it; it stays while its ratings hold.";
+ else if(drag.k==="cap"&&x.capWhy) lv=`To pass the cap it needs a top-half spot on an official ${El} list, or a real support kit.`;
+ else if(drag.k==="cap") lv=`Lever: Progressive 4/5 (+${(4-P).toFixed(1)}) lifts the off-list cap to 85%, worth up to ${plcP(Math.min(-rest,(rub.adj-75)*BASE_K))} points back.`;
+ else if(nx.key==="ascendant"&&o.pil.count<ASC_PILLARS&&gap<=3) lv=`Lever: ${gap} more point${gap===1?"":"s"} reaches Ascendant, which also needs ${ASC_PILLARS} pillars (it has ${o.pil.count}).`;
+ else { const per=COMP_W*0.1*20*BASE_K*K, nP=Math.ceil(gap/per-1e-9)/10, toP=Math.round((P+nP)*10)/10, nI=Math.ceil(gap*5)/10, toI=Math.round((I+nI)*10)/10;
+  const infL=drag.k==="inf"&&toI<=5&&(!cmp||toP>5||nI/(5-I)<nP/Math.max(0.1,5-P));
+  if(infL) lv=`Lever: Infinite ${toI.toFixed(1)}/5 (+${nI.toFixed(1)}) reaches ${nx.label}; that takes a nuke, rewind or debuff that clears late waves.`;
+  else if(cmp&&toP<=5){ const F=featFor(u), it=k=>o.kit.items[k]&&o.kit.items[k].on, hasBuf=it("ubuff")||it("cbuff")||it("sbuff")||F.buf, hasTs=it("tstop")||F.ts, fD=stale&&!drift?null:plcDpsFor(u,x,P,nP);
+   const dT=fD?`about ${plcFm(fD)} DPS (+${Math.round((fD/x.field-1)*100)}%)`:"", hd=`Lever: Progressive ${toP.toFixed(1)}/5 (+${nP.toFixed(1)}) reaches ${nx.label}`;
+   const how=stale&&!drift?"a re-rating on today's DPS":fD&&fD<=x.field*2?dT+` against its ${El} rivals`:!hasBuf&&nP<=COMP_ROLE_W.ubuff[0]?`a team buff (worth about +${COMP_ROLE_W.ubuff[0]})`:!hasTs&&nP<=COMP_ROLE_W.tstop[0]?`a timestop (worth about +${COMP_ROLE_W.tstop[0]})`:fD&&fD<=x.field*4?dT+` against its ${El} rivals`:"";
+   lv=how?`${hd}; the most direct route is ${how}.`:`${hd}; no single change gives that (${!hasBuf?`a team buff is about +${COMP_ROLE_W.ubuff[0]}`:!hasTs?`a timestop is about +${COMP_ROLE_W.tstop[0]}`:"its kit is already full"}, and ${fD?"DPS alone would need "+plcFm(fD):"DPS can't close it"}).`; }
+  else if(toI<=5) lv=`Lever: Infinite ${toI.toFixed(1)}/5 (+${nI.toFixed(1)}) reaches ${nx.label}; that takes a nuke, rewind or debuff that clears late waves.`;
+  else lv=`No single rating gets it to ${nx.label}; it needs both more Progressive and more Infinite.`; }
+ S.push([0,lv]);
+ const wc=l=>l.reduce((a,s)=>a+s[1].split(/\s+/).length,0), L=S.slice();
+ for(const p of [3,2,1]){ while(wc(L)>80){ const i=L.map(s=>s[0]).lastIndexOf(p); if(i<0) break; L.splice(i,1); } }
+ if(wc(L)>82&&cw&&cw.includes(",")){ let c=""; for(const q of cw.split(/,\s*/)){ if(c&&(c+" "+q).split(/\s+/).length>8) break; c=c?c+", "+q:q; } L.forEach(s=>{ s[1]=s[1].replace(`(${cw})`,`(${c})`); }); } // still long: the analyst's note shrinks to its lead clause
+ const k=Object.keys(ROLE_V60).find(n=>normUnitName(n)===normUnitName(nm));
+ return {text:L.map(s=>s[1]).join(" "),official:k&&ROLE_V60[k][1]||""};
 }
+function placementText(u,o){ const r=placementInfo(u,o); if(r) return r.text; const v=ROLE_V60[u.name]; return v&&v[1]||""; }
 function placementCardHTML(u){
- const o=objAll()[u.id], ri=roleInfoFor(u), t=o?o.tier:null, txt=placementText(u,o); if(!txt&&!ri) return "";
+ const o=objAll()[u.id], ri=roleInfoFor(u), t=o?o.tier:null, P=o?placementInfo(u,o):null, txt=P?P.text:placementText(u,o); if(!txt&&!ri) return "";
  return `<div class="card wk-sec plc-card"><h3>Placement</h3>
   ${t?`<div class="plc-h"><span class="plc-tier" style="color:${t.color};border-color:${t.color};">${esc(t.label)}</span><b>${score75(o.total)}/${PTS_MAX}</b>${ri?`<label class="plc-ov" title="Override this unit's role score (blank = default)">Role score <input type="number" min="0" max="10" step="0.1" data-roleov value="${u.roleOv!=null?u.roleOv:""}" placeholder="${ROLE_DATA.score[u.name]!=null?ROLE_DATA.score[u.name]:""}"></label>`:""}</div>`:""}
-  <p class="plc-t">${esc(txt)}</p></div>`;
+  <p class="plc-t">${esc(txt)}</p>${P&&P.official?`<details class="plc-off"><summary>Official list note</summary><p>${esc(P.official)}</p></details>`:""}</div>`;
 }
 function buildWikiUnit(opts){
  const wrap=document.createElement("div"); const calc=!!(opts&&opts.calc);
