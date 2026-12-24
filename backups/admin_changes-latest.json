@@ -1284,5 +1284,29 @@
   "author": "Glyph",
   "created_at": "2026-12-23T07:43:06.471464+00:00",
   "updated_at": "2026-12-23T07:43:21.053+00:00"
+ },
+ {
+  "id": "a6d9521c-fc0c-4f85-98cc-e6a4127f9532",
+  "unit": "Shadow Monarch",
+  "kind": "rework",
+  "data": {
+   "by": "Glyph",
+   "ts": 1798047147453,
+   "atk": {},
+   "spa": {},
+   "uniq": "[Aura man]\nIncrease Units in range damage by 8% per upgrade that belong to the [Fury incarnate] category.",
+   "rwMan": {
+    "atk": {},
+    "spa": {}
+   },
+   "cmdAuto": {
+    "atk": {},
+    "spa": {}
+   },
+   "cmdLast": {}
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-23T17:30:00.88657+00:00",
+  "updated_at": "2026-12-23T17:32:27.539+00:00"
  }
 ]
