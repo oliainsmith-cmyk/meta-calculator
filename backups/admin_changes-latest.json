@@ -1308,5 +1308,111 @@
   "author": "Glyph",
   "created_at": "2026-12-23T17:30:00.88657+00:00",
   "updated_at": "2026-12-23T17:32:27.539+00:00"
+ },
+ {
+  "id": "1ced2506-e9cb-43fc-b307-34343fdfc5ee",
+  "unit": "Visionary [Imagine]",
+  "kind": "rework",
+  "data": {
+   "by": "Glyph",
+   "ts": 1798115477980,
+   "atk": {},
+   "spa": {},
+   "rwMan": {
+    "atk": {},
+    "spa": {}
+   },
+   "title": "[SCR+] Gremmy rework",
+   "cmdAuto": {
+    "atk": {},
+    "spa": {}
+   },
+   "cmdLast": {},
+   "summons": {
+    "s": {
+     "crit": {
+      "pm": {
+       "ch": 100,
+       "lbl": "Critical 100%",
+       "mult": 2.5
+      },
+      "col": "#facc15",
+      "img": "portraits/p066.webp",
+      "key": "crit",
+      "pas": [
+       "Critical"
+      ],
+      "rng": 100,
+      "spa": 7,
+      "upg": "Upgrade 10",
+      "base": 650000,
+      "name": "Visionary Clone (Critical)",
+      "short": "Clone · Critical"
+     },
+     "tamer": {
+      "pm": null,
+      "col": "#f472b6",
+      "img": "portraits/p066.webp",
+      "key": "tamer",
+      "pas": [
+       "Tamer"
+      ],
+      "rng": 100,
+      "spa": 7,
+      "upg": "Upgrade 10",
+      "base": 700000,
+      "name": "Visionary Clone (Tamer)",
+      "short": "Clone · Tamer"
+     },
+     "cosmic": {
+      "pm": null,
+      "col": "#a78bfa",
+      "img": "portraits/p066.webp",
+      "key": "cosmic",
+      "pas": [
+       "Cosmic"
+      ],
+      "rng": 100,
+      "spa": 7,
+      "upg": "Upgrade 9",
+      "base": 405000,
+      "name": "Visionary Clone (Cosmic)",
+      "note": "Cosmic slow and vulnerability not modelled",
+      "short": "Clone · Cosmic"
+     }
+    },
+    "del": [],
+    "set": {
+     "dt": 1.5,
+     "dtL": "divine treasure +50%",
+     "ext": [
+      [
+       "geto",
+       "Geto",
+       1.39,
+       "+39% summon ATK",
+       false,
+       "portraits/geto-tamamo.webp"
+      ],
+      [
+       "ds",
+       "Death Servant",
+       1.3,
+       "+30% Summon & DOT ATK"
+      ],
+      [
+       "dom",
+       "Fuko Shadow Domain",
+       1.3,
+       "+30% Summon ATK, Tamer Fuko needs 150M total DMG",
+       false
+      ]
+     ]
+    }
+   }
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-24T12:27:27.364446+00:00",
+  "updated_at": "2026-12-24T12:31:18.077+00:00"
  }
 ]

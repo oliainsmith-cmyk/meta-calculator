@@ -1,0 +1,1418 @@
+[
+ {
+  "id": "a979faf8-1414-42c8-85a1-f2c8146fd8da",
+  "unit": "Oni Princess [Revealed]",
+  "kind": "rework",
+  "data": {
+   "by": "Glyph",
+   "ts": 1796746819649,
+   "atk": {
+    "0": 0
+   },
+   "spa": {}
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-08T16:20:11.025134+00:00",
+  "updated_at": "2026-12-11T05:44:52.18+00:00"
+ },
+ {
+  "id": "ad2ab054-7081-49b1-8870-7d7eeda09fec",
+  "unit": "Moon Princess",
+  "kind": "rework",
+  "data": {
+   "by": "Glyph",
+   "l1": true,
+   "ts": 1797994221527,
+   "atk": {
+    "0": 650,
+    "2": 650,
+    "3": 650,
+    "4": 650,
+    "5": 650,
+    "6": 650,
+    "7": 650,
+    "8": 650,
+    "9": 650,
+    "10": 650,
+    "11": 650,
+    "12": 650,
+    "13": 650
+   },
+   "spa": {},
+   "note": " - +650% damage increase\n- 30% cost increase for upgrade 13\n- Passive change: Vulnerable -> [Fate]",
+   "uniq": "[Earths blessing] \nDeal 150% of her damage every 6s and apply [Vulnerable]  to all enemies \n",
+   "pcase": "avg",
+   "rwMan": {
+    "atk": {},
+    "spa": {}
+   },
+   "setup": {
+    "buf": 1
+   },
+   "title": "Moon Princess Rework",
+   "cmdAuto": {
+    "atk": {
+     "0": 650,
+     "2": 650,
+     "3": 650,
+     "4": 650,
+     "5": 650,
+     "6": 650,
+     "7": 650,
+     "8": 650,
+     "9": 650,
+     "10": 650,
+     "11": 650,
+     "12": 650,
+     "13": 650
+    },
+    "spa": {}
+   },
+   "cmdLast": {
+    "atk": 650
+   }
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-08T21:36:43.650561+00:00",
+  "updated_at": "2026-12-23T02:50:21.625+00:00"
+ },
+ {
+  "id": "c9c88ee3-438d-4e59-8835-0ed9c5a342b9",
+  "unit": "Unlimited [Final]",
+  "kind": "rework",
+  "data": {
+   "by": "Glyph",
+   "l1": false,
+   "ts": 1796776896098,
+   "atk": {},
+   "spa": {},
+   "note": "When [Big bang violet] Is used, change passives from [strongest] -> [void + overpower]\n and gain\nGuaranteed [Overpower]",
+   "uniq": "[LR++] Gojo Rework\nNew Effect: [Infinity] \nwhen within gojos range enemies are afflicted with the [Slowness] effect then when within gojos domain (Like [Uncrowned Lioness] )enemies are slowed by an extra 20%    (emphasis on getting slower the closer they're together)\n",
+   "pcase": "avg",
+   "setup": {
+    "buf": 2,
+    "cat": 1.54,
+    "lead": 130,
+    "trait": "honored_one"
+   },
+   "title": "LR++ Gojo rework"
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-09T00:12:27.784109+00:00",
+  "updated_at": "2026-12-11T05:44:52.839+00:00"
+ },
+ {
+  "id": "b205e3a5-a352-4ac0-8a22-0aadadf57f9f",
+  "unit": "Barust+",
+  "kind": "rework",
+  "data": {
+   "by": "Glyph",
+   "ts": 1797961753117,
+   "atk": {
+    "0": 400,
+    "2": 400,
+    "3": 400,
+    "4": 400,
+    "5": 400,
+    "6": 400,
+    "7": 400,
+    "8": 400,
+    "9": 400,
+    "10": 400
+   },
+   "spa": {},
+   "note": "Increase damage by 400%\npassive change: [Overpower] -> [Void]\nincrease cost by 25% on Upgrades  [8,9 and 10]\n",
+   "uniq": "[Cosmic frenzy]\ndeal 100% of his attack and apply [Cosmic] every 6s to all enemies in range",
+   "pcase": "avg",
+   "rwMan": {
+    "atk": {},
+    "spa": {}
+   },
+   "setup": {
+    "buf": 2,
+    "cat": 1.54,
+    "lead": 130,
+    "trait": "honored_one"
+   },
+   "title": "LR+ Boros rework ",
+   "cmdAuto": {
+    "atk": {
+     "0": 400,
+     "2": 400,
+     "3": 400,
+     "4": 400,
+     "5": 400,
+     "6": 400,
+     "7": 400,
+     "8": 400,
+     "9": 400,
+     "10": 400
+    },
+    "spa": {}
+   },
+   "cmdLast": {
+    "atk": 400
+   }
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-09T02:02:26.782825+00:00",
+  "updated_at": "2026-12-22T17:49:13.234+00:00"
+ },
+ {
+  "id": "93812659-d164-4d1e-9995-99b5b3c9cbd9",
+  "unit": "Soul Traitor [TYBW]",
+  "kind": "rework",
+  "data": {
+   "by": "Glyph",
+   "ts": 1796782415180,
+   "atk": {},
+   "spa": {},
+   "title": "Aizen LR+ Rework"
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-09T02:12:28.422964+00:00",
+  "updated_at": "2026-12-11T05:44:53.26+00:00"
+ },
+ {
+  "id": "d2806173-6755-40f0-a067-1457d34dc03b",
+  "unit": "Useless Goddess [Purifier]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 85
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-13T06:29:05.872677+00:00",
+  "updated_at": "2026-12-13T06:29:05.872677+00:00"
+ },
+ {
+  "id": "d72e328e-9494-4293-8ebc-d9cf5089843b",
+  "unit": "Death Servant",
+  "kind": "rework",
+  "data": {
+   "by": "Glyph",
+   "ts": 1798012658816,
+   "atk": {},
+   "spa": {},
+   "note": "[painful + ",
+   "pcase": "best",
+   "rwMan": {
+    "atk": {},
+    "spa": {}
+   },
+   "setup": {
+    "buf": 3,
+    "cat": 1.54,
+    "lead": 130,
+    "trait": "honored_one"
+   },
+   "cmdAuto": {
+    "atk": {},
+    "spa": {}
+   },
+   "cmdLast": {}
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-14T11:37:59.958316+00:00",
+  "updated_at": "2026-12-23T07:57:38.879+00:00"
+ },
+ {
+  "id": "e117a07c-cf78-4ebe-a1af-0d267ee60174",
+  "unit": "Stone Doctor",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 81
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-16T08:14:56.306193+00:00",
+  "updated_at": "2026-12-16T08:14:56.306193+00:00"
+ },
+ {
+  "id": "449dfe51-a068-4bff-afc7-bc2e0f52312c",
+  "unit": "Leader[Mastermind]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 84
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-16T08:15:16.540247+00:00",
+  "updated_at": "2026-12-16T08:15:16.540247+00:00"
+ },
+ {
+  "id": "65662fdf-1da1-41b4-a449-96bd9c175da9",
+  "unit": "White Uchigo+",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 44
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-16T08:15:39.650763+00:00",
+  "updated_at": "2026-12-16T08:15:39.650763+00:00"
+ },
+ {
+  "id": "be65cde4-1c02-44ae-8576-4c035301cf50",
+  "unit": "Sanjiro++",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 44
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-16T08:17:54.357417+00:00",
+  "updated_at": "2026-12-16T08:17:54.357417+00:00"
+ },
+ {
+  "id": "fa73de1c-d83e-435c-a463-ba38ffcff69b",
+  "unit": "Silver Soul",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 41
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-16T08:18:12.711006+00:00",
+  "updated_at": "2026-12-16T08:18:12.711006+00:00"
+ },
+ {
+  "id": "1a8d6bd6-6029-486f-b253-314a8e56b64a",
+  "unit": "Master Rei [Smile]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 42
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-16T08:18:20.309537+00:00",
+  "updated_at": "2026-12-16T08:18:20.309537+00:00"
+ },
+ {
+  "id": "22d4726d-a534-4f34-b956-b7b67b679e7e",
+  "unit": "Snake Witch [Vectors]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 55
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-16T08:19:54.789641+00:00",
+  "updated_at": "2026-12-16T08:19:54.789641+00:00"
+ },
+ {
+  "id": "89213e33-662a-4556-950b-7204f060dd84",
+  "unit": "Sword Controller++",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 45
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-16T08:20:06.962456+00:00",
+  "updated_at": "2026-12-16T08:20:06.962456+00:00"
+ },
+ {
+  "id": "f3133347-c7ea-4fa5-9904-a3c24387e49b",
+  "unit": "Manala [Perfect Susanoo]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 65
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-19T08:47:57.858144+00:00",
+  "updated_at": "2026-12-19T08:47:57.858144+00:00"
+ },
+ {
+  "id": "81debc2c-5f75-4075-a7f4-7c8c9f630daa",
+  "unit": "Star Sorceress",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 74
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-19T08:48:13.882136+00:00",
+  "updated_at": "2026-12-21T15:24:05.243+00:00"
+ },
+ {
+  "id": "d4faccbd-9597-48f8-acc0-6fb6f0b5d441",
+  "unit": "Cursed Katana",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 72
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-19T08:48:34.15476+00:00",
+  "updated_at": "2026-12-19T08:48:34.15476+00:00"
+ },
+ {
+  "id": "9f080e68-7656-48c1-a798-ef8fbb2f6dcc",
+  "unit": "Uncrowned Lioness",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 62
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-19T09:29:20.702938+00:00",
+  "updated_at": "2026-12-19T09:29:20.702938+00:00"
+ },
+ {
+  "id": "d53e4ef7-5b9e-4846-bdbd-c523e9bdbebf",
+  "unit": "Casual Hero [Serious]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 60
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-19T09:29:33.3018+00:00",
+  "updated_at": "2026-12-19T09:29:33.3018+00:00"
+ },
+ {
+  "id": "08b12d54-6911-4c65-a260-f0868d2e056e",
+  "unit": "Goldfish Swordsman+",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 41
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-19T09:29:52.123545+00:00",
+  "updated_at": "2026-12-19T09:29:52.123545+00:00"
+ },
+ {
+  "id": "2c943c68-cade-460d-a9c5-c83baa51a6c2",
+  "unit": "Explosive Artist+",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 32
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-19T09:29:55.5134+00:00",
+  "updated_at": "2026-12-19T09:30:15.708+00:00"
+ },
+ {
+  "id": "3e67f7f9-16dc-4269-af80-ab2d939c8de7",
+  "unit": "Dragon Emperor",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 69
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-20T19:08:38.084455+00:00",
+  "updated_at": "2026-12-20T19:08:38.084455+00:00"
+ },
+ {
+  "id": "9297bcdf-041e-47ef-ba02-e128adf532bb",
+  "unit": "Pinky [Яeverse]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 59
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-20T19:09:07.833168+00:00",
+  "updated_at": "2026-12-20T19:09:07.833168+00:00"
+ },
+ {
+  "id": "f1422e54-6fd6-4a2d-92d3-bf0a5804bec9",
+  "unit": "Uchigo [Mad]++",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 59
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-20T19:09:15.40678+00:00",
+  "updated_at": "2026-12-20T19:09:15.40678+00:00"
+ },
+ {
+  "id": "b4b9fd0d-78dd-4295-959e-ff788de6408f",
+  "unit": "Moss King",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 70
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-21T15:20:56.333276+00:00",
+  "updated_at": "2026-12-21T15:20:56.333276+00:00"
+ },
+ {
+  "id": "bb1eb321-e2b8-4194-bd68-d1b7c286779d",
+  "unit": "Moss King [Abyss]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 69
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-21T15:21:08.825441+00:00",
+  "updated_at": "2026-12-21T15:21:08.825441+00:00"
+ },
+ {
+  "id": "fee90f3e-ba6e-4243-a2c2-25d00546ff3d",
+  "unit": "Chriss [Origin]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 70
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-21T15:21:28.404188+00:00",
+  "updated_at": "2026-12-21T15:21:28.404188+00:00"
+ },
+ {
+  "id": "1812a936-693a-4e4c-847c-40cedf91d95f",
+  "unit": "White Mustache",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 71
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-21T15:21:42.179246+00:00",
+  "updated_at": "2026-12-21T15:21:42.179246+00:00"
+ },
+ {
+  "id": "3b32fb0b-3467-4fa0-bce5-bf7858534ee4",
+  "unit": "Soul God",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 82
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-21T15:23:01.034687+00:00",
+  "updated_at": "2026-12-21T15:23:01.034687+00:00"
+ },
+ {
+  "id": "be7de8b3-e9af-440e-b35d-3b096b530226",
+  "unit": "The Fool++",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 90
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-21T15:23:31.696501+00:00",
+  "updated_at": "2026-12-21T15:23:31.696501+00:00"
+ },
+ {
+  "id": "f65850ce-a082-494d-849e-c0be0b084f46",
+  "unit": "Vuno[Spirit]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 33
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T00:40:47.970146+00:00",
+  "updated_at": "2026-12-22T00:40:47.970146+00:00"
+ },
+ {
+  "id": "da1e8f7b-7a93-4a2f-bac4-2fe1f142f4ee",
+  "unit": "Insect Ninja+",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 27
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T00:41:15.149933+00:00",
+  "updated_at": "2026-12-22T00:41:15.149933+00:00"
+ },
+ {
+  "id": "57fea5bf-a37b-40f9-b283-95bf2b4976ed",
+  "unit": "Ice Shinigami++",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 40
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T00:41:20.307154+00:00",
+  "updated_at": "2026-12-22T00:41:20.307154+00:00"
+ },
+ {
+  "id": "d0eda19a-47b1-4539-b58d-7be526edb060",
+  "unit": "Lobos [Res]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 30
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T00:41:25.001092+00:00",
+  "updated_at": "2026-12-22T00:41:25.001092+00:00"
+ },
+ {
+  "id": "9c5a269a-a1b9-40d0-a911-953344a7f765",
+  "unit": "Ghost Speech+",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 27
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T00:41:27.821653+00:00",
+  "updated_at": "2026-12-22T00:41:27.821653+00:00"
+ },
+ {
+  "id": "1648281a-f1ae-43ff-8701-abdb1968137a",
+  "unit": "Magnetic Mage",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 29
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T00:41:30.649482+00:00",
+  "updated_at": "2026-12-22T00:41:30.649482+00:00"
+ },
+ {
+  "id": "8ab8847c-8b28-4059-9e7f-c96b2bf52ce9",
+  "unit": "Doctor Droid [Brain]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 26
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T00:41:33.331626+00:00",
+  "updated_at": "2026-12-22T00:41:33.331626+00:00"
+ },
+ {
+  "id": "d44cab18-2ce2-4f56-946f-3dcd25889aee",
+  "unit": "Desert Pirate+",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 37
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T00:41:38.139629+00:00",
+  "updated_at": "2026-12-22T00:41:38.139629+00:00"
+ },
+ {
+  "id": "2ae879d6-3667-4143-a364-946a6112531d",
+  "unit": "Eighteen [Infinity]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 28
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T00:41:42.417678+00:00",
+  "updated_at": "2026-12-22T00:41:42.417678+00:00"
+ },
+ {
+  "id": "bd75a2a8-c48d-4308-8770-f509d4da3511",
+  "unit": "Elder Leader, Saru",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 28
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T00:41:45.291686+00:00",
+  "updated_at": "2026-12-22T00:41:45.291686+00:00"
+ },
+ {
+  "id": "66f6fbce-c8f9-4772-a09a-c2048b4dfd91",
+  "unit": "Colo [Fused]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 29
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T00:41:49.729791+00:00",
+  "updated_at": "2026-12-22T00:41:49.729791+00:00"
+ },
+ {
+  "id": "dfc562e6-b9e2-4438-997e-7cf786b4abb4",
+  "unit": "Shadow Collector",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 37
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T00:41:52.577061+00:00",
+  "updated_at": "2026-12-22T00:41:52.577061+00:00"
+ },
+ {
+  "id": "ae0342b1-f538-4972-a2cd-29a89de23994",
+  "unit": "Metal Alchemist+",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 38
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T00:41:56.422093+00:00",
+  "updated_at": "2026-12-22T00:41:56.422093+00:00"
+ },
+ {
+  "id": "57210441-40ff-4e6a-8bf4-83be1e6220cc",
+  "unit": "Blood Sorcerer+",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 31
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T00:42:00.114715+00:00",
+  "updated_at": "2026-12-22T00:42:00.114715+00:00"
+ },
+ {
+  "id": "65ad002f-fdb9-4669-93e1-266e6bdeb88b",
+  "unit": "Wukong+",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 37
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T00:42:07.90591+00:00",
+  "updated_at": "2026-12-22T00:42:07.90591+00:00"
+ },
+ {
+  "id": "1e70692b-f51a-4e9d-abb7-a74840aabfee",
+  "unit": "The Ashen Reaper",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 41
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T00:42:17.366414+00:00",
+  "updated_at": "2026-12-22T00:42:17.366414+00:00"
+ },
+ {
+  "id": "9b9fdbdf-187f-4883-9999-1c62cb011cfd",
+  "unit": "Sword Controller [Feel]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 42
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T00:43:53.037071+00:00",
+  "updated_at": "2026-12-22T00:43:53.037071+00:00"
+ },
+ {
+  "id": "5a4c2ebc-3be0-4b41-92ad-74d77532a1b2",
+  "unit": "Arter [Half Demon]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 33
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T00:43:56.884668+00:00",
+  "updated_at": "2026-12-22T00:44:08.209+00:00"
+ },
+ {
+  "id": "9855095a-8f2e-4874-8f72-e3c54589bab4",
+  "unit": "Copycat Assassin [Techniques]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 71
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T07:17:00.828205+00:00",
+  "updated_at": "2026-12-22T07:17:00.828205+00:00"
+ },
+ {
+  "id": "22ddebd4-2f8e-424b-bd7e-445cf2b69d62",
+  "unit": "Shark Renegade [Prison]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 84
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T07:17:12.659452+00:00",
+  "updated_at": "2026-12-22T07:17:12.659452+00:00"
+ },
+ {
+  "id": "8dfb4db1-3c2b-4e48-bb84-040e6f7c3b99",
+  "unit": "Esper Rival [Final]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 66
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T07:17:22.799025+00:00",
+  "updated_at": "2026-12-22T07:17:22.799025+00:00"
+ },
+ {
+  "id": "102402d1-d1ed-4143-a05f-77216c418182",
+  "unit": "Umu [Bride]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 67
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T07:17:27.513538+00:00",
+  "updated_at": "2026-12-22T07:17:27.513538+00:00"
+ },
+ {
+  "id": "4d83fc6c-8dda-4348-bc93-690a9e1cee53",
+  "unit": "Undead Conqueror [Memories]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 72
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T07:17:34.069902+00:00",
+  "updated_at": "2026-12-22T07:17:34.069902+00:00"
+ },
+ {
+  "id": "4f730a0c-f1fb-49da-9786-95fd02225135",
+  "unit": "Witch of Rain",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 60
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T07:18:01.369749+00:00",
+  "updated_at": "2026-12-22T07:18:01.369749+00:00"
+ },
+ {
+  "id": "37f4a583-ad8e-46da-aa67-afca6573fedc",
+  "unit": "Wonder of Calamity",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 79
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T07:24:18.675931+00:00",
+  "updated_at": "2026-12-22T07:24:18.675931+00:00"
+ },
+ {
+  "id": "2398eba0-36e3-49f3-a3fe-152f25b976eb",
+  "unit": "Sorcerer Killer [Revived]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 64
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T07:25:14.028922+00:00",
+  "updated_at": "2026-12-22T07:25:14.028922+00:00"
+ },
+ {
+  "id": "8d1d74cc-b4de-4ce6-ba6e-d75cbd7875c0",
+  "unit": "Chaser Dracula [Zero]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 67
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T07:25:29.207149+00:00",
+  "updated_at": "2026-12-22T07:25:29.207149+00:00"
+ },
+ {
+  "id": "39de8df5-7602-4d72-a69a-59fa5f2529ee",
+  "unit": "Butterfly Guard+",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 49
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T07:25:48.477362+00:00",
+  "updated_at": "2026-12-22T07:25:48.477362+00:00"
+ },
+ {
+  "id": "cab1c091-2330-4bc0-8e44-eaf5be0ba319",
+  "unit": "Ado [Dream Knight]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 55
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T07:25:52.417224+00:00",
+  "updated_at": "2026-12-22T07:25:52.417224+00:00"
+ },
+ {
+  "id": "d4412d15-9c4f-4d44-9817-bb55a9728035",
+  "unit": "The Fear [Tatarforas]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 60
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T07:25:55.998465+00:00",
+  "updated_at": "2026-12-22T07:25:55.998465+00:00"
+ },
+ {
+  "id": "06557ea2-be6e-4fc2-afc8-24b8af4a5b3f",
+  "unit": "Fairy Tristan+",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 54
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T07:26:07.701538+00:00",
+  "updated_at": "2026-12-22T07:26:07.701538+00:00"
+ },
+ {
+  "id": "10d21076-839f-4bcd-9d6b-5e467b9f02be",
+  "unit": "Vending Machine",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 58
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T07:26:15.50475+00:00",
+  "updated_at": "2026-12-22T07:26:15.50475+00:00"
+ },
+ {
+  "id": "ae5dbe82-8454-42f3-992c-a754d9b69b34",
+  "unit": "Spear Magica",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 33
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T07:26:39.459507+00:00",
+  "updated_at": "2026-12-22T07:26:39.459507+00:00"
+ },
+ {
+  "id": "3bf7ad91-6df4-4435-8938-a20ad4a5ac28",
+  "unit": "Ice Fairy+",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 30
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T07:26:45.828263+00:00",
+  "updated_at": "2026-12-22T07:26:45.828263+00:00"
+ },
+ {
+  "id": "f8496f93-cf59-4d20-9ada-1766109f625e",
+  "unit": "Truck-Kun+",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 41
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T07:26:56.632305+00:00",
+  "updated_at": "2026-12-22T07:26:56.632305+00:00"
+ },
+ {
+  "id": "e6e63389-3a84-41cc-a21f-57f9f8a9d8da",
+  "unit": "Ratio Sorcerer+",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 27
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T07:27:04.46443+00:00",
+  "updated_at": "2026-12-22T07:27:04.46443+00:00"
+ },
+ {
+  "id": "b9688d1e-c22b-4f1c-83b6-e91f801c325d",
+  "unit": "Eclipse Knight",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 44
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T07:27:26.730482+00:00",
+  "updated_at": "2026-12-22T07:27:26.730482+00:00"
+ },
+ {
+  "id": "cfff0242-7318-442c-88e8-082e6ccbc21c",
+  "unit": "Killer [Sister]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 39
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T07:27:37.381452+00:00",
+  "updated_at": "2026-12-22T07:27:37.381452+00:00"
+ },
+ {
+  "id": "a02d78bc-c077-4ea8-8ec1-2cca48dfe39e",
+  "unit": "Visionary [Imagine]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 32
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T07:28:01.58301+00:00",
+  "updated_at": "2026-12-22T07:28:01.58301+00:00"
+ },
+ {
+  "id": "1b6179af-1690-4bee-be2c-458806f51224",
+  "unit": "Gambling Sorcerer+",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 50
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T07:28:07.426397+00:00",
+  "updated_at": "2026-12-22T07:28:07.426397+00:00"
+ },
+ {
+  "id": "32b2e535-b744-4c48-b7a4-59f46f7acf29",
+  "unit": "Killer Queen",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 40
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T07:28:11.996855+00:00",
+  "updated_at": "2026-12-22T07:28:11.996855+00:00"
+ },
+ {
+  "id": "f0e42cc9-1d17-4306-8d4c-81e670b9880b",
+  "unit": "Halloween",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 49
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T07:28:19.930072+00:00",
+  "updated_at": "2026-12-22T07:28:19.930072+00:00"
+ },
+ {
+  "id": "94b80c24-ae07-4af1-a1e9-1a5c50e4533c",
+  "unit": "__meta_tiers__",
+  "kind": "profile",
+  "data": {
+   "at": "2026-12-22T13:08:49.583Z",
+   "by": "Glyph",
+   "mins": {},
+   "labels": {
+    "unusable": "Unviable"
+   }
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T13:08:50.399524+00:00",
+  "updated_at": "2026-12-22T13:08:50.399524+00:00"
+ },
+ {
+  "id": "94350f3e-f27c-4d74-a747-47972314f83d",
+  "unit": "Ice Shinigami++",
+  "kind": "rework",
+  "data": {
+   "by": "Glyph",
+   "l1": false,
+   "ts": 1797951426925,
+   "atk": {
+    "0": 500,
+    "2": 500,
+    "3": 500,
+    "4": 500,
+    "5": 500,
+    "6": 650,
+    "7": 650,
+    "8": 650
+   },
+   "spa": {},
+   "note": "Increase DMG by 750% Across upgrades.\nChange passive from [Freeze] -> [Shatter]",
+   "uniq": "[Absolute Zero] \nEnemies inflicted with [Freeze] in Ice shinigamis RNG\nTake 2x her DMG every 2s.",
+   "pcase": "avg",
+   "rwMan": {
+    "atk": {
+     "0": 1,
+     "2": 1,
+     "3": 1,
+     "4": 1,
+     "5": 1,
+     "6": 1,
+     "7": 1,
+     "8": 1
+    },
+    "spa": {}
+   },
+   "setup": {
+    "buf": 1
+   },
+   "title": "Ice Shinigami1++ Rework",
+   "cmdAuto": {
+    "atk": {},
+    "spa": {}
+   }
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T13:31:08.02495+00:00",
+  "updated_at": "2026-12-22T14:57:07.133+00:00"
+ },
+ {
+  "id": "d3e84318-c697-4557-854c-8cf128f28736",
+  "unit": "Moon Princess",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 37
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T14:56:26.204599+00:00",
+  "updated_at": "2026-12-22T14:56:26.204599+00:00"
+ },
+ {
+  "id": "82cdf018-e4f4-4c2a-b3b6-3af5bd29c711",
+  "unit": "Royal Girl[Water Armor]",
+  "kind": "rework",
+  "data": {
+   "by": "Glyph",
+   "l1": true,
+   "ts": 1797960672807,
+   "atk": {
+    "0": 1500,
+    "2": 1500,
+    "3": 1500,
+    "4": 1500,
+    "5": 1500,
+    "6": 1500,
+    "7": 1500,
+    "8": 1500,
+    "9": 1500,
+    "10": 1500,
+    "11": 1500
+   },
+   "spa": {},
+   "note": "Change Placement Limit 4 > 3\nIncrease damage by 1500%\nincrease overall cost by 35%\nchange passive [drown] -> [pressure]",
+   "plim": 3,
+   "uniq": "[World Of tears]\nDeal 200% of damage to all enemies in range every 5s and apply [Drown]\nincrease slow by +20% for all enemies inflicted with [drowning]",
+   "pcase": "avg",
+   "rwMan": {
+    "atk": {},
+    "spa": {}
+   },
+   "setup": {
+    "buf": 1
+   },
+   "title": "[SR++] Noelle rework",
+   "plFrom": 4,
+   "cmdAuto": {
+    "atk": {
+     "0": 1500,
+     "2": 1500,
+     "3": 1500,
+     "4": 1500,
+     "5": 1500,
+     "6": 1500,
+     "7": 1500,
+     "8": 1500,
+     "9": 1500,
+     "10": 1500,
+     "11": 1500
+    },
+    "spa": {}
+   },
+   "cmdLast": {
+    "atk": 1500
+   }
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T16:15:52.375139+00:00",
+  "updated_at": "2026-12-22T17:31:12.981+00:00"
+ },
+ {
+  "id": "813b6638-c2ff-4047-81d7-3816b3691b28",
+  "unit": "Kroly [LSSJ]",
+  "kind": "rework",
+  "data": {
+   "by": "Glyph",
+   "ts": 1797961226086,
+   "atk": {},
+   "spa": {},
+   "uniq": "[Legendary Saiyan]\nThis unit can attack even without stamina.\n\nEvery 5 stamina used from max stamina, increases damage by 15%. Whenever this unit gets stunned, remove stun and guarantee superpower for 12 seconds [Not Stackable]\n\nThis unit doesn't restore stamina",
+   "rwMan": {
+    "atk": {},
+    "spa": {}
+   },
+   "cmdAuto": {
+    "atk": {},
+    "spa": {}
+   },
+   "cmdLast": {}
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T17:38:04.901599+00:00",
+  "updated_at": "2026-12-22T17:40:26.205+00:00"
+ },
+ {
+  "id": "ee71b4e9-39f3-4a04-92b1-f22d26b69506",
+  "unit": "White Reaper [Abyssal Limb]",
+  "kind": "rework",
+  "data": {
+   "by": "Glyph",
+   "ts": 1797961654777,
+   "atk": {
+    "0": 60,
+    "2": 60,
+    "3": 60,
+    "4": 60,
+    "5": 60,
+    "6": 60,
+    "7": 60,
+    "8": 60,
+    "9": 60
+   },
+   "spa": {},
+   "note": "Increase ATK by 60% \nIncrease cost by 35% \n",
+   "uniq": "[Black reaper]\nDeal 150% of this units damage to all enemies in range every 6s and inflict [Fear] and [despair] to all enemies.",
+   "pcase": "best",
+   "rwMan": {
+    "atk": {},
+    "spa": {}
+   },
+   "setup": {
+    "buf": 2,
+    "cat": 1.54,
+    "lead": 130,
+    "trait": "honored_one"
+   },
+   "title": "[LR+] Arima rework",
+   "cmdAuto": {
+    "atk": {
+     "0": 60,
+     "2": 60,
+     "3": 60,
+     "4": 60,
+     "5": 60,
+     "6": 60,
+     "7": 60,
+     "8": 60,
+     "9": 60
+    },
+    "spa": {}
+   },
+   "cmdLast": {
+    "atk": 60
+   }
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T17:41:38.044137+00:00",
+  "updated_at": "2026-12-22T17:47:34.867+00:00"
+ },
+ {
+  "id": "272fda0e-7a88-4c2a-922e-fb5aafb48e88",
+  "unit": "Spiral Driller",
+  "kind": "rework",
+  "data": {
+   "by": "Glyph",
+   "ts": 1797996178978,
+   "atk": {},
+   "spa": {},
+   "uniq": "",
+   "rwMan": {
+    "atk": {},
+    "spa": {}
+   },
+   "cmdAuto": {
+    "atk": {},
+    "spa": {}
+   },
+   "cmdLast": {}
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-23T02:54:01.254861+00:00",
+  "updated_at": "2026-12-23T03:22:59.095+00:00"
+ },
+ {
+  "id": "b29feee0-25fc-4f2d-9cc7-5acda21b0e0a",
+  "unit": "Fairy Queen",
+  "kind": "rework",
+  "data": {
+   "by": "Glyph",
+   "ts": 1797997774492,
+   "atk": {},
+   "spa": {},
+   "uniq": "[Thoughtform]\nIncrease the damage of all summons by 6% within her range. \n\n[UPG 16]\nsummons passives are now guarnteed to hit."
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-23T03:42:31.306397+00:00",
+  "updated_at": "2026-12-23T03:49:34.569+00:00"
+ },
+ {
+  "id": "a9500d46-4915-4d17-80a2-c493a2d4cb99",
+  "unit": "True Saint",
+  "kind": "rework",
+  "data": {
+   "by": "Glyph",
+   "ts": 1798011800926,
+   "atk": {},
+   "spa": {},
+   "rwMan": {
+    "atk": {},
+    "spa": {}
+   },
+   "title": "[LR] True saint changes",
+   "cmdAuto": {
+    "atk": {},
+    "spa": {}
+   },
+   "cmdLast": {}
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-23T07:43:06.471464+00:00",
+  "updated_at": "2026-12-23T07:43:21.053+00:00"
+ },
+ {
+  "id": "a6d9521c-fc0c-4f85-98cc-e6a4127f9532",
+  "unit": "Shadow Monarch",
+  "kind": "rework",
+  "data": {
+   "by": "Glyph",
+   "ts": 1798047147453,
+   "atk": {},
+   "spa": {},
+   "uniq": "[Aura man]\nIncrease Units in range damage by 8% per upgrade that belong to the [Fury incarnate] category.",
+   "rwMan": {
+    "atk": {},
+    "spa": {}
+   },
+   "cmdAuto": {
+    "atk": {},
+    "spa": {}
+   },
+   "cmdLast": {}
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-23T17:30:00.88657+00:00",
+  "updated_at": "2026-12-23T17:32:27.539+00:00"
+ },
+ {
+  "id": "1ced2506-e9cb-43fc-b307-34343fdfc5ee",
+  "unit": "Visionary [Imagine]",
+  "kind": "rework",
+  "data": {
+   "by": "Glyph",
+   "ts": 1798115477980,
+   "atk": {},
+   "spa": {},
+   "rwMan": {
+    "atk": {},
+    "spa": {}
+   },
+   "title": "[SCR+] Gremmy rework",
+   "cmdAuto": {
+    "atk": {},
+    "spa": {}
+   },
+   "cmdLast": {},
+   "summons": {
+    "s": {
+     "crit": {
+      "pm": {
+       "ch": 100,
+       "lbl": "Critical 100%",
+       "mult": 2.5
+      },
+      "col": "#facc15",
+      "img": "portraits/p066.webp",
+      "key": "crit",
+      "pas": [
+       "Critical"
+      ],
+      "rng": 100,
+      "spa": 7,
+      "upg": "Upgrade 10",
+      "base": 650000,
+      "name": "Visionary Clone (Critical)",
+      "short": "Clone · Critical"
+     },
+     "tamer": {
+      "pm": null,
+      "col": "#f472b6",
+      "img": "portraits/p066.webp",
+      "key": "tamer",
+      "pas": [
+       "Tamer"
+      ],
+      "rng": 100,
+      "spa": 7,
+      "upg": "Upgrade 10",
+      "base": 700000,
+      "name": "Visionary Clone (Tamer)",
+      "short": "Clone · Tamer"
+     },
+     "cosmic": {
+      "pm": null,
+      "col": "#a78bfa",
+      "img": "portraits/p066.webp",
+      "key": "cosmic",
+      "pas": [
+       "Cosmic"
+      ],
+      "rng": 100,
+      "spa": 7,
+      "upg": "Upgrade 9",
+      "base": 405000,
+      "name": "Visionary Clone (Cosmic)",
+      "note": "Cosmic slow and vulnerability not modelled",
+      "short": "Clone · Cosmic"
+     }
+    },
+    "del": [],
+    "set": {
+     "dt": 1.5,
+     "dtL": "divine treasure +50%",
+     "ext": [
+      [
+       "geto",
+       "Geto",
+       1.39,
+       "+39% summon ATK",
+       false,
+       "portraits/geto-tamamo.webp"
+      ],
+      [
+       "ds",
+       "Death Servant",
+       1.3,
+       "+30% Summon & DOT ATK"
+      ],
+      [
+       "dom",
+       "Fuko Shadow Domain",
+       1.3,
+       "+30% Summon ATK, Tamer Fuko needs 150M total DMG",
+       false
+      ]
+     ]
+    }
+   }
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-24T12:27:27.364446+00:00",
+  "updated_at": "2026-12-24T12:31:18.077+00:00"
+ }
+]
