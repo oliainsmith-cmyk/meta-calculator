@@ -7,6 +7,10 @@ const pulses=M=>M.pulses.length;
 const CASES=[
  // the owner's examples and the first 30 phrasings: understood, and the key effect present
  ["When in [Units name] RNG, enemies inflicted with [Status effect] take ?x Their damage ever 3s",(P,M)=>pulses(M)===1&&M.pulses[0].T===3&&P.unknown.length>0&&has(P,"dmg",f=>f.cond.some(c=>c.t==="inRange"&&c.unit==="self")&&f.cond.some(c=>c.t==="status"&&c.unk))],
+ // v7.9.1 extra hits on each attack, other wordings
+ ["attacks deal an additional 1x damage as [Void]",(P,M)=>Math.abs(M.dmgX-2)<1e-9&&M.apply.includes("Void")],
+ ["hits all enemies in range for 1x damage every attack",(P,M)=>Math.abs(M.dmgX-2)<1e-9],
+ ["each strike also deals 50% extra damage in the form of [Void]",(P,M)=>M.dmgX>1.4&&M.apply.includes("Void")],
  ["deal 100% of the units damage every 6s and apply despair",(P,M)=>M.pulses[0].x===1&&M.pulses[0].T===6&&M.kit.despair==="yes"&&full(P)],
  ["Deal 200% dmg ever 5s to all enemies in RNG and apply [Slow]",(P,M)=>M.pulses[0].x===2&&M.kit.slow==="yes"&&full(P)],
  ["every 10s deal x2 of this unit's ATK to all enemies in range",(P,M)=>M.pulses[0].x===2&&M.pulses[0].T===10],
