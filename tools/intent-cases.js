@@ -344,5 +344,299 @@ const CASES=[
  ["CAT Changes note: self per-upgrade stays a command",()=>!N("Increase this unit damage by 2% per upgrade").supportRaw.length],
  ["CAT negated category buff is removed",()=>CB("No longer increases the damage of [Fighter] units by 20%").P.fx.every(f=>f.t!=="buff")],
 ];
+
+// ===== v8.1 LEXIS 2 (literary agent, pass 2): the owner's free-form phrasings. Each: [mode, text, check]; U = Unique passive box (uqParse + uqModel),
+// N = Changes note (rwCmdParse). Synonyms, number words, typos, Discord fillers, passive voice, comparatives, lists, British spellings, notes.
+{ const LU={name:"Star Knight Almer"}, nr=(a,b,e)=>Math.abs(a-b)<(e||1e-3);
+ const UU=t=>{ const P=uqParse(t,LU), M=uqModel(P,LU); return {P,M,full:P.clauses.every(C=>C.ok==="full")&&!P.unparsed.length}; }, near=nr;
+ const D=x=>r=>nr(r.M.dmgX,x)&&r.full, S=x=>r=>nr(r.M.spaX,x)&&r.full, R=x=>r=>nr(r.M.rngX,x)&&r.full, AP=(...n)=>r=>n.every(k=>r.M.apply.includes(k))&&r.full;
+ const K=k=>r=>r.M.kit[k]==="yes"&&r.full, G=(...n)=>r=>n.every(k=>r.M.guarPass.includes(k))&&r.full, PU=(x,T)=>r=>r.M.pulses.some(p=>nr(p.x,x)&&p.T===T)&&r.full;
+ const FX=(t,f)=>r=>r.P.fx.some(x=>x.t===t&&(!f||f(x)))&&r.full, ALL=(...c)=>r=>c.every(f=>f(r)), FULL=r=>r.full, ROLE=k=>r=>r.M.roles.some(x=>x.startsWith(k))&&r.full;
+ const BUF=(st,p)=>FX("buff",f=>f.stat===st&&!f.neg&&(p==null||nr(f.pct,p))), ECON=ROLE("Economy"), GATE=n=>r=>r.P.fx.some(f=>f.gate&&f.gate.n===n)&&r.full, ALT=rule=>r=>r.P.intent.some(i=>i.rule===rule);
+ const NA=v=>n=>nr(n.atk||0,v)&&!n.left.length, NS=v=>n=>nr(n.spa||0,v)&&!n.left.length, NR=v=>n=>nr(n.rng||0,v)&&!n.left.length, NPL=(v,f)=>n=>n.plim===v&&(f==null||n.plFrom===f), NC=v=>n=>nr(n.cost||0,v);
+ const NALL=(...c)=>n=>c.every(f=>f(n)), NSUP=n=>(n.support.length+n.supportRaw.length)>0, NREM=n=>n.removed.length>0&&!n.atk&&!n.spa;
+ const LX2=[
+// A. own damage up
+["U","boosts its damage by 30%",D(1.3)],["U","ups damage by 30%",D(1.3)],["U","bumps damage up by 30%",D(1.3)],["U","damage is bumped by 30%",D(1.3)],
+["U","raises dmg by 30 percent",D(1.3)],["U","Increases damage by thirty percent",D(1.3)],["U","gives +30% dmg",D(1.3)],["U","grants itself 30% more damage",D(1.3)],
+["U","30% damage boost",D(1.3)],["U","a 30% boost to damage",D(1.3)],["U","damage boosted 30%",D(1.3)],["U","damage increased 30%",D(1.3)],["U","damage +30 %",D(1.3)],
+["U","dmg+30%",D(1.3)],["U","+30%dmg",D(1.3)],["U","30% more dmg",D(1.3)],["U","has 30% increased damage",D(1.3)],["U","deals 30% increased damage",D(1.3)],
+["U","deals 1.3 times damage",D(1.3)],["U","deals 130% damage",D(1.3)],["U","does 2x dmg",D(2)],["U","damage is doubled",D(2)],["U","doubles its damage",D(2)],
+["U","damage doubled",D(2)],["U","triples damage",D(3)],["U","its damage is tripled",D(3)],["U","damage is multiplied by 3",D(3)],["U","multiplies damage by 2.5",D(2.5)],
+["U","damage x 2",D(2)],["U","deals twice as much damage",D(2)],["U","deals five times the damage",D(5)],["U","increase damage by a factor of 2",D(2)],
+["U","increase damage twofold",D(2)],["U","100% more damage",D(2)],["U","damage increase of 50%",D(1.5)],["U","increases its overall damage by 300%",D(4)],
+["U","increase DMG by 300%",D(4)],["U","increase Damage by 300%",D(4)],["U","increase dmg by 5x",D(5)],["U","dmg buff 40%",D(1.4)],["U","40% dmg buff",D(1.4)],
+["U","dmg boost +40%",D(1.4)],["U","damage goes up 40%",D(1.4)],["U","damage rises to 140%",D(1.4)],["U","Damage: +40%",D(1.4)],["U","damage increased from 100% to 150%",D(1.5)],
+["U","gets a 40% damage bonus",D(1.4)],["U","+40% bonus damage",D(1.4)],["U","40% bonus dmg",D(1.4)],["U","gains a flat 40% damage",D(1.4)],["U","damage is boosted by 40 per cent",D(1.4)],
+// A2. own damage down
+["U","reduce damage by 20%",D(0.8)],["U","lowers damage by 20%",D(0.8)],["U","damage is reduced by 20%",D(0.8)],["U","-20% damage",D(0.8)],["U","20% less damage",D(0.8)],
+["U","deals 20% less damage",D(0.8)],["U","damage is halved",D(0.5)],["U","halves its damage",D(0.5)],["U","deals half damage",D(0.5)],["U","damage down 20%",D(0.8)],
+["U","nerf damage by 20%",D(0.8)],["U","damage nerfed by 20%",D(0.8)],["U","cuts damage by a quarter",D(0.75)],["U","loses 20% damage",D(0.8)],["U","deals 20% reduced damage",D(0.8)],
+// B. speed
+["U","attacks 20% faster",S(1.25)],["U","attacks twenty percent faster",S(1.25)],["U","attack speed increased by 20%",S(1.25)],["U","increases attack speed by 20%",S(1.25)],
+["U","20% faster attacks",S(1.25)],["U","20% faster attack speed",S(1.25)],["U","+20% atk speed",S(1.25)],["U","+20% aspd",S(1.25)],["U","SPA -20%",S(1.25)],
+["U","reduce SPA by 20%",S(1.25)],["U","SPA reduced by 20%",S(1.25)],["U","lowers SPA by 20%",S(1.25)],["U","20% lower SPA",S(1.25)],["U","SPA is 20% lower",S(1.25)],
+["U","attacks twice as fast",S(2)],["U","attacks 2x faster",S(2)],["U","attack speed doubled",S(2)],["U","doubles attack speed",S(2)],["U","doubles its attack speed",S(2)],
+["U","attacks 20% slower",S(1/1.2)],["U","SPA +20%",S(1/1.2)],["U","fire rate increased by 20%",S(1.25)],["U","shoots 20% faster",S(1.25)],["U","swings 20% faster",S(1.25)],
+["U","hits 20% faster",S(1.25)],["U","attack interval reduced by 20%",S(1.25)],["U","time between attacks reduced by 20%",S(1.25)],["U","SPA from 2 to 1.5",S(4/3)],
+["U","spa 2s -> 1.5s",S(4/3)],["U","20% quicker attacks",S(1.25)],["U","attacks 20% quicker",S(1.25)],["U","attack speed up 20%",S(1.25)],["U","attack speed +20 %",S(1.25)],
+["U","attacking 20% faster",S(1.25)],["U","SPA lowered by 20%",S(1.25)],["U","SPA decreased by 20%",S(1.25)],["U","SPA down 20%",S(1.25)],["U","SPA cut by 20%",S(1.25)],
+// C. range
+["U","increase range by 20%",R(1.2)],["U","+20% range",R(1.2)],["U","20% more range",R(1.2)],["U","range +20%",R(1.2)],["U","range increased by 20%",R(1.2)],
+["U","extends range by 20%",R(1.2)],["U","range up 20%",R(1.2)],["U","gains 20% range",R(1.2)],["U","has 20% more range",R(1.2)],["U","range boosted by 20%",R(1.2)],
+["U","widens its range by 20%",R(1.2)],["U","increase rng by 20%",R(1.2)],["U","20% bigger range",R(1.2)],["U","range is 20% larger",R(1.2)],["U","-10% range",R(0.9)],
+["U","reduce range by 10%",R(0.9)],["U","range doubled",R(2)],["U","range is doubled",R(2)],["U","range increased 20%",R(1.2)],["U","20% extra range",R(1.2)],
+// D. cost
+["U","reduce cost by 10%",ECON],["U","10% cheaper",ECON],["U","costs 10% less",ECON],["U","placement cost reduced by 10%",ECON],["U","upgrades are 10% cheaper",ECON],["U","cost -10%",ECON],
+["U","upgrade cost reduced by 10%",ECON],["U","10% cheaper to upgrade",ECON],["U","10% cheaper to place",ECON],
+// E. status apply
+["U","applies burn",AP("Burn")],["U","inflicts [Burn] on hit",AP("Burn")],["U","attacks inflict bleed",AP("Bleed")],["U","attacks burn enemies",AP("Burn")],["U","sets enemies on fire",AP("Burn")],
+["U","burns enemies on hit",AP("Burn")],["U","applies Burn and Bleed",AP("Burn","Bleed")],["U","applies burn, bleed and poison",AP("Burn","Bleed","Poison")],["U","applies [Burn] + [Bleed]",AP("Burn","Bleed")],
+["U","inflict burn & bleed on every attack",AP("Burn","Bleed")],["U","applys burn",AP("Burn")],["U","applies brun",AP("Burn")],["U","applies posion",AP("Poison")],["U","applies poision",AP("Poison")],
+["U","applies freeze to enemies",AP("Freeze")],["U","freezes enemies",AP("Freeze")],["U","stuns enemies for 2s",K("stun")],["U","stuns enemies for two seconds",K("stun")],
+["U","has a 20% chance to stun",K("stun")],["U","20% chance to stun enemies on hit",K("stun")],["U","slows enemies by 30%",K("slow")],["U","applies a 30% slow",K("slow")],
+["U","slows enemies",K("slow")],["U","enemies are slowed by 30%",K("slow")],["U","enemies in range move 30% slower",K("slow")],["U","applies fear",K("fear")],["U","terrifies enemies",K("fear")],
+["U","applies [Vulnerable]",K("vulnerable")],["U","makes enemies vulnerable",K("vulnerable")],["U","stops time for 3s",K("tstop")],["U","freezes time for 3s",K("tstop")],
+["U","applies knockback",AP("Knockback")],["U","knocks enemies back",AP("Knockback")],["U","apply burn",AP("Burn")],["U","inflicts bleeding",AP("Bleed")],["U","causes enemies to bleed",AP("Bleed")],
+["U","applies burn to enemies hit",AP("Burn")],["U","each attack applies burn",AP("Burn")],["U","every attack inflicts bleed",AP("Bleed")],["U","its hits burn",AP("Burn")],
+["U","poisons enemies",AP("Poison")],["U","applies the burn status",AP("Burn")],["U","applies the [Burn] effect",AP("Burn")],["U","inflicts the bleed debuff",AP("Bleed")],
+// F. enemies take more / deal less
+["U","enemies take 20% more damage",K("vulnerable")],["U","enemies in range take 20% more damage",K("vulnerable")],["U","enemies receive 20% more damage",K("vulnerable")],
+["U","increases damage taken by enemies by 20%",K("vulnerable")],["U","enemies take 20% increased damage",K("vulnerable")],["U","enemies take +20% damage",K("vulnerable")],
+["U","enemies deal 20% less damage",FX("weaken")],["U","weakens enemies by 20%",FX("weaken")],["U","enemies in range take 20% extra damage",K("vulnerable")],
+// G. ally buffs
+["U","increase the damage of allies in range by 20%",BUF("atk",20)],["U","allies in range deal 20% more damage",BUF("atk",20)],["U","buffs allies' damage by 20%",BUF("atk",20)],
+["U","nearby allies gain 20% damage",BUF("atk",20)],["U","boosts nearby units damage by 20%",BUF("atk",20)],["U","units in range get +20% dmg",BUF("atk",20)],
+["U","gives allies in range 20% more damage",BUF("atk",20)],["U","allies in range attack 20% faster",ROLE("Ally buff")],["U","increase allies' range by 10%",BUF("range")],
+["U","all units on the map deal 10% more damage",BUF("atk",10)],["U","buff all allies dmg by 10%",BUF("atk",10)],["U","reduce the SPA of allies in range by 10%",ROLE("Ally buff")],
+["U","allies in range have 10% lower SPA",ROLE("Ally buff")],["U","teammates in range deal 20% more damage",BUF("atk",20)],["U","units within range gain +20% damage",BUF("atk",20)],
+["U","grants allies in range +20% damage",BUF("atk",20)],["U","allies in its range get 20% more dmg",BUF("atk",20)],["U","+20% damage to allies in range",BUF("atk",20)],
+// H. periodic / triggers
+["U","every 10s deal 3x damage to all enemies in range",PU(3,10)],["U","every 10 seconds, deals 3x damage to enemies in range",PU(3,10)],
+["U","deals 3x damage to all enemies in range every 10s",PU(3,10)],["U","deals 3x damage to all enemies in range every ten seconds",PU(3,10)],
+["U","every 10s, hits all enemies in range for 3x damage",PU(3,10)],["U","once every 10s, deal 3x damage to all enemies in range",PU(3,10)],
+["U","each 10s deal 3x damage to all enemies in range",PU(3,10)],["U","every 10 sec deal 3x dmg to all enemies in range",PU(3,10)],
+["U","every 10secs deal 3x dmg to all enemies in range",PU(3,10)],["U","every half minute, deal 3x damage to all enemies in range",PU(3,30)],
+["U","every minute, deal 10x damage to all enemies",PU(10,60)],["U","every 2 mins deal 20x damage to all enemies",PU(20,120)],["U","every 10s deal 300% damage to all enemies in range",PU(3,10)],
+["U","every 5 attacks deal 2x damage",FULL],["U","every fifth attack deals 2x damage",FULL],["U","every 5th attack deals double damage",FULL],["U","every other attack deals double damage",FULL],
+["U","on every 3rd hit, deal 2x damage",FULL],["U","every 10 s deal 3x damage to all enemies in range",PU(3,10)],["U","deals 3x damage to every enemy in range every 10s",PU(3,10)],
+["U","+100% damage for 10s every 30s",FULL],["U","gains 100% damage for 10 seconds every 30 seconds",FULL],["U","every 30s, increase damage by 100% for 10s",FULL],
+["U","every 30s gain +100% dmg for 10s",FULL],["U","doubles damage for 10s every 30s",FULL],["U","every 30 seconds it doubles its damage for 10 seconds",FULL],
+// I. stacking
+["U","+5% damage per kill up to 50%",FULL],["U","gains 5% damage for each enemy killed, up to 50%",FULL],["U","each kill grants 5% damage (max 50%)",FULL],
+["U","gain 5% dmg on kill, stacking up to 50%",FULL],["U","+5% damage per kill, caps at 50%",FULL],["U","on kill gain 5% damage up to a max of 50%",FULL],
+["U","each kill gives +5% dmg, max 50%",FULL],["U","increase damage by 2% per upgrade",FULL],["U","+2% damage per upgrade",FULL],["U","+5% damage per kill (max 50%)",FULL],
+["U","+5% damage per kill, up to a maximum of 50%",FULL],["U","+5% damage per takedown up to 50%",FULL],["U","+5% dmg per kill capped at 50%",FULL],
+// J. gates
+["U","After 300 takedowns gain 100% damage",FX("self",f=>f.gate&&f.gate.n===300)],["U","after 300 kills, +100% damage",FX("self",f=>f.gate&&f.gate.n===300)],
+["U","once it reaches 300 takedowns, increase damage by 100%",FX("self",f=>f.gate&&f.gate.n===300)],["U","at 300 kills: +100% dmg",FX("self",f=>f.gate&&f.gate.n===300)],
+["U","after 300 tkds gain 100% dmg",FX("self",f=>f.gate&&f.gate.n===300)],["U","after 5 minutes gain 100% damage",FX("self",f=>f.gate&&f.gate.n===300)],
+["U","after 300s, damage +100%",FX("self",f=>f.gate&&f.gate.n===300)],["U","from wave 20, gain 100% damage",FX("self",f=>f.gate&&f.gate.g==="wave")],
+["U","starting at wave 20 increase damage by 100%",FX("self",f=>f.gate&&f.gate.g==="wave")],["U","from wave 20 onwards, +100% damage",FX("self",f=>f.gate&&f.gate.g==="wave")],
+["U","after 300 takedowns grant cosmic",FX("selfstatus",f=>f.name==="Cosmic"&&f.gate)],["U","after three hundred takedowns gain 100% damage",FX("self",f=>f.gate&&f.gate.n===300)],
+["U","after 300 takedowns, it gains 100% damage",FX("self",f=>f.gate&&f.gate.n===300)],["U","after 300 takedowns: +100% dmg",FX("self",f=>f.gate&&f.gate.n===300)],
+["U","after getting 300 kills gain 100% damage",FX("self",f=>f.gate&&f.gate.n===300)],["U","after 1k kills gain 100% damage",FX("self",f=>f.gate&&f.gate.n===1000)],
+// K. guarantees
+["U","[Critical] is guaranteed",G("Critical")],["U","guarantees [Critical]",G("Critical")],["U","critical is always guaranteed",G("Critical")],["U","[Critical] always procs",G("Critical")],
+["U","makes critical guaranteed",G("Critical")],["U","its [Critical] passive is guaranteed",G("Critical")],["U","100% chance to proc [Critical]",G("Critical")],["U","[Critical] has a 100% chance",G("Critical")],
+// L. negation / immunity
+["U","no longer applies burn",r=>!r.M.apply.includes("Burn")],["U","doesn't apply burn anymore",r=>!r.M.apply.includes("Burn")],["U","can't be stunned",ROLE("Resist")],
+["U","immune to stuns",ROLE("Resist")],["U","cannot be slowed",ROLE("Resist")],["U","unaffected by freeze",ROLE("Resist")],["U","is immune to stun and freeze",ROLE("Resist")],
+["U","does not apply bleed",r=>!r.M.apply.includes("Bleed")],["U","no longer deals 2x damage",r=>r.M.dmgX===1],["U","won't be stunned",ROLE("Resist")],["U","stun immune",ROLE("Resist")],
+["U","stun immunity",ROLE("Resist")],["U","immune to all crowd control",FULL],
+// M. conditional
+["U","deals 50% more damage to burning enemies",FULL],["U","+50% damage against burned enemies",FULL],["U","deals 2x damage to enemies with [Burn]",FULL],
+["U","deals 50% more damage to bosses",FULL],["U","deals 50% more damage against bosses",FULL],["U","+50% damage vs bosses",FULL],["U","deals 50% extra damage to stunned enemies",FULL],
+["U","if the enemy is burning, deal 50% more damage",FULL],["U","deals 50% more damage to enemies that are burning",FULL],["U","+50% dmg to bleeding targets",FULL],
+["U","does 50% more damage to slowed foes",FULL],["U","deals 50% more damage against enemies affected by burn",FULL],
+// N. parentheses / wiki / multi-sentence
+["U","Increases damage by 50% (max 3 stacks)",FULL],["U","Applies [Burn] (3s)",AP("Burn")],["U","Gains +20% damage (permanent)",D(1.2)],
+["U","This unit slams the ground every 10s, dealing 3x damage to all enemies in range. It also applies [Burn].",PU(3,10)],
+["U","Upon being placed, gain 50% damage for 30s.",FULL],["U","When placed, this unit gains 50% damage for 30s",FULL],
+["U","Every 10 seconds this unit unleashes a shockwave that deals 3x damage to all enemies in range.",PU(3,10)],
+["U","Passive: +30% damage. Also attacks 10% faster.",ALL(D(1.3),S(1/0.9))],["U","The unit deals 30% more damage.",D(1.3)],["U","This unit's damage is increased by 30%.",D(1.3)],
+// O. Discord style
+["U","imo it should do 2x dmg",D(2)],["U","tbh just give it +50% dmg",D(1.5)],["U","buff: +50% dmg",D(1.5)],["U","needs like 50% more dmg",D(1.5)],
+["U","should get 50% more damage and 10% more range",ALL(D(1.5),R(1.1))],["U","give it 20% faster attacks",S(1.25)],["U","make it attack 20% faster",S(1.25)],
+["U","make its spa 20% lower",S(1.25)],["U","make it apply burn",AP("Burn")],["U","lower its spa by 20% pls",S(1.25)],["U","pls buff dmg by 50%",D(1.5)],
+["U","just double its damage lol",D(2)],["U","dmg x2 fr",D(2)],["U","50% more dmg would be nice",D(1.5)],["U","ngl it needs +50% dmg",D(1.5)],["U","it needs 50% more damage tbh",D(1.5)],
+["U","give it like 50% more dmg",D(1.5)],["U","bro just give it 2x damage",D(2)],["U","+50% dmg imo",D(1.5)],["U","i think +50% dmg would be fair",D(1.5)],
+["U","should do double damage",D(2)],["U","it should attack 20% faster",S(1.25)],["U","make it deal 50% more damage",D(1.5)],["U","have it apply burn",AP("Burn")],
+["U","literally just give it burn",ROLE("Gains Burn")],["U","needs to apply bleed",AP("Bleed")],["U","could use +20% range",R(1.2)],
+// P. British / spellings
+["U","armour shred of 20%",FULL],["U","defence reduced by 20%",FULL],["U","paralyses enemies",K("stun")],["U","deals 50% more damage to paralysed enemies",FULL],
+["U","increase damage by 50% whilst [Burn] is active",FULL],["U","enemies' armour is reduced by 20%",FULL],["U","lowers enemy defence by 20%",FULL],["U","applies paralysis",K("stun")],
+// Q. comparatives
+["U","becomes 50% stronger",D(1.5)],["U","hits 50% harder",D(1.5)],["U","is 50% more powerful",D(1.5)],["U","damage is 1.5x higher",D(1.5)],["U","deals 1.5x more damage",D(1.5)],
+["U","50% stronger attacks",D(1.5)],["U","its attacks are 50% stronger",D(1.5)],["U","its attacks deal 50% more damage",D(1.5)],["U","hits twice as hard",D(2)],
+// R. lists
+["U","+50% dmg, +10% range and 20% faster attacks",ALL(D(1.5),R(1.1),S(1.25))],["U","increase damage by 50% and range by 10%",ALL(D(1.5),R(1.1))],
+["U","increase damage, range and attack speed by 10%",ALL(D(1.1),R(1.1),S(1/0.9))],["U","boosts dmg by 50% & range by 10%",ALL(D(1.5),R(1.1))],["U","+50% damage, +10% range",ALL(D(1.5),R(1.1))],
+["U","50% more damage plus 10% more range",ALL(D(1.5),R(1.1))],["U","damage +50%, range +10%, spa -10%",ALL(D(1.5),R(1.1),S(1/0.9))],["U","+50% damage & +10% range",ALL(D(1.5),R(1.1))],
+["U","increase damage by 50%, range by 10%",ALL(D(1.5),R(1.1))],["U","gains 50% damage and 10% range",ALL(D(1.5),R(1.1))],
+// S. magnitude words
+["U","increase damage by fifty percent",D(1.5)],["U","increase damage by a hundred percent",D(2)],["U","increase damage by one hundred and fifty percent",D(2.5)],
+["U","increase damage by half",D(1.5)],["U","increase damage by a quarter",D(1.25)],["U","increase damage by twenty-five percent",D(1.25)],["U","increase damage by 0.5x",D(1.5)],
+["U","increase damage by 1.5x",D(1.5)],["U","increase damage by twenty five percent",D(1.25)],["U","increase damage by 25 pct",D(1.25)],["U","increase damage by two hundred percent",D(3)],
+// T. rework commands (note)
+["N","Placement Limit from 3 > 2",NPL(2,3)],["N","placement limit 3 -> 2",NPL(2,3)],["N","placements 3>2",NPL(2,3)],["N","Placement: 3 > 2",NPL(2,3)],["N","placement limit 3 to 2",NPL(2,3)],
+["N","placement limit reduced to 2",NPL(2)],["N","reduce placement limit to 2",NPL(2)],["N","drop placement from 3 to 2",NPL(2,3)],["N","placement limit: 2",NPL(2)],["N","max placement 2",NPL(2)],
+["N","Placement 3→2",NPL(2,3)],["N","Placement Limit from three to two",NPL(2,3)],["N","change placement limit from 3 to 2",NPL(2,3)],["N","set placement limit to 2",NPL(2)],
+["N","placement limit is now 2",NPL(2)],["N","placement limit becomes 2",NPL(2)],["N","lower placement limit to 2",NPL(2)],["N","limit placements to 2",NPL(2)],["N","only 2 placements",NPL(2)],
+["N","can only place 2",NPL(2)],["N","placement limit 3 >> 2",NPL(2,3)],["N","placement limit 3 => 2",NPL(2,3)],["N","placement limit (3 > 2)",NPL(2,3)],["N","Placement Limit: 3 → 2",NPL(2,3)],
+["N","placement limit 3 - 2",NPL(2,3)],["N","placement limit 3 – 2",NPL(2,3)],["N","place limit 3 > 2",NPL(2,3)],["N","placement lim 3 > 2",NPL(2,3)],["N","Placement Limit 3 > 2 (was 3)",NPL(2,3)],
+["N","increase damage by 600%",NA(600)],["N","increase overall damage by 600%",NA(600)],["N","DMG increase 600%",NA(600)],["N","+600% DMG",NA(600)],["N","600% damage increase",NA(600)],
+["N","damage +600%",NA(600)],["N","Damage: +600%",NA(600)],["N","600% more damage",NA(600)],["N","increase dmg by 6x",NA(500)],["N","double damage",NA(100)],["N","damage x2",NA(100)],
+["N","damage doubled",NA(100)],["N","triple the damage",NA(200)],["N","reduce damage by 20%",NA(-20)],["N","nerf dmg by 20%",NA(-20)],["N","-20% dmg",NA(-20)],["N","20% less damage",NA(-20)],
+["N","reduce SPA by 10%",NS(-10)],["N","SPA -10%",NS(-10)],["N","attacks 10% faster",NS(-10)],["N","+10% attack speed",NS(-10)],["N","attack speed +10%",NS(-10)],["N","SPA from 2 to 1.8",NS(-10)],
+["N","spa 2 -> 1.8",NS(-10)],["N","lower spa by 10%",NS(-10)],["N","SPA reduced by 10%",NS(-10)],["N","increase range by 10%",NR(10)],["N","+10% range",NR(10)],["N","range +10%",NR(10)],
+["N","increase damage by fifty percent",NA(50)],["N","increase damage by 600% and reduce SPA by 10%",NALL(NA(600),NS(-10))],["N","Placement Limit from 3 > 2, +600% DMG, SPA -10%",NALL(NPL(2,3),NA(600),NS(-10))],
+["N","Placement Limit from 3 > 2\nincrease damage by 600%\nreduce SPA by 10%",NALL(NPL(2,3),NA(600),NS(-10))],["N","- Placement 3 > 2\n- +600% dmg\n- -10% spa",NALL(NPL(2,3),NA(600),NS(-10))],
+["N","• increase dmg by 600%",NA(600)],["N","damage buffed from 100% to 700%",NA(600)],["N","ATK +600%",NA(600)],["N","increase atk by 600%",NA(600)],["N","buff damage by 600%",NA(600)],
+["N","boost dmg by 600 percent",NA(600)],["N","inc dmg by 600%",NA(600)],["N","incr dmg 600%",NA(600)],["N","give it +600% damage",NA(600)],["N","it should get 600% more damage",NA(600)],
+["N","imo +600% dmg and 10% faster attacks",NALL(NA(600),NS(-10))],["N","no longer reduces SPA by 10%",n=>!n.spa&&n.removed.length],["N","cost reduced by 10%",NC(-10)],["N","10% cheaper",NC(-10)],
+["N","dmg +600% (all upgrades)",NA(600)],["N","+600% damage on all upgrades",NA(600)],["N","increase damage by 600% across all upgrades",NA(600)],["N","spa -10% on every upgrade",NS(-10)],
+["N","Placement Limit from 3 > 2 and damage x7",NALL(NPL(2,3),NA(600))],["N","increase damage by 600 %",NA(600)],["N","Increase Damage By 600%",NA(600)],["N","INCREASE DAMAGE BY 600%",NA(600)],
+["N","increase damage by 600%.",NA(600)],["N","increase damage by +600%",NA(600)],["N","damage increased by 600%",NA(600)],["N","damage is increased by 600%",NA(600)],["N","damage goes up by 600%",NA(600)],
+["N","up damage by 600%",NA(600)],["N","raise dmg 600%",NA(600)],["N","+600%dmg",NA(600)],["N","SPA - 10%",NS(-10)],["N","spa −10%",NS(-10)],["N","damage +600 %",NA(600)],
+["N","damage ×2",NA(100)],["N","damage *2",NA(100)],["N","2x damage",NA(100)],["N","x2 dmg",NA(100)],["N","dmg 2x",NA(100)],["N","make damage 7x",NA(600)],["N","damage → 7x",NA(600)],
+["N","spa 10% lower",NS(-10)],["N","10% lower spa",NS(-10)],["N","atk spd +10%",NS(-10)],["N","aspd +10%",NS(-10)],["N","attack speed increased by 10%",NS(-10)],["N","10% faster",NS(-10)],
+["N","dmg up 600%",NA(600)],["N","damage up by 600%",NA(600)],["N","+600 % damage",NA(600)],["N","Damage +600% | SPA -10%",NALL(NA(600),NS(-10))],["N","dmg+600%, spa-10%",NALL(NA(600),NS(-10))],
+["N","Placement Limit from 3 > 2; DMG +600%; SPA -10%",NALL(NPL(2,3),NA(600),NS(-10))],["N","Changes: +600% damage",NA(600)],["N","Buff: +600% damage",NA(600)],
+["N","Damage: 600% increase",NA(600)],["N","damage increase: 600%",NA(600)],["N","damage increase of 600%",NA(600)],["N","a 600% damage increase",NA(600)],["N","600% dmg buff",NA(600)],
+["N","damage buff of 600%",NA(600)],["N","+600% overall damage",NA(600)],["N","+600% Damage",NA(600)],["N","increase DMG by 600%",NA(600)],["N","Increase Damage by 600%",NA(600)],
+// passive voice
+["U","Damage is increased by 40% by this unit's passive",D(1.4)],["U","Its range is increased by 20%",R(1.2)],["U","Its SPA is reduced by 20%",S(1.25)],["U","SPA is lowered by 20%",S(1.25)],
+["U","Enemies are burned on hit",AP("Burn")],["U","Enemies hit are stunned for 2s",K("stun")],["U","Enemies in range are slowed by 30%",K("slow")],["U","Enemies are inflicted with [Bleed]",AP("Bleed")],
+["U","Allies in range are buffed by 20%",ROLE("Ally buff")],["U","Allies' damage is increased by 20%",BUF("atk",20)],["U","[Burn] is applied on hit",AP("Burn")],["U","Burn is applied to enemies on hit",AP("Burn")],
+["U","Its attacks are sped up by 20%",S(1.25)],["U","Its damage gets doubled",D(2)],["U","Damage will be increased by 40%",D(1.4)],["U","The unit's damage is boosted by 40%",D(1.4)],
+// apply = inflict
+["U","apply [Burn] and [Bleed] on every hit",AP("Burn","Bleed")],["U","apply bleed to all enemies in range",AP("Bleed")],["U","applies [Burn], [Bleed] and [Poison] on hit",AP("Burn","Bleed","Poison")],
+["U","applies burn/bleed",AP("Burn","Bleed")],["U","inflicts burn + bleed",AP("Burn","Bleed")],["U","applies both burn and bleed",AP("Burn","Bleed")],["U","applies burn as well as bleed and poison",AP("Burn","Bleed","Poison")],
+["U","attacks also apply burn",AP("Burn")],["U","attacks now inflict bleed",AP("Bleed")],["U","hits apply poison",AP("Poison")],["U","on hit: apply [Burn]",AP("Burn")],["U","On hit - apply burn",AP("Burn")],
+["U","Every hit applies [Burn]",AP("Burn")],["U","each hit inflicts [Bleed]",AP("Bleed")],["U","on attack apply burn",AP("Burn")],["U","when attacking, apply burn",AP("Burn")],["U","when it attacks, it applies burn",AP("Burn")],
+// owner conventions
+["U","attacks 50% faster",S(2)],["U","increase damage by 300%",D(4)],["U","increase overall by 50%",D(1.5)],["U","increase DMG by 50%",D(1.5)],["U","overall damage +50%",D(1.5)],["U","increase Damage by 50%",D(1.5)],
+["U","After 300 takedowns grant cosmic and 100% dmg increase",ALL(GATE(300),ROLE("Gains Cosmic"))],["U","after 300 takedowns guarantee [Critical]",GATE(300)],["U","after 300s gain [Cosmic]",GATE(300)],
+["U","after wave 30 gain 100% damage",GATE(30)],["U","after 50 attacks gain 100% damage",GATE(50)],["U","after 300 takedowns guarantee [Critical + Cosmic]",GATE(300)],
+// periodic / durations
+["U","every 15s, gains 50% dmg for 5s",FULL],["U","for 5s every 15s gain +50% damage",FULL],["U","every 15 seconds it gets +50% damage for 5 seconds",FULL],["U","+50% dmg every 15s for 5s",FULL],
+["U","every 20s stuns all enemies in range for 2s",K("stun")],["U","stuns all enemies in range for 2s every 20s",K("stun")],["U","every 20 seconds, freezes enemies in range for 3 seconds",AP("Freeze")],
+["U","every 30s timestops all enemies for 5s",K("tstop")],["U","every 60s, stop time for 5s",K("tstop")],["U","rewinds enemies every 30s",K("rewind")],["U","every 30s rewind all enemies in range",K("rewind")],
+["U","deals 50x damage to all enemies every 60s",PU(50,60)],["U","nukes all enemies for 50x damage every 60s",PU(50,60)],["U","every 60s, nuke the map for 50x damage",PU(50,60)],
+// number words / time words
+["U","every ten seconds deal three times damage to all enemies in range",PU(3,10)],["U","every twenty seconds deal 3x damage to all enemies in range",PU(3,20)],["U","every 1 minute deal 10x damage to all enemies",PU(10,60)],
+["U","every 1.5 minutes deal 10x damage to all enemies",PU(10,90)],["U","every 90 secs deal 10x damage to all enemies",PU(10,90)],["U","every 10 sec. deal 3x damage to all enemies in range",PU(3,10)],
+["U","every 10s: 3x damage to all enemies in range",PU(3,10)],["U","3x damage to all enemies in range every 10s",PU(3,10)],["U","every 10s, 300% dmg to all enemies in range",PU(3,10)],
+// chance
+["U","25% chance to deal 2x damage",FULL],["U","has a 25% chance to deal double damage",FULL],["U","25% chance on hit to stun",K("stun")],["U","each hit has a 25% chance to apply burn",FULL],
+["U","attacks have a 25% chance to stun enemies",K("stun")],["U","1 in 4 chance to stun",K("stun")],["U","sometimes stuns enemies",K("stun")],
+// conditional / bosses
+["U","deals 50% more damage to enemies with burn",FULL],["U","deals 50% more damage vs burning targets",FULL],["U","+50% damage to enemies inflicted with [Bleed]",FULL],["U","does 2x damage against stunned enemies",FULL],
+["U","does 2x dmg to bosses",FULL],["U","bosses take 20% more damage from this unit",FULL],["U","deals 50% more damage to enemies below 50% HP",FULL],["U","deals double damage to enemies under 30% hp",FULL],
+["U","deals 50% less damage to bosses",FULL],["U","deals 2x damage, but not to bosses",FULL],["U","deals 2x damage except against bosses",FULL],
+// negation
+["U","no longer slows enemies",r=>!r.M.kit.slow],["U","does not stun anymore",r=>!r.M.kit.stun],["U","stops applying burn",r=>!r.M.apply.includes("Burn")],["U","removes its [Burn]",FULL],
+["U","loses the [Burn] passive",FULL],["U","can no longer be stunned",ROLE("Resist")],["U","cannot be frozen or stunned",ROLE("Resist")],["U","is not affected by slow",ROLE("Resist")],
+// allies with different words
+["U","buffs all towers in range by 20%",ROLE("Ally buff")],["U","boosts every unit in its range by 20% damage",ROLE("Ally buff")],["U","allies within its range deal 20% more damage",BUF("atk",20)],
+["U","all other units in range gain 20% damage",ROLE("Ally buff")],["U","increases the damage of nearby towers by 20%",ROLE("Ally buff")],["U","grants +20% atk to nearby allies",ROLE("Ally buff")],
+["U","gives +20% attack speed to allies in range",ROLE("Ally buff")],["U","+20% range to allies in range",ROLE("Ally buff")],["U","provides 20% more damage to allies in range",ROLE("Ally buff")],
+["U","allies in range gain +20% dmg and +10% range",ROLE("Ally buff")],["U","allies in range have 20% more damage",BUF("atk",20)],["U","teammates nearby get +20% damage",ROLE("Ally buff")],
+// misc wiki style
+["U","Upon placement, this unit gains 50% damage.",FULL],["U","On placement: +50% damage for 20s",FULL],["U","When placed, all enemies in range are stunned for 3s",K("stun")],
+["U","Attacks ignore enemy defense",FULL],["U","Gains [Critical]",ROLE("Gains Critical")],["U","Gains the [Critical] passive",ROLE("Gains Critical")],
+["U","Has [Critical]",FULL],["U","Obtains critical",ROLE("Gains Critical")],["U","Receives the cosmic passive",ROLE("Gains Cosmic")],
+// typos / slang 2
+["U","incease dmg by 50%",D(1.5)],["U","reduse spa by 20%",S(1.25)],["U","applys brun on hit",AP("Burn")],["U","stuns enimies for 2 secnds",K("stun")],["U","dmg +50% n range +10%",ALL(D(1.5),R(1.1))],
+["U","50% more dmg w/ 10% more range",ALL(D(1.5),R(1.1))],["U","+50% dmg & +10% rng",ALL(D(1.5),R(1.1))],["U","dmg up 50 pct",D(1.5)],["U","+50 percent damage",D(1.5)],["U","fifty percent more damage",D(1.5)],
+["U","increse dmg by 50%",D(1.5)],["U","incrase damage by 50%",D(1.5)],["U","50% dmg incr",D(1.5)],["U","+50% dmg increase",D(1.5)],["U","50 % more damage",D(1.5)],
+// note 2
+["N","Damage: +600%; SPA: -10%; Placement: 3 > 2",NALL(NA(600),NS(-10),NPL(2,3))],["N","Buffs:\n- +600% damage\n- 10% faster attacks",NALL(NA(600),NS(-10))],
+["N","Nerf: placement limit 3 -> 2",NPL(2,3)],["N","PLACEMENT LIMIT FROM 3 > 2",NPL(2,3)],["N","placement limit from 3 to 2 and +600% dmg",NALL(NPL(2,3),NA(600))],["N","placement: 3→2, dmg: +600%",NALL(NPL(2,3),NA(600))],
+["N","damage x7",NA(600)],["N","7x damage",NA(600)],["N","7 times the damage",NA(600)],["N","damage multiplied by 7",NA(600)],["N","increase damage sevenfold",NA(600)],["N","seven times more damage",NA(600)],
+["N","half the damage",NA(-50)],["N","damage halved",NA(-50)],["N","halve damage",NA(-50)],["N","damage reduced by half",NA(-50)],["N","SPA halved",NS(-50)],["N","attacks twice as fast",NS(-50)],
+["N","double attack speed",NS(-50)],["N","attack speed doubled",NS(-50)],["N","20% slower attacks",NS(20)],["N","attacks 20% slower",NS(20)],["N","SPA +20%",NS(20)],
+["N","no longer has +600% damage",NREM],["N","remove the +600% damage",NREM],["N","don't increase damage by 600%",NREM],
+["N","increase damage by 600% and give allies in range +20% damage",NALL(NA(600),NSUP)],["N","apply burn on hit",NSUP],["N","make it stun on hit",NSUP],
+["N","every 10s deal 3x damage to all enemies in range",NSUP],["N","guaranteed [Critical]",n=>!n.atk],["N","+600% dmg (from 100% to 700%)",NA(600)],
+["N","dmg 100% → 700%",NA(600)],["N","damage 1x -> 7x",NA(600)],["N","damage from x1 to x7",NA(600)],["N","+600% DMG on every upgrade",NA(600)],["N","increase damage by 600% for all upgrades",NA(600)],
+["N","+600% damage to all upgrades",NA(600)],["N","+600% damage at all levels",NA(600)],["N","Placement Limit: 3 > 2.",NPL(2,3)],["N","placement limit decreased from 3 to 2",NPL(2,3)],["N","placement limit lowered 3 > 2",NPL(2,3)],
+["N","Placement limit goes from 3 to 2",NPL(2,3)],["N","placement limit: three → two",NPL(2,3)],["N","place limit: 2",NPL(2)],["N","placements: 2",NPL(2)],["N","2 placement limit",NPL(2)],["N","placement limit of 2",NPL(2)],
+// summons
+["U","summons a clone every 30s",ROLE("Summons")],["U","every 30s summon a [Shadow Soldier]",ROLE("Summons")],["U","spawns 3 minions every 20 seconds",ROLE("Summons")],
+["U","increase the damage of its summons by 20%",FULL],["U","summons deal 20% more damage",FULL],["U","its summons get +20% dmg",FULL],
+// economy
+["U","generates 500 cash every wave",ROLE("Economy")],["U","gives $500 per wave",ROLE("Economy")],["U","earns 500 money each wave",ROLE("Economy")],["U","+500 cash per wave",ROLE("Economy")],
+// healing/protection
+["U","allies in range take 20% less damage",FULL],["U","reduces damage taken by allies by 20%",FULL],["U","shields allies in range",FULL],
+// stacking ramps
+["U","gains 1% damage every second, up to 50%",FULL],["U","+1% dmg per second (max 50%)",FULL],["U","damage increases by 1% each second up to 50%",FULL],["U","every wave, gain 2% damage (max 40%)",FULL],
+["U","gains 2% damage per wave up to 40%",FULL],["U","+2% damage every wave, up to 40%",FULL],["U","stacks 2% damage per wave up to 40%",FULL],["U","each wave grants +2% damage, capped at 40%",FULL],
+["U","+10% damage per enemy in range",FULL],["U","gains 10% damage for each enemy in range",FULL],["U","+5% damage for each ally in range",FULL],["U","+5% dmg per unit in range",FULL],
+// manual
+["U","Manual: deal 50x damage to all enemies (60s cooldown)",FULL],["U","Manual ability: stun all enemies for 5s, 90s cooldown",FULL],["U","Active: +100% damage for 20s (cd 60s)",FULL],
+["U","[Manual] every 60s deal 50x damage to all enemies",FULL],["U","Ability: timestop all enemies for 5s. Cooldown: 120s",FULL],["U","once per game, deal 100x damage to all enemies",FULL],
+["U","one use: deal 100x damage to all enemies",FULL],["U","can be used once: nuke all enemies for 100x damage",FULL],
+// upgrade gates
+["U","at upgrade 5, gain 50% damage",FULL],["U","from upgrade 5 onwards, +50% damage",FULL],["U","[Upgrade 5] +50% damage",FULL],["U","on max upgrade, gain 50% damage",FULL],["U","when fully upgraded, +50% dmg",FULL],
+["U","at max level, increases damage by 50%",FULL],["U","once maxed, attacks 20% faster",FULL],
+// ambiguity (Did you mean)
+["U","increase SPA by 20%",ALT("spa")],["U","deals 50% damage",ALT("dealpct")],["U","cooldown reduced by 20%",ALT("cd")],
+// rewinds and timestops (owner: count them)
+["U","rewinds all enemies in range by 5s every 30s",K("rewind")],["U","every 30s, sends enemies back to the start",K("rewind")],["U","pushes enemies back to the spawn every 40s",FULL],
+["U","freezes time for all enemies for 5s every 60s",K("tstop")],["U","time stop for 5 seconds every 60s",K("tstop")],["U","timestops enemies for 5s",K("tstop")],["U","applies [Timestop] for 5s",K("tstop")],
+// enemy debuffs
+["U","enemies in range move 20% slower",K("slow")],["U","reduces enemy speed by 20%",K("slow")],["U","slows enemy movement by 20%",K("slow")],["U","enemies walk 20% slower",K("slow")],
+["U","reduces enemy healing by 50%",FULL],["U","prevents enemies from healing",FULL],["U","enemies can't heal",FULL],["U","reduce enemy max HP by 10%",FULL],["U","removes 10% of enemy max HP",FULL],
+["U","deals 5% of the enemy's max HP",FULL],["U","deals 10% max hp damage every 10s",FULL],["U","executes enemies below 10% HP",FULL],["U","instantly kills enemies under 10% hp",FULL],["U","kills non-boss enemies below 15% hp",FULL],
+// owner Changes-note commands mixed
+["N","Placement Limit from 3 > 2. Increase damage by 600%. Apply [Burn] on hit.",NALL(NPL(2,3),NA(600),NSUP)],
+["N","+600% dmg, apply burn on hit",NALL(NA(600),NSUP)],["N","+600% dmg and every 10s deal 3x damage to all enemies in range",NALL(NA(600),NSUP)],
+["N","+600% damage\n+5% damage per kill up to 50%",NALL(NA(600),NSUP)],["N","gains 40% damage",NA(40)],["N","gain 40% dmg",NA(40)],["N","it gets 40% damage",NA(40)],
+["N","after 300 takedowns grant cosmic",NSUP],["N","guarantee [Critical]",n=>!n.atk&&!n.left.length],["N","stun on hit",NSUP],["N","make it apply bleed",NSUP],
+["N","+600% damage but placement limit 3 > 2",NALL(NA(600),NPL(2,3))],["N","Placement Limit from 3 > 2 (it's too strong with 3)",NPL(2,3)],["N","nerf placement to 2",NPL(2)],["N","placement nerf 3 > 2",NPL(2,3)],
+["N","DMG: 600% increase\nSPA: 10% reduction",NALL(NA(600),NS(-10))],["N","Dmg +600% Spa -10% Rng +10%",NALL(NA(600),NS(-10),NR(10))],["N","+600% DMG / -10% SPA / +10% RNG",NALL(NA(600),NS(-10),NR(10))],
+["N","damage: 1x -> 7x",NA(600)],["N","SPA: 2s -> 1.8s",NS(-10)],["N","range: 20 -> 22",n=>n.rngAdd===2||near(n.rng||0,10)],["N","range +2",n=>n.rngAdd===2],["N","increase range by 2",n=>n.rngAdd===2],
+["U","guarantee [Critical + Cosmic]",G("Critical","Cosmic")],["U","guarantees critical and cosmic",G("Critical","Cosmic")],["U","[Critical] and [Cosmic] are guaranteed",G("Critical","Cosmic")],
+["U","makes [Critical] and [Cosmic] guaranteed",G("Critical","Cosmic")],["U","critical & cosmic always proc",G("Critical","Cosmic")],["U","guaranteed crit",G("Critical")],["U","always crits",G("Critical")],
+["U","every attack is a critical hit",G("Critical")],["U","all hits crit",G("Critical")],["U","100% crit chance",G("Critical")],
+["U","applies [Burn] or [Bleed]",FULL],["U","randomly applies burn or bleed",FULL],["U","applies either burn or bleed on hit",FULL],
+["U","Every 10s this unit deals 3x damage to all enemies in range and applies [Burn] to them.",PU(3,10)],
+["U","Passive: Increases damage by 20%. Manual: deal 50x damage to all enemies (90s cooldown).",FULL],
+["U","Gains 20% damage. Attacks apply [Bleed]. Every 30s, stuns all enemies in range for 2s.",ALL(D(1.2),AP("Bleed"),K("stun"))],
+["U","This unit attacks 20% faster and deals 30% more damage.",ALL(S(1.25),D(1.3))],["U","It deals 30% more damage and attacks 20% faster",ALL(S(1.25),D(1.3))],
+["U","Damage +30%. SPA -20%. Range +10%.",ALL(D(1.3),S(1.25),R(1.1))],["U","+30% dmg; -20% spa; +10% rng",ALL(D(1.3),S(1.25),R(1.1))],["U","+30% dmg | -20% spa | +10% rng",ALL(D(1.3),S(1.25),R(1.1))],
+["U","dmg +30%, spa -20%, rng +10%",ALL(D(1.3),S(1.25),R(1.1))],["U","30% dmg boost, 20% spa reduction, 10% range boost",ALL(D(1.3),S(1.25),R(1.1))],
+["U","after 300 takedowns gain [Cosmic]",ALL(GATE(300),ROLE("Gains Cosmic"))],["U","after 500 kills [Critical] becomes guaranteed",GATE(500)],["U","after 300 attacks gain 50% damage",GATE(300)],
+["U","after 120 seconds gain 50% damage",GATE(120)],["U","after 2 minutes, gain 50% damage",GATE(120)],["U","after two minutes, gain 50% damage",GATE(120)],["U","once wave 25 is reached, +50% dmg",FULL],
+["U","from wave twenty, gain 50% damage",FULL],["U","after 300 takedowns increase damage by 100%, after 500 takedowns increase damage by 200% instead",FULL],
+["U","slows enemies by 40%",K("slow")],["U","applies a 25% slow for 3s",K("slow")],["U","slow enemies in range by 25% for 3 seconds",K("slow")],["U","enemies hit are slowed by 25%",K("slow")],
+["U","inflicts [Slow] (25%)",K("slow")],["U","25% slow on hit",K("slow")],["U","slows by 25%",K("slow")],
+["U","Has a 10% chance to instantly kill non-boss enemies",FULL],["U","10% chance to execute enemies",FULL],
+["U","increase the damage of [Fighter] units in range by 20%",ROLE("Category buff")],["U","buffs [Fighter] allies by 20%",ROLE("Category buff")],["U","+20% damage to [Fighter] units in range",ROLE("Category buff")],
+["U","[Fighter] units in range deal 20% more damage",ROLE("Category buff")],["U","[Fighter] category units in range gain 20% damage",ROLE("Category buff")],
+["U","deal 2x damage to enemies inflicted with [Burn] or [Bleed]",FULL],["U","deals 2x damage to burned or bleeding enemies",FULL],
+["N","guarantee [Critical + Cosmic]",n=>!n.atk&&!n.left.length],["N","make cosmics guaranteed",n=>!n.atk&&!n.left.length],
+["N","SPA 3 > 2.5",n=>near(n.spa||0,-16.67,0.01)],["N","spa 3s → 2.5s",n=>near(n.spa||0,-16.67,0.01)],["N","Damage x7, SPA -10%",NALL(NA(600),NS(-10))],
+["N","+600% dmg. Also apply burn on hit.",NALL(NA(600),NSUP)],["N","+600% dmg\nGives allies in range +20% damage",NALL(NA(600),NSUP)],
+["N","Placement Limit from 3 > 2\n+600% DMG\nAfter 300 takedowns gain [Cosmic]",NALL(NPL(2,3),NA(600),NSUP)]
+ ];
+ LX2.forEach(([m,t,c])=>CASES.push(["LEXIS2 "+m+": "+t.replace(/\n/g," / "),()=>c(m==="U"?UU(t):rwCmdParse(t))]));
+ // Did-you-mean picks for the new ambiguity (bare "speed" reduced): default per box, the other reading when picked
+ const spd=(t,mode)=>{ const r=mode==="note"?rwCmdParse(t):UU(t), it=(mode==="note"?r.items:r.P.intent).find(i=>i.rule==="speed"); return {r,it}; };
+ CASES.push(["LEXIS2 speed: Unique box default = enemies slowed",()=>{ const {r,it}=spd("reduce speed by 20%"); return it&&it.alts.length===2&&it.pick===1&&r.M.kit.slow==="yes"&&r.M.spaX===1; }]);
+ CASES.push(["LEXIS2 speed: Unique box picked = attacks slower",()=>{ const {it}=spd("reduce speed by 20%"); const P=uqParse("reduce speed by 20%",LU,{[it.key]:0}), M=uqModel(P,LU); return nr(M.spaX,1/1.2)&&!M.kit.slow; }]);
+ CASES.push(["LEXIS2 speed: note default = SPA +20%",()=>{ const {r,it}=spd("-20% speed","note"); return it&&it.pick===0&&nr(r.spa,20); }]);
+ CASES.push(["LEXIS2 speed: note picked = enemies slowed (support)",()=>{ const {it}=spd("-20% speed","note"); const r=rwCmdParse("-20% speed",{[it.key]:1}); return !r.spa&&r.supportRaw.join()==="slow enemies by 20%"; }]);
+ CASES.push(["LEXIS2 speed: an increase has one reading",()=>!UU("+20% speed").P.intent.length&&nr(UU("+20% speed").M.spaX,1.25)]);
+ // real wiki wording kept (no reading change): "deal an extra x3 DMG to Boss enemy", "25x ATK + 15% Current Enemy Health", "randomly apply two debuffs"
+ CASES.push(["LEXIS2 keeps 'x3 bonus DMG to Boss enemy' an extra hit",()=>/an extra x3 DMG to Boss/.test(intentRewrite("This unit will deal x3 bonus DMG to Boss enemy",{}).text)]);
+ CASES.push(["LEXIS2 keeps '25x ATK + 15% Current Enemy Health'",()=>/ATK \+ 15%/.test(intentRewrite("Deal 25x ATK + 15% Current Enemy Health to all enemies",{}).text)]);
+ CASES.push(["LEXIS2 keeps 'randomly apply two debuffs'",()=>/randomly apply two debuffs/.test(intentRewrite("This unit's attacks will randomly apply two debuffs",{}).text)]);
+ CASES.push(["LEXIS2 'all allies in range' stays in range (not the map)",()=>{ const r=UU("buffs all allies in range by 20%"); return r.M.roles.includes("Ally buff")&&!r.M.kit.ubuff; }]);
+ CASES.push(["LEXIS2 note: negated plain command is removed, not applied",()=>{ const n=rwCmdParse("no longer reduces SPA by 10%"); return !n.spa&&n.removed.length===1; }]);
+ CASES.push(["LEXIS2 note: a triggered self change is not a command",()=>{ const n=rwCmdParse("+5% damage per kill up to 50%"); return !n.atk&&n.supportRaw.length===1; }]);
+}
 let fail=0; CASES.forEach(([l,chk])=>{ let ok=false; try{ ok=!!chk(); }catch(e){ console.log("  CRASH "+l+": "+e.message); } if(!ok){ fail++; console.log("FAIL  intent: "+l); } });
 console.log(`${CASES.length-fail}/${CASES.length} intent cases pass`); if(fail) process.exitCode=1;
