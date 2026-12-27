@@ -333,7 +333,10 @@ const CASES=[
  [X,"[Fire] tag units gain 20% damage",(P,M)=>catB(P,"Fire",20)&&clean(P)],
  [X,"all [Fire] tagged allies gain 20% damage",(P,M)=>catB(P,"Fire",20)&&clean(P)],
  [X,"Level up: +20% damage",(P,M)=>dmg(M,1.2)&&!gate(P,1)],
- [X,"fire 3 projectiles that deal 2x damage every 5s",(P,M)=>!has(P,"buff")&&pul(M,2,5)],
+ [X,"fire 3 projectiles that deal 2x damage every 5s",(P,M)=>!has(P,"buff")&&pul(M,2,5)], // v8.4 "damage to all elements" = its own damage against every element (not "to all enemies"); "in 75% of range"
+ [X,"deals 3x damage to all elements",(P,M)=>has(P,"self",f=>f.stat==="atk"&&f.x===3&&f.allEl)&&!M.pulses.length&&near(M.dmgX,3)],
+ [X,"second form: deals 2x damage against every element and 40% ATK every 4s in 50% of range",(P,M)=>has(P,"self",f=>f.x===2&&f.allEl)&&pul(M,0.4,4)&&has(P,"dmg",f=>f.rngPct===50)&&clean(P)],
+ [X,"Ability · Manual · Secondary passive: every 5s deal 50% ATK to all enemies in range. Big Slash (third form): deal 10x ATK to all enemies, 300s cooldown.",(P,M)=>has(P,"dmg",f=>f.trig.t==="every"&&f.cd==null)&&has(P,"dmg",f=>f.trig.t==="manual"&&f.cd===300&&(f.cond||[]).some(c=>c.t==="form"&&/third/.test(c.v)))],
 ];
 let fail=0; const V=process.argv.includes("-v"); CASES.forEach(([n,t,chk])=>{ let ok=false, P, M; const U={name:n}; try{ P=uqParse(t,U); M=uqModel(P,U); ok=!!chk(P,M,{U,t}); }catch(e){ console.log("  CRASH "+t+": "+e.message); }
  if(!ok||V){ if(!ok) fail++; console.log((ok?"ok    ":"FAIL  ")+n+" :: "+JSON.stringify(t)+"\n      fx="+JSON.stringify((P&&P.fx||[]).map(f=>[f.t,f.stat||f.k||f.name,f.pct!=null?f.pct:f.x,(f.els||f.cats||[]).join("/"),f.trig&&f.trig.t+(f.trig.v?":"+f.trig.v:""),f.gate&&f.gate.n,f.area])).slice(0,300)+"\n      rest="+JSON.stringify(P&&P.unparsed)+" notes="+JSON.stringify(P&&P.notes)+" dmgX="+(M&&M.dmgX)+" rngX="+(M&&M.rngX)+" apply="+JSON.stringify(M&&M.apply)+" kit="+JSON.stringify(M&&M.kit)); } });

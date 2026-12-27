@@ -436,6 +436,40 @@ const CASES=[
  ["critical hits apply [Bleed]",(P,M)=>/written on crits/.test(uqUnderstoodHTML(P,{model:M}))],
  ["every 20s, timestop all enemies for 5s",(P,M)=>M.kit.tstop==="yes"&&/25% of the time/.test(uqUnderstoodHTML(P,{model:M}))],
  ["enemies take +30% more damage from this unit for every 10 seconds they remain inside its range [Max: +300% DMG]",(P,M)=>!M.kit.vulnerable&&M.dmgX>2], // Zanto: its own damage, not a team debuff
+ // v8.4 MANUAL (needs activating; its cooldown / one use are its own) vs UNIQUE PASSIVE (runs on its own) vs passive-style inputs inside a manual
+ ...(()=>{ const SG=UQ_DATA["Soul God"].w, H=(P,M)=>uqUnderstoodHTML(P,{model:M}), cl=(P,re)=>P.clauses.find(C=>re.test(C.src)), F=(P,re)=>{ const C=cl(P,re); return C?C.fx:[]; }, fm=(f,v)=>(f.cond||[]).some(c=>c.t==="form"&&new RegExp(v,"i").test(c.v));
+  return [
+  // 1. cooldowns / one use stay with their own ability
+  [SG,(P,M)=>F(P,/^second form/).every(f=>f.cd==null&&!f.one)&&F(P,/^final form deal 75%/).every(f=>f.cd==null&&!f.one)], // secondary-passive pulses: no "(1300s CD) (one use)"
+  [SG,(P,M)=>F(P,/^Kurohitsugi/).every(f=>f.cd===390&&!f.one)], // Kurohitsugi: 390s, repeatable
+  [SG,(P,M)=>F(P,/^Full Incantation/).every(f=>f.one&&f.cd==null&&f.cond.some(c=>c.t==="req"))], // the one-use one (needs 3 uses of Kurohitsugi)
+  [SG,(P,M)=>F(P,/^Kyoka Suigetsu/).every(f=>f.cd==null&&!f.one&&fm(f,"placement"))&&F(P,/^Absolute Hypnosis/).every(f=>f.cd===1300&&!f.one&&fm(f,"third"))],
+  [SG,(P,M)=>M.kit.oneuse!=="yes"], // not "every key effect one use" any more
+  // 2. "third form deals 4x damage to all elements and 50% ATK every 5s in 75% of range": own x4 in that form + a 0.5x pulse with Vulnerable
+  [SG,(P,M)=>has(P,"self",f=>f.stat==="atk"&&f.x===4&&f.allEl&&fm(f,"third"))&&has(P,"self",f=>f.stat==="atk"&&f.x===4&&fm(f,"final"))&&!M.pulses.some(p=>p.x===4)],
+  [SG,(P,M)=>has(P,"dmg",f=>f.x===0.5&&f.trig.T===5&&f.rngPct===75&&f.apply.includes("Vulnerable")&&fm(f,"third"))&&has(P,"dmg",f=>f.x===0.75&&f.trig.T===5&&fm(f,"final"))&&has(P,"dmg",f=>f.x===0.25&&f.trig.T===5&&f.apply.includes("Vulnerable")&&fm(f,"second"))],
+  [SG,(P,M)=>near(M.dmgX,4)], // forms are exclusive: the best form's x4 counts once (not x4 · x4)
+  // 3. the form progression is understood
+  [SG,(P,M)=>P.unparsed.length===0&&full(P)],
+  [SG,(P,M)=>has(P,"form",f=>f.step==="count"&&f.n===4)&&has(P,"form",f=>f.step==="gate"&&f.upg.join()==="7,10,13")&&has(P,"form",f=>f.step==="each"&&f.upgN===3&&f.boost)&&has(P,"form",f=>f.step==="drop")],
+  [SG,(P,M)=>has(P,"form",f=>f.step==="stage"&&f.i===1&&f.fg.k==="chance"&&f.fg.p===50&&f.fg.T===15&&f.fg.n===3&&f.fg.exp===90&&f.stop)&&has(P,"form",f=>f.step==="stage"&&f.i===2&&f.fg.k==="dmg"&&f.fg.v==="2.5B")&&has(P,"form",f=>f.step==="stage"&&f.i===3&&f.fg.k==="time"&&f.fg.T===510&&f.toFinal)],
+  [SG,(P,M)=>!has(P,"switch")&&!has(P,"down")], // not "switch moves" / a stray downtime
+  // 4. labels: Manual / Passive / Passive while active / Form-gated
+  [SG,(P,M)=>{ const h=H(P,M); return /uq-kd-a[^>]*>Passive while active<\/b>[^]*?form I → II/.test(h)&&/uq-kd-p[^>]*>Passive<\/b><b class="uq-kd uq-kd-f"[^>]*>Form-gated: second form/.test(h)&&/uq-kd-m[^>]*>Manual<\/b><b class="uq-kd uq-kd-f"[^>]*>Form-gated: third form/.test(h)&&/uq-kd-m[^>]*>Manual<\/b><b class="uq-kd uq-kd-f"[^>]*>Form-gated: placement form/.test(h); }],
+  // general: the distinction both ways
+  ["Ability · Passive · When activated, deal 10x damage to all enemies [60s CD]",(P,M)=>has(P,"dmg",f=>f.trig.t==="manual"&&f.cd===60)&&/>Manual</.test(H(P,M))&&full(P)], // a passive text saying "when activated" = a manual effect
+  ["Ability · Passive · On activation: timestop all enemies for 10 seconds [120s CD]",(P,M)=>has(P,"cc",f=>f.trig.t==="manual"&&f.cd===120)],
+  ["Ability · Passive · Every 10s deal 2x damage to enemies in range. [Manual] Buff ATK by 2x for 30s [90s CD]",(P,M)=>has(P,"dmg",f=>f.trig.t==="every"&&f.cd==null)&&has(P,"self",f=>f.trig.t==="manual"&&f.cd===90)&&/>Passive</.test(H(P,M))&&/>Manual</.test(H(P,M))],
+  ["Ability · Passive · Every 10s deal 2x damage to enemies in range. Buff ATK by 2x for 30s when activated [90s CD]",(P,M)=>has(P,"dmg",f=>f.trig.t==="every"&&f.cd==null)&&has(P,"self",f=>f.trig.t==="manual"&&f.cd===90)],
+  ["Ability · Manual · Buff ATK by 2x for 30 seconds [100s CD]. Passively deals 50% ATK every 10s to all enemies in range",(P,M)=>has(P,"dmg",f=>f.trig.t==="every"&&f.cd==null&&!f.one)&&has(P,"self",f=>f.trig.t==="manual"&&f.cd===100)&&/>Passive while active</.test(H(P,M))&&/>Manual</.test(H(P,M))], // a manual's own timer: passive-style, not "manual on cooldown"
+  ["Ability · Manual · Once activated, every 5s deal 1x damage to enemies in range for 30 seconds [120s CD]",(P,M)=>!has(P,"dmg",f=>f.one)&&M.pulses[0]&&near(M.pulses[0].w,0.25)&&full(P)], // "once activated" is not "once" (one use); the pulse runs 30s of every 120s
+  ["Ability · Manual · Deal 5x damage to enemies in range. Secondary passive: every 5s deal 1x damage to all enemies in range. Rasengan: deal 20x damage to all enemies, one use. Chidori: deal 8x damage to all enemies, 200s cooldown.",(P,M)=>has(P,"dmg",f=>f.x===1&&f.trig.t==="every"&&f.cd==null&&!f.one)&&has(P,"dmg",f=>f.x===20&&f.trig.t==="manual"&&f.one&&f.cd==null)&&has(P,"dmg",f=>f.x===8&&f.trig.t==="manual"&&f.cd===200&&!f.one)], // named sub-abilities after a "Secondary passive:" are manuals again, each with its own limits
+  ["Ability · Manual · Manuals: - Gate One: Change move to [Burn] - Shield: Base Protection for 30 sec. - Big Bang: Deal 10x Total DMG to all enemies. [Req: 2.5B Total DMG] [One use]",(P,M)=>has(P,"protect",f=>!f.one&&!f.cond.some(c=>c.t==="req"))&&has(P,"dmg",f=>f.one&&f.cond.some(c=>c.t==="req"))], // King of Heroes [Treasures]: the limit is Enuma Elish's only
+  ["Ability · Manual · [Minazuki]: Summon Minazuki: Removes stun from units in range and Heals base by x1 this unit's ATK passively every 30seconds. [One use]",(P,M)=>has(P,"summon",f=>f.trig.t==="manual"&&f.one)&&has(P,"heal",f=>f.trig.t==="every"&&!f.one)], // Uno+: one summon, then it heals on its own
+  ["Ability · Manual · Passive : [Veil of Sunrise] Units in range have 50% chance to dodge attacks Manual : Deal 10x damage to all enemies in range.",(P,M)=>has(P,"dodge",f=>f.trig.t==="passive")&&has(P,"dmg",f=>f.trig.t==="manual")], // Violet+: a "Passive:" part of a Manual text runs on its own
+  ["Ability · Passive · Every 1 second deal 2x damage to enemies in range. Manual: Buff ATK by 3x for 60 seconds [200s CD]",(P,M)=>has(P,"dmg",f=>f.trig.t==="every"&&f.cd==null)&&has(P,"self",f=>f.trig.t==="manual"&&f.cd===200)],
+  ["Ability · Passive · Four forms. At upgrades 5 and 10 it evolves to the next form (I: after 120s; II: needs 1B damage dealt). Second form: deal 2x damage",(P,M)=>has(P,"form",f=>f.step==="stage"&&f.i===1&&f.fg.k==="time"&&f.fg.T===120)&&has(P,"form",f=>f.step==="stage"&&f.i===2&&f.fg.k==="dmg"&&f.fg.v==="1B")&&has(P,"form",f=>f.step==="gate"&&f.upg.join()==="5,10")],
+  ]; })(),
 ];
 let fail=0; CASES.forEach(([t,chk])=>{ let ok=false, P, M; try{ P=uqParse(t,U); M=uqModel(P,U); ok=!!chk(P,M); }catch(e){ console.log("  CRASH "+t+": "+e.message); }
  if(!ok){ fail++; console.log("FAIL  "+t+"\n      fx="+JSON.stringify((P&&P.fx||[]).map(f=>[f.t,f.x,f.pct,f.name||f.k||f.stat,f.trig&&f.trig.t])).slice(0,240)+" rest="+JSON.stringify(P&&P.unparsed)+"\n      M="+JSON.stringify(M&&{p:M.pulses,dmgX:M.dmgX,spaX:M.spaX,kit:M.kit,feat:M.feat,rm:M.remove,add:M.addPass}).slice(0,300)); } });

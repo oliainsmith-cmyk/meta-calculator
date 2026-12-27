@@ -342,7 +342,11 @@ const CASES=[
  ["CAT Changes note: owner text forwarded whole to the unique reader",()=>{ const C=N(OWNER_CAT.split("\n")[1]); return C.supportRaw.length===1&&!C.support.length; }],
  ["CAT Changes note: category buff counted from the note",()=>{ const M=rwUniqParse("",SM,{note:"Increase the damage of [Fighter] units in range by 20%"}); return M.kit.cbuff==="yes"&&M.roles.includes("Category buff ([Fighter])"); }],
  ["CAT Changes note: self per-upgrade stays a command",()=>!N("Increase this unit damage by 2% per upgrade").supportRaw.length],
- ["CAT negated category buff is removed",()=>CB("No longer increases the damage of [Fighter] units by 20%").P.fx.every(f=>f.t!=="buff")],
+ ["CAT negated category buff is removed",()=>CB("No longer increases the damage of [Fighter] units by 20%").P.fx.every(f=>f.t!=="buff")], // v8.4 manual vs passive wording
+ ["MAN 'once activated' is not 'once' (one use)",()=>{ const r=U("Ability · Manual · Once activated, every 10s deal 1x damage to enemies in range [60s CD]"); return r.has("dmg",f=>!f.one)&&r.full; }],
+ ["MAN 'when activated' in a passive text is a manual effect",()=>U("Ability · Passive · When activated, buff ATK by 2x for 20s [100s CD]").has("self",f=>f.trig.t==="manual"&&f.cd===100)],
+ ["MAN 'upon activation' in a passive text is a manual effect",()=>U("Ability · Passive · Upon activation, deal 5x damage to all enemies [80s CD]").has("dmg",f=>f.trig.t==="manual")],
+ ["MAN a passive text without activation words stays passive",()=>U("Ability · Passive · Buff ATK by 2x").has("self",f=>f.trig.t==="passive")],
 ];
 
 // ===== v8.1 LEXIS 2 (literary agent, pass 2): the owner's free-form phrasings. Each: [mode, text, check]; U = Unique passive box (uqParse + uqModel),
