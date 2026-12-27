@@ -16883,7 +16883,9 @@ function tbGives(u,R0){
  if(gx>1&&!(gx===3&&out.some(x=>x.k==="x"&&x.cats))){ const two=/(\d+)\s+random units/i.exec(wt), n=two?Number(two[1]):0; const v=n?1+(gx-1)*Math.min(1,n/5):gx; add("x",null,v,n?`x${gx} to ${n} random units (about x${v.toFixed(1)} each)`:`up to x${gx} to the team`); }
  if(bRow&&!lockT&&!out.some(x=>x.k==="x"&&!x.cats)) add("x",null,1+Number(bRow.strength)/10,`about x2 to the team (official Buffers #${bRow.pos})`);
  // category % buffers: Nathan's buffer chart, Leader[Mastermind]'s tags, the wiki category buff and the parser's ally-buff readings
- Object.entries(CAT_BUFFERS).forEach(([c,l])=>l.forEach(([n,p])=>{ if(/\(fused\)/i.test(n)) return; if(normUnitName(n)===nm) add("pct",[lc(c)],p,`+${p}% ${c}`); }));
+ // Leader[Mastermind]'s tags are its own text's four (Youth, Fighter, Genius, Flower of AWTD); the older buffer chart also lists it under Villain
+ const isMM=nm===normUnitName(CAT_BUFF_UNIVERSAL[0]);
+ Object.entries(CAT_BUFFERS).forEach(([c,l])=>l.forEach(([n,p])=>{ if(/\(fused\)/i.test(n)||isMM) return; if(normUnitName(n)===nm) add("pct",[lc(c)],p,`+${p}% ${c}`); }));
  if(nm===normUnitName(CAT_BUFF_UNIVERSAL[0])) MASTERMIND_TAGS.forEach(c=>add("pct",[lc(c)],CAT_BUFF_UNIVERSAL[1],`+${CAT_BUFF_UNIVERSAL[1]}% ${c}`));
  const bi=bufferInfo(u); if(bi&&bi.mult>1&&bi.mult<2) add("pct",[lc(bi.tag)],Math.round((bi.mult-1)*100),`+${Math.round((bi.mult-1)*100)}% ${bi.tag}`);
  if(R0.fx) R0.fx.forEach(f=>{ if(f.t!=="buff"||f.tgt!=="allies"||f.neg||(f.stat&&!/^(atk|dmg)$/.test(f.stat))) return; let v=f.pct!=null?Number(f.pct):f.x!=null?(Number(f.x)-1)*100:0; if(!(v>0)) return;
