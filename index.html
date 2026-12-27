@@ -13676,8 +13676,8 @@ function buildPowerCreep(){
  draw(); return wrap; }
 
 /* ----- Wave simulator ----- */
-const WS_DEF={h0:5000,g:1.17,late:50,g2:1.25,en:20,wt:20,boss:10,bossX:20,c0:6000,inc:1500,incW:300,prog:30,max:200};
-const WS_FIELDS=[["h0","Enemy HP, wave 1",100],["g","HP growth a wave (×)",0.01],["late","Late game from wave",1],["g2","Late HP growth a wave (×)",0.01],["en","Enemies a wave",1],["wt","Seconds a wave",1],["boss","Boss every N waves (0 off)",1],["bossX","Boss HP (× one enemy)",1],["c0","Starting cash",100],["inc","Cash a wave",100],["incW","Extra cash × wave number",10],["prog","Progressive (story) waves",1],["max","Waves to simulate",10]];
+const WS_DEF={h0:5000,g:1.17,late:50,g2:1.25,en:20,wt:20,boss:10,bossX:20,c0:6000,inc:1500,incW:300,prog:30,max:200,util:1,nukeCd:60,nukeHit:0.5,tsDur:10,tsCd:90,rwDur:5,rwCd:60};
+const WS_FIELDS=[["nukeCd","Nuke cooldown if not on file (s)",5],["nukeHit","Share of a wave a capped nuke hits",0.05],["tsDur","Timestop length if not on file (s)",1],["tsCd","Timestop cooldown if not on file (s)",5],["rwDur","Rewind time gained if not on file (s)",1],["rwCd","Rewind cooldown if not on file (s)",5],["h0","Enemy HP, wave 1",100],["g","HP growth a wave (×)",0.01],["late","Late game from wave",1],["g2","Late HP growth a wave (×)",0.01],["en","Enemies a wave",1],["wt","Seconds a wave",1],["boss","Boss every N waves (0 off)",1],["bossX","Boss HP (× one enemy)",1],["c0","Starting cash",100],["inc","Cash a wave",100],["incW","Extra cash × wave number",10],["prog","Progressive (story) waves",1],["max","Waves to simulate",10]];
 let _wsCfg=null, _wsTeam=[], _wsDraft=true;
 function wsCfg(){ if(!_wsCfg){ let s={}; try{ s=JSON.parse(localStorage.getItem("awtd_wsim_v1")||"{}")||{}; }catch(e){ s={}; } _wsCfg=Object.assign({},WS_DEF,s.cfg||{}); _wsTeam=Array.isArray(s.team)?s.team.slice(0,6):[]; if(s.draft===false) _wsDraft=false; } return _wsCfg; }
 function wsSave(){ try{ localStorage.setItem("awtd_wsim_v1",JSON.stringify({cfg:_wsCfg,team:_wsTeam,draft:_wsDraft})); }catch(e){} }
@@ -13694,6 +13694,18 @@ function wsGateSteps(u,rw,c,spa){ if(!rw||!String(rw.uniq||"").trim()) return []
   try{ uqGateW=function(g,inf){ return g&&g.g!=="upg"?(on.has(g.g+"|"+g.n)?1:0):orig(g,inf); }; v=val(rwUniqParse(rw.uniq,u,rw)); }catch(e){ v=base; } finally{ uqGateW=orig; }
   out.push({w:k?gs[k-1].w:0,m:Math.max(0.05,Math.min(10,v/base)),l:k?uqGateLabel(gs[k-1].g):"before any unlock"}); }
  return out; }
+// v8.0 (Nathan): Infinite is nuke-heavy because a nuke backs a unit up when its DPS falls off, and timestops / rewinds buy time. Read from the unit's
+// support kit (the nuke grade you set, timestop, rewind) and its ability text (cooldowns, durations, "ATK x100"). Uncapped nukes wipe whatever HP has
+// piled up once per cooldown; capped nukes deal a fixed hit (buffed ATK x their multiplier) that doesn't grow with enemy HP, so they fade late.
+const WS_NUKE_X={c1:300,c2:100,c3:40,c4:15};
+function wsUtil(u,raw,c){ let K=null; try{ K=kitFor(u,raw); }catch(e){ K=null; } if(!K||!K.items) return null; const I=K.items, w=wikiInfoFor(u)||{}, d=uqFor(u), wt=((d&&d.w)||"")+" "+(w.a||"")+" "+(NUKE_INFO[Object.keys(NUKE_INFO).find(n=>normUnitName(n)===normUnitName(u.name))]||"");
+ const cdOf=re=>{ const m=wt.match(re); return m?Number(m[1]):0; }, one=!!(I.oneuse&&I.oneuse.on), out={one};
+ if(I.nuke&&I.nuke.on&&K.nuke){ const g=K.nuke.k, unc=/^u/.test(g), xs=[...String(wt).matchAll(/ATK\s*[×x]\s*([\d.]+)/gi)].map(m=>Number(m[1])).filter(v=>v>0), mult=xs.length?Math.max(...xs):(WS_NUKE_X[g]||40);
+  const cd=cdOf(/(\d+)\s*s(?:ec(?:ond)?s?)?\s*(?:global\s*)?(?:cd|cooldown)/i)||cdOf(/cooldown\s*(?:of\s*)?(\d+)\s*s/i)||c.nukeCd;
+  out.nuke={g,l:K.nuke.l,unc,cd:unc&&g==="u3"?cd*2:cd,dmg:unc?0:(Number(raw.atk)||0)*mult*Math.max(1,(raw.pl||1)),mult}; }
+ if(I.tstop&&I.tstop.on){ const du=Math.min(30,cdOf(/time ?stop[^.]{0,50}?(?:for\s*)?(\d+)\s*s(?:ec(?:ond)?s?)?(?!\w)(?!\s*(?:global\s*)?(?:cd|cooldown))/i)||c.tsDur); out.ts={dur:du,cd:Math.max(du,cdOf(/time ?stop[^.]{0,80}?(\d+)\s*s\s*(?:global\s*)?cd/i)||c.tsCd)}; }
+ if(I.rewind&&I.rewind.on){ const du=Math.min(15,cdOf(/rewind[^.]{0,50}?(?:for\s*)?(\d+)\s*s(?:ec(?:ond)?s?)?(?!\w)(?!\s*(?:global\s*)?(?:cd|cooldown))/i)||c.rwDur); out.rw={dur:du,cd:Math.max(du,cdOf(/rewind[^.]{0,80}?(\d+)\s*s\s*(?:global\s*)?cd/i)||c.rwCd)}; }
+ return out.nuke||out.ts||out.rw?out:null; }
 function wsProfile(u,useDraft,c){ const m=objAll(), o=m[u.id]; if(!o||!o.raw||o.raw.nodmg||!(o.raw.field>0)) return null; c=c||wsCfg();
  let raw=o.raw, rows=bdRows(u), draft=false, steps=[], inf=(compFor(u)||{}).inf;
  if(useDraft&&rwWritten(u)){ try{ const md=reworkMods(u), W=md?whatIfScore(u,md):null, h=W&&W.map&&W.map[u.id]; if(h&&h.raw&&h.raw.field>0){ raw=h.raw; rows=bdRows(rwUnit(u,md)); draft=true; if(W.comp) inf=W.comp.inf1;
@@ -13703,20 +13715,26 @@ function wsProfile(u,useDraft,c){ const m=objAll(), o=m[u.id]; if(!o||!o.raw||o.
  const at=i=>{ if(!(qN>q0)) return F; return P0>0?P0+(F-P0)*(q[i]-q0)/(qN-q0):F*Math.max(0,q[i])/qN; };
  const buys=[], c0=Math.max(0,Number(rows[0].cost)||0); for(let k=0;k<pl;k++) buys.push({cost:c0,d:at(0)/pl});
  for(let i=1;i<rows.length;i++){ const dd=(at(i)-at(i-1))/pl; for(let k=0;k<pl;k++) buys.push({cost:Math.max(0,Number(rows[i].cost)||0),d:dd}); }
- return {u,F,P0,pl,buys,draft,steps,inf,total:buys.reduce((a,b)=>a+b.cost,0),early:!!raw.earlyUnknown}; }
+ return {u,F,P0,pl,buys,draft,steps,inf,total:buys.reduce((a,b)=>a+b.cost,0),early:!!raw.earlyUnknown,ut:c.util?wsUtil(u,raw,c):null}; }
 function wsSim(P,c){ P=P.filter(Boolean); const W=Math.max(1,Math.min(600,Math.round(c.max)||200)); if(!P.length) return null;
  const st=P.map(p=>({p,i:0,d:0})), pts=[]; let spent=0, back=0, keep=0, fail=0, over=0, pFail=0, maxW=0;
+ const U=P.map(p=>p.ut).filter(Boolean), tMul=1+Math.min(1,U.reduce((a,x)=>a+(x.ts&&!x.one?x.ts.dur/x.ts.cd:0)+(x.rw&&!x.one?x.rw.dur/x.rw.cd:0),0)), nk=U.filter(x=>x.nuke).map(x=>({n:x.nuke,one:x.one,last:-1e9,used:0})), nukes=[];
  for(let w=1;w<=W;w++){ let cash=wsCash(c,w)-spent;
   st.forEach(s=>{ if(s.i===0){ const b=s.p.buys[0]; if(b&&b.cost<=cash){ cash-=b.cost; spent+=b.cost; s.d+=b.d; s.i=1; } } });
   for(let guard=0;guard<5000;guard++){ let best=null, bv=-Infinity; st.forEach(s=>{ if(s.i===0) return; const b=s.p.buys[s.i]; if(!b||b.cost>cash) return; const v=b.cost>0?b.d/b.cost:1e15; if(v>bv){ bv=v; best=s; } }); if(!best) break; const b=best.p.buys[best.i]; cash-=b.cost; spent+=b.cost; best.d+=b.d; best.i++; }
   const dps=st.reduce((a,s)=>{ let mm=1; (s.p.steps||[]).forEach(x=>{ if(w>=x.w) mm=x.m; }); return a+Math.max(0,s.d)*mm; },0);
-  const need=wsNeed(c,w), dealt=dps*c.wt, ok=dealt>=need; back=Math.max(0,back+need-dealt);
+  const need=wsNeed(c,w); let dealt=dps*c.wt*tMul, nuked=0;
+  nk.forEach(N=>{ if(N.one&&N.used) return; const tw=w*c.wt; if(tw-N.last<N.n.cd) return; const left=back+need-dealt; if(left<=0) return; // fired only when it's needed
+   const hit=N.n.unc?left:Math.min(left,N.n.dmg*Math.max(0.05,c.nukeHit)*c.en); if(!(hit>0)) return; if(!N.n.unc&&hit<need*0.02) return; dealt+=hit; nuked+=hit; N.last=tw; N.used++; nukes.push({w,unc:N.n.unc}); });
+  const ok=dealt>=need; back=Math.max(0,back+need-dealt);
   if(!maxW&&st.every(s=>s.i>=s.p.buys.length)) maxW=w;
-  if(ok) keep=w; else if(!fail) fail=w; if(w<=c.prog&&back>0&&!pFail) pFail=w;
-  pts.push({w,need,dealt,dps,back});
+  if(ok&&!over) keep=w; else if(!ok&&!fail) fail=w; if(w<=c.prog&&back>0&&!pFail) pFail=w;
+  pts.push({w,need,dealt,dps,back,nuked});
   if(keep&&w>keep&&!over&&back>need) over=w;
   if(over&&w>=Math.max(c.prog,over+6)) break; }
- return {pts,keep,fail,over,pFail,maxW,W,end:pts.length,cost:P.reduce((a,p)=>a+p.total,0)}; }
+ return {pts,keep,fail,over,pFail,maxW,W,end:pts.length,cost:P.reduce((a,p)=>a+p.total,0),tMul,nukes,U}; }
+function wsUtilLine(S){ if(!S||!S.U||!S.U.length) return ""; const L=[]; S.U.forEach(x=>{ if(x.nuke){ const n=S.nukes.length; L.push((x.nuke.unc?"uncapped nuke":"capped nuke (ATK ×"+fmtNum(x.nuke.mult)+")")+" every "+fmtNum(x.nuke.cd)+"s"); } if(x.ts) L.push("timestop "+fmtNum(x.ts.dur)+"s / "+fmtNum(x.ts.cd)+"s"); if(x.rw) L.push("rewind "+fmtNum(x.rw.dur)+"s / "+fmtNum(x.rw.cd)+"s"); if(x.one) L.push("one use"); });
+ const nu=S.nukes.length, lateN=S.nukes.filter(n=>n.w>=40).length; return "Backed up by: "+[...new Set(L)].join(", ")+(nu?` · nuked ${nu} time${nu===1?"":"s"}${S.nukes.some(n=>!n.unc)&&!S.nukes.some(n=>n.unc)&&nu&&!lateN?" (early only: too weak for late HP)":""}`:" · the nuke never had to fire or was too weak to matter")+(S.tMul>1?` · ${Math.round((S.tMul-1)*100)}% more time a wave`:""); }
 function wsVerdict(S,c){ if(!S) return {inf:"–",prog:"–"}; const inf=!S.keep?"Never clears a wave alone":S.keep>=S.W?`Keeps up past wave ${S.W}`:`Keeps up until wave ${S.keep}`;
  const prog=S.pFail?`leaks from wave ${S.pFail} of ${c.prog} while upgrading`:`clears all ${c.prog} waves`; return {inf,prog}; }
 function wsChartHTML(S,c,steps){ if(!S||S.pts.length<2) return ""; const W=420,H=230,L=40,R=6,T=8,B=22, P=S.pts, lg=v=>Math.log10(Math.max(1,v)), xm=P[P.length-1].w;
@@ -13729,13 +13747,13 @@ function wsChartHTML(S,c,steps){ if(!S||S.pts.length<2) return ""; const W=420,H
  const gl=(steps||[]).filter(x=>x.w>0).map((x,i)=>vl(x.w,"#c084fc","unlock",null,36+12*i)).join("");
  return `<div class="h5-ch"><h4>Damage needed vs dealt, per wave</h4><svg class="pc-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Damage needed and damage dealt per wave">${pr}${gy}${gx}${gl}${vl(S.keep,"#34d399","keeps up "+S.keep,"l")}${S.over?vl(S.over,"#fbbf24","behind "+S.over,null,13):""}<path d="${path("need")}" fill="none" stroke="#f87171" stroke-width="2" stroke-dasharray="5 3"/><path d="${path("dealt")}" fill="none" stroke="#38bdf8" stroke-width="2.2"/></svg>
   <div class="h5-leg"><i style="background:#f87171"></i><em class="pc-lg">Needed (wave HP)</em><i style="background:#38bdf8"></i><em class="pc-lg">Dealt (DPS × ${c.wt}s)</em><span>log scale</span></div></div>`; }
-function wsAssumptions(c){ return `HP of one enemy = ${fmtNum(c.h0)} × ${c.g}<sup>wave−1</sup>, growing ×${c.g2} a wave from wave ${c.late} (where nukes take over), × ${c.en} enemies${c.boss>0?`, plus a ${c.bossX}× boss every ${c.boss} waves`:""}. Damage dealt = DPS × ${c.wt}s; anything left carries to the next wave. Cash: ${fmtNum(c.c0)} to start, then ${fmtNum(c.inc)} + ${fmtNum(c.incW)} × wave each wave, spent on placements then the best DPS per cash. The app has no real enemy HP or cash data: these defaults are tuned so a mid-roster unit keeps up into the 40s, and are yours to change. Damage only: timestops, rewinds, slows, nukes, farms and buffs to other units are not counted.`; }
+function wsAssumptions(c){ return `HP of one enemy = ${fmtNum(c.h0)} × ${c.g}<sup>wave−1</sup>, growing ×${c.g2} a wave from wave ${c.late} (where nukes take over), × ${c.en} enemies${c.boss>0?`, plus a ${c.bossX}× boss every ${c.boss} waves`:""}. Damage dealt = DPS × ${c.wt}s; anything left carries to the next wave. Cash: ${fmtNum(c.c0)} to start, then ${fmtNum(c.inc)} + ${fmtNum(c.incW)} × wave each wave, spent on placements then the best DPS per cash. The app has no real enemy HP or cash data: these defaults are tuned so a mid-roster unit keeps up into the 40s, and are yours to change. ${c.util?`Nukes, timestops and rewinds count (from each unit's support kit and ability text): an uncapped nuke wipes the HP that has piled up, once per cooldown (${c.nukeCd}s if none is on file; twice as long when it needs a damage requirement first); a capped nuke hits for buffed ATK × its multiplier (e.g. ×100) across ${Math.round(c.nukeHit*100)}% of a wave, which stays the same while HP grows, so it fades late; nukes only fire when the team is falling behind. Timestops (${c.tsDur}s every ${c.tsCd}s by default) and rewinds (${c.rwDur}s every ${c.rwCd}s) add their share of time to every wave. One-use abilities fire once.`:"Nukes, timestops and rewinds are switched off."} Slows, farms and buffs to other units are not counted.`; }
 function wsTableHTML(S,P,c){ const v=wsVerdict(S,c); return `<div class="ws-kv"><div><small>Infinite</small><b>${S&&S.keep?S.keep>=S.W?S.W+"+":S.keep:"0"}</b><em>${esc(v.inf)}</em></div><div><small>Falls behind</small><b>${S&&S.over?S.over:"–"}</b><em>${S&&S.over?"more than a wave of HP leaks":"not within "+(S?S.end:0)+" waves"}</em></div><div><small>Progressive</small><b>${S&&S.pFail?"wave "+S.pFail:"clear"}</b><em>${esc(v.prog)}</em></div></div>
-  <div class="wk-note" style="margin-top:6px;">Max DPS ${v4Short(P.reduce((a,p)=>a+p.F,0))} · full upgrades cost ${v4Short(S?S.cost:0)}${S&&S.maxW?`, all bought by wave ${S.maxW}`:", not all bought in the run"}${P.some(p=>p.early)?" · early upgrade rows missing on file, so the first row is treated as placement":""}</div>`; }
+  <div class="wk-note" style="margin-top:6px;">Max DPS ${v4Short(P.reduce((a,p)=>a+p.F,0))} · full upgrades cost ${v4Short(S?S.cost:0)}${S&&S.maxW?`, all bought by wave ${S.maxW}`:", not all bought in the run"}${P.some(p=>p.early)?" · early upgrade rows missing on file, so the first row is treated as placement":""}${wsUtilLine(S)?"<br>"+esc(wsUtilLine(S)):""}</div>`; }
 // Stats tab card: summary on open, chart on expand
 function wsCardHTML(u){ let P=null; try{ P=wsProfile(u,false); }catch(e){ P=null; } if(!P) return ""; const c=wsCfg(), S=wsSim([P],c), v=wsVerdict(S,c);
  let d=""; if(rwWritten(u)){ try{ const Q=wsProfile(u,true); if(Q&&Q.draft){ const S2=wsSim([Q],c), v2=wsVerdict(S2,c); d=`<div class="ws-dr">${RW_TAG_IC} With the draft: <b>${esc(v2.inf)}</b> · ${esc(v2.prog)}</div>`; } }catch(e){} }
- return `<div class="card ws-card"><h3>Wave simulator</h3><div class="ws-sum"><b>${esc(v.inf)}</b> alone (Infinite) · Progressive: ${esc(v.prog)}${S&&S.over?` · falls behind from wave ${S.over}`:""}${P.inf!=null?`<small>Analyst Infinite rating ${fmtNum(P.inf)}/5 counts utility too; this is damage only.</small>`:""}</div>${d}
+ return `<div class="card ws-card"><h3>Wave simulator</h3><div class="ws-sum"><b>${esc(v.inf)}</b> alone (Infinite) · Progressive: ${esc(v.prog)}${S&&S.over?` · falls behind from wave ${S.over}`:""}${wsUtilLine(S)?`<small>${esc(wsUtilLine(S))}</small>`:`<small>No nuke, timestop or rewind: damage alone.</small>`}${P.inf!=null?`<small>Analyst Infinite rating ${fmtNum(P.inf)}/5.</small>`:""}</div>${d}
   <details class="ws-x" data-wsu="${esc(u.id)}"><summary>Show the wave chart</summary><div class="ws-body"></div></details></div>`; }
 function wsFillCard(det){ const body=det.querySelector(".ws-body"); if(!body||body.firstChild) return; const u=state.units.find(x=>x.id===det.dataset.wsu); if(!u) return;
  const c=wsCfg(), P=wsProfile(u,false), S=wsSim([P],c); let h=wsTableHTML(S,[P],c)+wsChartHTML(S,c,[]);
