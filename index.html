@@ -2165,6 +2165,20 @@ body.v4-el .pf-box{box-shadow:0 0 0 1px color-mix(in srgb,var(--elc) 45%,transpa
 .pf5-hero{position:relative;border:1px solid var(--t-line);border-radius:var(--r-l);overflow:hidden;padding:20px 20px 0;background:var(--t-surface);margin-bottom:0;}
 .pf5-bg{position:absolute;inset:0;background:var(--art,none) center 18%/cover no-repeat;opacity:.16;filter:blur(18px) saturate(1.3);transform:scale(1.2);} .pf5-hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,transparent 30%,var(--bg) 120%),linear-gradient(90deg,color-mix(in srgb,var(--tc) 14%,transparent),transparent 55%);pointer-events:none;}
 .pf5-hero>*{position:relative;z-index:1;} .pf5-id{display:flex;gap:18px;align-items:flex-end;flex-wrap:wrap;} .pf5-ic .wk-icon{width:104px;height:104px;border-radius:var(--r-l);box-shadow:0 0 0 2px var(--rc),0 14px 30px -12px rgba(0,0,0,.7);} .pf5-who{flex:1;min-width:220px;display:flex;flex-direction:column;gap:8px;}
+.bt-form{display:flex;flex-wrap:wrap;gap:8px;align-items:center}.bt-form select,.bt-form input{min-width:0;flex:1 1 110px;max-width:100%}.bt-form input{flex:0 1 80px}.bt-form .btn{flex:0 0 auto}
+.bt-now{font-size:12.5px;color:var(--t-mut,#9ca3af);margin:8px 0 0}.bt-out:not(:empty){margin-top:10px}
+.bt-prog{height:4px;border-radius:4px;background:rgba(255,255,255,.08);overflow:hidden;margin:4px 0 6px}.bt-prog i{display:block;height:100%;background:var(--accent,#7c9cff);transition:width .2s}
+body.no-anim .bt-prog i{transition:none}.bt-pl,.bt-miss{display:block;font-size:11.5px;color:var(--t-mut,#9ca3af);margin-top:6px}
+.bt-route{border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:10px 12px;margin-top:8px;background:rgba(255,255,255,.02)}.bt-route.best{border-color:color-mix(in srgb,var(--accent,#7c9cff) 45%,transparent)}
+.bt-rh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.bt-rh b{font-size:14px;overflow-wrap:anywhere}.bt-tag{font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;background:color-mix(in srgb,var(--accent,#7c9cff) 20%,transparent);color:var(--accent,#7c9cff)}
+.bt-sub{display:block;color:var(--t-mut,#9ca3af);font-size:11.5px;margin-top:2px}.bt-res{font-size:12.5px;margin:6px 0 2px;font-variant-numeric:tabular-nums}
+.bt-li{font-size:12px;color:var(--t-mut,#cbd5e1);margin-top:3px;overflow-wrap:anywhere}.bt-li em{font-style:normal;font-weight:600;color:var(--t-txt,#e5e7eb);margin-right:4px}.bt-li.dn em{color:#f87171}.bt-li.up em{color:#4ade80}
+.bt-apply{margin-top:8px;width:100%}
+.dp-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid rgba(255,255,255,.06)}.dp-row:first-child{border-top:0}.dp-l{flex:1;min-width:0}.dp-l b{display:block;font-size:13px}.dp-l small{display:block;font-size:11.5px;color:var(--t-mut,#9ca3af);overflow-wrap:anywhere}
+.dp-r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.dp-r b{font-size:14px}.dp-r b.dn{color:#f87171}.dp-r small{display:block;font-size:11px}.dp-k{display:block;font-style:normal;font-size:10px;color:var(--t-mut,#9ca3af);text-transform:uppercase;letter-spacing:.04em}
+.dp-row.frag .dp-l b{color:#fbbf24}.dp-warn{font-size:12.5px;padding:8px 10px;border-radius:10px;background:rgba(248,113,113,.12);color:#fecaca;margin-bottom:6px}.dp-warn.soft{background:rgba(251,191,36,.12);color:#fde68a}
+.dp-rev{margin-top:10px;padding-top:10px;border-top:1px solid rgba(255,255,255,.1)}.dp-h{font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--t-mut,#9ca3af);margin-bottom:6px}
+.dm-prov+.dm-prov{border-top:1px solid rgba(255,255,255,.06)}.dm-prov .pt-row{border-top:0}.dm-pout{padding:0 4px 8px 54px}.dm-pout .pt-row .sim-ic{width:32px;height:32px;flex-basis:32px}
 .dst .card{margin-bottom:12px}.dst-head{display:grid;gap:12px}
 .dst-big small{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--t-mut,#9ca3af)}.dst-big b{font-size:34px;font-weight:900;line-height:1.1}.dst-big span{margin-left:8px;font-size:12px;color:var(--t-mut,#9ca3af);font-variant-numeric:tabular-nums}
 .dst-kv{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}.dst-kv>div{padding:8px 10px;border-radius:10px;background:rgba(255,255,255,.04);border:1px solid var(--t-line)}.dst-kv small{display:block;font-size:10.5px;color:var(--t-mut,#9ca3af)}.dst-kv b{font-size:15px;font-variant-numeric:tabular-nums}.dst-kv em{display:block;font-style:normal;font-size:11px;font-weight:700}
@@ -5541,8 +5555,11 @@ function stdBuffsFor(u,catsOv){ // catsOv (v7.5): a unit-like summon's own categ
  cats.forEach(c=>{ const e=STD_CATBUFF.cat[c]; if(e&&e[0]>cp){ cp=e[0]; catBy=e[1]+" ("+e[0]+"% "+c+")"; } });
  // Manual buffers: All Might+ (x1.25 to every unit) and Blood Queen+ (x1.3 to Bloody Hunt, themselves included). Dr Stone +30% only if switched on.
  const bh=cats.some(c=>/^bloody hunt$/i.test(c)), dr=!!state.stdDr, am=!!state.stdAm;
- const exBy=(am?["All Might+ x1.25"]:[]).concat(bh?["Blood Queen+ x1.3"]:[]).concat(dr?["Dr Stone +30%"]:[]).join(", ");
- return {buf,bufBy,cat:1+cp/100,catBy,ex:1,exBy,am,bq:bh,dr};
+ const D=u&&u._depOff; let am2=am, bh2=bh, dr2=dr; // v7.10 dependency map: a what-if copy can switch off one assumed buffer (u._depOff, set by rwUnit from mods.depOff)
+ if(D){ if(D.buf==="all"){ buf=1; bufBy="No buffer (removed for the dependency check)"; } else if(D.buf==="cat"&&buf>STD_BUFFERS.universal.x){ buf=STD_BUFFERS.universal.x; bufBy=STD_BUFFERS.universal.by; }
+  if(D.cat){ cp=0; catBy="No category buffer (removed for the dependency check)"; } if(D.am) am2=false; if(D.bq) bh2=false; if(D.dr) dr2=false; }
+ const exBy=(am2?["All Might+ x1.25"]:[]).concat(bh2?["Blood Queen+ x1.3"]:[]).concat(dr2?["Dr Stone +30%"]:[]).join(", ");
+ return {buf,bufBy,cat:1+cp/100,catBy,ex:1,exBy,am:am2,bq:bh2,dr:dr2};
 }
 // Every damage ability on at full uptime (max potential); luck-based jackpots left out; in a group of alternatives the best one wins.
 // Uptime you've confirmed is full in practice (e.g. Maki's Heavenly Restriction after early game).
@@ -5561,7 +5578,7 @@ const TRAIT_PREF={"Snake Witch":["momentum"],"Ado [Dream Knight]":["momentum"],"
 function traitPrefFor(u){ if(u&&u.traitPref) return [u.traitPref]; const k=u&&Object.keys(TRAIT_PREF).find(n=>normUnitName(n)===normUnitName(u.name)); return k?TRAIT_PREF[k]:null; }
 function stdScoreCalc(u){
  const sb=stdBuffsFor(u);
- const base=Object.assign(bdDefaults(u),{up:999,lvl:SCORE_STD.lvl,mod:true,lOn:true,lAtk:SCORE_STD.lead,lSpa:0,lRng:0,lCost:0,cOn:true,cMult:sb.buf,sOn:true,sMult:sb.cat,aOn:false,purOn:false,absOn:false,amOn:sb.am,bqOn:sb.bq,drOn:sb.dr});
+ const base=Object.assign(bdDefaults(u),{up:999,lvl:SCORE_STD.lvl,mod:true,lOn:!(u._depOff&&u._depOff.lead),lAtk:SCORE_STD.lead,lSpa:0,lRng:0,lCost:0,cOn:true,cMult:sb.buf,sOn:true,sMult:sb.cat,aOn:false,purOn:false,absOn:false,amOn:sb.am,bqOn:sb.bq,drOn:sb.dr});
  const sets=uqMaxSets(u), defSet=uqList(u,true).filter(a=>a.on), w=wikiInfoFor(u)||{}, plBase=Math.max(1,parseInt((u.game&&u.game.plim)||w.pl)||1), ext=sb.ex>1?{atkX:sb.ex}:undefined;
  let best=null; const tp=traitPrefFor(u);
  TRAIT_DATA.filter(T=>!tp||tp.includes(T.id)).forEach(T=>{ const b=Object.assign({},base,{trait:T.id,tOn:T.id!=="none"}); const pl=(b.tOn&&(T.plim1||T.honored))?1:plBase;
@@ -5758,7 +5775,7 @@ const NODMG_UNITS={"Kira":"No damage of their own: Death Note kills instead of a
 function nodmgFor(u){ const k=u&&Object.keys(NODMG_UNITS).find(n=>normUnitName(n)===normUnitName(u.name)); return k?NODMG_UNITS[k]:null; }
 function objRaw(u,catMap){
  let S=null; try{ S=stdScoreCalc(u); }catch(e){ S=null; }
- const sumD=smTierDps(u); if(sumD>0&&S&&S.r&&S.r.dps>0) S=Object.assign({},S,{r:Object.assign({},S.r,{dps:(S.r.dps||0)+sumD})});
+ const sumD=(u._depOff&&u._depOff.sm&&S&&S.r&&S.r.dps>0)?0:smTierDps(u); if(sumD>0&&S&&S.r&&S.r.dps>0) S=Object.assign({},S,{r:Object.assign({},S.r,{dps:(S.r.dps||0)+sumD})});
  else if(sumD>0){ const SS=smFor(u), sol=SS.s.find(x=>x.solo)||SS.s[0], w0=wikiInfoFor(u)||{}; // units that deal no damage themselves (Tamer Fuko): rated on their summons alone
   S={r:{dps:sumD,rng:sol.rng||0,spa:sol.spa||0,atk:0,pnames:[]},pl:Math.max(1,parseInt((u.game&&u.game.plim)||w0.pl)||1),place:0,trait:"Divine Treasure",sb:stdBuffsFor(u),uqOn:[],earlyUnknown:true}; }
  // v7.2: timed damage from the unique ability (uqRealFor), applied before calibration so a known in-game DPS still wins
@@ -5821,7 +5838,7 @@ function rwUnit(u,mods){ mods=mods||{}; const c=Object.assign({},u), aA=1+(Numbe
  const pl=parseInt(mods.plim); if(pl>0){ c.game=Object.assign({},u.game||{},{plim:pl}); c._plOv=pl; c.build=Object.assign({},u.build||bdDefaults(u),{pl:pl}); }
  if(mods.swap&&((mods.swap.from||[]).length||(mods.swap.to||[]).length||(mods.swap.guar||[]).length)) c._passSwap=mods.swap;
  if(mods.smRw&&!smRwEmpty(mods.smRw)) c._rwSm=mods.smRw; /* v7.5.5 the draft's summons (smFor on this copy merges them) */
- if(mods.uqRepl) c._uqRepl=1; c._wiOf=u.id; return c; }
+ if(mods.uqRepl) c._uqRepl=1; if(mods.depOff) c._depOff=mods.depOff; /* v7.10 dependency map */ c._wiOf=u.id; return c; }
 function reworkMods(u,rw){ rw=rw||(state.reworks||{})[u.name]||ADMIN_SHARED.reworks[u.name]; if(!rw) return null;
  const num=o=>{ const r={}; Object.keys(o||{}).forEach(k=>{ const v=Number(o[k]); if(isFinite(v)&&v) r[k]=v; }); return r; };
  const UQ=rwUniqParse(rw.uniq,u,rw), m={atk:num(rw.atk),spa:num(rw.spa)};
@@ -6542,6 +6559,7 @@ const NV_IC={
  updates:'<path d="M4 10v4a1 1 0 0 0 1 1h2l5 4V5L7 9H5a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/>',
  updatelog:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
  teambuilder:'<rect x="3" y="4" width="5" height="7" rx="1.5"/><rect x="9.5" y="4" width="5" height="7" rx="1.5"/><rect x="16" y="4" width="5" height="7" rx="1.5"/><rect x="3" y="13" width="5" height="7" rx="1.5"/><rect x="9.5" y="13" width="5" height="7" rx="1.5"/><rect x="16" y="13" width="5" height="7" rx="1.5"/>',
+ depmap:'<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.6 7.9l3.2 7.8M16.4 7.9l-3.2 7.8M8.5 6h7"/>',
  balance:'<path d="M12 3v18M7 21h10M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/>',
  patch:'<path d="M4 7h16M4 12h10M4 17h7"/><path d="M17 14l3 3-3 3"/>',
  patchsim:'<path d="M4 6h9M4 11h6M4 16h5"/><rect x="13" y="10" width="8" height="10" rx="2"/><path d="M15 14h4M15 17h4"/>',
@@ -6570,6 +6588,7 @@ const NAV=[
  {id:"why",label:"Why A above B",g:"Balance"},
  {id:"patch",label:"Patch Preview",g:"Balance"},
  {id:"patchsim",label:"Patch Simulator",g:"Balance",adm:1},
+ {id:"depmap",label:"Dependency Map",g:"Balance",adm:1},
  {id:"updates",label:"Content Updates",g:"App"},
  {id:"timeline",label:"Patch Timeline",g:"App"},
  {id:"updatelog",label:"Update Log",g:"App"},
@@ -6626,7 +6645,7 @@ function renderContent(resetScroll){
  c.innerHTML="";
  const map={
   home:buildHome, calculator:buildCalculator, units:buildUnits, roles:buildOfficialTiers, categories:buildCategories,
-  passives:buildPassives, abyss:buildAbyss, stats:buildStats, tierlist:buildTierList, h2h:buildH2H, updates:buildContentUpdates, wikiunit:buildWikiUnit, updatelog:buildUpdateLogView, settings:buildSettings, profiles:buildProfiles, traits:buildTraits, teambuilder:buildTeamBuilder, timeline:buildTimeline, compare:buildCompare, balance:buildBalance, why:buildWhy, patch:buildPatch, patchsim:buildPatchSim
+  passives:buildPassives, abyss:buildAbyss, stats:buildStats, tierlist:buildTierList, h2h:buildH2H, updates:buildContentUpdates, wikiunit:buildWikiUnit, updatelog:buildUpdateLogView, settings:buildSettings, profiles:buildProfiles, traits:buildTraits, teambuilder:buildTeamBuilder, timeline:buildTimeline, compare:buildCompare, balance:buildBalance, why:buildWhy, patch:buildPatch, patchsim:buildPatchSim, depmap:buildDepMap
  };
  const fn=map[state.tab]||buildHome;
  c.appendChild(fn());
@@ -8624,7 +8643,7 @@ function pePassiveCalc(u,atk,spa,dotMul,opts){
   const N=x=>Number(x)||0; let m=1, note="";
   if(r.model==="hit"){ const c=Math.min(1,N(r.chance)/100); m=1+c*(N(r.mult)-1); note=`${N(r.chance)}% for ×${N(r.mult)} → ×${m.toFixed(2)} on hits`; }
   else if(r.model==="cond"){ m=Math.min(N(r.assume)||1,N(r.maxMult)||Infinity); note=`assumed ×${m}`; }
-  else if(r.model==="tag"){ const own=tags.has(r.needTag); m=N(r.mult)||1; note=own?`own [${r.needTag}] effect → ×${m} always`:`[${r.needTag}] tag assumed on the enemy → ×${m} always`; } // always assumed (Nathan, Dec 2026)
+  else if(r.model==="tag"){ const own=tags.has(r.needTag); m=N(r.mult)||1; if(!own&&u&&u._depOff&&(u._depOff.tag||[]).includes(r.needTag)){ m=1; note=`[${r.needTag}] tag removed for the dependency check`; } else note=own?`own [${r.needTag}] effect → ×${m} always`:`[${r.needTag}] tag assumed on the enemy → ×${m} always`; } // always assumed (Nathan, Dec 2026)
   else if(r.model==="fate"){ const cnt=Math.max(0,negCount+N(r.extra)); m=Math.min(1+N(r.per)*cnt,N(r.maxMult)||Infinity); note=`${cnt} negative effects → ×${m.toFixed(2)}`; }
   else if(r.model==="dist"){ m=1+N(r.per)*N(r.distance); note=`${N(r.distance)} RNG → ×${m.toFixed(2)}`; }
   else if(r.model==="massive"){ m=1+Math.min(1,N(r.uptime)/100)*N(r.bonus)/100; note=`${N(r.uptime)}% advantage hits → ×${m.toFixed(2)}`; }
@@ -12620,7 +12639,8 @@ function buildWikiUnit(opts){
  bindBuffCard(wrap,u);
  const oc=wrap.querySelector(".obj-card"); if(oc) bindObjCard(oc,u);
  bindGameCard(wrap,u);
- wrap.querySelectorAll("[data-wt]").forEach(b=>b.addEventListener("click",()=>{ state.wkTab=b.dataset.wt; wrap.querySelectorAll("[data-wt]").forEach(x=>{ const on=x===b; x.classList.toggle("on",on); x.setAttribute("aria-selected",on); }); wrap.querySelectorAll("[data-wp]").forEach(pn=>{ pn.hidden=pn.dataset.wp!==b.dataset.wt; }); if(b.dataset.wt==="st"){ const pn=wrap.querySelector("#pp-st"); if(pn&&!pn.firstElementChild) pn.innerHTML=dpsStatsHTML(u); } }));
+ wrap.querySelectorAll("[data-wt]").forEach(b=>b.addEventListener("click",()=>{ state.wkTab=b.dataset.wt; wrap.querySelectorAll("[data-wt]").forEach(x=>{ const on=x===b; x.classList.toggle("on",on); x.setAttribute("aria-selected",on); }); wrap.querySelectorAll("[data-wp]").forEach(pn=>{ pn.hidden=pn.dataset.wp!==b.dataset.wt; }); if(b.dataset.wt==="st"){ const pn=wrap.querySelector("#pp-st"); if(pn&&!pn.firstElementChild) pn.innerHTML=dpsStatsHTML(u); if(pn) stExtrasBind(pn,u); } }));
+ { const pn=wrap.querySelector("#pp-st"); if(pn&&pn.firstElementChild) setTimeout(()=>stExtrasBind(pn,u),0); } // v7.10 balance target + depends-on cards
  wrap.querySelectorAll("[data-wkgo]").forEach(el=>el.addEventListener("click",()=>{ if(calc) state.activeUnitId=el.dataset.wkgo; else state.wikiUnitId=el.dataset.wkgo; renderContent(true); }));
  return wrap;
 }
@@ -13091,7 +13111,7 @@ function dpsStatsHTML(u){
    ${D.cal!==1?row("In-game calibration",x(D.cal),"scaled to a recorded in-game DPS"):""}${row("Placements",x(D.P),"")}${row("Tier DPS",`<b>${B(D.field)}</b>`,"","dst-tot")}</table></div>
   <div class="card"><h3>4 · Setup the tier list assumes</h3><table class="dst-t">${row("Trait",esc(D.trait||"None"),"the best one for this unit")}${row("Level",String(D.L),"")}${row("Leader",pc(Number(D.b.lAtk)||0)+" ATK","standard")}${row("Buffer",x(Number(D.b.cMult)||1),D.S.sb&&D.S.sb.bufBy||"")}${row("Category",x(Number(D.b.sMult)||1),D.S.sb&&D.S.sb.catBy||"")}${row("Unique abilities counted",D.uqOn.length?D.uqOn.map(esc).join(", "):"none","at max uptime")}</table></div>
   ${c?`<div class="card"><h3>5 · Competition rating</h3><table class="dst-t">${row("Progressive",fmtNum(c.prog)+" / 5","")}${row("Infinite",fmtNum(c.inf)+" / 5","")}${c.drift?row("Updated from",fmtNum(c.drift.prog0)+" / "+fmtNum(c.drift.inf0),"the written rating was for "+B(c.drift.from)+" DPS; it now does "+B(c.drift.to)):""}</table>${c.why?`<div class="wk-note">${esc(c.why)}</div>`:""}</div>`:""}
-  ${rwq}</div>`;
+  ${(()=>{ try{ return depCardHTML(D.u); }catch(e){ console.warn(e); return ""; } })()}${(()=>{ try{ return btCardHTML(D.u); }catch(e){ console.warn(e); return ""; } })()}${rwq}</div>`;
 }
 function smTierDps(u){ const S=smFor(u); if(!S) return 0; const c={mark:true,lvl:{},ext:{},spa:{},adapt:S.adapt?S.adapt.def:0}; S.ext.forEach(e=>{ if(e[4]) c.ext[e[0]]=true; });
  const UQS=u&&u._uqSm; if(UQS&&UQS.g) c.guar=true; // v7.4.2 a rework's unique (what-if copy only): summons' passives guaranteed, summon damage x
@@ -13850,6 +13870,168 @@ function fragileBind(root){ const b=root.querySelector("#fragRun"); if(b) b.addE
    if(R.i>=R.list.length) R.done=true; paint(); if(!R.done) setTimeout(step,0); };
   paint(); setTimeout(step,0); });
  root.querySelectorAll("#balFrag [data-unit]").forEach(x=>x.addEventListener("click",()=>openWikiUnit(x.dataset.unit))); }
+// ===== v7.10 Balance targets: the smallest change that moves a unit to a tier, score or rank (admin) =====
+// Every try is a real what-if pass (whatIfScore), so element-relative competition and every rival move with it.
+const btTick=()=>new Promise(r=>setTimeout(r,0));
+function btTierI(t){ return t?state.tiers.findIndex(x=>x.key===t.key):-1; }
+function btGoalMet(G,W){ if(!W||W.score==null) return false; const up=G.dir!=="down";
+ if(G.kind==="tier"){ const i=btTierI(W.tier), g=state.tiers.findIndex(x=>x.key===G.v); return up?i>=g:i<=g; }
+ if(G.kind==="score"){ const s=Number(W.score); return up?s>=G.v:s<=G.v; }
+ if(G.kind==="rank"){ const r=W.rank||9999; return up?r<=G.v:r>=G.v; } return false; }
+function btGoalLabel(G){ const t=G.kind==="tier"?((state.tiers.find(x=>x.key===G.v)||{}).label||G.v):G.kind==="score"?"score "+G.v:"rank "+G.v; return (G.dir==="down"?"down to ":"up to ")+t; }
+function btLastRow(u){ const R=bdRows(u); return R[R.length-1]||{}; }
+// The levers a balance change can pull. t = size of the change (always > 0); mods() builds the what-if mods; note() the rework note line.
+function btLevers(u,dir){ const up=dir!=="down", L=btLastRow(u), spa=Number(L.spa)||0, rng=Number(L.rng)||0, pl=rwPlOf(u,null).now, out=[];
+ const f2=v=>fmtNum(Math.round(v*100)/100);
+ out.push({k:"atk",name:"ATK",max:up?400:90,step:1,mods:t=>({atkAll:up?t:-t}),size:t=>t,
+  label:t=>(up?"+":"−")+t+"% ATK (all upgrades)",sub:t=>up?"same as a ×"+fmtNum(Math.round((1+t/100)*100)/100)+" damage multiplier from a unique":"same as a ×"+fmtNum(Math.round((1-t/100)*100)/100)+" damage multiplier",
+  note:t=>"DMG "+(up?"+":"-")+t+"%"});
+ if(spa>0) out.push({k:"spa",name:"SPA",max:up?60:150,step:1,mods:t=>({spaAll:up?-t:t}),size:t=>up?(1/(1-t/100)-1)*100:(1-1/(1+t/100))*100,
+  label:t=>"SPA "+f2(spa)+" → "+f2(spa*(1+(up?-t:t)/100))+" ("+(up?"−":"+")+t+"%)",sub:()=>"on every upgrade",note:t=>"SPA "+(up?"-":"+")+t+"%"});
+ if(rng>0) out.push({k:"rng",name:"Range",max:up?100:60,step:1,mods:t=>({rngX:1+(up?t:-t)/100}),size:t=>t*1.5,
+  label:t=>"Range "+f2(rng)+" → "+f2(rng*(1+(up?t:-t)/100))+" ("+(up?"+":"−")+t+"%)",sub:()=>"on every upgrade",note:t=>"Range "+(up?"+":"-")+t+"%"});
+ const pls=up?[1,2,3].map(k=>pl+k):[1,2,3].map(k=>pl-k).filter(v=>v>=1);
+ if(pls.length) out.push({k:"plim",name:"Placement limit",disc:pls,mods:v=>({plim:v}),size:v=>Math.abs(v/pl-1)*100,label:v=>"Placement limit "+pl+" → "+v,sub:()=>"",note:v=>"Placement Limit from "+pl+" > "+v});
+ if(up){ const ch=unitPassives(u).filter(rwChanceable); ch.forEach(n=>{ const q=peRule(peCanon(n)||n)||{}; out.push({k:"guar:"+n,name:"Guarantee "+n,disc:[[n]],mods:g=>({swap:{from:[],to:[],guar:g}}),size:()=>Math.max(5,(100-(Number(q.chance)||0))*0.6),label:()=>"Guarantee ["+n+"]",sub:()=>"chance "+(Number(q.chance)||0)+"% → 100%",note:g=>g.map(x=>"guaranteed ["+x+"]").join("\n")}); });
+  if(ch.length>1) out.push({k:"guar:*",name:"Guarantee all",disc:[ch],mods:g=>({swap:{from:[],to:[],guar:g}}),size:()=>Math.max(10,ch.length*25),label:()=>"Guarantee "+ch.map(n=>"["+n+"]").join(" + "),sub:()=>"every chance passive at 100%",note:g=>g.map(x=>"guaranteed ["+x+"]").join("\n")}); }
+ return out; }
+// One lever: the smallest t that meets the goal (bisection over whole steps, about 10 passes), or null if even the maximum doesn't.
+async function btSolveLever(u,G,L,onStep){ let n=0; const ev=async v=>{ n++; if(onStep) onStep(n); await btTick(); return whatIfScore(u,L.mods(v)); };
+ if(L.disc){ for(const v of L.disc){ const W=await ev(v); if(btGoalMet(G,W)) return {v,W,n}; } return {v:null,n}; }
+ let W=await ev(L.max); if(!btGoalMet(G,W)) return {v:null,n,maxW:W};
+ let lo=0, hi=L.max, hiW=W; while(hi-lo>L.step&&n<14){ const mid=Math.max(lo+L.step,Math.round((lo+hi)/2/L.step)*L.step); if(mid>=hi) break; const Wm=await ev(mid); if(btGoalMet(G,Wm)){ hi=mid; hiW=Wm; } else lo=mid; }
+ return {v:hi,W:hiW,n}; }
+function btEffects(u,W){ const base=objAll(), m=W.map, ti=btTierI, nm=id=>state.units.find(z=>z.id===id);
+ const drops=[], rises=[]; Object.keys(m).forEach(id=>{ if(id===u.id||!base[id]) return; const a=ti(base[id].tier), b=ti(m[id].tier); if(b<a) drops.push({u:nm(id),a:base[id],b:m[id]}); else if(b>a) rises.push({u:nm(id),a:base[id],b:m[id]}); });
+ return {drops:drops.filter(x=>x.u),rises:rises.filter(x=>x.u)}; }
+let _btRun=null;
+async function btSolve(u,G,onProg){ const tok={}; _btRun=tok; const levers=btLevers(u,G.dir), routes=[], miss=[]; let done=0;
+ const W0=whatIfScore(u,{}); if(btGoalMet(G,W0)) return {already:true,W0,routes,miss};
+ for(const L of levers){ if(_btRun!==tok) return null; const r=await btSolveLever(u,G,L,n=>onProg&&onProg(L.name,n,done,levers.length)); done++;
+  if(r.v==null){ miss.push(L); continue; } const E=btEffects(u,r.W); routes.push({L,v:r.v,W:r.W,size:L.size(r.v),label:L.label(r.v),sub:L.sub(r.v),note:L.note(r.v),drops:E.drops,rises:E.rises,evals:r.n}); }
+ routes.sort((a,b)=>a.size-b.size); return {routes,miss,W0}; }
+// Writes the route into the unit's rework draft as command words in the note (the same words the owner would type), then lets the editor's own parser fill the rows.
+function btApply(u,route,G){ state.reworks=state.reworks||{}; const had=!!state.reworks[u.name]; const rw=state.reworks[u.name]=state.reworks[u.name]||{atk:{},spa:{},by:adminUser(),ts:Date.now()};
+ const keep=String(rw.note||"").split("\n").filter(l=>!/^Balance target\b/i.test(l.trim())&&!(route.L.k.startsWith("guar")&&/^guaranteed \[/i.test(l.trim())));
+ const lines=String(route.note).split("\n").map(l=>l);
+ rw.note=keep.concat(["Balance target ("+btGoalLabel(G)+"):"],lines).join("\n").replace(/^\n+/,"");
+ if(!rw.title) rw.title="Balance target: "+btGoalLabel(G);
+ try{ rwApplyCmds(u,rw); }catch(e){ console.warn(e); } rw.ts=Date.now(); rw.by=adminUser(); persist(); try{ cloudUpsert("rework",u.name,rw); }catch(e){}
+ showToast((had?"Added to the rework draft for ":"Rework draft started for ")+u.name+": "+route.label); return rw; }
+function btCardHTML(u){ if(!isAdmin()) return ""; const o=objAll()[u.id]; if(!o) return "";
+ const ti=btTierI(o.tier), opts=state.tiers.map((t,i)=>`<option value="t:${esc(t.key)}"${i===Math.min(state.tiers.length-1,ti+1)?" selected":""}>${esc(t.label)}</option>`).join("");
+ return `<div class="card bt-card" data-bt="${esc(u.id)}"><h3>${RW_TAG_IC} Balance target</h3>
+  <div class="wk-note" style="margin:0 0 8px;">Pick where this unit should land. Each change is tested on the full roster (rivals move too), and the smallest ones are shown. Nothing changes until you apply one to the rework draft.</div>
+  <div class="bt-form"><select data-btdir aria-label="Direction"><option value="up">Buff to</option><option value="down">Nerf to</option></select>
+   <select data-btkind aria-label="Target">${opts}<option value="score">Score…</option><option value="rank">Rank…</option></select>
+   <input type="number" data-btnum min="1" max="900" step="1" placeholder="#" hidden aria-label="Target number"><button type="button" class="btn btn-accent" data-btgo>Solve</button></div>
+  <div class="bt-now">Now <b>${score75(o.total)}</b> · <span style="color:${o.tier.color}">${esc(o.tier.label)}</span> · rank ${wiRanks(objAll())[u.id]||"—"}</div>
+  <div class="bt-out" aria-live="polite"></div></div>`; }
+function btRouteHTML(u,R,i){ const W=R.W, T=t=>t?`<span style="color:${t.color}">${esc(String(t.label).replace(/\s+Tier$/i,""))}</span>`:"—";
+ const lst=(a,n)=>a.length?a.slice(0,n).map(esc).join(", ")+(a.length>n?` +${a.length-n} more`:""):"";
+ const dn=R.drops.map(x=>x.u.name), up=R.rises.map(x=>x.u.name);
+ return `<div class="bt-route${i===0?" best":""}"><div class="bt-rh"><b>${esc(R.label)}</b>${i===0?`<span class="bt-tag">Smallest</span>`:""}</div>
+  ${R.sub?`<small class="bt-sub">${esc(R.sub)}</small>`:""}
+  <div class="bt-res">Score <b>${W.baseScore}</b> → <b>${W.score}</b> · ${T(W.baseTier)} → ${T(W.tier)} · rank ${W.baseRank||"—"} → <b>${W.rank||"—"}</b></div>
+  ${W.passed.length?`<div class="bt-li"><em>Passes</em> ${lst(W.passed,5)}</div>`:""}${W.passedBy.length?`<div class="bt-li"><em>Passed by</em> ${lst(W.passedBy,5)}</div>`:""}
+  ${dn.length?`<div class="bt-li dn"><em>Rivals that drop a tier</em> ${lst(dn,5)}</div>`:""}${up.length?`<div class="bt-li up"><em>Rivals that rise a tier</em> ${lst(up,5)}</div>`:""}
+  ${!dn.length&&!up.length?`<div class="bt-li"><em>Side effects</em> no other unit changes tier</div>`:""}
+  <button type="button" class="btn bt-apply" data-btapply="${i}">Apply as rework draft</button></div>`; }
+function btBind(root,u){ const c=root.querySelector(`.bt-card[data-bt="${CSS.escape(u.id)}"]`); if(!c||c._bt) return; c._bt=1;
+ const kind=c.querySelector("[data-btkind]"), num=c.querySelector("[data-btnum]"), out=c.querySelector(".bt-out"); let last=null;
+ kind.addEventListener("change",()=>{ const k=kind.value; num.hidden=!(k==="score"||k==="rank"); if(!num.hidden){ const o=objAll()[u.id]; num.value=k==="score"?String(Number(score75(o.total))+3):String(Math.max(1,(wiRanks(objAll())[u.id]||10)-5)); } });
+ c.addEventListener("click",async e=>{ const ap=e.target.closest("[data-btapply]"); if(ap&&last){ const R=last.res.routes[+ap.dataset.btapply]; if(R){ btApply(u,R,last.G); ap.textContent="Applied ✓"; ap.disabled=true; } return; }
+  if(!e.target.closest("[data-btgo]")) return; const k=kind.value, dir=c.querySelector("[data-btdir]").value;
+  const G=k.startsWith("t:")?{kind:"tier",v:k.slice(2),dir}:{kind:k,v:Math.max(1,parseInt(num.value)||0),dir}; if(G.kind!=="tier"&&!(G.v>0)){ num.focus(); return; }
+  const go=c.querySelector("[data-btgo]"); go.disabled=true; const t0=performance.now();
+  out.innerHTML=`<div class="bt-prog"><i style="width:0%"></i></div><small class="bt-pl">Starting…</small>`;
+  let res=null; try{ res=await btSolve(u,G,(nm,n,d,tot)=>{ if(!c.isConnected) return; const b=out.querySelector(".bt-prog i"), l=out.querySelector(".bt-pl"); if(b) b.style.width=Math.round(d/tot*100)+"%"; if(l) l.textContent=`Testing ${nm} (${n})… ${d}/${tot} levers`; }); }catch(err){ console.error(err); out.innerHTML=`<div class="wk-note">Couldn't solve: ${esc(err.message||String(err))}</div>`; }
+  finally{ go.disabled=false; } if(!res||!c.isConnected) return; last={G,res};
+  const secs=((performance.now()-t0)/1000).toFixed(1);
+  if(res.already){ out.innerHTML=`<div class="wk-note">Already ${esc(btGoalLabel(G).replace(/^(up|down) to /,"at "))}: no change needed.</div>`; return; }
+  out.innerHTML=(res.routes.length?res.routes.slice(0,4).map((R,i)=>btRouteHTML(u,R,i)).join(""):`<div class="empty">No single change gets there (tried up to +400% ATK, −60% SPA, +100% range, +3 placements and guaranteed passives). Try a closer target or combine changes in the rework editor.</div>`)
+   +(res.miss.length&&res.routes.length?`<small class="bt-miss">Can't reach it alone: ${res.miss.map(L=>esc(L.name)).join(", ")}.</small>`:"")+`<small class="bt-miss">Solved ${esc(btGoalLabel(G))} in ${secs}s.</small>`; }); }
+
+// ===== v7.10 Counter & dependency map: what a unit's score leans on, and who leans on a unit =====
+function depUnitByName(n){ const k=normUnitName(n); return state.units.find(z=>!z.archived&&normUnitName(z.name)===k)||null; }
+let _depTagProv=null;
+function depTagProviders(tag){ if(!_depTagProv){ _depTagProv={}; Object.keys(Object.assign({},PASSIVE_DEFAULTS,state.passRules||{})).forEach(n=>{ const q=peRule(n); if(q&&q.tag&&q.model!=="tag") (_depTagProv[q.tag]=_depTagProv[q.tag]||[]).push(n); }); } return _depTagProv[tag]||[]; }
+// The assumptions behind a unit's standard score (cheap: no scoring). off = the depOff switch that removes it in a what-if.
+function depList(u,lite){ const out=[]; let sb=null; try{ sb=stdBuffsFor(u); }catch(e){ return out; } const cats=unitCatNames(u), U=STD_BUFFERS.universal.x;
+ const prov=(n,o)=>{ const p=depUnitByName(n); return Object.assign({provName:n,prov:p&&p.id!==u.id?p:null,self:!!(p&&p.id===u.id)},o); };
+ if(sb.buf>U){ const c=cats.find(c=>STD_BUFFERS.cat[c]&&STD_BUFFERS.cat[c][0]===sb.buf), by=c?STD_BUFFERS.cat[c][1]:String(sb.bufBy).replace(/\s*\(.*$/,"");
+  out.push(prov(by,{k:"buf",l:sb.buf+"x buffer"+(c?" ("+c+")":""),why:"falls back to the 2x universal buffer",off:{buf:"cat"}})); }
+ out.push({k:"buf0",l:"Any buffer at all",provName:STD_BUFFERS.universal.by,why:"many units give 2x, so this is a worst case",off:{buf:"all"},repl:true});
+ if(sb.cat>1) out.push(prov("Leader [Mastermind]",{k:"cat",l:"+"+Math.round((sb.cat-1)*100)+"% category buff",why:String(sb.catBy).replace(/^.*?\(/,"(").replace(/^\(|\)$/g,""),off:{cat:1}}));
+ if(sb.bq) out.push(prov("Blood Queen+",{k:"bq",l:"x1.3 Bloody Hunt buff",why:"Blood Queen+ buffs every Bloody Hunt unit",off:{bq:1}}));
+ if(sb.am) out.push(prov("All Might+",{k:"am",l:"x1.25 All Might+ buff",why:"switched on in the standard setup",off:{am:1}}));
+ out.push({k:"lead",l:"130% ATK leader",provName:"any leader",why:"the standard assumes a leader slot",off:{lead:1},repl:true});
+ if(lite) return out; { let P=[]; try{ P=unitPassives(u); }catch(e){} const rules=P.map(n=>[n,peRule(n)]).filter(x=>x[1]), own=new Set(rules.map(x=>x[1].tag).filter(Boolean));
+  rules.forEach(([n,q])=>{ if(q.model==="tag"&&q.needTag&&!own.has(q.needTag)&&!out.some(d=>d.k==="tag:"+q.needTag)){ const pv=depTagProviders(q.needTag);
+   out.push({k:"tag:"+q.needTag,l:"["+q.needTag+"] tag for "+n,provName:pv.length?pv.join(", "):"a teammate",why:"needs a teammate that applies ["+q.needTag+"]"+(pv.length?" ("+pv.slice(0,4).join(", ")+")":""),off:{tag:[q.needTag]},repl:pv.length>0,passive:n}); } }); }
+ { let sd=0; try{ sd=smTierDps(u); }catch(e){} if(sd>0) out.push({k:"sm",l:"Its summons",provName:"own summons",why:"summon damage counted in the tier DPS",off:{sm:1},self:true}); }
+ return out; }
+const _depSens=new Map();
+function depSig(){ objAll(); return (_objPristine&&_objPristine.sig)||""; }
+// Sensitivity: the unit's score with each dependency removed (one what-if pass each, cached per roster state).
+async function depSensFor(u,onStep,only){ const sig=depSig(), key=u.id+"|"+(only||"all"); const c=_depSens.get(key); if(c&&c.sig===sig) return c.res;
+ const base=objAll()[u.id]; if(!base) return null; const L=depList(u).filter(d=>!only||(only==="fragile"?!d.self&&d.k!=="buf0"&&d.k!=="lead":true)), metaI=state.tiers.findIndex(t=>t.key==="meta"), bi=btTierI(base.tier); let i=0;
+ for(const d of L){ if(onStep) onStep(++i,L.length); await btTick(); let W=null; try{ W=whatIfScore(u,{depOff:d.off}); }catch(e){ console.warn(e); }
+  if(!W||W.total==null){ d.W=null; continue; } d.W=W; d.drop=Number(W.baseScore)-Number(W.score); d.dTot=W.baseTotal-W.total; d.tierDrop=bi-btTierI(W.tier); d.loseMeta=bi>=metaI&&btTierI(W.tier)<metaI; }
+ const res={base,deps:L,fragile:L.filter(d=>d.W&&d.prov&&!d.repl&&d.tierDrop>0)}; _depSens.set(key,{sig,res}); if(_depSens.size>400) _depSens.delete(_depSens.keys().next().value); return res; }
+// Reverse: every unit whose standard setup leans on provider p, and what one what-if pass (all of them losing it) does to the roster.
+function depDependents(p){ const k=normUnitName(p.name), out=[]; state.units.forEach(u=>{ if(u.archived||u.id===p.id) return; const ds=depList(u,true).filter(d=>d.prov&&normUnitName(d.prov.name)===k); if(ds.length) out.push({u,ds}); }); return out; }
+const _depRev=new Map();
+async function depReverse(p){ const sig=depSig(), c=_depRev.get(p.id); if(c&&c.sig===sig) return c.res; const D=depDependents(p), base=objAll(); if(!D.length) return {D,fall:[],drop:[]};
+ const over={}; D.forEach(x=>{ const off={}; x.ds.forEach(d=>Object.assign(off,d.off)); over[x.u.id]={depOff:off}; }); await btTick();
+ const map=whatIfAll(over), fall=[], drop=[]; D.forEach(x=>{ const a=base[x.u.id], b=map[x.u.id]; if(!a||!b) return; const r={u:x.u,a,b,d:Number(score75(a.total))-Number(score75(b.total)),why:x.ds.map(d=>d.l).join(", ")}; if(btTierI(b.tier)<btTierI(a.tier)) fall.push(r); else if(r.d>0) drop.push(r); });
+ fall.sort((x,y)=>y.a.total-x.a.total); drop.sort((x,y)=>y.d-x.d); const res={D,fall,drop}; _depRev.set(p.id,{sig,res}); return res; }
+let _depProvC=null;
+function depProviders(){ const sig=depSig(); if(_depProvC&&_depProvC.sig===sig) return _depProvC.v; const cnt=new Map(); state.units.forEach(u=>{ if(u.archived) return; depList(u,true).forEach(d=>{ if(!d.prov) return; const e=cnt.get(d.prov.id)||{p:d.prov,n:0,what:new Set()}; e.n++; e.what.add(d.l.replace(/\s*\(.*\)$/,"")); cnt.set(d.prov.id,e); }); });
+ const v=[...cnt.values()].sort((a,b)=>b.n-a.n); _depProvC={sig,v}; return v; }
+function depCardHTML(u){ const o=objAll()[u.id]; if(!o) return ""; const metaI=state.tiers.findIndex(t=>t.key==="meta"), top=btTierI(o.tier)>=metaI, isProv=depProviders().some(e=>e.p.id===u.id);
+ return `<div class="card dp-card" data-dp="${esc(u.id)}"><h3>Depends on</h3><div class="wk-note" style="margin:0 0 8px;">What this unit's score assumes from the standard setup, and how far it falls without each one. Tested on the full roster; nothing is changed.</div>
+  <div class="dp-out">${top?`<small class="bt-pl">Checking…</small>`:`<button type="button" class="btn" data-dpgo>Check dependencies</button>`}</div>
+  ${isProv?`<div class="dp-rev"><div class="dp-h">If you nerf this unit</div><div class="dp-rout"><button type="button" class="btn" data-dprev>Show who falls</button></div></div>`:""}</div>`; }
+function depRowHTML(d){ const W=d.W, T=t=>t?`<span style="color:${t.color}">${esc(String(t.label).replace(/\s+Tier$/i,""))}</span>`:"—";
+ const tag=d.self?"own":d.repl?"replaceable":d.prov?"one unit":"";
+ return `<div class="dp-row${d.tierDrop>0&&d.prov&&!d.repl?" frag":""}"><div class="dp-l"><b>${esc(d.l)}</b><small>${esc(d.prov?d.prov.name:d.provName||"")}${d.why?" · "+esc(d.why):""}</small></div>
+  <div class="dp-r">${W?`<b class="${d.drop>0?"dn":""}">${d.drop>0?"−"+d.drop:d.drop<0?"+"+(-d.drop):"±0"}</b><small>${d.tierDrop>0?T(W.tier):"same tier"}</small>`:`<small>—</small>`}${tag?`<em class="dp-k">${tag}</em>`:""}</div></div>`; }
+function depFallHTML(list,cap){ return list.slice(0,cap).map(r=>`<button type="button" class="pt-row" data-unit="${esc(r.u.id)}"><span class="sim-ic">${unitIconInner(r.u,"duo-img","duo-gl")}</span><span class="pt-n"><b>${esc(r.u.name)}</b><small>${esc(r.why)}</small></span><span class="pt-s">${score75(r.a.total)} ➜ <b class="dn">${score75(r.b.total)}</b><small style="display:block;color:${r.b.tier.color}">${esc(String(r.b.tier.label).replace(/\s+Tier$/i,""))}</small></span></button>`).join("")+(list.length>cap?`<small class="bt-miss">+${list.length-cap} more</small>`:""); }
+function depBind(root,u){ const c=root.querySelector(`.dp-card[data-dp="${CSS.escape(u.id)}"]`); if(!c||c._dp) return; c._dp=1; const out=c.querySelector(".dp-out");
+ const run=async()=>{ out.innerHTML=`<small class="bt-pl">Checking…</small>`; const R=await depSensFor(u,(i,n)=>{ const l=out.querySelector(".bt-pl"); if(l) l.textContent=`Checking ${i} of ${n}…`; }); if(!c.isConnected) return;
+  if(!R){ out.innerHTML=`<div class="wk-note">No score to test.</div>`; return; } const o=R.base, sorted=R.deps.slice().sort((a,b)=>(b.dTot||0)-(a.dTot||0));
+  const F=R.fragile.filter(d=>d.loseMeta);
+  out.innerHTML=(F.length?`<div class="dp-warn">Fragile: only ${esc(String(o.tier.label).replace(/\s+Tier$/i,""))} because of <b>${F.map(d=>esc(d.prov.name)).join(" and ")}</b>. Without ${F.length>1?"either":"it"} this unit drops out of Meta.</div>`:R.fragile.length?`<div class="dp-warn soft">Leans on <b>${R.fragile.map(d=>esc(d.prov.name)).join(", ")}</b>: losing ${R.fragile.length>1?"one":"it"} costs a tier.</div>`:"")
+   +sorted.map(depRowHTML).join("")+(sorted.length?"":`<div class="wk-note">No outside dependencies in the standard setup.</div>`); };
+ c.addEventListener("click",async e=>{ if(e.target.closest("[data-dpgo]")){ run(); return; } const o=e.target.closest("[data-unit]"); if(o){ openWikiUnit(o.dataset.unit); return; }
+  const rv=e.target.closest("[data-dprev]"); if(rv){ const box=c.querySelector(".dp-rout"); box.innerHTML=`<small class="bt-pl">Testing the roster without ${esc(u.name)}'s buff…</small>`; const R=await depReverse(u); if(!c.isConnected) return;
+   box.innerHTML=`<div class="wk-note" style="margin:0 0 6px;">${R.D.length} unit${R.D.length===1?"":"s"} use${R.D.length===1?"s":""} ${esc(u.name)} in the standard setup. ${R.fall.length?`<b>${R.fall.length}</b> would drop a tier without it:`:"None of them would drop a tier without it."}</div>`+depFallHTML(R.fall,12)
+    +(R.drop.length?`<div class="dp-h" style="margin-top:8px;">Lose points but keep their tier</div><small class="bt-miss">${R.drop.slice(0,10).map(r=>esc(r.u.name)+" −"+r.d).join(", ")}${R.drop.length>10?` +${R.drop.length-10} more`:""}</small>`:""); } });
+ if(!c.querySelector("[data-dpgo]")) setTimeout(run,120); }
+// Called whenever the Stats panel is filled.
+function stExtrasBind(root,u){ if(!root||!u) return; try{ btBind(root,u); }catch(e){ console.warn(e); } try{ depBind(root,u); }catch(e){ console.warn(e); } }
+// Admin page: the most depended-on units and the most fragile Meta units (computed only when asked).
+let _dmFrag=null;
+function buildDepMap(){ const wrap=document.createElement("div");
+ if(!isAdmin()){ wrap.innerHTML=`<div class="card"><h3>Dependency Map</h3><div class="wk-note">Admins only.</div></div>`; return wrap; }
+ const P=depProviders(), m=objAll(), metaI=state.tiers.findIndex(t=>t.key==="meta");
+ const fragHTML=()=>{ const R=_dmFrag; if(!R) return `<button type="button" class="btn btn-accent" id="dmRun">Check every Meta+ unit</button><small class="bt-miss">Removes each one-unit dependency in turn (about ${Math.round(state.units.filter(u=>!u.archived&&m[u.id]&&btTierI(m[u.id].tier)>=metaI).length*0.4)}s).</small>`;
+  if(!R.done) return `<div class="bt-prog"><i style="width:${Math.round(R.i/R.list.length*100)}%"></i></div><small class="bt-pl">Checking ${R.i} of ${R.list.length}…</small>`;
+  const F=R.list.filter(r=>r.S&&r.S.fragile.length).sort((a,b)=>(b.S.fragile.some(d=>d.loseMeta)-a.S.fragile.some(d=>d.loseMeta))||(Math.max(...b.S.fragile.map(d=>d.drop))-Math.max(...a.S.fragile.map(d=>d.drop))));
+  return F.length?F.map(r=>{ const lm=r.S.fragile.some(d=>d.loseMeta), d=r.S.fragile.slice().sort((a,b)=>b.drop-a.drop)[0]; return `<button type="button" class="pt-row" data-unit="${esc(r.u.id)}"><span class="sim-ic">${unitIconInner(r.u,"duo-img","duo-gl")}</span><span class="pt-n"><b>${esc(r.u.name)}</b><small>${(()=>{ const A=r.S.fragile.filter(x=>x.loseMeta).map(x=>esc(x.prov.name)), B=r.S.fragile.filter(x=>!x.loseMeta).map(x=>esc(x.prov.name)); return (A.length?`<b class="dn">Only Meta because of</b> ${A.join(", ")}`:`Loses a tier without ${B.join(", ")}`)+(A.length&&B.length?` · loses a tier without ${B.join(", ")}`:""); })()} · worst: ${esc(d.l)}</small></span><span class="pt-s">${score75(r.o.total)} ➜ <b class="dn">${d.W.score}</b><small style="display:block;color:${d.W.tier.color}">${esc(String(d.W.tier.label).replace(/\s+Tier$/i,""))}</small></span></button>`; }).join("")+`<small class="bt-miss">${R.list.length-F.length} of ${R.list.length} Meta+ units hold their tier without any single other unit.</small>`
+   :`<div class="empty">No Meta+ unit depends on a single other unit for its tier.</div>`; };
+ const draw=()=>{ wrap.innerHTML=`<div class="card"><h3 style="margin:0 0 4px;">Dependency Map</h3><div class="wk-note" style="margin:0;">Which units the standard setup leans on (buffers, category buffs), and which Meta units would fall without one specific teammate. Every check is a what-if on the full roster; nothing is saved.</div></div>
+   <div class="card"><h3 style="margin:0 0 6px;">Most depended-on</h3>${P.length?P.slice(0,12).map(e=>`<div class="dm-prov" data-dmp="${esc(e.p.id)}"><button type="button" class="pt-row" data-unit="${esc(e.p.id)}"><span class="sim-ic">${unitIconInner(e.p,"duo-img","duo-gl")}</span><span class="pt-n"><b>${esc(e.p.name)}</b><small>${[...e.what].map(esc).join(", ")}</small></span><span class="pt-s"><b>${e.n}</b> <small>units</small></span></button><div class="dm-pout"><button type="button" class="btn tl2-mini" data-dmrev="${esc(e.p.id)}">Who falls without it?</button></div></div>`).join(""):`<div class="empty">No unit-specific buffers in the standard setup.</div>`}</div>
+   <div class="card" id="dmFrag"><h3 style="margin:0 0 6px;">Most fragile Meta units</h3><div class="wk-note" style="margin:0 0 8px;">Meta-or-better units that lose a tier when one specific unit (their buffer or category buffer) is taken away.</div><div class="dm-fout">${fragHTML()}</div></div>`; };
+ draw();
+ wrap.addEventListener("click",async e=>{ const rv=e.target.closest("[data-dmrev]"); if(rv){ const p=state.units.find(z=>z.id===rv.dataset.dmrev), box=rv.parentNode; box.innerHTML=`<small class="bt-pl">Testing…</small>`; const R=await depReverse(p); if(!box.isConnected) return;
+   box.innerHTML=`<small class="bt-miss">${R.fall.length?`${R.fall.length} of ${R.D.length} drop a tier:`:`None of its ${R.D.length} dependents drop a tier.`}</small>`+depFallHTML(R.fall,8); return; }
+  const o=e.target.closest("[data-unit]"); if(o){ openWikiUnit(o.dataset.unit); return; }
+  if(e.target.closest("#dmRun")){ const list=state.units.filter(u=>!u.archived&&m[u.id]&&btTierI(m[u.id].tier)>=metaI).sort((a,b)=>m[b.id].total-m[a.id].total).map(u=>({u,o:m[u.id],S:null})); const R=_dmFrag={list,i:0,done:false};
+   const paint=()=>{ const b=document.querySelector("#dmFrag .dm-fout"); if(b) b.innerHTML=fragHTML(); };
+   paint(); for(const r of list){ if(_dmFrag!==R) return; try{ r.S=await depSensFor(r.u,null,"fragile"); }catch(err){ r.S=null; } R.i++; paint(); } R.done=true; paint(); } });
+ return wrap; }
 function openWhy(a,b){ _why=[a,b]; state.tab="why"; renderNav(); renderTop(); renderContent(true); }
 // Share links: the Team Builder team, its leader and the Compare pair travel in the URL hash by unit NAME, so they work on any device.
 function shareEncode(){ const TB=state.tb||{ids:[]}, nm=id=>{ const u=state.units.find(x=>x.id===id); return u?u.name:null; };
