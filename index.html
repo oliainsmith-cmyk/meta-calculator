@@ -11073,7 +11073,7 @@ function intentGainGuar(s){ const GU="\\bg(?:u?ar[ae]?n|aru?n)t\\w*"; // = GUAR_
    "attack cooldown" = SPA (plain "cooldown" with no ability words: chip SPA / ability cooldown); defence / armour (the enemy's);
    "for each ally in range" = per unit in range; "per 5s" = every 5s; "10% cheaper"; "allies have their damage increased". */
 const INT_LX_EXC=/\b(?:but\s+not|except(?:\s+for)?|excluding|other\s+than|apart\s+from|not\s+including)\s+(?:against\s+|vs\.?\s+|versus\s+|on\s+|to\s+|for\s+)?(?:the\s+)?boss(?:es)?\b|\bunless\s+(?:the\s+)?(?:enemy|target|it)\s+(?:is|'s)\s+a\s+boss\b/gi;
-const INT_LX_IMM=/\b(?:can(?:no|'|\s+no)t|can\s+no\s+longer|won't|will\s+not|will\s+never|never)\s+be\s+(?:stunned|frozen|slowed|feared|paralyzed|paralysed|timestopped|knocked\s+back)\b/gi;
+const INT_LX_IMM=/\b(?:can(?:no|'|\s+no)t|can\s+no\s+longer|won't|will\s+not|will\s+never|never)\s+be\s+(?:stunned|frozen|slowed|feared|paralyzed|paralysed|timestopped|knocked\s+back)\b|\b(?:enem(?:y|ies)|targets|bosses)\s+(?:can(?:no|'|\s+no)t|won't|will\s+not|don't|do\s+not|can\s+no\s+longer)\s+(?:heal|regenerate|regen)\b/gi;
 const INT_TYPO={inflcit:"inflict",inflcits:"inflicts",infict:"inflict",infilct:"inflict",inflic:"inflict",inflit:"inflict",inlfict:"inflict",inflicit:"inflict",inflcting:"inflicting",aply:"apply",aplly:"apply",appy:"apply",applys:"applies",aplies:"applies",appiles:"applies",
  dammage:"damage",damge:"damage",dmage:"damage",damgae:"damage",damadge:"damage",damamge:"damage",dmaage:"damage",daamge:"damage",damag:"damage",attaks:"attacks",attak:"attack",atack:"attack",atacks:"attacks",attck:"attack",attcks:"attacks",attakcs:"attacks",rnage:"range",raneg:"range",
  enemys:"enemies",enimies:"enemies",enemis:"enemies",ennemies:"enemies",enemeis:"enemies",enmies:"enemies",eneimes:"enemies",enemie:"enemy",enemey:"enemy",secnds:"seconds",seconsd:"seconds",secods:"seconds",secs:"secs",increace:"increase",increaces:"increases",evrey:"every",evey:"every",eveyr:"every",
@@ -11199,6 +11199,19 @@ function intentLexPre2(s){ const N="(\\d+(?:\\.\\d+)?)", ST="(damage|dmg|atk|ran
   s=s.replace(/(?<!\b(?:that|which|who)\s+)\b((?:all\s+)?(?:the\s+)?enem(?:y|ies)(?:\s+(?:hit|in\s+range|within\s+range))?)\s+(?:are|is|get|gets|become|becomes|will\s+be)\s+(burned|burnt|poisoned|bleeding|feared|terrified|frozen)\b(?!\s+(?:enem|take|deal))/gi,(a,e,w)=>`applies [${SA[w.toLowerCase()]}] to ${e.replace(/\s+hit$/i,"")}`)
    .replace(/(?<!\b(?:that|which|who)\s+)\b((?:all\s+)?(?:the\s+)?enem(?:y|ies)(?:\s+(?:hit|in\s+range|within\s+range))?)\s+(?:are|is|get|gets|will\s+be)\s+(?:inflicted|afflicted)\s+with\s+(\[[^\]]+\])(?!\s*(?:take|deal|receive|are|have|,?\s*(?:they|it)\s))/gi,(a,e,b)=>`applies ${b} to ${e.replace(/\s+hit$/i,"")}`)
    .replace(/(\[[^\]]+\]|\b[A-Za-z]+)\s+(?:is|are|gets|will\s+be)\s+(?:applied|inflicted)\b(?:\s+(?:to|on)\s+((?:all\s+)?(?:the\s+)?enem(?:y|ies)(?:\s+(?:in|within)\s+range)?))?/gi,(a,w,e)=>{ const n=intentStatusOf(w); return n?`applies [${n}] to ${e||"enemies"}`:a; }); }
+ // v8.1c labels and lists in notes ("SPA: 10% reduction", "Dmg +600% Spa -10% Rng +10%"), "range +2" (flat), summons / cash / one use / maxed / rewinds
+ s=s.replace(RX(`\\b(damage|dmg|atk|spa|range|rng|cost)\\s*:\\s*${N}\\s*%\\s+(increase|boost|buff|bonus|raise|reduction|decrease|nerf|cut|drop)\\b`),(a,st,n,w)=>/^(?:increase|boost|buff|bonus|raise)$/i.test(w)?`increase ${st} by ${n}%`:`reduce ${st} by ${n}%`)
+  .replace(/(%)\s+(?=(?:damage|dmg|atk|spa|range|rng|cost|attack\s+speed)\s*:?\s*[+-]\s*\d)/gi,"$1, ")
+  .replace(/\b(range|rng)\s*:?\s*\+\s*(\d+(?:\.\d+)?)(?![\d.]*\s*(?:%|x\b|times))/gi,"increase range by $2")
+  .replace(/\b(?:spawn|conjure|call\s+(?:forth|in)|deploy|bring|bring\s+out)(?:s|es|ed|ing)?\s+(?=(?:an?\s+|\d+\s+|a\s+few\s+|several\s+)?(?:minions?|clones?|soldiers?|copies|copy|shadows?|familiars?|servants?|helpers?|summons|\[))/gi,"summons ")
+  .replace(new RegExp(`\\b(${INT_UP})\\s+(?:the\\s+)?(damage|dmg|atk)\\s+of\\s+(?:its|their|this\\s+unit'?s|the\\s+unit'?s|his|her)\\s+summons\\s+by\\s+(\\d+(?:\\.\\d+)?)\\s*%`,"gi"),"summons deal $3% more damage")
+  .replace(/\$\s*(\d[\d,]*(?:\.\d+)?(?:\s*[km]\b)?)/gi,"$1 cash").replace(/(^\s*|[,;:]\s*|\band\s+)\+\s*(\d[\d,]*(?:\.\d+)?\s*[km]?)\s+(cash|money|yen|gold|income)\b/gi,"$1generates $2 cash")
+  .replace(/\b(?:gives?|earns?|grants?|produces?|makes?|provides?)\s+(\d[\d,]*(?:\.\d+)?\s*[km]?)\s+(?:cash|money|yen|gold|income)\b/gi,"generates $1 cash")
+  .replace(/\bonce\s+per\s+(?:game|match|run)\b\s*[,:]?|\bcan\s+(?:only\s+)?be\s+used\s+once\b\s*[,:]?|\bsingle[\s-]use\b\s*[,:]?/gi,"one use:")
+  .replace(/\b(?:once|when|after|at)\s+(?:it\s+is\s+|it's\s+|being\s+)?maxed\b(?!\s+(?:out|upgrade|level))\s*,?/gi," [Req: max upgrade] ")
+  .replace(/(\bback)\s+to\s+(?:the\s+)?(?:start|spawn|beginning|entrance)(?:\s+of\s+the\s+(?:map|path|track|lane))?\b/gi,"$1")
+  .replace(/\bslow(s|ed|ing)?\s+(?:the\s+)?(?:enemy|enemies'?|enemy's)\s+(?:movement\s+speed|movement|move\s+speed|speed|walk\s+speed|walking\s+speed)\s+by\b/gi,"slow$1 enemies by")
+  .replace(/\b(?:prevents?|stops?|blocks?)\s+(?:all\s+)?(?:enem(?:y|ies)|targets|bosses)\s+from\s+(?:healing|regenerating|regen(?:ing)?)\b|\b(?:enem(?:y|ies)|targets|bosses)\s+(?:can(?:no|'|\s+no)t|won't|will\s+not|don't|do\s+not|can\s+no\s+longer)\s+(?:heal|regenerate|regen)\b/gi,"cancel enemy healing");
  // a second stat after "and" keeps the verb: "gains 50% damage and 10% range"
  s=s.replace(RX(`\\b(gains?|gets?|has|have)\\s+(\\+?${N}\\s*%\\s+(?:more\\s+|extra\\s+|bonus\\s+)?(?:damage|dmg|atk|range|rng))\\s*(,|\\band\\b|&)\\s*(?=\\+?\\d+(?:\\.\\d+)?\\s*%\\s+(?:more\\s+|extra\\s+|bonus\\s+)?(?:damage|dmg|atk|range|rng)\\b)`),"$1 $2 $4 $1 ");
  // "gives +30% dmg" with no one else named = the unit's own
@@ -11245,7 +11258,7 @@ function intentLexis(s,s0,choose,mode){
   .replace(/^(\s*)(?:buff|nerf|change|changes|rework|suggestion|idea|edit|update|note|new|proposed|proposal)\s*:\s*/i,"$1")
   .replace(/^(\s*)make\s+(?:it|this\s+unit|the\s+unit)\s+(?=deal|do|attack|hit|have|gain|get|apply|inflict|stun|slow)/i,"$1")
   .replace(/^(\s*)make\s+(?:its\s+|the\s+)?(damage|dmg|atk)\s+(x\s*\d+(?:\.\d+)?|\d+(?:\.\d+)?\s*x)\b/i,"$1increase $2 by $3");
- s=s.replace(RX(`\\b(damage|dmg|atk|spa|range|rng|cost)\\s+(?:is\\s+|was\\s+)?(?:(?:buffed|nerfed|changed|increased|reduced|raised|lowered|goes|going|went|moved|adjusted)\\s+)?(?:from\\s+)?x?\\s*${N}\\s*(%|x|s|secs?|seconds?)?\\s*(?:->|-->|>|→|➜|=>|\\bto\\b)\\s*x?\\s*${N}\\s*(%|x|s|secs?|seconds?)?`),(a,st,A,u1,B,u2)=>{ A=+A; B=+B; if(!(A>0)||!(B>=0)||A===B) return a; const k=st.toLowerCase(), r=B/A, P=v=>+(Math.abs(v)*100).toFixed(2);
+ s=s.replace(RX(`\\b(damage|dmg|atk|spa|range|rng|cost)\\s*:?\\s+(?:is\\s+|was\\s+)?(?:(?:buffed|nerfed|changed|increased|reduced|raised|lowered|goes|going|went|moved|adjusted)\\s+)?(?:from\\s+)?x?\\s*${N}\\s*(%|x|s|secs?|seconds?)?\\s*(?:->|-->|>|→|➜|=>|\\bto\\b)\\s*x?\\s*${N}\\s*(%|x|s|secs?|seconds?)?`),(a,st,A,u1,B,u2)=>{ A=+A; B=+B; if(!(A>0)||!(B>=0)||A===B) return a; const k=st.toLowerCase(), r=B/A, P=v=>+(Math.abs(v)*100).toFixed(2);
    if(k==="spa") return r<1?`reduce SPA by ${P(1-r)}%`:`SPA increased by ${P(r-1)}%`;
    if(/^r/.test(k)&&!u1&&!u2) return B>A?`increase range by ${+(B-A).toFixed(2)}`:`reduce range by ${+(A-B).toFixed(2)}`;
    return `${r>1?"increase":"reduce"} ${k==="rng"?"range":k} by ${P(r-1)}%`; });
@@ -12318,7 +12331,7 @@ const RW_DMG_W="damage|dmg|atk|attack|spa";
 // v7.10 placement said other ways: "plac limit 2", "max placement 2", "placement cap 2", "place limit 3 -> 2", "max units 2"
 // v8.1 also: "placement lim", "Placement Limit (3 > 2)", number words ("from three to two"), arrows >> => – -, "is now 2", "only 2 placements"
 const RW_PL_NUMW={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10};
-function rwPlNorm2(t){ t=String(t).replace(/\bplacements?\s+lim\b\.?/gi,"placement limit").replace(/\b(\d+)\s+placements?\s+limit\b/gi,"placement limit $1").replace(/\b(placements?(?:\s+limits?)?)\s+(?:decreased|dropped|cut|nerfed|buffed|moved|adjusted|changed|went|lowered|reduced|raised|increased|set|goes)\s+(?=from\b|\d|to\b)/gi,"$1 ").replace(/\b(placements?(?:\s+limits?)?)\s*:?\s*\(\s*([^()\n]{1,20}?)\s*\)/gi,"$1 $2");
+function rwPlNorm2(t){ t=String(t).replace(/\bplacements?\s+lim\b\.?/gi,"placement limit").replace(/(?<!\bmax(?:imum)?\s+)\bplacement\s+(?:(?:nerf|buff|change|cap|reduce|reduction|increase|lower|raise|decrease)\s+)?(?=(?:from\s+|to\s+|:\s*)?\d+(?!\s*%))(?!limit)/gi,"placement limit ").replace(/\b(\d+)\s+placements?\s+limit\b/gi,"placement limit $1").replace(/\b(placements?(?:\s+limits?)?)\s+(?:decreased|dropped|cut|nerfed|buffed|moved|adjusted|changed|went|lowered|reduced|raised|increased|set|goes)\s+(?=from\b|\d|to\b)/gi,"$1 ").replace(/\b(placements?(?:\s+limits?)?)\s*:?\s*\(\s*([^()\n]{1,20}?)\s*\)/gi,"$1 $2");
  for(let k=0;k<2;k++) t=t.replace(/(\bplacements?\b[^\n.;,%]{0,30}?)\b(one|two|three|four|five|six|seven|eight|nine|ten)\b/gi,(a,p,w)=>p+RW_PL_NUMW[w.toLowerCase()]);
  return t.replace(/(\bplacements?(?:\s+limits?)?[^\n\d%]{0,25}?\d+)\s*(?:>>+|->>|=+>|-+>|[\u2013\u2014]|-(?!\s*\d+(?:\.\d+)?\s*%)|>)\s*(\d+)(?!\s*%)/gi,"$1 > $2")
   .replace(/\b(placements?(?:\s+limits?)?)\s+(?:is\s+now|now|will\s+be|should\s+be|is\s+going\s+to\s+be|goes\s+(?:down\s+|up\s+)?to|changes\s+to|changed\s+to|drops\s+to|down\s+to)\s+(?=\d)/gi,"$1 to ")
@@ -12339,9 +12352,12 @@ function rwCmdParse(note,picks){ const out={plim:null,plFrom:null,atk:null,spa:n
   [new RegExp(`(?:^|[^\\w%.])([+-]\\d+(?:\\.\\d+)?)\\s*%\\s*${OPT}${ST}\\b`,"gi"),0,2,1],              // +600% DMG
   [new RegExp(`\\b${ST}\\s*([+-]\\d+(?:\\.\\d+)?)\\s*%`,"gi"),0,1,2],                                // SPA -10%
   [new RegExp(`\\b${ST}\\s*:\\s*([+-]?\\d+(?:\\.\\d+)?)\\s*%`,"gi"),0,1,2],                             // v7.3.1 Damage: +600%
-  [new RegExp(`(?:^|[^\\w%.])${N}\\s+(more|extra|bonus|additional|less|fewer)\\s+${OPT}${ST}\\b`,"gi"),2,3,1]]; // v7.3.1 600% more damage
+  [new RegExp(`(?:^|[^\\w%.])${N}\\s+(more|extra|bonus|additional|less|fewer)\\s+${OPT}${ST}\\b`,"gi"),2,3,1], // v7.3.1 600% more damage
+  [new RegExp(`\\b(?:gains?|gets?|gaining|has|have|receives?)\\s+(?:an?\\s+)?(?:extra\\s+|additional\\s+|bonus\\s+)?\\+?${N}\\s+(?:more\\s+|extra\\s+|bonus\\s+)?${OPT}${ST}\\b(?!\\s+(?:to|for)\\b)`,"gi"),0,2,1]]; // v8.1 gains 40% damage
  pats.forEach(([re,vg,sg,ng])=>{ re.lastIndex=0; while((m=re.exec(src))){ const a=m.index, b=a+m[0].length; if(used.some(([x,y])=>a<y&&b>x)) continue;
    let v=Number(m[ng]); if(!isFinite(v)) continue; const vb=vg?String(m[vg]||""):"";
+   { const k0=Math.max(...[",",";","\n",". "," and "," then "].map(t=>{ const i=src.lastIndexOf(t,a-1); return i<0?0:i+t.length; })); let k1=src.slice(b).search(/[,;\n]|\.\s|\s(?:and|then)\s/); k1=k1<0?src.length:b+k1;
+    if(/\b(?:per\s+(?:kill|takedown|wave|second|sec|s|hit|attack|enemy|unit|ally|stack)|for\s+each|each\s+(?:kill|wave|second|hit|attack|time)|every\s+(?!upgrade|level|row)\w+|for\s+\d+(?:\.\d+)?\s*(?:s|secs?|seconds?)\b|on\s+(?:kill|hit|placement)|when|while|whenever|after|if|against|vs\.?|versus|to\s+(?:all\s+)?(?:enem|boss|allies|units|summons)|stack(?:s|ing)?|up\s+to|chance)\b/i.test(src.slice(k0,k1))) continue; } // v8.1 a change with a trigger, scale or target is not a plain command (the Unique reader gets it)
    { const c0=Math.max(...[",",";","\n",". "].map(t=>{ const i=src.lastIndexOf(t,a-1); return i<0?0:i+t.length; })); let c1=src.slice(b).search(/[,;\n]|\.\s/); c1=c1<0?src.length:b+c1; const cl=src.slice(c0,c1).trim();
     if(/\b(?:no\s+longer|not|don't|doesn't|do\s+not|does\s+not|never|remove[sd]?|without|isn't|won't)\b/i.test(cl)){ used.push([a,b]); if(!out.removed.includes(cl)) out.removed.push(cl); continue; } } /* v8.1 "no longer reduces SPA by 10%" is not applied */
    if(vb&&NG.test(vb)) v=-Math.abs(v); else if(vb) v=Math.abs(v);
