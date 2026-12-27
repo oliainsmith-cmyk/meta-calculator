@@ -16851,10 +16851,11 @@ const _tb={key:null,R:null};
    pair bonuses (Koji [Serious]++ +50% next to Besto Friendo). Economy (farm, cash, cost cuts) and nukes / timestops / rewinds multiply the
    team's value with diminishing returns, so a weak unit never gets in for a role it barely fills. */
 // Lead skills the owner gave from the game that the wiki data has no category for (Dec 2026).
-const TB_LEAD_EXTRA={"Purify Guardian":{cats:["Flower of AWTD"],atk:130,spa:0,rng:0}};
+const TB_LEAD_EXTRA={"Purify Guardian":{cats:["Flower of AWTD"],atk:130,spa:0,rng:0},"Casual Hero [Serious]":{cats:["Unbreakable Fighter"],atk:125,spa:-10,rng:0}};
 const TB_UTIL={nuke:[.11,.05],tstop:[.10,.045],rewind:[.08,.035],protect:[.025,.01],heal:[.015,.005],cleanse:[.015,.005],cc:[.02,.01]};
 const TB_FARM_W=[1,.6,.2];
 const TB_ECON=[1,1,2]; // econ multiplier = 1 + 1 x (1 - e^(-(income + 2 x cost cut) / 1)): saturates, so a third farm adds little
+const TB_PC_MAX=25; // a placement cost this many times the roster's median is absurd for a team (unless locked in)
 const TB_OFFCAT=0.45, TB_RANGE=0.8; // off-category damage weight when building around a category; share of "units in range" a range buff reaches
 function tbBase(n){ return String(n||"").replace(/\s*\[[^\]]*\]/g,"").replace(/\+/g,"").trim().toLowerCase(); }
 function tbLead(u){ if(!u) return null; let L=leaderInfo(u); const w=wikiInfoFor(u)||{}, lb=w.lb||{};
@@ -16921,18 +16922,29 @@ function tbRoles(){
   const nodmg=!!NODMG_UNITS[u.name]||!!raw.nodmg, sb=raw.sb||stdBuffsFor(u);
   const stdX=(1+SCORE_STD.lead/100)*(Number(sb.buf)||1)*(Number(sb.cat)||1)*(sb.bq?1.3:1)*(sb.am?1.25:1)*(sb.dr?1.3:1);
   const field=nodmg?0:Number(raw.field)||0, base=field/stdX;
-  const d=uqFor(u); let fx=null; if(d&&d.w&&/buff|increase|boost|gain/i.test(d.w)&&/units|allies|team|categor/i.test(d.w)){ try{ fx=uqParse(d.w,u).fx; }catch(e){} }
+  const d=uqFor(u); let fx=null, pfx=null; const pfxGet=()=>{ if(!pfx){ try{ pfx=uqParse(d.w,u).fx||[]; }catch(e){ pfx=[]; } } return pfx; };
+  if(d&&d.w&&/buff|increase|boost|gain/i.test(d.w)&&/units|allies|team|categor/i.test(d.w)) fx=pfxGet();
+  // its own as-leader bonus ("2x ATK as Team Leader": White Mustache). The tier DPS already assumes it leads (max potential), so off lead it loses this.
+  let selfLead=1; if(d&&d.w&&/leader/i.test(d.w)) pfxGet().forEach(f=>{ if((f.t==="self"||f.tgt==="self")&&/^(atk|dmg)$/.test(f.stat||"")&&!f.neg&&(f.cond||[]).some(c=>c.t==="leader"&&!c.unit)){ const v=f.x!=null?Number(f.x):f.pct!=null?1+Number(f.pct)/100:1; if(v>selfLead) selfLead=v; } });
+  const pc=Number((bdRows(u)[0]||{}).cost)||0;
   const k=(o.kit&&o.kit.items)||{}, on=x=>!!(k[x]&&k[x].on);
   const ut={nuke:o.kit&&o.kit.nuke&&on("nuke")?o.kit.nuke.r/10:0,tstop:on("tstop")||F.ts?1:0,rewind:on("rewind")||F.rw?1:0,protect:on("protect")||F.prot?1:0,heal:on("heal")||F.heal?1:0,cleanse:on("cleanse")||F.cln?1:0,
    cc:Math.min(1,cc.reduce((a,c)=>a+OBJ_UTIL[c],0))};
   const dbfK=((o.kit&&o.kit.dbf)||[]).slice().sort((a,b)=>b.r-a.r);
-  const x={u,id:u.id,name:u.name,leadOnly:TB_LEAD_ONLY.some(n=>normUnitName(n)===normUnitName(u.name)),smd:sm?sm.dN:0,smdU:smT?smT.dU:0,body:base,base,stdX,field,score:Number(o.total)||0,cost:Number(raw.cost)||0,q:0.4+0.8*Math.min(1.1,(Number(o.total)||0)/100),qU:Math.max(0.1,Math.min(1,((Number(o.total)||0)-20)/50)),
+  const x={u,id:u.id,name:u.name,selfLead,pc,noDmg:nodmg||!!raw.est||!(field>0),farmOff:fr.length>0,leadOnly:TB_LEAD_ONLY.some(n=>normUnitName(n)===normUnitName(u.name)),smd:sm?sm.dN:0,smdU:smT?smT.dU:0,body:base,base,stdX,field,score:Number(o.total)||0,cost:Number(raw.cost)||0,q:0.4+0.8*Math.min(1.1,(Number(o.total)||0)/100),qU:Math.max(0.1,Math.min(1,((Number(o.total)||0)-20)/50)),
    cats:unitCatNames(u).map(c=>c.toLowerCase()),dps1:field+(sm?sm.dps:0),pl,farm,cashX:mm,viaStruct,costCut:cr>1?Math.round((1-1/cr)*100*10)/10:0,li,bi,cb:up.cb,gbuf,ubuff,dbf:(up.dbf||[]).map(d=>d.l),dbfR:dbfK.length?dbfK[0].r/10:0,cc,hasTs,rb:Number(up.rb)||0,
    sm:!!(sm&&sm.S.s.some(y=>Number(y.base)>0||y.own)),ut,util:["heal","protect","cleanse","rewind","invuln"].filter(k=>up.flags&&up.flags[k]),bloody:isBloodyHunt(u),cls:0,roles:[],ri,fx};
   if(cr>1&&!x.costCut){ x.costCut=0; } if(!x.costCut){ const m=String((d&&d.w)||"").match(/decrease cost of units in range by[^\[]*\[max:?\s*(\d+)%\]/i); if(m) x.costCut=Number(m[1]); }
   x.gives=tbGives(u,x); x.partners=tbPartners(u); x.fx=null; R[u.id]=x; }catch(e){ console.warn("tbRoles",u&&u.name,e); } });
- // Tier DPS on a square-root scale around the roster's typical strong unit: one outlier DPS figure can't outweigh a category's lead and buffs.
- const bs=Object.values(R).filter(x=>x.score>=60&&x.base>0).map(x=>x.base).sort((a,b)=>a-b), REF=bs.length?bs[bs.length>>1]:1e6, C=v=>v>0?REF*Math.sqrt(v/REF):0;
+ // Tier DPS, linear up to the roster's typical strong unit and on a square-root scale above it: one outlier DPS figure can't outweigh a
+ // category's lead and buffs. Below it the scale stays linear: a square root there made a 1M-DPS support look like a third of a real carry
+ // (King of Bunnies+ in Flower of AWTD, v8.3.0).
+ const bs=Object.values(R).filter(x=>x.score>=60&&x.base>0).map(x=>x.base).sort((a,b)=>a-b), REF=bs.length?bs[bs.length>>1]:1e6, C=v=>v>0?(v<=REF?v:REF*Math.sqrt(v/REF)):0;
+ // Sanity: a placement cost far beyond the roster's (Chriss [Origin]: 2.55M to place, the typical unit ~2K) is never auto-picked; neither is a
+ // unit with no damage on file unless it brings support it demonstrably has (a buff it gives, an official farm row, a cash booster, a cost cut).
+ const pcs=Object.values(R).map(x=>x.pc).filter(v=>v>0).sort((a,b)=>a-b), PCm=pcs.length?pcs[pcs.length>>1]:2000;
+ Object.values(R).forEach(x=>{ x.absurd=x.pc>=Math.min(1e6,TB_PC_MAX*PCm); x.supVal=x.gives.length>0||x.farmOff||x.cashX>1||x.costCut>0;
+  x.auto=!x.absurd&&(!x.noDmg||x.supVal); if(x.noDmg){ x.base=0; x.smd=0; x.smdU=0; } });
  // Total cost (placement + upgrades): a cheaper unit is maxed sooner, so its damage arrives earlier in the run (gentle: ^0.1).
  const cs=Object.values(R).filter(x=>x.score>=60&&x.cost>0).map(x=>x.cost).sort((a,b)=>a-b), REFc=cs.length?cs[cs.length>>1]:1e5;
  Object.values(R).forEach(x=>{ x.costF=x.cost>0?Math.max(0.7,Math.min(1.15,Math.pow(REFc/x.cost,0.1))):1; x.dmgB=C(x.base)*x.costF; x.dmgS=(C(x.smd||0)+C((x.smdU||0)/Math.max(1,x.stdX)))*x.costF; });
@@ -16974,7 +16986,7 @@ function tbEval(ids,leadId,o,skip){
   if(bp>0){ x*=1+bp/100; parts.push({k:"base",v:1+bp/100,t:bpBy.map(([s,p])=>`+${p}% base ATK from ${s.id===m.id?"itself":s.name}`).join(", ")}); }
   if(cp>0){ x*=1+cp/100; parts.push({k:"pct",v:1+cp/100,t:cpBy.map(([s,p])=>`+${p}% from ${s.id===m.id?"itself":s.name}`).join(", ")}); }
   m.partners.forEach(p=>{ const mate=M.find(z=>z.id!==m.id&&p.ids.has(z.id)); if(mate){ x*=1+p.pct/100; parts.push({k:"pair",v:1+p.pct/100,t:`+${p.pct}% with ${mate.name}`}); } });
-  if(m.leadOnly) x*=(leadId===m.id?2:0.35);
+  if(m.selfLead>1&&leadId!==m.id){ const lo=m.leadOnly?0.35:1/m.selfLead; x*=lo; parts.push({k:"self",v:lo,t:`x${+lo.toFixed(2)}: not the leader, so no ${m.selfLead}x as-leader bonus`}); }
   let own=m.dmgB*(o.place===false&&m.pl>1?1/m.pl:1), sm=m.dmgS||0;
   // building around a category: off-category units are there for what they give; their own damage counts for little
   if(oc&&!m.cats.includes(oc)){ own*=TB_OFFCAT; sm*=TB_OFFCAT; }
@@ -17012,10 +17024,10 @@ function tbEval(ids,leadId,o,skip){
 function tbBestLead(ids,o,fixedLead){
  const R=tbRoles(); if(fixedLead&&ids.includes(fixedLead)) return {lead:fixedLead,ev:tbEval(ids,fixedLead,o)};
  let best={lead:null,ev:tbEval(ids,null,o)};
- ids.forEach(id=>{ if(R[id]&&(R[id].li||R[id].leadOnly)){ const ev=tbEval(ids,id,o); if(ev&&(!best.ev||ev.score>best.ev.score)) best={lead:id,ev}; } });
+ ids.forEach(id=>{ if(R[id]&&(R[id].li||R[id].selfLead>1)){ const ev=tbEval(ids,id,o); if(ev&&(!best.ev||ev.score>best.ev.score)) best={lead:id,ev}; } });
  return best; }
 function tbPool(excl,cat){
- const lc=cat?String(cat).toLowerCase():"", R=Object.values(tbRoles()).filter(x=>!excl.includes(x.id)), pick=new Set(), by=(arr,fn,n)=>arr.slice().sort((a,b)=>fn(b)-fn(a)).slice(0,n).forEach(x=>{ if(fn(x)>0) pick.add(x.id); });
+ const lc=cat?String(cat).toLowerCase():"", R=Object.values(tbRoles()).filter(x=>!excl.includes(x.id)&&x.auto), pick=new Set(), by=(arr,fn,n)=>arr.slice().sort((a,b)=>fn(b)-fn(a)).slice(0,n).forEach(x=>{ if(fn(x)>0) pick.add(x.id); });
  const inC=lc?R.filter(x=>x.cats.includes(lc)):R;
  by(inC,x=>x.base*x.q,lc?30:45); by(R,x=>(x.farm+(x.costCut||0)/50+Math.max(0,x.cashX-1))*(0.5+x.qU),8); by(inC,x=>x.li?x.li.atk*(lc&&x.li.cats.some(c=>String(c).toLowerCase()===lc)?2:1):0,lc?10:16);
  by(R,x=>x.gives.reduce((a,g)=>a+(g.k==="x"?(g.v-1)*(g.cats?(lc&&g.cats.includes(lc)?1:0.15):1):g.v/100*(g.cats?(lc?(g.cats.includes(lc)?1:0):0.4):0.6)),0),22);
@@ -17051,7 +17063,13 @@ function tbRef(cfg,excl,fixed){
  _tb.refKey=key; _tb.ref={dmg:dm||1,val:vv||1}; return _tb.ref; }
 // How good a lead skill is on its own: ATK, attack speed and cost cut (cheaper placements and upgrades are worth about 1.25x their %), with a
 // small nudge for the unit's own score. Peem [Honored]'s +115% / cost -20% beats Gonpachiro [Mark]'s +130%.
-function tbLeadVal(x){ const L=x.li; return (1+L.atk/100)*(L.spa<0?1/(1+L.spa/100):1)*(L.cost<0?1-L.cost/100*1.25:1)*(0.85+0.3*Math.min(1,x.score/100)); }
+// Its own as-leader bonus counts too (White Mustache: 2x ATK as Team Leader), and so does how good the leader is as a unit, its score and its
+// own damage: the leader takes a slot, so a leader that is also a carry is worth more (Flame Exorcist [Limit] over Kujaku Demon [Third Eye]).
+// A cost cut speeds up every placement and upgrade, so it counts double (Peem [Honored]'s cost -20% over Gonpachiro [Mark]'s +130%).
+function tbLeadVal(x,lc){ const L=x.li&&(!lc||x.li.cats.some(c=>String(c).toLowerCase()===lc))?x.li:null;
+ const lv=L?(1+L.atk/100)*(L.spa<0?1/(1+L.spa/100):1)*(L.cost<0?1-L.cost/100*TB_LQ[3]:1):1;
+ return lv*(x.selfLead||1)*(TB_LQ[0]+TB_LQ[1]*Math.min(1,x.score/100)+TB_LQ[2]*Math.min(1,(x.dmgB||0)/(_tb.REF||1))); }
+const TB_LQ=[0.6,0.4,0.3,2];
 // Economy pairs worth trying together (a farm and a cash-generation booster only pay off as a pair): learned from the economy model.
 function tbEconSeeds(pool,cfg){ const R=tbRoles(), E=pool.map(id=>R[id]).filter(m=>m&&(m.farm>0||m.cashX>1||m.costCut>0)).sort((a,b)=>(b.farm+b.costCut/50+(b.cashX-1))-(a.farm+a.costCut/50+(a.cashX-1))).slice(0,8);
  const pr=[]; E.forEach((a,i)=>E.slice(i+1).forEach(b=>{ const ev=tbEval([a.id,b.id],null,Object.assign({},cfg,{cat:""})); if(ev) pr.push({ids:[a.id,b.id],v:ev.econ}); }));
@@ -17066,8 +17084,8 @@ function tbGenerate(TB,cat){
  if(lc) cfg.cat=lc;
  const pool=tbPool(excl.concat(fixed),cat);
  let runs=[{lead:leadFix,fixed}];
- if(lc&&!leadFix){ const leads=Object.values(R).filter(x=>!excl.includes(x.id)&&x.li&&x.li.cats.some(c=>String(c).toLowerCase()===lc));
-  leads.sort((a,b)=>tbLeadVal(b)-tbLeadVal(a)); runs=leads.slice(0,2).map((x,i)=>({lead:x.id,fixed:fixed.includes(x.id)?fixed:fixed.concat(x.id),pri:i===0})); if(!runs.length) runs=[{lead:null,fixed}]; }
+ if(lc&&!leadFix){ const leads=Object.values(R).filter(x=>!excl.includes(x.id)&&(x.auto||fixed.includes(x.id))&&(x.li&&x.li.cats.some(c=>String(c).toLowerCase()===lc)||x.selfLead>1&&x.cats.includes(lc)));
+  leads.sort((a,b)=>tbLeadVal(b,lc)-tbLeadVal(a,lc)); runs=leads.slice(0,2).map((x,i)=>({lead:x.id,fixed:fixed.includes(x.id)?fixed:fixed.concat(x.id),pri:i===0})); if(!runs.length) runs=[{lead:null,fixed}]; }
  const seeds=tbEconSeeds(pool,cfg);
  let cand=[];
  runs.forEach(rn=>{ const score=ids=>{ const b=tbBestLead(ids,cfg,rn.lead); return b.ev?b.ev.score:-99; };
