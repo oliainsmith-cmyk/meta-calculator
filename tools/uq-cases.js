@@ -8,6 +8,8 @@ const CASES=[
  // the owner's examples and the first 30 phrasings: understood, and the key effect present
  ["When in [Units name] RNG, enemies inflicted with [Status effect] take ?x Their damage ever 3s",(P,M)=>pulses(M)===1&&M.pulses[0].T===3&&P.unknown.length>0&&has(P,"dmg",f=>f.cond.some(c=>c.t==="inRange"&&c.unit==="self")&&f.cond.some(c=>c.t==="status"&&c.unk))],
  // v8.3 the five passives Nathan asked about, written as uniques
+ ["[Mass]\nDoubles current DMG every 8 hits [MAX: 64x DMG].",(P,M)=>M.dmgX>20],
+ ["[On Placement] Creates a black hole on her body, pulling enemies within 2x her range and deals 50k, 1M, 100M DMG with [Gravity] based on the current wave: [less than 10, less than 100 and 100 or more] respectively [One use per enemy]",(P,M)=>full(P)&&!M.roles.includes("Summons")&&M.kit.oneuse!=="yes"&&M.apply.includes("Gravity")],
  ["[Mass]\nDoubles current DMG every 8 hits [MAX: 64x DMG].",(P,M)=>M.dmgX>1&&full(P)&&!M.roles.includes("Gains Mass")],
  ["[Space Quake]\n[On Placement] Creates a black hole on her body, pulling enemies within 2x her range and deals 50k, 1M, 100M DMG with [Gravity] based on the current wave: [less than 10, less than 100 and 100 or more] respectively [One use per enemy]",(P,M)=>P.unparsed.length===0&&M.apply.includes("Gravity")],
  ["[The Protective Father]\n[Resistant]. 2x ATK as Team Leader. Ignore enemy defenses.",(P,M)=>near(M.dmgX,2)],
