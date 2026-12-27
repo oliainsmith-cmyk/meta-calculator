@@ -11146,11 +11146,13 @@ function intentLexPre2(s){ const N="(\\d+(?:\\.\\d+)?)", ST="(damage|dmg|atk|ran
  s=s.replace(RX(`(^|[\\s,;(:]|\\band\\s)(?:(?:gives?|grants?|provides?|offers?|adds?)\\s+)?\\+?${N}\\s*%\\s+(?:more\\s+|extra\\s+|bonus\\s+)?(damage|dmg|atk|range|rng)\\s+(?:to|for)\\s+${INT_ALLY}`),(a,p,n,st,al)=>`${p}increase the ${st} of ${al} by ${n}%`)
   .replace(RX(`(^|[\\s,;(:]|\\band\\s)(?:(?:gives?|grants?|provides?|offers?|adds?)\\s+)?\\+?${N}\\s*%\\s+(?:more\\s+|extra\\s+|bonus\\s+|faster\\s+)?attack\\s+speed\\s+(?:to|for)\\s+${INT_ALLY}`),(a,p,n,al)=>`${p}${al} attack ${n}% faster`);
  // comparatives: the unit's own damage (only when no one else is named)
- if(noOthers){ const CMP="(?:stronger|harder|more\\s+powerful|more\\s+potent|more\\s+deadly|more\\s+lethal|more\\s+damaging)";
+ { const CMP="(?:stronger|harder|more\\s+powerful|more\\s+potent|more\\s+deadly|more\\s+lethal|more\\s+damaging)";
+  const OWNC=fn=>function(){ const A=[...arguments], str=String(A[A.length-1]), off=A[A.length-2], pre=str.slice(0,off).split(/[,;.]|\band\b|\bbut\b/i).pop(), post=str.slice(off+A[0].length).split(/[,;.]|\band\b/i)[0];
+   return /\b(?:allies|ally|units|summons?|enem(?:y|ies)|bosses|targets?|foes)\b/i.test(pre+" "+post)?A[0]:fn.apply(null,A); }; // the clause names no one else
   const mg=v=>{ v=String(v).toLowerCase().replace(/\s+/g," "); return v==="twice"||v==="two times"?"2x":v==="thrice"||v==="three times"?"3x":v.replace(/\s+/g,""); };
-  s=s.replace(RX(`(^|[\\s,;(:]|\\band\\s)(?:(?:it|this\\s+unit|the\\s+unit)\\s+)?(?:(?:its|their|this\\s+unit'?s|the\\s+unit'?s)\\s+(?:attacks|hits|strikes)\\s+(?:are|become|get)\\s+|(?:becomes?|is|gets?|hits?|strikes?|attacks?|grows?)\\s+)?(\\d+(?:\\.\\d+)?\\s*%|\\d+(?:\\.\\d+)?\\s*x|x\\s*\\d+(?:\\.\\d+)?)\\s+${CMP}(?:\\s+(?:attacks|hits|strikes))?\\b`),(a,p,v)=>`${p}increase damage by ${mg(v)}`)
-   .replace(RX(`(^|[\\s,;(:]|\\band\\s)(?:(?:it|this\\s+unit)\\s+)?(?:hits?|strikes?|attacks?|is)\\s+(twice|thrice|two\\s+times|three\\s+times|\\d+(?:\\.\\d+)?\\s*x)\\s+as\\s+(?:hard|strong|powerful|deadly)\\b`),(a,p,v)=>`${p}increase damage by ${mg(v)}`)
-   .replace(RX(`\\b(damage|dmg|atk)\\s+(?:is\\s+|becomes\\s+|gets\\s+)?(\\d+(?:\\.\\d+)?\\s*x|x\\s*\\d+(?:\\.\\d+)?)\\s+(?:higher|greater|bigger|stronger|larger)\\b`),(a,st,v)=>`increase ${st} by ${mg(v)}`); }
+  s=s.replace(RX(`(^|[\\s,;(:]|\\band\\s)(?:(?:it|this\\s+unit|the\\s+unit)\\s+)?(?:(?:its|their|this\\s+unit'?s|the\\s+unit'?s)\\s+(?:attacks|hits|strikes)\\s+(?:are|become|get)\\s+|(?:becomes?|is|gets?|hits?|strikes?|attacks?|grows?)\\s+)?(\\d+(?:\\.\\d+)?\\s*%|\\d+(?:\\.\\d+)?\\s*x|x\\s*\\d+(?:\\.\\d+)?)\\s+${CMP}(?:\\s+(?:attacks|hits|strikes))?\\b`),OWNC((a,p,v)=>`${p}increase damage by ${mg(v)}`))
+   .replace(RX(`(^|[\\s,;(:]|\\band\\s)(?:(?:it|this\\s+unit)\\s+)?(?:hits?|strikes?|attacks?|is)\\s+(twice|thrice|two\\s+times|three\\s+times|\\d+(?:\\.\\d+)?\\s*x)\\s+as\\s+(?:hard|strong|powerful|deadly)\\b`),OWNC((a,p,v)=>`${p}increase damage by ${mg(v)}`))
+   .replace(RX(`\\b(damage|dmg|atk)\\s+(?:is\\s+|becomes\\s+|gets\\s+)?(\\d+(?:\\.\\d+)?\\s*x|x\\s*\\d+(?:\\.\\d+)?)\\s+(?:higher|greater|bigger|stronger|larger)\\b`),OWNC((a,st,v)=>`increase ${st} by ${mg(v)}`)); }
  // cost
  s=s.replace(RX(`\\bcosts?\\s+${N}\\s*%\\s+(less|more)\\b`),(a,n,w)=>`${/less/i.test(w)?"reduce":"increase"} cost by ${n}%`)
   .replace(RX(`\\b(?:its\\s+|the\\s+)?(?:upgrades?|placements?|placing|upgrading|deploying|it|this\\s+unit)\\s+(?:are|is|becomes?|gets?)\\s+${N}\\s*%\\s+cheaper\\b`),"reduce cost by $1%")
@@ -11380,6 +11382,16 @@ function intentLexis(s,s0,choose,mode){
   .replace(/\b(?:aoe\s+)?(?:damage|dmg)\s+every\s+(\d+(?:\.\d+)?\s*(?:s|secs?|seconds?))\s+(x\s*\d+(?:\.\d+)?|\d+(?:\.\d+)?\s*x|\d+(?:\.\d+)?\s*%)/gi,"deal $2 damage to all enemies in range every $1");
  // 20. immunity said as "can't be stunned" (no status after): -> immune to [Stun]
  s=s.replace(/(?<!\b(?:units|allies|summons|teammates|towers)\b[^,.;]*)\b(?:can(?:no|'|\s+no)t|can\s+no\s+longer|won't|will\s+not|will\s+never|never)\s+be\s+(stunned|frozen|slowed|feared|paralyzed|paralysed|timestopped|knocked\s+back)\b(?!\s+by)/gi,(a,w)=>{ const n=/knock/i.test(w)?"Knockback":/timestop/i.test(w)?"Timestop":INT_STATUS_ADJ[w.toLowerCase()]; return n?`immune to [${n}]`:a; });
+ s=intentLexis2(s,s0,choose,mode); // v8.1
+ return s; }
+/* v8.1 LEXIS 2 (with Did-you-mean): a bare "speed" on a tower is its attack speed ("+20% speed", "increase speed by 20%" = attacks 20% faster);
+   "reduce speed by 20%" / "-20% speed" has two readings: the unit attacks slower (default in the Changes note) or enemies are slowed (default in the Unique box). */
+function intentLexis2(s,s0,choose,mode){ const N="(\\d+(?:\\.\\d+)?)";
+ if(/\b(?:move|moves|movement|walk|walking|enem(?:y|ies)|bosses|targets?|foes|allies|units|summons?)\b/i.test(s0)) return s;
+ const sp=(a,dir,n)=>{ if(dir>0) return ` attacks ${n}% faster `; const alt=choose("speed",a,[{label:`your unit attacks ${n}% slower (SPA +${n}%)`,t:` attacks ${n}% slower `},{label:`enemies are slowed by ${n}%`,t:` slow enemies by ${n}% `}],mode==="note"?0:1); return alt.t; };
+ s=s.replace(new RegExp(`(?<!\\b(?:attack|atk|move|movement|walk|walking|projectile|bullet)\\s+)\\b(${INT_UP}|${INT_DN})\\s+(?:its\\s+|the\\s+|their\\s+)?speed\\s+by\\s+${N}\\s*%`,"gi"),(a,v,n)=>{ const d=intentVerbDir(v); return d?sp(a,d.dir,n):a; })
+  .replace(new RegExp(`(^|[\\s,;(:]|\\band\\s)([+-])\\s*${N}\\s*%\\s+speed\\b`,"gi"),(a,p,sg,n)=>p+sp(a,sg==="-"?-1:1,n))
+  .replace(new RegExp(`(?<!\\b(?:attack|atk|move|movement|walk|walking)\\s+)\\bspeed\\s*:?\\s*([+-])\\s*${N}\\s*%`,"gi"),(a,sg,n)=>sp(a,sg==="-"?-1:1,n));
  return s; }
 function intentRewrite(text,o){ o=o||{}; const mode=o.mode==="note"?"note":"uq", picks=o.picks||{}, out={text:"",items:[],support:[],supportRaw:[],unk:[],said:[],removed:[],flags:[]}; text=String(text||""); if(!text.trim()){ out.text=text; return out; }
  const allies=/\b(?:allies|ally|teammates|other\s+units|all\s+units|every\s+unit|units\s+(?:in|within)\s+(?:its\s+)?(?:range|rng)|nearby\s+units|towers)\b/i.test(text.split("\n").filter(l=>l[0]!=="\u0004").join("\n")), pctOnly=mode==="note";
