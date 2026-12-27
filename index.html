@@ -11072,7 +11072,7 @@ function intentGainGuar(s){ const GU="\\bg(?:u?ar[ae]?n|aru?n)t\\w*"; // = GUAR_
    vs enemies with it / while it is active); "always rolls [X]" = guaranteed; "after reaching wave N"; "unleashes a blast dealing" = deal;
    "attack cooldown" = SPA (plain "cooldown" with no ability words: chip SPA / ability cooldown); defence / armour (the enemy's);
    "for each ally in range" = per unit in range; "per 5s" = every 5s; "10% cheaper"; "allies have their damage increased". */
-const INT_LX_EXC=/\b(?:but\s+not|except(?:\s+for)?|excluding|other\s+than|apart\s+from|not\s+including)\s+(?:the\s+)?boss(?:es)?\b|\bunless\s+(?:the\s+)?(?:enemy|target|it)\s+(?:is|'s)\s+a\s+boss\b/gi;
+const INT_LX_EXC=/\b(?:but\s+not|except(?:\s+for)?|excluding|other\s+than|apart\s+from|not\s+including)\s+(?:against\s+|vs\.?\s+|versus\s+|on\s+|to\s+|for\s+)?(?:the\s+)?boss(?:es)?\b|\bunless\s+(?:the\s+)?(?:enemy|target|it)\s+(?:is|'s)\s+a\s+boss\b/gi;
 const INT_LX_IMM=/\b(?:can(?:no|'|\s+no)t|can\s+no\s+longer|won't|will\s+not|will\s+never|never)\s+be\s+(?:stunned|frozen|slowed|feared|paralyzed|paralysed|timestopped|knocked\s+back)\b/gi;
 const INT_TYPO={inflcit:"inflict",inflcits:"inflicts",infict:"inflict",infilct:"inflict",inflic:"inflict",inflit:"inflict",inlfict:"inflict",inflicit:"inflict",inflcting:"inflicting",aply:"apply",aplly:"apply",appy:"apply",applys:"applies",aplies:"applies",appiles:"applies",
  dammage:"damage",damge:"damage",dmage:"damage",damgae:"damage",damadge:"damage",damamge:"damage",dmaage:"damage",daamge:"damage",damag:"damage",attaks:"attacks",attak:"attack",atack:"attack",atacks:"attacks",attck:"attack",attcks:"attacks",attakcs:"attacks",rnage:"range",raneg:"range",
@@ -11105,6 +11105,8 @@ function intentLexPre2(s){ const N="(\\d+(?:\\.\\d+)?)", ST="(damage|dmg|atk|ran
  s=s.replace(/\u2212/g,"-").replace(/[\u2013\u2014](?=\s*\+?\d)/g,"-").replace(/\s*[\u00d7*]\s*(?=\d)/g," x").replace(/(\d(?:\.\d+)?)\s*[\u00d7*](?![\w\d])/g,"$1x")
   .replace(/(\d%)(?=[A-Za-z])/g,"$1 ").replace(RX(`(?<!\\d\\s*x\\s*)\\b${ST}\\s*([+-])\\s+(?=\\d+(?:\\.\\d+)?\\s*%\\s*(?:$|[,;.|)]|\\band\\b))`),"$1 $2").replace(/\bper\s+cent\b/gi,"percent")
   .replace(/\bwhilst\b/gi,"while").replace(/\bamongst\b/gi,"among").replace(/\bparalys(e|es|ed|ing)\b/gi,"paralyz$1").replace(/\bparalysis\b/gi,"paralyze");
+ // other names for allies: towers / teammates / friendlies; "every unit" / "each ally" = all of them
+ s=s.replace(/\b(?:every|each)\s+(?:other\s+)?(?:unit|ally|tower|teammate)\b(?!\s*'s)/gi,"all allies").replace(/(?<!\benem(?:y|ies)\s+)(?:\b(?:teammates|team\s+mates|friendly\s+units|friendlies)\b|(?<=\b(?:all|other|nearby|friendly|the|your|of|buffs?|boosts?)\s+)towers\b|\btowers(?=\s+(?:in|within|near|nearby|around)\b))/gi,"allies");
  // Discord fillers
  s=s.replace(/[ \t]*\b(?:lol|lmao|lmfao|fr|frfr|tbh|tbf|ngl|imo|imho|pls|plz|please|bro|bruh|icl|lowkey|highkey|deadass|istg)\b[.!,]*/gi,"")
   .replace(/\b(?:literally|basically|honestly|actually|simply|just|really)\s+(?=\S)/gi,"")
@@ -11135,7 +11137,8 @@ function intentLexPre2(s){ const N="(\\d+(?:\\.\\d+)?)", ST="(damage|dmg|atk|ran
   .replace(RX(`\\bspa\\s+(up|down)\\s+(?:by\\s+)?${N}\\s*%`),(a,ud,n)=>/down/i.test(ud)?`reduce SPA by ${n}%`:`SPA increased by ${n}%`)
   .replace(RX(`(^\\s*|[,;:(]\\s*|\\band\\s+)${N}\\s*%\\s+(?:lower|shorter|reduced|less|smaller|decreased)\\s+spa\\b`),"$1reduce SPA by $2%")
   .replace(RX(`(^\\s*|[,;:(]\\s*|\\band\\s+)${N}\\s*%\\s+(?:bigger|larger|wider|longer|greater|higher|increased)\\s+(range|rng)\\b`),"$1increase range by $2%");
- // time and brackets
+ // time and brackets ("+600% dmg (from 100% to 700%)": the bracket only restates the change)
+ if(/\d[^()]*\(/.test(s)) s=s.replace(/\s*\(\s*(?:from\s+|was\s+)?x?\d+(?:\.\d+)?\s*(?:%|x|s)?\s*(?:(?:->|-->|\u2192|=>|>|\bto\b)\s*x?\d+(?:\.\d+)?\s*(?:%|x|s)?)?\s*\)/gi,(a)=>/->|\u2192|=>|>|\bto\b|\bwas\b/i.test(a)?"":a);
  s=s.replace(/\b(?:a\s+)?half[\s-]minute\b/gi,"30s")
   .replace(/\(\s*(?:lasts?\s+|lasting\s+|for\s+)?(\d+(?:\.\d+)?)\s*(?:s|secs?|seconds?)(?:\s+(?:duration|long))?\s*\)/gi," for $1s");
  if(!/\benem(?:y|ies)\b/i.test(s)) s=s.replace(/\s*\(\s*(?:aoe|aoe\s+damage|area(?:\s+of\s+effect)?|splash)\s*\)/gi," to all enemies in range");
@@ -11174,6 +11177,28 @@ function intentLexPre2(s){ const N="(\\d+(?:\\.\\d+)?)", ST="(damage|dmg|atk|ran
    .replace(RX(`\\b(?:(?:has|have|with|gets?|at)\\s+)?(?:an?\\s+)?100\\s*%\\s+(?:chance|proc(?:\\s+(?:rate|chance))?|activation\\s+(?:rate|chance))\\s+(?:to\\s+|of\\s+)?(?:proc(?:ing)?|trigger(?:ing)?|activat(?:e|ing)|roll(?:ing)?|get(?:ting)?|for)\\s+(?:the\\s+|its\\s+)?(\\[[^\\]]+\\]|[A-Za-z]+)`),(a,w)=>{ const n=gp(w); return n?`guaranteed [${n}]`:a; })
    .replace(RX(`(\\[[^\\]]+\\]|\\b[A-Za-z]+)\\s+(?:now\\s+)?(?:has|gets|have)\\s+(?:an?\\s+)?100\\s*%\\s+(?:chance|proc(?:\\s+(?:rate|chance))?|activation\\s+(?:rate|chance))\\b(?:\\s+to\\s+(?:proc|trigger|activate))?`),(a,w)=>{ const n=gp(w); return n?`guaranteed [${n}]`:a; })
    .replace(RX(`(\\[[^\\]]+\\]|\\b[A-Za-z]+)\\s+(?:now\\s+)?(?:procs?|triggers?|activates?)\\s+(?:100\\s*%\\s+of\\s+the\\s+time|on\\s+every\\s+(?:hit|attack)|every\\s+(?:hit|attack|time))\\b`),(a,w)=>{ const n=gp(w); return n?`guaranteed [${n}]`:a; }); }
+ // v8.1b passive voice, "will be", statuses said as states, nukes, chance ratios, slang joins
+ s=s.replace(/\b(?:will|would|shall)\s+be\s+(?=(?:increased|raised|boosted|buffed|amplified|enhanced|reduced|lowered|decreased|nerfed|doubled|tripled|halved|multiplied)\b)/gi,"is ")
+  .replace(RX(`\\b${INT_ALLY}\\s+(damage|dmg|atk|range|rng)\\s+(?:is|are|gets|get)\\s+(increased|raised|boosted|buffed|amplified|enhanced)\\s+by\\s+${N}\\s*%`),(a,al,st,ed,n)=>/'|’/.test(al)?`increase the ${st} of ${al.replace(/(?:'s|'|’s|’)$/,"")} by ${n}%`:a)
+  .replace(RX(`\\b(?:give|gives|giving|grant|grants|granting|provide|provides|providing)\\s+${INT_ALLY}\\s+(?:an?\\s+)?\\+?${N}\\s*%\\s+(?:more\\s+|extra\\s+|bonus\\s+)?(damage|dmg|atk|range|rng)\\b`),(a,al,n,st)=>`increase the ${st} of ${al} by ${n}%`)
+  .replace(/\b(?:its\s+|their\s+|the\s+)?(?:attacks|hits)\s+(?:are|get|is)\s+sped\s+up\s+by\s+(\d+(?:\.\d+)?)\s*%/gi,"attacks $1% faster").replace(/\bspeeds?\s+up\s+(?:its\s+|their\s+)?(?:attacks|attack\s+speed)\s+by\s+(\d+(?:\.\d+)?)\s*%/gi,"attacks $1% faster")
+  .replace(/\b(appl(?:y|ies|ying)|inflicts?|inflicting)\s+both\s+/gi,"$1 ")
+  .replace(/\b(?:when|while|whenever|upon)\s+attacking\b\s*,?/gi,"on hit,")
+  .replace(new RegExp(`\\b(${INT_UP}|${INT_DN})\\s+(?:its\\s+|the\\s+|their\\s+)?overall\\b(?!\\s+(?:damage|dmg|atk|range|rng|spa|cost|attack))`,"gi"),"$1 damage").replace(/(^\s*|[,;:]\s*|\band\s+)overall\s+(?=[+-]\s*\d)/gi,"$1damage ")
+  .replace(/\bnuk(?:e|es|ing)\s+(all\s+enemies(?:\s+in\s+range)?|the\s+(?:whole\s+|entire\s+)?map|enemies(?:\s+in\s+range)?|everything(?:\s+in\s+range)?|every\s+enemy)\s+for\s+(\d+(?:\.\d+)?\s*x|x\s*\d+(?:\.\d+)?|\d+(?:\.\d+)?\s*%)\s*(?:damage|dmg|atk)?/gi,(a,w,v)=>`deal ${v.replace(/\s+/g,"")} damage to ${/range/i.test(w)?"all enemies in range":"all enemies"}`)
+  .replace(/(\bevery\s+\d+(?:\.\d+)?\s*(?:s|secs?|seconds?)\s*[:,-]\s*)(\d+(?:\.\d+)?\s*x|x\s*\d+(?:\.\d+)?|\d+(?:\.\d+)?\s*%)\s+(damage|dmg|atk)\s+(?=to\b|against\b|on\b)/gi,"$1deal $2 $3 ")
+  .replace(/\b(?:an?\s+)?(\d+)\s*(?:in|out\s+of|\/)\s*(\d+)\s+chance\b/gi,(a,x,y)=>+y>0&&+x<=+y?`a ${+(x/y*100).toFixed(2)}% chance`:a)
+  .replace(/(%\s*(?:more\s+|extra\s+)?(?:damage|dmg|atk|range|rng))\s+(?:n|with|w\/|&&)\s+(?=[+-]?\d)/gi,"$1 and ").replace(/(\b(?:damage|dmg|atk|range|rng|spa)\s*[+-]\s*\d+(?:\.\d+)?\s*%)\s+(?:n|&&)\s+(?=\w)/gi,"$1 and ")
+  .replace(/\b(damage|dmg|atk|range|rng)\s+(?:incr|inc)\b\.?/gi,"$1 increase").replace(/\b(damage|dmg|atk|range|rng)\s+(?:decr|dec)\b\.?/gi,"$1 decrease")
+  .replace(/(^\s*|[,;:]\s*|\band\s+)half\s+(?:the\s+|its\s+)?(damage|dmg)\b/gi,"$1halve $2")
+  .replace(/\b(?:(damage|dmg|atk)\s+(?:is\s+|gets\s+)?multiplied|multipl(?:y|ies|ied)\s+((?:its\s+|the\s+)?(?:damage|dmg|atk)))\s+by\s+(\d+(?:\.\d+)?)(?![\d.%x])/gi,(a,s1,s2,n)=>`increase ${s1||s2} by ${n}x`)
+  .replace(/\bremoves?\s+(?:its|the|their)\s+(\[[^\]]+\])(?:\s+passive)?/gi,"loses $1")
+  .replace(/\b(?:stops|stopped|ceases?\s+to|ceased)\s+(appl(?:y|ying)|inflict(?:ing)?|stun(?:ning)?|slow(?:ing)?|freez(?:e|ing)|burn(?:ing)?)\b/gi,(a,v)=>"no longer "+v.toLowerCase().replace(/ying$/,"y").replace(/ning$/,"").replace(/ing$/,"").replace(/^freez$/,"freeze").replace(/^appl$/,"apply"));
+ // statuses said as a state: "Enemies are burned on hit", "Enemies are inflicted with [Bleed]", "[Burn] is applied on hit"
+ { const SA={burned:"Burn",burnt:"Burn",poisoned:"Poison",bleeding:"Bleed",feared:"Fear",terrified:"Fear",frozen:"Freeze"};
+  s=s.replace(/(?<!\b(?:that|which|who)\s+)\b((?:all\s+)?(?:the\s+)?enem(?:y|ies)(?:\s+(?:hit|in\s+range|within\s+range))?)\s+(?:are|is|get|gets|become|becomes|will\s+be)\s+(burned|burnt|poisoned|bleeding|feared|terrified|frozen)\b(?!\s+(?:enem|take|deal))/gi,(a,e,w)=>`applies [${SA[w.toLowerCase()]}] to ${e.replace(/\s+hit$/i,"")}`)
+   .replace(/(?<!\b(?:that|which|who)\s+)\b((?:all\s+)?(?:the\s+)?enem(?:y|ies)(?:\s+(?:hit|in\s+range|within\s+range))?)\s+(?:are|is|get|gets|will\s+be)\s+(?:inflicted|afflicted)\s+with\s+(\[[^\]]+\])(?!\s*(?:take|deal|receive|are|have|,?\s*(?:they|it)\s))/gi,(a,e,b)=>`applies ${b} to ${e.replace(/\s+hit$/i,"")}`)
+   .replace(/(\[[^\]]+\]|\b[A-Za-z]+)\s+(?:is|are|gets|will\s+be)\s+(?:applied|inflicted)\b(?:\s+(?:to|on)\s+((?:all\s+)?(?:the\s+)?enem(?:y|ies)(?:\s+(?:in|within)\s+range)?))?/gi,(a,w,e)=>{ const n=intentStatusOf(w); return n?`applies [${n}] to ${e||"enemies"}`:a; }); }
  // a second stat after "and" keeps the verb: "gains 50% damage and 10% range"
  s=s.replace(RX(`\\b(gains?|gets?|has|have)\\s+(\\+?${N}\\s*%\\s+(?:more\\s+|extra\\s+|bonus\\s+)?(?:damage|dmg|atk|range|rng))\\s*(,|\\band\\b|&)\\s*(?=\\+?\\d+(?:\\.\\d+)?\\s*%\\s+(?:more\\s+|extra\\s+|bonus\\s+)?(?:damage|dmg|atk|range|rng)\\b)`),"$1 $2 $4 $1 ");
  // "gives +30% dmg" with no one else named = the unit's own
@@ -11220,7 +11245,7 @@ function intentLexis(s,s0,choose,mode){
   .replace(/^(\s*)(?:buff|nerf|change|changes|rework|suggestion|idea|edit|update|note|new|proposed|proposal)\s*:\s*/i,"$1")
   .replace(/^(\s*)make\s+(?:it|this\s+unit|the\s+unit)\s+(?=deal|do|attack|hit|have|gain|get|apply|inflict|stun|slow)/i,"$1")
   .replace(/^(\s*)make\s+(?:its\s+|the\s+)?(damage|dmg|atk)\s+(x\s*\d+(?:\.\d+)?|\d+(?:\.\d+)?\s*x)\b/i,"$1increase $2 by $3");
- s=s.replace(RX(`\\b(damage|dmg|atk|spa|range|rng|cost)\\s+(?:is\\s+|was\\s+)?(?:(?:buffed|nerfed|changed|increased|reduced|raised|lowered|goes|going|went|moved|adjusted)\\s+)?(?:from\\s+)?${N}\\s*(%|x|s|secs?|seconds?)?\\s*(?:->|-->|>|→|➜|=>|\\bto\\b)\\s*${N}\\s*(%|x|s|secs?|seconds?)?`),(a,st,A,u1,B,u2)=>{ A=+A; B=+B; if(!(A>0)||!(B>=0)||A===B) return a; const k=st.toLowerCase(), r=B/A, P=v=>+(Math.abs(v)*100).toFixed(2);
+ s=s.replace(RX(`\\b(damage|dmg|atk|spa|range|rng|cost)\\s+(?:is\\s+|was\\s+)?(?:(?:buffed|nerfed|changed|increased|reduced|raised|lowered|goes|going|went|moved|adjusted)\\s+)?(?:from\\s+)?x?\\s*${N}\\s*(%|x|s|secs?|seconds?)?\\s*(?:->|-->|>|→|➜|=>|\\bto\\b)\\s*x?\\s*${N}\\s*(%|x|s|secs?|seconds?)?`),(a,st,A,u1,B,u2)=>{ A=+A; B=+B; if(!(A>0)||!(B>=0)||A===B) return a; const k=st.toLowerCase(), r=B/A, P=v=>+(Math.abs(v)*100).toFixed(2);
    if(k==="spa") return r<1?`reduce SPA by ${P(1-r)}%`:`SPA increased by ${P(r-1)}%`;
    if(/^r/.test(k)&&!u1&&!u2) return B>A?`increase range by ${+(B-A).toFixed(2)}`:`reduce range by ${+(A-B).toFixed(2)}`;
    return `${r>1?"increase":"reduce"} ${k==="rng"?"range":k} by ${P(r-1)}%`; });
@@ -11345,16 +11370,17 @@ function intentLexis(s,s0,choose,mode){
  return s; }
 function intentRewrite(text,o){ o=o||{}; const mode=o.mode==="note"?"note":"uq", picks=o.picks||{}, out={text:"",items:[],support:[],supportRaw:[],unk:[],said:[],removed:[],flags:[]}; text=String(text||""); if(!text.trim()){ out.text=text; return out; }
  const allies=/\b(?:allies|ally|teammates|other\s+units|all\s+units|every\s+unit|units\s+(?:in|within)\s+(?:its\s+)?(?:range|rng)|nearby\s+units|towers)\b/i.test(text.split("\n").filter(l=>l[0]!=="\u0004").join("\n")), pctOnly=mode==="note";
+ text=text.replace(/\b(\d+(?:\.\d+)?)\s*(sec|secs|min|mins|approx|max)\.(?=\s+[a-z])/g,"$1 $2"); // v8.1 "every 10 sec. deal" is one sentence
  const parts=text.split(/(\n+|(?<=[.;!?])\s+)/);
  out.text=parts.map((s,i)=>i%2||!s.trim()?s:(s[0]==="\u0004"?s.slice(1):intentSentence(s))).join("");
  return out;
- function intentSentence(s0){ let s=" "+s0+" "; const E=[], neg=/\b(?:not|no\s+longer|never|doesn't|does\s+not|don't|do\s+not|won't|will\s+not|isn't|aren't|cannot|can't)\b/i.test(s0.replace(INT_LX_EXC,"").replace(INT_LX_IMM,""));
+ function intentSentence(s0){ let s=" "+s0+" "; const E=[], neg=/\b(?:not|no\s+longer|never|doesn't|does\s+not|don't|do\s+not|won't|will\s+not|isn't|aren't|cannot|can't|stops\s+(?:applying|inflicting|stunning|slowing|dealing|giving|granting|buffing|burning|freezing)|ceases?\s+to)\b/i.test(s0.replace(INT_LX_EXC,"").replace(INT_LX_IMM,""));
   const put=(txt,kind,say,force)=>{ const ng=neg&&!force; if(mode==="note"&&ng){ if(!out.removed.includes(s0.trim())) out.removed.push(s0.trim()); return " "; } // a negated command is a removal: not applied, shown as such
    if(say) out.said.push({src:s0.trim(),say,kind}); if(mode==="note"&&kind!=="self"){ if(txt) out.support.push(txt); return " "; } E.push(txt); return " \u0002"+(E.length-1)+"\u0003 "; };
   const choose=(rule,phrase,alts,def)=>{ def=def||0; if(neg) return alts[def]; /* a negated phrase has nothing to choose */ const key=(mode==="note"?"n":"u")+":"+rule+":"+intentHash(s0+"|"+phrase); let k=picks[key]; k=k!=null&&+k>=0&&+k<alts.length?+k:def;
    out.items.push({key,rule,src:String(phrase).trim(),alts:alts.map(a=>({label:a.label})),pick:k,def,saved:picks[key]!=null}); return alts[k]; };
   const R=(re,fn)=>{ s=s.replace(intentRe(re),function(){ const a=arguments[0]; if(/[\u0002\u0003]/.test(a)) return a; { const off=arguments[arguments.length-2], pre=String(arguments[arguments.length-1]).slice(0,off); if((pre.match(/\[/g)||[]).length>(pre.match(/\]/g)||[]).length) return a; } /* inside a [name] */ const r=fn.apply(null,arguments); return r==null||r===false?a:r; }); };
-  const scopeA=w=>/\ball\b|map|world|every/i.test(w)?"all units in the map":"units in range", scopeE=w=>/\ball\b|map|world|every/i.test(w)&&!/range/i.test(w)?"all enemies":"enemies in range";
+  const scopeA=w=>/\ball\b|map|world|every/i.test(w)&&!/\b(?:range|rng|aoe)\b/i.test(w)?"all units in the map":"units in range", scopeE=w=>/\ball\b|map|world|every/i.test(w)&&!/range/i.test(w)?"all enemies":"enemies in range";
   const who=w=>/\ball\b|map|world/i.test(w)&&!/range/i.test(w)?"All units":"Allies in range", whoE=w=>scopeE(w)==="all enemies"?"All enemies":"Enemies in range";
   const dirOf=v=>{ const d=intentVerbDir(v); return d?d.dir:0; };
   const magOf=(v,mul)=>mul?(mul<1?{pct:50}:{x:mul}):intentMag(v);
@@ -11454,6 +11480,7 @@ function intentRewrite(text,o){ o=o||{}; const mode=o.mode==="note"?"note":"uq",
      const SC=sn==="SPA"?"SPA":sn==="range"?"range":sn==="cost"?"cost":"ATK"; const vv=d>0?"buff":"lower";
      return put(`${vv} ${SC} of ${scopeA(whoW)} by ${intentP(m,d,false)}`,"support",`${who(whoW)}: ${intentLab(m,d)} ${sn}${d>0&&SC!=="SPA"||d<0&&(SC==="SPA"||SC==="cost")?" (support)":""}`); };
    R(`${H}\\b${VB}\\s+(?:the\\s+)?${AL}(?:\\s+${ST})?(?:\\s+${MAG})?(?!\\s*(?:take|takes|receive|deal|deals)\\b)`,(a,vb,al,st,v)=>{ if(/^(?:cut|drop|upgrade)/i.test(vb)) return null; return ab(a,vb,al,st,v); });
+   R(`${H}\\b${VB}\\s+(?:the\\s+)?${ST}\\s+(?:of|for)\\s+(?:the\\s+)?${AL}(?:\\s+${MAG})?(?!\\s*(?:take|takes|receive|deal|deals)\\b)`,(a,vb,st,al,v)=>{ if(mode!=="note"||/^(?:cut|drop|upgrade)/i.test(vb)||v==null||/dot|crit/i.test(st)) return null; return ab(a,vb,al,st,v); }); // v8.1 note: "increase the damage of allies in range by 20%" (the unique box reads it as written)
    R(`\\b${AL}(?:\\s+${ST})?\\s+(?:is\\s+|are\\s+|gets?\\s+|become\\s+|becomes\\s+)${ED}(?:\\s+${MAG})?`,(a,al,st,vb,v)=>ab(a,vb,al,st,v)); }
   // --- R2 enemies: weaken (enemies deal less) vs vulnerability (take more)
   { const ew=(a,vb,e,v,stated)=>{ const d=dirOf(vb); if(!d) return null; const m=intentMag(v), P=intentP(m,1,true), lab=m.unk?"?":(m.pct!=null?m.pct+"%":intentP(m,-1,true)), bo=bossOnly(e), WE=/boss/i.test(e||"")?"Bosses":whoE(e);
@@ -12291,7 +12318,7 @@ const RW_DMG_W="damage|dmg|atk|attack|spa";
 // v7.10 placement said other ways: "plac limit 2", "max placement 2", "placement cap 2", "place limit 3 -> 2", "max units 2"
 // v8.1 also: "placement lim", "Placement Limit (3 > 2)", number words ("from three to two"), arrows >> => – -, "is now 2", "only 2 placements"
 const RW_PL_NUMW={one:1,two:2,three:3,four:4,five:5,six:6,seven:7,eight:8,nine:9,ten:10};
-function rwPlNorm2(t){ t=String(t).replace(/\bplacements?\s+lim\b\.?/gi,"placement limit").replace(/\b(placements?(?:\s+limits?)?)\s*:?\s*\(\s*([^()\n]{1,20}?)\s*\)/gi,"$1 $2");
+function rwPlNorm2(t){ t=String(t).replace(/\bplacements?\s+lim\b\.?/gi,"placement limit").replace(/\b(\d+)\s+placements?\s+limit\b/gi,"placement limit $1").replace(/\b(placements?(?:\s+limits?)?)\s+(?:decreased|dropped|cut|nerfed|buffed|moved|adjusted|changed|went|lowered|reduced|raised|increased|set|goes)\s+(?=from\b|\d|to\b)/gi,"$1 ").replace(/\b(placements?(?:\s+limits?)?)\s*:?\s*\(\s*([^()\n]{1,20}?)\s*\)/gi,"$1 $2");
  for(let k=0;k<2;k++) t=t.replace(/(\bplacements?\b[^\n.;,%]{0,30}?)\b(one|two|three|four|five|six|seven|eight|nine|ten)\b/gi,(a,p,w)=>p+RW_PL_NUMW[w.toLowerCase()]);
  return t.replace(/(\bplacements?(?:\s+limits?)?[^\n\d%]{0,25}?\d+)\s*(?:>>+|->>|=+>|-+>|[\u2013\u2014]|-(?!\s*\d+(?:\.\d+)?\s*%)|>)\s*(\d+)(?!\s*%)/gi,"$1 > $2")
   .replace(/\b(placements?(?:\s+limits?)?)\s+(?:is\s+now|now|will\s+be|should\s+be|is\s+going\s+to\s+be|goes\s+(?:down\s+|up\s+)?to|changes\s+to|changed\s+to|drops\s+to|down\s+to)\s+(?=\d)/gi,"$1 to ")
@@ -12324,6 +12351,17 @@ function rwCmdParse(note,picks){ const out={plim:null,plFrom:null,atk:null,spa:n
  { const re=/[+-]?\d+(?:\.\d+)?\s*%|\b\d+(?:\.\d+)?x\b|\bx\d+(?:\.\d+)?\b/gi; while((m=re.exec(src))){ const a=m.index, b=a+m[0].length; if(used.some(([x,y])=>a<y&&b>x)) continue;
    const st=Math.max(...[",",";","\n",". "," and "].map(t=>{ const i=src.lastIndexOf(t,a-1); return i<0?0:i+t.length; }));
    let en=src.slice(b).search(/[,;\n]|\.\s|\band\b/); en=en<0?src.length:b+en; const c=src.slice(st,en).trim(); if(c&&!out.left.includes(c)&&!/^(?:guarant|g(?:u?ar[ae]?n|aru?n)t)/i.test(c)) out.left.push(c); } }
+ // v8.1 a sentence (or a clause of a sentence a command used) that no command read and the Unique reader fully understands is a kit change
+ // ("apply burn on hit", "every 10s deal 3x damage to all enemies in range", "+5% damage per kill up to 50%"): it is read by the Unique reader too
+ if(typeof uqParse==="function"){ const fwd=(t,a)=>{ t=t.trim().replace(/^[-\u2022*\u00b7]+\s*/,"").replace(/[.;,]+$/,"").trim(); if(!t||t.length<4||/placement/i.test(t)||!/[a-z]{3}/i.test(t)) return false;
+   if(out.removed.some(r=>r.includes(t)||t.includes(r))||out.supportRaw.includes(t)) return false; let P=null; try{ P=uqParse(t,{name:"?"}); }catch(e){}
+   if(!P||!P.fx.length||P.unparsed.length||!P.clauses.every(C=>C.ok==="full")) return false;
+   if(P.fx.every(f=>f.t==="self"&&(!f.trig||f.trig.t==="passive")&&!f.gate&&!f.dur&&(!(f.cond||[]).length||/\bper\s+upgrade\b/i.test(t)))) return false; // a plain own-stat change (or per upgrade) is a command
+   out.supportRaw.push(t); out.left=out.left.filter(l=>!t.includes(l)&&!l.includes(t)); return true; };
+  const seg=src.split(/(\n+|(?<=[.;!?])\s+)/); let pos=0;
+  seg.forEach((x,i)=>{ const a=pos; pos+=x.length; if(i%2||!x.trim()) return; const hit=used.filter(([p,q])=>a<q&&a+x.length>p);
+   if(!hit.length){ fwd(x,a); return; }
+   let cpos=a; x.split(/(,\s*|\s+and\s+|\s+then\s+)/i).forEach((c,j)=>{ const ca=cpos; cpos+=c.length; if(j%2||!c.trim()) return; if(used.some(([p,q])=>ca<q&&ca+c.length>p)) return; fwd(c,ca); }); }); }
  return out; }
 // Writes the parsed command words into the draft. Returns true if anything changed. Rows typed by hand (rw.rwMan) keep their own value.
 function rwApplyCmds(u,rw){ const C=rwCmdParse(rw.note,rw.intent), R=rwRows(u); let ch=false; rw.rwMan=rw.rwMan||{atk:{},spa:{}}; rw.cmdAuto=rw.cmdAuto||{atk:{},spa:{}};
