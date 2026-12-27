@@ -16825,13 +16825,13 @@ function tbEval(ids,leadId,o,skip){
  const W=o.w||{dmg:1}, ae=W.econ!=null?W.econ:1, au=W.util!=null?W.util:1;
  const value=total*Math.pow(econ,ae)*Math.pow(util,au);
  const leadHit=L?M.filter(m=>Lc.some(c=>m.cats.includes(c))).length:0;
- const bufHit=[]; M.forEach(s=>s.gives.forEach(g=>{ if(g.k==="mul"&&!g.cats) return; const hit=M.filter(m=>_tbIn(g,m)).length; bufHit.push({s,g,n:hit,b:{mult:g.k==="x"?+g.v.toFixed(2):1+g.v/100,tag:g.cats?catAlias(g.cats[0]):"every unit"}}); }));
+ const bufHit=[]; M.forEach(s=>s.gives.forEach(g=>{ const hit=M.filter(m=>m.id!==s.id&&_tbIn(g,m)).length; bufHit.push({s,g,n:hit,b:{mult:g.k==="x"?+g.v.toFixed(2):1+g.v/100,tag:g.cats?catAlias(g.cats[0]):"every unit"}}); }));
  const f=M.map(m=>m.farm).filter(v=>v>0);
  const dset=new Set(); M.forEach(m=>m.dbf.forEach(d=>dset.add(d)));
  const ccn=new Set(); M.forEach(m=>m.cc.forEach(c=>ccn.add(c)));
  const cnt={farm:M.filter(m=>m.farm>0||m.costCut>0).length,lead:L?1:0,buff:M.filter(m=>m.gives.length).length,dbf:M.filter(m=>m.dbf.length).length,cc:M.filter(m=>m.cc.length||m.ut.tstop||m.ut.rewind||m.ut.nuke).length,dps:M.filter(m=>m.cls>=2).length};
  const pen=[]; const extraLead=M.filter(m=>m.li&&(!L||m.id!==leadId)).length; if(extraLead&&L&&extraLead>=3) pen.push(["lead",extraLead+" unused lead skills: only one leader counts"]);
- bufHit.forEach(x=>{ if(x.n<2&&x.g.cats) pen.push(["buf",`${x.s.name}'s ${x.g.why} only reaches ${x.n} unit${x.n===1?"":"s"}`]); });
+ M.forEach(s=>{ const cg=s.gives.filter(g=>g.cats); if(!cg.length||s.gives.some(g=>!g.cats)) return; const n=M.filter(m=>m.id!==s.id&&cg.some(g=>_tbIn(g,m))).length; if(n<2) pen.push(["buf",`${s.name}'s category buff only reaches ${n} teammate${n===1?"":"s"}`]); });
  if(f.length>2) pen.push(["farm",f.length+" farm units: the third adds almost nothing"]);
  const comp={dmg:o.ref>0?Math.min(1,total/o.ref):0,farm:Math.min(1,(econ-1)/0.5),buff:raw0>0?Math.min(1,Math.log(total/raw0)/Math.log(12)):0,dbf:Math.min(1,dset.size/3),cc:Math.min(1,(util-1)/0.3)};
  let score=o.refV>0?Math.log(Math.max(1e-9,value)/o.refV):Math.log(Math.max(1e-9,value));
@@ -16976,9 +16976,10 @@ function buildTeamBuilder(){
   const cfg=tbCfg(TB), excl=TB.excl, ob=cfg.obj;
   const leadId=TB.lead!=null?TB.ids[TB.lead]:null;
   let T=null; try{ if(ids.length){ const li=leadId&&ids.includes(leadId)?ids.indexOf(leadId):null; T=h2hSide(ids,{lead:li,side:"tb",bm:"std",place:!!TB.place}); } }catch(e){ console.warn(e); }
-  cfg.ref=ids.length?tbRef(cfg,excl,[]):1;
+  if(ids.length){ const rf=tbRef(cfg,excl,[]); cfg.ref=rf.dmg; cfg.refV=rf.val; } else cfg.ref=1;
+  if(TB.cat) cfg.cat=String(TB.cat).toLowerCase(); // built around a category: keep that focus when explaining and suggesting swaps
   const E=ids.length?tbEval(ids,leadId,cfg):null, lockedIds=TB.ids.filter((id,i)=>id&&TB.lock[i]);
-  const pool=ids.length?tbPool(excl):[]; let EX=[],SW=[]; if(E&&ids.length>=2){ try{ EX=tbExplain(ids,leadId,cfg,pool,lockedIds); SW=ids.length>=3?tbSwaps(ids,leadId,cfg,pool,lockedIds):[]; }catch(e){ console.warn(e); } }
+  const pool=ids.length?tbPool(excl,TB.cat||null):[]; let EX=[],SW=[]; if(E&&ids.length>=2){ try{ EX=tbExplain(ids,leadId,cfg,pool,lockedIds); SW=ids.length>=3?tbSwaps(ids,leadId,cfg,pool,lockedIds):[]; }catch(e){ console.warn(e); } }
   const maxD=T?Math.max(1,...T.members.map(m=>m.dps)):1, totD=T?Math.max(1,T.dps):1;
   // weaknesses, redundancy, synergies: all from the evaluation above
   const weak=[], good=[], miss=[];
@@ -16987,18 +16988,15 @@ function buildTeamBuilder(){
    if(!E.L){ miss.push("Lead"); weak.push(leadId?`${nm(leadId)} has no lead skill on file, so the leader slot gives nothing.`:"No leader picked: a lead skill is the cheapest team-wide ATK boost."); }
    else if(E.leadHit<n) weak.push(`${nm(leadId)}'s lead (+${E.L.atk}% ATK to ${E.L.cats.join(", ")}) only reaches ${E.leadHit} of ${n} units.`);
    if(!E.bufHit.length&&!ids.some(id=>R[id]&&(R[id].gbuf>1||R[id].ubuff||R[id].cb))){ miss.push("Buffs"); weak.push("No buffer: nothing multiplies the team's damage beyond the lead."); }
-   if(!E.dset.length){ miss.push("Debuffs"); weak.push("No enemy debuffs: no Vulnerable, defence-down or similar on record."); }
-   if(!E.ccn.length&&!ids.some(id=>R[id]&&R[id].hasTs)){ miss.push("Crowd control"); weak.push("No crowd control: nothing stuns, slows or freezes."); }
+   if(!E.ccn.length&&!E.uts.nuke&&!E.uts.tstop&&!E.uts.rewind){ miss.push("Control"); weak.push("No nuke, timestop, rewind or crowd control on the team."); }
    if(dm>=5&&!E.cnt.farm&&!ids.some(id=>R[id]&&R[id].supports)) weak.unshift(`${dm} damage dealers and no farming or support. This is a raw DPS stack, not an optimised composition.`);
    E.pen.forEach(p=>weak.push(p[1]+"."));
    E.unmet.forEach(([k,need,have])=>weak.push(k==="minDps"?`Damage is ${have}% of the best possible damage team; you asked for at least ${need}%.`:`Requirement not met: ${need} × ${(TB_REQ.find(x=>x[0]===k)||[0,k])[1].toLowerCase()}, found ${have}.`));
    if(n<6) weak.push(`${6-n} empty slot${n===5?"":"s"} left.`);
    if(E.L&&E.leadHit>=Math.ceil(n*0.7)) good.push(`${nm(leadId)} leads ${E.leadHit} of ${n} units for +${E.L.atk}% ATK${Number(E.L.spa)?` and ${E.L.spa}% SPA`:""}.`);
-   E.bufHit.filter(x=>x.n>=2).forEach(x=>good.push(`×${x.b.mult} ${x.b.tag} buffer reaches ${x.n} of ${n} units.`));
+   E.bufHit.filter(x=>x.n>=2).forEach(x=>good.push(`${x.s.name}: ${x.g.why} reaches ${x.n} of ${n} units.`));
+   { const fm=ids.map(id=>R[id]).filter(m=>m&&m.farm>0&&!m.viaStruct), bo=ids.map(id=>R[id]).find(m=>m&&m.cashX>1); if(fm.length&&bo) good.push(`${bo.name} multiplies the cash generation of ${fm.map(m=>m.name).join(", ")}.`); }
    if(ids.some(id=>R[id]&&/purify/i.test(unitPassives(R[id].u).join(" ")))&&n>1) good.push("A [Purify] unit keeps the enemy [Purified] for the rest of the team (counted in the DPS).");
-   if(ids.some(id=>/^blood queen\+$/i.test(nm(id)))&&ids.some(id=>R[id]&&R[id].bloody&&!/^blood queen\+$/i.test(nm(id)))) good.push("Blood Queen+ ×1.3 applies to your Bloody Hunt units.");
-   if(ids.some(id=>/^peace symbol \[united\]$/i.test(nm(id)))) good.push("All Might+ ×1.25 applies to the whole team.");
-   if(ids.some(id=>/^stone doctor$/i.test(nm(id)))) good.push("Dr Stone gives +30% ATK and range to the team.");
    if(E.cnt.farm&&E.comp.dmg>=0.6) good.push("Farming and damage are both covered: the economy can pay for the upgrades."); }
   const done=E&&!weak.length;
   wrap.innerHTML=`
@@ -17064,10 +17062,10 @@ function buildTeamBuilder(){
     const a=document.createElement("a"); a.href=URL.createObjectURL(blob); a.download="awtd-team.png"; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),3000); showToast("Team image saved");
    }catch(err){ console.warn(err); showToast("Couldn't make the image"); } finally{ btn.disabled=false; btn.textContent=t0; } });
   q("#tbClear").addEventListener("click",()=>{ TB.ids=[null,null,null,null,null,null]; TB.lead=null; TB.lock={}; G=null; save(); });
-  q("#tbGen").addEventListener("click",()=>{ const btn=q("#tbGen"); btn.disabled=true; btn.textContent="Building…"; setTimeout(()=>{ try{ G=tbGenerate(TB); if(!G.out.length){ showToast("No scored units available to build with"); } else { G.out[0].same=true; applyComp(G.out[0]); const un=G.out[0].ev.unmet; showToast(un.length?"Built, but some requirements can't be met with the available units":"Team built"); } }catch(e){ console.warn(e); showToast("Could not build a team"); } save(); },30); });
+  q("#tbGen").addEventListener("click",()=>{ const btn=q("#tbGen"); btn.disabled=true; btn.textContent="Building…"; setTimeout(()=>{ try{ TB.cat=null; G=tbGenerate(TB); if(!G.out.length){ showToast("No scored units available to build with"); } else { G.out[0].same=true; applyComp(G.out[0]); const un=G.out[0].ev.unmet; showToast(un.length?"Built, but some requirements can't be met with the available units":"Team built"); } }catch(e){ console.warn(e); showToast("Could not build a team"); } save(); },30); });
   wrap.querySelectorAll("[data-alt]").forEach(b=>b.addEventListener("click",()=>{ const a=G.out[+b.dataset.alt]; G.out.forEach(x=>x.same=false); a.same=true; applyComp(a); save(); }));
   wrap.querySelectorAll("[data-swap]").forEach(b=>b.addEventListener("click",()=>{ const s=SW[+b.dataset.swap], i=TB.ids.indexOf(s.out); if(i<0) return; const wasLead=TB.lead===i; TB.ids[i]=s.in; delete TB.lock[i]; if(wasLead&&!(R[s.in]&&R[s.in].li)) TB.lead=null; G=null; save(); }));
-  q("#tbBest").addEventListener("change",e=>{ const c=e.target.value; if(!c) return; try{ G=tbGenerate(TB,c); if(!G.out.length){ showToast("No scored units in "+c); return; } G.out[0].same=true; applyComp(G.out[0]); showToast("Best "+c+" composition built with your objective"); }catch(err){ console.warn(err); showToast("Could not build a "+c+" team"); } save(); });
+  q("#tbBest").addEventListener("change",e=>{ const c=e.target.value; if(!c) return; try{ G=tbGenerate(TB,c); if(!G.out.length){ showToast("No scored units in "+c); return; } TB.cat=c; G.out[0].same=true; applyComp(G.out[0]); showToast("Best "+c+" composition built with your objective"); }catch(err){ console.warn(err); showToast("Could not build a "+c+" team"); } save(); });
  }
  draw(); return wrap; }
 
