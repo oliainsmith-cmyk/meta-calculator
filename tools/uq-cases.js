@@ -406,6 +406,28 @@ const CASES=[
  ["reduces the CD of [Void Domain] to 35 sec",(P,M)=>has(P,"self",f=>f.stat==="cd"&&f.set===35)&&full(P)],
  ["after 50 kills gain 20% damage, after 150 kills gain another 30% damage",(P,M)=>has(P,"self",f=>f.pct===30&&f.gate&&f.gate.n===150)&&full(P)],
  ["this is not a real effect",(P,M)=>unp(P)&&M.dmgX===1], // still says what it could not read
+ // v8.1 batch 2
+ ["gains 1% damage per second spent on the field, max 100%",(P,M)=>near(M.dmgX,1.703)&&full(P)],
+ ["every 5 seconds gain 5% attack speed (max 25%)",(P,M)=>M.spaX>1.2&&M.dmgX===1&&full(P)], // attack speed is SPA, not damage
+ ["gain 20% attack speed",(P,M)=>near(M.spaX,1/0.8)&&M.dmgX===1],
+ ["+15% range for each upgrade",(P,M)=>M.rngX>1.5],
+ ["gains +3% crit chance per kill",(P,M)=>/not modelled/.test(uqUnderstoodHTML(P,{model:M}))],
+ ["deals 1.5x damage to enemies in its range and 3x to bosses",(P,M)=>has(P,"self",f=>f.x===2&&f.cond.some(c=>c.t==="boss"))&&full(P)],
+ ["every 8s, hits the 3 strongest enemies for 4x damage and stuns them for 1s",(P,M)=>M.pulses[0]&&M.pulses[0].x===4&&M.kit.stun==="yes"&&full(P)],
+ ["upon reaching max upgrade, its passives are guaranteed",(P,M)=>has(P,"guar",f=>f.all&&f.gate&&f.gate.g==="upg")&&full(P)],
+ ["its [Critical] chance is doubled",(P,M)=>has(P,"stboost",f=>f.name==="Critical"&&f.x===2)&&full(P)],
+ ["gains [Void] and the [Space] tag",(P,M)=>M.tags.includes("Space")&&M.addPass.includes("Void")&&full(P)&&/no longer depends on a teammate/.test(uqUnderstoodHTML(P,{model:M}))],
+ ["summons inherit [Burn]",(P,M)=>has(P,"summon",f=>(f.pass||[]).includes("Burn"))&&!M.addPass.includes("Burn")&&full(P)],
+ ["deal 5x damage to the enemy with the highest HP every 15s",(P,M)=>M.pulses[0]&&M.pulses[0].T===15&&full(P)],
+ ["50% of its damage is dealt as true damage",(P,M)=>M.dkit.pierce==="yes"&&full(P)],
+ ["on hit, apply a stack of [Bleed] (max 5 stacks)",(P,M)=>M.addPass.includes("Bleed")&&full(P)],
+ ["[Burn] deals 50% more damage",(P,M)=>/30% of the boost counts/.test(uqUnderstoodHTML(P,{model:M}))],
+ ["increase DOT duration by 2s",(P,M)=>/a longer DOT ticks more/.test(uqUnderstoodHTML(P,{model:M}))],
+ ["this unit takes 30% less damage",(P,M)=>/survivability only/.test(uqUnderstoodHTML(P,{model:M}))],
+ ["enemies in range take 20% more damage",(P,M)=>/helps the whole team/.test(uqUnderstoodHTML(P,{model:M}))],
+ ["critical hits apply [Bleed]",(P,M)=>/written on crits/.test(uqUnderstoodHTML(P,{model:M}))],
+ ["every 20s, timestop all enemies for 5s",(P,M)=>M.kit.tstop==="yes"&&/25% of the time/.test(uqUnderstoodHTML(P,{model:M}))],
+ ["enemies take +30% more damage from this unit for every 10 seconds they remain inside its range [Max: +300% DMG]",(P,M)=>!M.kit.vulnerable&&M.dmgX>2], // Zanto: its own damage, not a team debuff
 ];
 let fail=0; CASES.forEach(([t,chk])=>{ let ok=false, P, M; try{ P=uqParse(t,U); M=uqModel(P,U); ok=!!chk(P,M); }catch(e){ console.log("  CRASH "+t+": "+e.message); }
  if(!ok){ fail++; console.log("FAIL  "+t+"\n      fx="+JSON.stringify((P&&P.fx||[]).map(f=>[f.t,f.x,f.pct,f.name||f.k||f.stat,f.trig&&f.trig.t])).slice(0,240)+" rest="+JSON.stringify(P&&P.unparsed)+"\n      M="+JSON.stringify(M&&{p:M.pulses,dmgX:M.dmgX,spaX:M.spaX,kit:M.kit,feat:M.feat,rm:M.remove,add:M.addPass}).slice(0,300)); } });
