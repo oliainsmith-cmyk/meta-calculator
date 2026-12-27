@@ -11659,17 +11659,21 @@ function uqAbstract(text,unit){ const notes=[], note=(k,v)=>{ v=String(v||"").re
  const wiki=/\s·\s/.test(s);
  // emoji and chat filler
  s=s.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}]/gu," ").replace(/(^|\s)(?::\)|:\(|:d|xd|:p|;\)|<3)(?=\s|$)/gi,"$1");
- s=s.replace(/\b(?:lol|lmao|lmfao|ngl|tbh|imo|imho|btw|fyi|pls|plz|idk|fr|smh|bro|bruh)\b[,.!]*/gi," ").replace(/\b(?:ok(?:ay)?\s+so|so\s+basically|basically,?|like\s+basically)\s+/gi," ");
+ s=s.replace(/\b(?:lol|lmao|lmfao|ngl|tbh|imo|imho|btw|fyi|pls|plz|idk|fr|smh|bro|bruh)\b[,.!]*/gi," ").replace(/(?<!\(\s*)\b(?:ok(?:ay)?\s+so|so\s+basically|basically,?|like\s+basically)\s+/gi," ");
+ s=s.replace(/\*\*|__|~~/g,"").replace(/^[ \t]*#{1,6}[ \t]+/gm,""); // v8.2 Discord markdown: **bold**, __underline__, ~~strike~~, "## Heading"
  if(!wiki){ // ---- line structure: headings, labels, titles, bullets
   const SA=unit?uqSelfAliases(unit):null, isSelfW=w=>{ const k=String(w||"").toLowerCase().replace(/[^a-z0-9]/g,"").replace(/s$/,""); return !!SA&&(SA.strict.has(k)||SA.words.has(k)||SA.baseKey===k||SA.strict.has(k+"s")); };
   const HEAD="(?:new\\s+)?(?:effects?|changes?|change\\s*log|buffs?|nerfs?|reworks?|reworked|rework\\s+notes|updates?|patch(?:\\s+notes)?|notes?|summary|tl;?\\s*dr|overview|kit|details?|revamp|remake|adjustments?|tweaks?|stats?\\s+changes?|ideas?|concept|suggestion)";
-  s=s.split("\n").map(line=>{ let L=line.replace(/^\s*(?:[-*•·▪►➤→>]+|\d+[.)])\s+(?=[A-Za-z\[])/,"").replace(/^\s*[*•▪►➤→]+\s*(?=[A-Za-z\[])/,"").trim(); if(!L) return "";
+  s=s.split("\n").map(line=>{ let L=line.replace(/^\s*(?:[-*•·▪►➤→>]+|\d{1,2}[.)])\s+(?=[A-Za-z\[+\-\d(])/,"").replace(/^\s*[*•▪►➤→]+\s*(?=[A-Za-z\[])/,"").trim(); if(!L) return "";
    let m;
+   if((m=L.match(/^(?:(?:ability|passive|unique|effect|move|skill|attack)\s+)?(?:name|title)\s*[:\-–—]\s*\[?([^\[\]:]{1,50}?)\]?\s*$/i))){ note("title",m[1]); return ""; } // v8.2 "Ability name: Infinity", "Name: [Infinity]"
+   if((m=L.match(/^[\[(]?\s*(?:lvl|lv|level)\s*\.?\s*(\d{1,2})\s*(\+)?\s*[\])]?\s*:?\s*(.*)$/i))&&(!m[3]||/^[+\-\d\[a-z]/i.test(m[3]))&&!/^(?:up|down)\b/i.test(m[3]||"")) L="UPG "+m[1]+(m[2]||"")+(m[3]?": "+m[3]:""); // v8.2 "Lvl 12:", "Level 12" = upgrade 12
+   if((m=L.match(/^(.{1,40}?)\s+(?:rework(?:ed)?|buffs?|nerfs?|changes?|revamp|remake|kit|concept|idea)(?:\s+(?:idea|concept|notes?|suggestion))?\s*[:\-–—]\s+(.+)$/i))&&m[1].split(/\s+/).length<=4&&!/\d|%|\b(?:damage|dmg|atk|spa|range|cost|deal|increase|reduce|gain|get)s?\b/i.test(m[1])){ note("label",(m[1]+" "+L.slice(m[1].length).split(/[:\-–—]/)[0]).replace(/\s+/g," ").trim()); L=m[2].trim(); } // v8.2 "gojo rework idea: gojo gets ..."
    if(new RegExp(`^${HEAD}\\s*[:\\-–—]?\\s*$`,"i").test(L)){ note("label",L.replace(/[:\-–—]\s*$/,"")); return ""; } // "Changes:", "Rework", "New Effect:"
    if((m=L.match(new RegExp(`^${HEAD}\\s*[:\\-–—]\\s*\\[([^\\[\\]]{1,50})\\]\\s*[:\\-–—]?\\s*(.*)$`,"i")))){ note("title",m[1]); L=m[2].trim(); if(!L) return ""; } // "New Effect: [Infinity]"
    else if((m=L.match(new RegExp(`^${HEAD}\\s*[:\\-–—]\\s+(.+)$`,"i")))&&!/^(?:manual|passive|ability)/i.test(L)) L=m[1].trim(); // "Buff: +20% damage"
    // "Gojo Rework", "Meli [Assault] rework", "Sea Curse+ changes", "Rework for Gojo"
-   if((m=L.match(/^(.{1,40}?)\s+(?:rework(?:ed)?|buffs?|nerfs?|changes?|update|revamp|remake|v\d+|2\.0|kit|concept|idea)\s*:?\s*$/i))&&m[1].split(/\s+/).length<=4&&!/\d|%|\b(?:damage|dmg|atk|spa|range|cost|deal|increase|reduce)\b/i.test(m[1])){ note("label",L.replace(/:\s*$/,"")); return ""; }
+   if((m=L.match(/^(.{1,40}?)\s+(?:rework(?:ed)?|buffs?|nerfs?|changes?|update|revamp|remake|v\d+|2\.0|kit|concept|idea)(?:\s+(?:idea|concept|notes?|suggestion))?\s*:?\s*$/i))&&m[1].split(/\s+/).length<=4&&!/\d|%|\b(?:damage|dmg|atk|spa|range|cost|deal|increase|reduce)\b/i.test(m[1])){ note("label",L.replace(/:\s*$/,"")); return ""; }
    if(/^(?:rework|buff|nerf|changes?|update)\s+(?:for|of|to)\s+.{1,40}:?$/i.test(L)&&!/\d|%/.test(L)){ note("label",L.replace(/:\s*$/,"")); return ""; }
    // a line that is only "[Title]" (or "Title:" in brackets): an ability's name, unless it is a gate / meta / passive / the unit
    if((m=L.match(/^\[([^\[\]]{1,50})\]\s*:?$/))){ const t=m[1].trim(); if(!/\d/.test(t)&&!/^(?:passive|pasive|manual|ability|sub-?passive|unique|special|req|requires?|max|gate|cd|cooldown|one\s+use|every|on\s+placement|when\s+placed|after|stack)/i.test(t)&&!uqStatusName(t)&&!isSelfW(t)&&!uqElemName(t)){ note("title",t); return ""; } }
@@ -11684,9 +11688,10 @@ function uqAbstract(text,unit){ const notes=[], note=(k,v)=>{ v=String(v||"").re
    const W=[...SA.words].sort((a,b)=>b.length-a.length); const outB=(str,re,fn)=>{ let o="",d=0,last=0; const R2=new RegExp(re.source,re.flags.includes("g")?re.flags:re.flags+"g"); let mm; while((mm=R2.exec(str))){ const pre=str.slice(last,mm.index); for(const c of pre){ if(c==="[") d++; else if(c==="]") d=Math.max(0,d-1); } o+=pre; const r=d>0?mm[0]:fn(mm); o+=r; last=mm.index+mm[0].length; } return o+str.slice(last); };
    if(W.length){ const re=new RegExp(`\\b(${W.join("|")})('s|’s|s'|s)?(?![\\w\\]])(?!\\s+(?:element|categor))`,"gi"); s=outB(s,re,m=>{ note("self",m[0]); return m[2]?"this unit's":"this unit"; }); }
    if(SA.base&&SA.base.length>=3){ const bre=SA.base.replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/\s+/g,"\\s+");
-    const re=new RegExp(`(?<![\\w\\[])(${bre})(?:\\s*\\[[^\\[\\]]{1,30}\\])?\\+?('s|’s|s'|s)?(?![\\w\\]])`,SA.multi?"gi":"g");
-    s=outB(s,re,m=>{ const own=m[2]||SA.multi||/^(?:\s+(?:is|gets|becomes|was|has|will|can|takes|deals|attacks|kills)\b)/i.test(s.slice(m.index+m[0].length,m.index+m[0].length+12))||/\b(?:when|if|while|whenever|once|after|within|in)\s+$/i.test(s.slice(Math.max(0,m.index-12),m.index)); if(!own) return m[0]; if(normUnitName(m[0].replace(/('s|’s|s'|s)$/,""))===normUnitName(unit.name)&&!m[2]) return m[0]; note("self",m[0]); return m[2]?"this unit's":"this unit"; }); }
-   s=s.replace(/\bthis unit's'?s\b/g,"this unit's"); }
+    const re=new RegExp(`(?<![\\w\\[])(${bre})(?:\\s*\\[[^\\[\\]]{1,30}\\])?\\+?('s|’s|s'|s)?(?![\\w\\]])`,"gi"); // v8.2 any case ("meli is stunned"); a common word only as written
+    s=outB(s,re,m=>{ if(!SA.multi&&m[1]!==SA.base&&UQ_NAME_STOP.has(SA.baseKey)) return m[0]; const own=m[2]||SA.multi||/^(?:\s+(?:is|gets|gains|gain|becomes|was|has|will|can|takes|deals|attacks|kills|applies|inflicts|slows|stuns|buffs|hits|now|also|does|uses|summons|heals|receives)\b)/i.test(s.slice(m.index+m[0].length,m.index+m[0].length+12))||/\b(?:when|if|while|whenever|once|after|within|in)\s+$/i.test(s.slice(Math.max(0,m.index-12),m.index)); if(!own) return m[0]; if(normUnitName(m[0].replace(/('s|’s|s'|s)$/,""))===normUnitName(unit.name)&&!m[2]) return m[0]; note("self",m[0]); return m[2]?"this unit's":"this unit"; }); }
+   s=s.replace(/\bthis unit's'?s\b/g,"this unit's");
+   { const G2=uqBrackets(s); for(let i=G2.length-1;i>=0;i--){ const g=G2[i]; if(normUnitName(uqUnwrap(g.inner))!==normUnitName(unit.name)) continue; if(!/^\s+(?:is|gets|becomes|was|got|has\s+been)\s+(?:stunned|frozen|timestopped|time\s*-?\s*stopped|paralyzed|paralysed|attacked|hit|damaged|targeted|sold|knocked\s+back)\b/i.test(s.slice(g.b,g.b+40))) continue; s=s.slice(0,g.a)+"this unit"+s.slice(g.b); } } } // v8.2
   // ---- another unit named as a comparison: "(Like [Uncrowned Lioness])", "similar to [X]", "same as [X]'s"
   s=s.replace(/\(\s*(?:just\s+|kinda\s+|kind\s+of\s+|sort\s+of\s+)?(?:like|similar\s+to|same\s+as|as\s+with|think|e\.?g\.?|ref(?:erence)?:?|inspired\s+by|based\s+on|a\s+la)\s+([^()]{1,60})\)/gi,(a,x)=>{ note("ref",x.replace(/'s$/,"")); return " "; });
   s=s.replace(/,?\s*\b(?:just\s+)?(?:like|similar\s+to|same\s+as|identical\s+to|inspired\s+by)\s+(\[[^\[\]]+(?:\[[^\[\]]*\])?[^\[\]]*\])('s|’s)?(?:\s+(?:one|does|has|domain|zone|passive|ability))?/gi,(a,x)=>{ note("ref",x.replace(/^\[|\]$/g,"")); return " "; });
@@ -11700,6 +11705,14 @@ function uqAbstract(text,unit){ const notes=[], note=(k,v)=>{ v=String(v||"").re
   // ---- run-ons: "... then when ...", "and then", ", then"
   s=s.replace(/\s*,?\s+(?:and\s+)?then\s+(?=(?:when|if|while|once|after|every|on|upon|within|in|deal|apply|inflict|gain|increase|enemies|all|it|this)\b)/gi,". ").replace(/\s+and\s+then\s+/gi,". ");
   s=s.replace(/\)(?=[A-Za-z])/g,") ").replace(/\](?=[A-Za-z]{2})/g,"] ");
+  // ---- v8.2 he / she / his / her for the unit (owners write about the character): "his range" = its range, "he deals" = it deals
+  s=s.replace(/\b(?:his|her)\s+(?=(?:own\s+)?(?:range|damage|dmg|atk|attacks?|hits?|domain|zone|aura|field|spa|cooldown|ability|passive|unique|summons?|stats?)\b)/gi,"its ").replace(/\b(?:he|she)\s+(?=(?:deals|gets|gains|applies|slows|stuns|hits|attacks|will|can|is|does|also|becomes|inflicts|buffs|now|has|uses|summons)\b)/gi,"it ");
+  // ---- v8.2 self-triggers written without a subject: "when stunned, ...", "upon being stunned", "after being sold", "once placed"
+  s=s.replace(/\b(?:upon|after|on|when|whenever)\s+being\s+(stunned|frozen|timestopped|time\s*-?\s*stopped|paralyzed|paralysed|attacked|hit|damaged|targeted|sold|knocked\s+back)\b/gi,(a,w)=>"when this unit is "+w);
+  s=s.replace(/\b(when|if|whenever|once|each\s+time|every\s+time)\s+(stunned|frozen|timestopped|attacked|sold|paralyzed|paralysed)\b(?!\s+(?:enem|targets?|units?|allies|ally|bosses|boss|foes?|by\s+this))/gi,(a,c,w)=>c+" this unit is "+w);
+  s=s.replace(/\bonce\s+placed\b/gi,"when placed").replace(/\bupon\s+(?:being\s+)?placed\b/gi,"when placed");
+  s=s.replace(/\bslowed\s+(?:by\s+)?an?\s+(?:additional|extra|further)\s+(\d+(?:\.\d+)?)\s*%/gi,"slowed by an extra $1%");
+  s=s.replace(/\b(?:take|takes|receive|receives)\s+(\d+(?:\.\d+)?)\s*%\s+(less|lower|reduced)\s+(spa|cooldown|cd)\b/gi,"get $1% $2 $3");
   // ---- a domain / zone of this unit = its range
   s=s.replace(/\b(within|in|inside)\s+(this\s+unit'?s?|its|their)\s+(domain|zone|aura|field|area|territory|barrier)\b/gi,(a,p,o,z)=>{ note("zone",z.toLowerCase()+" (read as its range)"); return p+" "+o+" range"; });
  }
@@ -11707,9 +11720,18 @@ function uqAbstract(text,unit){ const notes=[], note=(k,v)=>{ v=String(v||"").re
  const EN="(units?|allies|ally|teammates|towers|members)";
  s=s.replace(new RegExp(`\\[\\s*(${UQ_ELEM_RE})\\s*\\]\\s*(?:-\\s*)?(?:element(?:al)?|type)\\b(?:\\s+${EN})?`,"gi"),(a,e,n)=>{ const E=uqElemName(e); return E?"["+E.label+"] element "+(n||"units"):a; });
  if(!wiki){
+  const isTag=w=>{ try{ return [...uqTagSet()].some(t=>t.toLowerCase()===String(w).toLowerCase()); }catch(e){ return false; } };
   s=s.replace(new RegExp(`(?<![\\w\\[])(${UQ_ELEM_RE})(?:\\s*-\\s*|\\s+)(?:element(?:al)?|type)\\b(?:\\s+${EN})?`,"gi"),(a,e,n)=>{ const E=uqElemName(e); return E?"["+E.label+"] element "+(n||"units"):a; });
-  s=s.replace(new RegExp(`(?<![\\w\\[\\d]\\s?)(?<![\\w\\[])(${UQ_ELEM_RE})\\s+${EN}\\b`,"gi"),(a,e,n,off,all)=>{ if(/\d\s*$/.test(all.slice(0,off))) return a; const E=uqElemName(e); return E?"["+E.label+"] element "+n:a; });
+  s=s.replace(new RegExp(`(?<![\\w\\[])(${UQ_ELEM_RE})\\s*(?:,|&|\\/|\\band\\b|\\bor\\b)\\s*(${UQ_ELEM_RE})\\s+(?:(?:element(?:al)?|type)\\s+)?${EN}\\b`,"gi"),(a,e1,e2,n)=>{ const A=uqElemName(e1), B=uqElemName(e2), lb=(e,E)=>isTag(e)?"["+e.charAt(0).toUpperCase()+e.slice(1).toLowerCase()+"] "+n:"["+E.label+"] element "+n; return A&&B?lb(e1,A)+" and "+lb(e2,B):a; }); // v8.2 "water and fire units"
+  s=s.replace(new RegExp(`(?<![\\w\\[])(${UQ_ELEM_RE})\\s+${EN}\\b`,"gi"),(a,e,n,off,all)=>{ if(/\d\s*$/.test(all.slice(0,off))) return a; if(isTag(e)) return "["+e.charAt(0).toUpperCase()+e.slice(1).toLowerCase()+"] "+n; /* v8.2 a tag too: [Fire] units (Did you mean: tag / element) */ const E=uqElemName(e); return E?"["+E.label+"] element "+n:a; });
   s=s.replace(/\b(?:of|for|to)\s+(?:all\s+)?(?:the\s+)?(\[[A-Za-z]+\]) element units\b/g,(a,x)=>a.replace(/^(\w+)\s+(?:all\s+)?(?:the\s+)?/,"$1 all "));
+  s=s.replace(/\[([A-Za-z]+)\](?:\s+element)?\s*(?:,|&|\/|\band\b|\bor\b)\s*\[([A-Za-z]+)\]\s+element\s+(units|allies)\b/g,(a,e1,e2,n)=>{ const A=uqElemName(e1), B=uqElemName(e2); return A&&B?"["+A.label+"] element "+n+" and ["+B.label+"] element "+n:a; }); // v8.2 "[Aqua] and [Flame] element units"
+  s=s.replace(/(\]|\belement)\s+(?:towers|members)\b/gi,"$1 units").replace(/(\]|\belement)\s+teammates\b/gi,"$1 allies"); // v8.2 "[Fighter] towers", "water element towers"
+  s=s.replace(/(?<!\b(?:for|per|with|of)\s+)\b(?:every|each)\s+(\[[^\[\]]+\](?:\s+element)?)\s+(?:unit|ally|tower)\b(?=\s+(?:gains|gets|deals|has|receives|does|takes|is|will|now)\b)(?:\s+(gains|gets|deals|has|receives|does|takes))?/gi,(a,x,v)=>"all "+x+" units"+(v?" "+({gains:"gain",gets:"get",deals:"deal",has:"have",receives:"receive",does:"do",takes:"take"})[v.toLowerCase()]:"")); // v8.2 "every [Water] element unit gains" = all of them
+  // v8.2 a group with no verb: "all water allies +25% damage", "allies in range +20% damage" -> "... gain +25% damage"; "[X] allies get 20% less SPA" -> "reduce the SPA of [X] allies by 20%"
+  const GRP="((?:all\\s+)?(?:\\[[^\\[\\]]+\\](?:\\s+element)?\\s+)?(?:units|allies)(?:\\s+(?:in|within)\\s+(?:its\\s+|this\\s+unit's\\s+)?range)?)";
+  s=s.replace(new RegExp(`(^|[.;,\\n]\\s*|\\b(?:when\\s+placed|on\\s+placement|then)\\s*,?\\s*)${GRP}\\s*:?\\s+(?=[+\\-]\\s?\\d)`,"gi"),(a,p,g)=>p+g+" gain ");
+  s=s.replace(new RegExp(`${GRP}\\s+(?:get|gets|take|takes|have|has|receive|receives)\\s+(\\d+(?:\\.\\d+)?)\\s*%\\s+(?:less|lower|reduced)\\s+(spa|cooldown|cd)\\b`,"gi"),(a,g,n,st)=>"reduce the "+st.toUpperCase()+" of "+g+" by "+n+"%");
  }
  return {text:s,notes}; }
 /* ===== v8.2 ABSTRACT INTENT end ===== */
@@ -11751,8 +11773,8 @@ function uqParse(text,unit,picks){ const src0=String(text||""); if(!src0.trim())
    else if(/^(?:this\s+unit|units?'?s?\s+name|unit\s+name|name\s+of\s+(?:the\s+)?unit|unit)$/i.test(t)) tk={k:"U",raw:t,name:unit&&unit.name||"this unit",self:true,ph:true};
    else if(/^(?:status(?:\s+effect)?|effect|debuff|status\s+name|x|passive|passive\s+name|g(?:u?ar[ae]?n|aru?n)t\w*\s+passive)$/i.test(t)){ tk={k:"S",raw:t,names:[t],unk:true}; unknown.push({t:"status",name:t}); }
    else if((tk=(()=>{ if(!uqElemName(t)) return null; const elW=/^\s*\]?\s*-?\s*(?:element(?:al)?|type)\b/i.test(after); // v8.2 an element group: "[Aqua] element units", "[Light] allies"
-     if(!elW&&!(/^\s*\]?\s*(?:units?|allies|ally|teammates|towers|members)\b/i.test(after)&&!uqCatName(t)&&!uqUnitName(t)&&!uqStatusName(t))) return null;
-     const E=uqElemName(t), tg=[...uqTagSet()].find(x=>x.toLowerCase()===t.trim().toLowerCase());
+     const E=uqElemName(t), tg=[...uqTagSet()].find(x=>x.toLowerCase()===t.trim().toLowerCase()), plainW=!!tg&&/^\s*\]?\s*(?:category|categories)\b/i.test(after)&&new RegExp("(?<![\\w])\\[?"+t.trim()+"\\]?\\s+(?:units?|allies|ally|teammates|towers|members)\\b","i").test(src0); // v8.2 "of water units" (the intent layer wrote "with the [Water] category")
+     if(!elW&&!plainW&&!(/^\s*\]?\s*(?:units?|allies|ally|teammates|towers|members)\b/i.test(after)&&!uqCatName(t)&&!uqUnitName(t)&&!uqStatusName(t))) return null;
      if(tg&&!elW){ const key="u:eltag:"+intentHash(src0+"|"+t), alts=[{label:"units with the ["+tg+"] tag"},{label:E.label+"-element units"}]; const pk=picks&&picks[key]!=null&&+picks[key]>=0&&+picks[key]<2?+picks[key]:0; IR.items.push({key,rule:"eltag",src:"["+t+"]",alts,pick:pk,def:0,saved:!!(picks&&picks[key]!=null)}); if(pk!==1) return null; } // "[Fire] units": the [Fire] tag (default) or the Flame element
      return {k:"C",raw:t,name:E.label,el:E.key}; })())){}
    else { const parts=t.split(/\s*(?:\/|&|\+|,|\band\b)\s*/i).filter(Boolean), sn=parts.map(uqStatusNameF);
@@ -12582,7 +12604,7 @@ function uqUnderstoodHTML(P,o){ o=o||{}; if(!P||(!P.clauses.length&&!P.unparsed.
   const catB=C.fx.some(f=>f.t==="buff"&&f.scope==="cat"&&!f.neg), elB=catB&&C.fx.every(f=>!(f.t==="buff"&&f.scope==="cat")||(f.els||[]).length===(f.cats||[]).length), cbL=elB?"element buff":"category buff";
   const lastP=tr.t==="placement"&&C.fx.every(f=>/^(?:buff|self|status|resist|guar|selfstatus|protect|dodge|pierce|aoe)$/.test(f.t)&&(f.dur==null||f.dur===Infinity)&&!f.one); // v8.2 "when placed, all X units gain 75%": a lasting effect from placement on
   const when=[tl&&tr.t!=="passive"?(lastP?"from placement":tl.charAt(0).toLowerCase()+tl.slice(1))+cd+one:tr.t==="passive"&&!conds.length&&!C.fx.some(f=>f.gate)?(catB?cbL:"always (passive)")+cd+one:cd+one].filter(x=>x&&x.trim()); if(catB&&tr.t!=="passive") when.push("("+cbL+")");
-  const gt=C.fx.find(f=>f.gate&&!f.gate.base), gl=gt?`<b class="uq-gate">${esc(uqGateLabel(gt.gate))}${gt.gate.instead?" (instead)":""} →</b> `:"", gw=gt?` <small class="uq-gw" title="Estimated share of a run this gate is active (Progressive · Infinite)">≈ active ${Math.round((gt.gate._w!=null?gt.gate._w:uqGateW(gt.gate))*100)}% of a run · Infinite ${Math.round((gt.gate._wi!=null?gt.gate._wi:uqGateW(gt.gate,1))*100)}%</small>`:"";
+  const gt=C.fx.find(f=>f.gate&&!f.gate.base), gl=gt?`<b class="uq-gate">${esc(uqGateLabel(gt.gate))}${gt.gate.instead?" (instead)":""} →</b> `:"", gw=gt?` <small class="uq-gw" title="Estimated share of a run this gate is active (Progressive · Infinite)">${/^(?:stunned|sold)$/.test(tr.t)?"· gate unlocked ":""}≈ active ${Math.round((gt.gate._w!=null?gt.gate._w:uqGateW(gt.gate))*100)}% of a run · Infinite ${Math.round((gt.gate._wi!=null?gt.gate._wi:uqGateW(gt.gate,1))*100)}%${/^(?:stunned|sold)$/.test(tr.t)?esc("; the effect fires only "+(tr.t==="sold"?"once, when sold":"when "+(tr.v||"stunned")+" (conditional, low uptime)")):""}</small>`:""; // v8.2 a self-trigger under a gate: the gate's share is not the effect's uptime
   const accs=[...new Set(C.fx.filter(f=>!(f.t==="status"&&ap.has(f.name))).map(f=>uqAccL(f,o.model)).filter(Boolean))], al=C.fx.find(f=>f.alt);
   rows.push(`<li>${gl}${G.map(g=>`<b class="uq-who">${g.w}:</b> ${g.s.join(", ")}`).join(" · ")}${when.length?` <span class="uq-tr">— ${esc(when.join(" "))}</span>`:""}${conds.length?` <span class="uq-if">if ${conds.join(", ")}</span>`:""}${dur?` <span class="uq-du">for ${esc(dur)}</span>`:""}${C.fx.some(f=>f.unk)?` <span class="uq-unk" title="An unknown value (?): counted conservatively">? assumed ${C.fx.some(f=>f.t==="dmg"&&f.unk)?"1x":"+10%"}</span>`:""}${al?` <span class="uq-unk" title="Two values were written for one effect: pick the one you mean under Did you mean">“${esc(al.alt.src)}”: counted ${esc(al.alt.used)}${al.alt.def?" (the lower)":""}</span>`:""}${gw}${o.model&&accs.length?`<span class="uq-acc">→ ${esc(accs.join(" · "))}</span>`:""}</li>`); });
  const M=o.model, nu=P.unparsed, NT=uqNotesL(P);

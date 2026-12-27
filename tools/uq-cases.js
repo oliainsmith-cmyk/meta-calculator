@@ -434,3 +434,4 @@ let fail=0; CASES.forEach(([t,chk])=>{ let ok=false, P, M; try{ P=uqParse(t,U); 
 console.log(`${CASES.length-fail}/${CASES.length} cases pass`); process.exitCode=fail?1:0;
 
 require("./intent-cases.js"); // v7.3 intent lexicon cases (amplify / dampen / double / allies / enemies / SPA / ambiguity picks)
+require("./abstract-cases.js"); // v8.2 abstract intent cases (headings, own name, elements, references, flavour, gates, self-triggers)
