@@ -11732,6 +11732,11 @@ function uqParse(text,unit,picks){ const src0=String(text||""); if(!src0.trim())
   R(new RegExp(`\\b(?:increase[sd]?|raise[sd]?|boost[s]?|amplif(?:y|ies))\\s+(?:all\\s+)?(?:the\\s+)?damage\\s+(?:that\\s+|which\\s+)?(?:enem(?:y|ies)|bosses|targets)\\s+(?:take|receive)\\s+(?:by\\s+)?(${V})`,"gi"),(a,v)=>{ add("vuln",pv(v)); });
   R(/\bwhile\s+(?:it\s+is\s+|this\s+unit\s+is\s+|they\s+are\s+)?(?:attacking|in\s+combat|fighting|active)\b/gi,()=>{}); // always true for a unit that is attacking
   R(/^[\s,]*(?:it\s+|this\s+unit\s+)?(?:gains?|gets?)\s+(?=(?:reduce|increase|lower|raise)\s)/i,()=>{}); // v8.1 "gains reduce SPA by 10%" (a rewritten "gains 10% SPA reduction")
+  // v8.1 cooldown changes: "reduces the CD of [Void Domain] to 35 sec", "cooldown reduced by 20%"
+  R(/\b(?:reduce[sd]?|reducing|lower[s]?|decrease[sd]?|cut[s]?|shorten[s]?)\s+(?:the\s+|its\s+)?(?:cd|cooldown)s?\s+(?:of\s+)?(?:the\s+|its\s+)?(?:§[SNU]\d+§\s+)?(?:to|by)\s+(\d+(?:\.\d+)?)\s*(s|sec|secs|seconds?|%)/gi,(a,n,u)=>{ add("self",/%/.test(u)?{stat:"cd",pct:-Number(n),x:1-Number(n)/100,note:1}:{stat:"cd",set:Number(n),note:1}); });
+  R(/\b(?:can\s+)?keep\s+on\s+(?=summon|attack)|\bafter\s+melting\b|\bgain[s]?\s+(?:the\s+)?(?=(?:abilit(?:y|ies)|manual)\s*:)/gi,()=>{}); // filler ("can keep on summoning", "after melting", "gain ability: [X]")
+  // v8.1 "100x damage dealt" = 100x its total damage dealt (a nuke of its total)
+  R(new RegExp(`\\b(?:deals?|dealing|does|inflicts?)\\s+(${V})\\s+(?:damage|dmg)\\s+dealt\\b`,"gi"),(a,v)=>{ const q=pv(v); add("dmg",Object.assign({of:"total"},q,{x:q.unk?1:q.x})); });
   { const ADD=(l1,l2)=>{ const A=slOf(l1), B=slOf(l2); if(!A.length||!B.length) return false; A.forEach(n=>add("losepass",{name:n,tgt:"self",swap:1})); B.forEach(n=>add(/^(Resist|Immortal)$/.test(n)?"resist":"selfstatus",{name:n,tgt:"self",gain:true,swapIn:1})); };
    // passive swaps: "replaces [Burn] with [Karma] and [Decay]", "swaps [Burn] for [Karma]", "[Burn] becomes [Decay]", "[Burn] -> [Karma]", "[Burn] is replaced by [Karma]"
    R(new RegExp(`\\b(?:replace[sd]?|replacing|swap(?:s|ped|ping)?|exchange[sd]?|trade[sd]?|change[sd]?|convert[sd]?|turn[sd]?|upgrade[sd]?|evolve[sd]?)\\s+(?:its\\s+|their\\s+|the\\s+|this\\s+unit'?s?\\s+)?(${SL})(?:\\s+passives?)?\\s+(?:with|for|into|to|by)\\s+(?:the\\s+|an?\\s+)?(${SL})(?:\\s+passives?)?`,"gi"),(a,l1,l2)=>ADD(l1,l2));
@@ -11865,7 +11870,7 @@ R(/\b(?:deal|deals)\s+damage\s+to\s+all\s+enemies\s+equal\s+to\s+§[VN]\d+§|\b(
   R(new RegExp(`\\b(?:and|&|,)\\s+${STAT}\\s+(?:by|to)\\s+(${V})`,"gi"),(a,st,v)=>{ const l=[...fx].reverse().find(f=>f.t==="self"||f.t==="buff"); if(!l) return false; add(l.t,Object.assign({},l,{stat:stK(st)},bv(v),{unk:false})); });
   R(new RegExp(`\\b(?:increase[sd]?|gain[s]?|gaining|get[s]?|\\+)\\s*(${V})\\s+(?:of\\s+)?(?:the\\s+)?(?:sacrificed\\s+unit'?s?\\s+)?(?:base\\s+)?${STAT}\\b(?:\\s+of\\s+the\\s+sacrificed\\s+unit)?`,"gi"),(a,v,st)=>{ add("self",Object.assign({stat:stK(st)},bv(v))); });
   R(new RegExp(`\\b(reduce[sd]?|lower(?:s|ed)?|decrease[sd]?|cut[s]?)\\s+(?:this\\s+unit'?s?\\s+|its\\s+|their\\s+|the\\s+)*${STAT}\\s+(?:by\\s+(${V})|to\\s+(\\d+(?:\\.\\d+)?)\\s*(%?))`,"gi"),(a,vb,st,v,to,pc)=>{ const k=stK(st); if(v){ const q=pv(v); add("self",{stat:k,pct:-(q.pct!=null?q.pct:(1-1/q.x)*100),x:k==="spa"?1-(q.pct||0)/100:1-(q.pct||0)/100,unk:q.unk}); } else add("self",{stat:k,set:+to,setPct:!!pc}); });
-  R(new RegExp(`\\b(?:and\\s+)?(?:set[s]?|setting)?\\s*(?:this\\s+unit'?s?\\s+|its\\s+|their\\s+)?${STAT}\\s+to\\s+(\\d+(?:\\.\\d+)?)\\s*(%?)`,"gi"),(a,st,n,pc)=>{ add("self",{stat:stK(st),set:+n,setPct:!!pc}); });
+  R(new RegExp(`\\b(?:and\\s+)?(?:set[s]?|setting|change[sd]?|changing)?\\s*(?:this\\s+unit'?s?\\s+|its\\s+|their\\s+)?${STAT}\\s+to\\s+(\\d+(?:\\.\\d+)?)\\s*(%?)`,"gi"),(a,st,n,pc)=>{ add("self",{stat:stK(st),set:+n,setPct:!!pc}); });
   R(new RegExp(`(?:^|\\s)([+-]\\s*\\d+(?:\\.\\d+)?)\\s*(%|x)\\s+${STAT}\\b|\\b${STAT}\\s*([+-]\\s*\\d+(?:\\.\\d+)?)\\s*(%|x)`,"gi"),(a,n1,u1,st1,st2,n2,u2)=>{ const n=parseFloat(String(n1||n2).replace(/\s/g,"")), u=u1||u2, st=stK(st1||st2); add("self",u==="x"?{stat:st,x:Math.abs(n)}:{stat:st,pct:n,x:1+n/100}); });
   R(/\b(\d+(?:\.\d+)?)\s*x\s+(?:atk\s+)?buff\b/gi,(a,n)=>{ add("self",{stat:"atk",x:+n}); });
   R(new RegExp(`\\b${STAT}\\s*\\+\\s*\\?\\s*(?:%|x)?(?=\\s|$)|(?:^|\\s)\\+\\s*\\?\\s*(?:%|x)\\s+${STAT}\\b`,"gi"),(a,st1,st2)=>{ add("self",{stat:stK(st1||st2),unk:true,x:1.1,pct:10}); }); // v7.10 "damage +?%"
@@ -12214,7 +12219,7 @@ function uqWhoOf(f){ const T=({range:"Enemies in range",all:"All enemies",aoe:"E
  if(/^(?:vuln|weaken|cc|execute|mark|antiheal|element|antiair)$/.test(t)&&!(t==="element"&&f.mult)) return T;
  if(t==="stboost"||t==="stdur") return f.name==="DOT"?"Your unit's DOT":`Your unit's <b class="uq-st" style="color:${passiveColor(f.name)}">${esc(f.name)}</b>`; return "Your unit"; }
 function uqSayOf(f){ const n=uqNum(f), pc=p=>(p>0?"+":p<0?"−":"")+Math.abs(+(+p).toFixed(2))+"%", st=x=>`<b class="uq-st" style="color:${passiveColor(x)}">${esc(x)}</b>`;
- const NM={atk:"damage",spa:"SPA",range:"range",cost:"cost",crit:"crit",dot:"DOT damage",aoe:"AOE",effect:"effect chance",duration:"duration",summon:"summon damage",cash:"cash",exp:"EXP",stamina:"stamina",upgrades:"max upgrades"};
+ const NM={atk:"damage",spa:"SPA",range:"range",cd:"cooldown",cost:"cost",crit:"crit",dot:"DOT damage",aoe:"AOE",effect:"effect chance",duration:"duration",summon:"summon damage",cash:"cash",exp:"EXP",stamina:"stamina",upgrades:"max upgrades"};
  switch(f.t){
   case "self": { const nm=NM[f.stat]||f.stat; if(f.set!=null) return "its "+nm+" is set to "+f.set+(f.setPct?"%":""); if(f.note) return "more "+nm;
    const p=f.pct!=null?f.pct:f.x!=null?(f.x-1)*100:null, val=f.unk?"+?%":f.pct==null&&f.x!=null?(+f.x.toFixed(3))+"x":p!=null?pc(p):"more";
