@@ -7,6 +7,11 @@ const pulses=M=>M.pulses.length;
 const CASES=[
  // the owner's examples and the first 30 phrasings: understood, and the key effect present
  ["When in [Units name] RNG, enemies inflicted with [Status effect] take ?x Their damage ever 3s",(P,M)=>pulses(M)===1&&M.pulses[0].T===3&&P.unknown.length>0&&has(P,"dmg",f=>f.cond.some(c=>c.t==="inRange"&&c.unit==="self")&&f.cond.some(c=>c.t==="status"&&c.unk))],
+ // v7.9.3 time words, every other attack
+ ["every other attack deals double damage",(P,M)=>Math.abs(M.dmgX-1.5)<1e-9],
+ ["every 2nd hit deals 3x damage",(P,M)=>Math.abs(M.dmgX-2)<1e-9],
+ ["deals 4x damage to all enemies every half a minute",(P,M)=>M.pulses.length===1&&M.pulses[0].T===30&&M.pulses[0].x===4],
+ ["every 2 minutes deal 10x damage to all enemies",(P,M)=>M.pulses.length===1&&M.pulses[0].T===120],
  // v7.9.2 speed / range / multi-hit said plainly
  ["attacks twice as fast",(P,M)=>Math.abs(M.spaX-2)<1e-6],
  ["gains 25% more range",(P,M)=>Math.abs(M.rngX-1.25)<1e-9],
