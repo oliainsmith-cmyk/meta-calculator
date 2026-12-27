@@ -310,6 +310,30 @@ const CASES=[
  [SC,"sea curse rework\nwhen placed all aqua units get 75% more damage (like a water [Lead])",(P,M)=>elB(P,"Aqua",75)&&clean(P)],
  [SC,"[Disaster tides] when placed all [aqua] element units increase their damage by 75%",(P,M)=>elB(P,"Aqua",75)&&clean(P)],
  [SC,"Disaster tides: when placed all [aqua] element units increase their damage by 75%",(P,M)=>elB(P,"Aqua",75)],
+ // ===== zone labels, move labels, pronouns, "everything in range" =====
+ [GJ,"Gojo's domain: enemies inside are slowed by 30% and take 20% more damage",(P,M)=>slow(M)&&M.kit.vulnerable==="yes"&&note(P,"zone")&&clean(P)],
+ [GJ,"gojos domain - enemies inside it are slowed by 30%",(P,M)=>slow(M)&&clean(P)],
+ [ML,"meli counters: if meli gets stunned, he deals 250% of his damage to everything in range",(P,M)=>trig(P,"stunned")&&has(P,"dmg",f=>near(f.x,2.5))&&clean(P)],
+ [ML,"Meliodas passive: +20% damage",(P,M)=>dmg(M,1.2)&&clean(P)],
+ [GJ,"enemies in his range are slowed by 20%",(P,M)=>slow(M)&&clean(P)],
+ [GJ,"he deals 3x damage every 10s to all enemies in range",(P,M)=>pul(M,3,10)&&clean(P)],
+ [X,"she gains 20% damage",(P,M)=>dmg(M,1.2)&&clean(P)],
+ [X,"every 10s deal 3x damage to everything in range",(P,M)=>pul(M,3,10)&&clean(P)],
+ [X,"all [aqua] element allies get +15% damage, stacks with [Lead] buffs",(P,M)=>elB(P,"Aqua",15)&&note(P,"stack",/buffs/)&&clean(P)],
+ [X,"Rework\n[Gale]\nUPG 5\nevery 8s deal 4x damage to all enemies in range (basically a mini nuke)\nUPG 10\nall [aqua] element allies get +15% damage, stacks with [Lead] buffs",(P,M)=>gate(P,5)&&gate(P,10)&&pul(M,4,8)&&elB(P,"Aqua",15)&&note(P,"title",/Gale/)&&clean(P)],
+ // ===== things that must NOT change =====
+ [X,"stunned enemies take 20% more damage",(P,M)=>!trig(P,"stunned")&&M.kit.vulnerable==="yes"],
+ [X,"when stunned enemies take 20% more damage",(P,M)=>!trig(P,"stunned")],
+ [X,"+10% damage for every enemy in range",(P,M)=>M.dmgX>1.1],
+ [X,"+5% damage for each [Hero] unit placed, max 25%",(P,M)=>has(P,"buff")||M.dmgX>1],
+ [GJ,"unlimited damage for 5s every 60s",(P,M)=>!note(P,"self")],
+ [GJ,"when placed with [Uncrowned Lioness] gain 20% damage",(P,M)=>M.dmgX>1&&!note(P,"ref")],
+ [X,"[Burn] deals 50% more damage",(P,M)=>!note(P,"title")],
+ [X,"[Fire] category units gain 20% damage",(P,M)=>catB(P,"Fire",20)&&!(P.intent||[]).some(i=>i.rule==="eltag")&&clean(P)],
+ [X,"[Fire] tag units gain 20% damage",(P,M)=>catB(P,"Fire",20)&&clean(P)],
+ [X,"all [Fire] tagged allies gain 20% damage",(P,M)=>catB(P,"Fire",20)&&clean(P)],
+ [X,"Level up: +20% damage",(P,M)=>dmg(M,1.2)&&!gate(P,1)],
+ [X,"fire 3 projectiles that deal 2x damage every 5s",(P,M)=>!has(P,"buff")&&pul(M,2,5)],
 ];
 let fail=0; const V=process.argv.includes("-v"); CASES.forEach(([n,t,chk])=>{ let ok=false, P, M; const U={name:n}; try{ P=uqParse(t,U); M=uqModel(P,U); ok=!!chk(P,M,{U,t}); }catch(e){ console.log("  CRASH "+t+": "+e.message); }
  if(!ok||V){ if(!ok) fail++; console.log((ok?"ok    ":"FAIL  ")+n+" :: "+JSON.stringify(t)+"\n      fx="+JSON.stringify((P&&P.fx||[]).map(f=>[f.t,f.stat||f.k||f.name,f.pct!=null?f.pct:f.x,(f.els||f.cats||[]).join("/"),f.trig&&f.trig.t+(f.trig.v?":"+f.trig.v:""),f.gate&&f.gate.n,f.area])).slice(0,300)+"\n      rest="+JSON.stringify(P&&P.unparsed)+" notes="+JSON.stringify(P&&P.notes)+" dmgX="+(M&&M.dmgX)+" rngX="+(M&&M.rngX)+" apply="+JSON.stringify(M&&M.apply)+" kit="+JSON.stringify(M&&M.kit)); } });
