@@ -7,6 +7,36 @@ const pulses=M=>M.pulses.length; const near=(a,b,e)=>Math.abs(a-b)<(e||1e-6);
 const CASES=[
  // the owner's examples and the first 30 phrasings: understood, and the key effect present
  ["When in [Units name] RNG, enemies inflicted with [Status effect] take ?x Their damage ever 3s",(P,M)=>pulses(M)===1&&M.pulses[0].T===3&&P.unknown.length>0&&has(P,"dmg",f=>f.cond.some(c=>c.t==="inRange"&&c.unit==="self")&&f.cond.some(c=>c.t==="status"&&c.unk))],
+ // v8.0 phrasing (lexis): typos, number words, word order, signs, synonyms, triggers
+ ["inflcit burn on hit",(P,M)=>M.apply.includes('Burn')],
+ ["deals fifty percent more dammage",(P,M)=>near(M.dmgX,1.5)],
+ ["increase damage by one and a half times",(P,M)=>near(M.dmgX,1.5)],
+ ["five times the damage",(P,M)=>near(M.dmgX,5)],
+ ["deals double damage",(P,M)=>near(M.dmgX,2)],
+ ["+25% attack speed",(P,M)=>near(M.spaX,1/0.75)],
+ ["attack speed +25%",(P,M)=>near(M.spaX,1/0.75)],
+ ["applies Burn as well as Bleed on hit",(P,M)=>M.apply.includes('Burn')&&M.apply.includes('Bleed')],
+ ["afflicts enemies with [Fear]",(P,M)=>M.kit.fear==='yes'],
+ ["bosses take 25% more damage",(P,M)=>M.kit.vulnerable==='yes'],
+ ["enemies take 1.25x damage",(P,M)=>M.kit.vulnerable==='yes'],
+ ["attacks apply [Bleed]",(P,M)=>M.apply.includes('Bleed')],
+ ["damage up 50%",(P,M)=>near(M.dmgX,1.5)],
+ ["dmg 50% up",(P,M)=>near(M.dmgX,1.5)],
+ ["damage x2",(P,M)=>near(M.dmgX,2)],
+ ["+50 dmg %",(P,M)=>near(M.dmgX,1.5)],
+ ["gain 50% more damage",(P,M)=>near(M.dmgX,1.5)],
+ ["an additional 50% damage",(P,M)=>near(M.dmgX,1.5)],
+ ["a 100% dmg increase",(P,M)=>near(M.dmgX,2)],
+ ["+50% damage and +10% range",(P,M)=>near(M.dmgX,1.5)&&near(M.rngX,1.1)],
+ ["increase damage and range by 20%",(P,M)=>near(M.dmgX,1.2)&&near(M.rngX,1.2)],
+ ["every third attack deals 3x damage",(P,M)=>near(M.dmgX,5/3)],
+ ["whenever it kills an enemy, gain 5% damage",(P,M)=>near(M.dmgX,1.05)],
+ ["always rolls [Burn]",(P,M)=>M.guarPass.includes('Burn')],
+ ["allies have their damage increased by 20%",(P,M)=>P.fx.some(f=>f.t==='buff'&&f.pct===20)&&near(M.dmgX,1)],
+ ["10% cheaper",(P,M)=>near(M.costX,0.9)],
+ ["pump up its damage by 30%",(P,M)=>near(M.dmgX,1.3)],
+ ["inc dmg by 40%",(P,M)=>near(M.dmgX,1.4)],
+ ["w/ each hit apply [Slow]",(P,M)=>M.kit.slow==='yes'],
  // v7.9.3 time words, every other attack
  ["every other attack deals double damage",(P,M)=>Math.abs(M.dmgX-1.5)<1e-9],
  ["every 2nd hit deals 3x damage",(P,M)=>Math.abs(M.dmgX-2)<1e-9],
@@ -173,7 +203,7 @@ const CASES=[
  ["deals 2x damage, cooldown 30s",(P,M)=>pulses(M)===1&&M.pulses[0].T===30&&M.pulses[0].x===2],
  ["When this unit gets stunned, apply x3 of his damage to all enemies in range [Cooldown 12s]",(P,M)=>!pulses(M)],
  ["on kill, deal 3x damage to all enemies in range",(P,M)=>!pulses(M)&&M.dmgX===1&&[...M.acc.values()].some(a=>/fires on kills/.test(a))],
- ["deal 2x damage",(P,M)=>M.dmgX===1&&!pulses(M)&&[...M.acc.values()].some(a=>/no timer/.test(a))],
+ ["deal 2x damage",(P,M)=>Math.abs(M.dmgX-2)<1e-9], // v8.0: a bare "deal 2x damage" = the unit deals double damage
  // v7.10 damage forms
  ["each attack deals an extra hit of 50% damage",(P,M)=>near(M.dmgX,1.5)&&full(P)],
  ["attacks deal 2x damage to all enemies in range",(P,M)=>near(M.dmgX,2)&&full(P)],
@@ -225,7 +255,7 @@ const CASES=[
  ["deals a lot of damage",(P,M)=>M.dmgX===1&&unp(P)],
  // v7.10 the readout says how each part was counted
  ["+100% damage for 10s every 30s",(P,M)=>/33% uptime/.test(uqUnderstoodHTML(P,{model:M}))],
- ["deal 2x damage",(P,M)=>/not added to DPS/.test(uqUnderstoodHTML(P,{model:M}))],
+ ["deal 1x damage to all enemies in range",(P,M)=>/not added to DPS/.test(uqUnderstoodHTML(P,{model:M}))], // a targeted hit with no timer is still a one-off
  ["increase damage by 50% or 100%",(P,M)=>/counted 50%/.test(uqUnderstoodHTML(P,{model:M}))],
  ["deals 20% of its damage every 1s for 5s",(P,M)=>/DOT/.test(uqUnderstoodHTML(P,{model:M}))],
  ["+5% damage per kill up to 50%",(P,M)=>/70% of the way/.test(uqUnderstoodHTML(P,{model:M}))],
