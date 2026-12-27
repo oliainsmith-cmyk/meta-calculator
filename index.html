@@ -16855,6 +16855,7 @@ const TB_LEAD_EXTRA={"Purify Guardian":{cats:["Flower of AWTD"],atk:130,spa:0,rn
 const TB_UTIL={nuke:[.11,.05],tstop:[.10,.045],rewind:[.08,.035],protect:[.025,.01],heal:[.015,.005],cleanse:[.015,.005],cc:[.02,.01]};
 const TB_FARM_W=[1,.6,.2];
 const TB_ECON=[1,1,2]; // econ multiplier = 1 + 1 x (1 - e^(-(income + 2 x cost cut) / 1)): saturates, so a third farm adds little
+const TB_PRIOR={k:0.7,base:0.85,off:0.45};
 const TB_PC_MAX=25; // a placement cost this many times the roster's median is absurd for a team (unless locked in)
 const TB_OFFCAT=0.45, TB_RANGE=0.8; // off-category damage weight when building around a category; share of "units in range" a range buff reaches
 function tbBase(n){ return String(n||"").replace(/\s*\[[^\]]*\]/g,"").replace(/\+/g,"").trim().toLowerCase(); }
@@ -16944,7 +16945,7 @@ function tbRoles(){
  // unit with no damage on file unless it brings support it demonstrably has (a buff it gives, an official farm row, a cash booster, a cost cut).
  const pcs=Object.values(R).map(x=>x.pc).filter(v=>v>0).sort((a,b)=>a-b), PCm=pcs.length?pcs[pcs.length>>1]:2000;
  Object.values(R).forEach(x=>{ x.absurd=x.pc>=Math.min(1e6,TB_PC_MAX*PCm); x.supVal=x.gives.length>0||x.farmOff||x.cashX>1||x.costCut>0;
-  x.auto=!x.absurd&&(!x.noDmg||x.supVal); if(x.noDmg){ x.base=0; x.smd=0; x.smdU=0; } });
+  x.auto=!x.absurd&&(!x.noDmg||x.supVal); if(x.noDmg){ x.base=0; x.smd=0; x.smdU=0; x.dps1=0; } });
  // Total cost (placement + upgrades): a cheaper unit is maxed sooner, so its damage arrives earlier in the run (gentle: ^0.1).
  const cs=Object.values(R).filter(x=>x.score>=60&&x.cost>0).map(x=>x.cost).sort((a,b)=>a-b), REFc=cs.length?cs[cs.length>>1]:1e5;
  Object.values(R).forEach(x=>{ x.costF=x.cost>0?Math.max(0.7,Math.min(1.15,Math.pow(REFc/x.cost,0.1))):1; x.dmgB=C(x.base)*x.costF; x.dmgS=(C(x.smd||0)+C((x.smdU||0)/Math.max(1,x.stdX)))*x.costF; });
@@ -16967,7 +16968,8 @@ function tbRoles(){
   if(x.cc.length&&!x.ut.tstop) ro.push(["Crowd control","cc"]);
   if(x.sm) ro.push(["Summoner","sum"]);
   x.hybrid=ro.filter(r=>r[1]!=="dps").length+(x.cls>=2?1:0)>=2; if(x.hybrid) ro.push(["Hybrid","hyb"]);
-  x.supports=!!(x.li||x.gives.length||x.farm>0||x.costCut>0||x.ut.nuke||x.ut.tstop||x.ut.rewind); });
+  x.supports=!!(x.li||x.gives.length||x.farm>0||x.costCut>0||x.ut.nuke||x.ut.tstop||x.ut.rewind);
+  x.econBuff=x.gives.length>0||x.farm>0||x.cashX>1||x.costCut>0; });
  _tb.key=all; _tb.R=R; return R; }
 const _tbIn=(g,m)=>!g.cats||g.cats.some(c=>m.cats.includes(c));
 // Score one composition. Returns team value (damage x economy x utility) and everything the page explains.
@@ -17014,6 +17016,13 @@ function tbEval(ids,leadId,o,skip){
  if(f.length>2) pen.push(["farm",f.length+" farm units: the third adds almost nothing"]);
  const comp={dmg:o.ref>0?Math.min(1,total/o.ref):0,farm:Math.min(1,(econ-1)/0.5),buff:raw0>0?Math.min(1,Math.log(total/raw0)/Math.log(12)):0,dbf:Math.min(1,dset.size/3),cc:Math.min(1,(util-1)/0.3)};
  let score=o.refV>0?Math.log(Math.max(1e-9,value)/o.refV):Math.log(Math.max(1e-9,value));
+ // the app's own rating of each unit as a prior: between two picks the team model rates about the same, the stronger unit wins, and a weak
+ // unit can't take a slot on a niche buff alone (Peace Symbol [United] 59 vs Dr Dream 96). Building around a category, an off-category unit's
+ // rating counts for less, like its damage, unless it gives buffs or economy: it is there for what it gives the team (Soul God is no Great
+ // Knight carry; The Pirate King and Purify Guardian are everyone's support).
+ // A base-ATK category buff that reaches 2+ teammates multiplies on top of everything (Firefighter Shun [Grace]: the owner's near-automatic
+ // Bright-Burning Warrior pick), so its giver is rated at least as a Meta unit here.
+ score+=TB_PRIOR.k*M.reduce((a,m)=>{ let q=Math.min(1.1,m.score/100); if(q<TB_PRIOR.base&&m.gives.some(g=>g.k==="base"&&M.filter(z=>z.id!==m.id&&_tbIn(g,z)).length>=2)) q=TB_PRIOR.base; return a+q*(oc&&!m.cats.includes(oc)&&!m.econBuff?TB_PRIOR.off:1); },0);
  const left=Math.max(0,o.size-n); let def=0; const unmet=[]; const req=o.req||{};
  Object.keys(req).forEach(k=>{ const need=req[k]||0; if(need>cnt[k]){ def+=need-cnt[k]; unmet.push([k,need,cnt[k]]); } });
  const minD=o.minDps>0&&n>=o.size&&comp.dmg<o.minDps/100; if(minD) unmet.push(["minDps",o.minDps,Math.round(comp.dmg*100)]);
@@ -17112,6 +17121,7 @@ function tbExplain(ids,lead,cfg,pool,lockedIds){
   const dv=W&&E.value>0?(E.value-W.value)/E.value:0, lv=tbLvl50(m,E);
   if(id===full.lead&&m.li){ head.push(`Leader: +${m.li.atk}% ATK${m.li.spa?`, ${m.li.spa}% SPA`:""}${m.li.cost?`, cost ${m.li.cost}%`:""} to ${m.li.cats.map(cat).join(", ")}`);
    why.push(`Lead skill reaches ${E.leadHit} of ${E.n} units here.`); }
+  if(id===full.lead&&m.selfLead>1){ head.push(m.li?`its own ${m.selfLead}x ATK as leader`:`Leader: its own ${m.selfLead}x ATK as Team Leader`); why.push(`As-leader bonus: ${m.selfLead}x ATK for itself while it leads (its unique); off the lead it loses it.`); }
   if(me&&share>=0.08) head.push(`${pc(share)}% of team damage`);
   if(me&&share>=0.04) why.push(`Damage: ${v4Short(me.d)} (${pc(share)}% of the team)${me.parts.length?", with "+me.parts.map(p=>p.t).join("; "):""}.`);
   // what it gives the others
@@ -17134,6 +17144,8 @@ function tbExplain(ids,lead,cfg,pool,lockedIds){
   const u=[]; if(m.ut.nuke>0) u.push("nuke "+(m.ut.nuke*10).toFixed(1)+"/10"); if(m.ut.tstop) u.push("timestop"); if(m.ut.rewind) u.push("rewind"); if(m.ut.protect) u.push("base protect"); if(m.ut.cleanse) u.push("cleanse");
   if(u.length){ if(m.qU<0.6) why.push(`Utility: ${u.join(", ")} (counted at ${pc(m.qU)}%: a ${score75(m.score)}-point unit).`); else { why.push(`Utility: ${u.join(", ")}.`); if(head.length<2) head.push(u.slice(0,2).join(" + ")); } }
   if(m.dbf.length&&m.dbfR>=0.7) why.push(`Debuffs: ${m.dbf.join(", ")}.`);
+  if(m.absurd) why.push(`Placement cost ${v4Short(m.pc)} is far beyond a normal unit's, so the builder never picks it on its own (you placed it).`);
+  if(m.noDmg) why.push("No damage stats on file (rated on its kit only), so it never counts as a damage dealer here.");
   if(lv){ head.unshift("LVL 50 support"); why.push("LVL 50 support: it is here for a passive that works without it fighting and adds almost no damage, so place it and leave it low level; levelling it for DPS is wasted cash."); }
   if(W) why.push(dv>0.005?`Worth ${pc(dv)}% of team value (leave-one-out).`:"Adds little measurable value here: a good slot to swap.");
   const alt=pool.filter(x=>!ids.includes(x)).slice(0,80).map(x=>({x,ev:tbBestLead(rest.concat(x),cfg,full.lead!==id?full.lead:null).ev})).filter(a=>a.ev).sort((a,b)=>b.ev.score-a.ev.score)[0];
