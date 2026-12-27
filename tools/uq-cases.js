@@ -7,6 +7,12 @@ const pulses=M=>M.pulses.length; const near=(a,b,e)=>Math.abs(a-b)<(e||1e-6);
 const CASES=[
  // the owner's examples and the first 30 phrasings: understood, and the key effect present
  ["When in [Units name] RNG, enemies inflicted with [Status effect] take ?x Their damage ever 3s",(P,M)=>pulses(M)===1&&M.pulses[0].T===3&&P.unknown.length>0&&has(P,"dmg",f=>f.cond.some(c=>c.t==="inRange"&&c.unit==="self")&&f.cond.some(c=>c.t==="status"&&c.unk))],
+ // v8.3 the five passives Nathan asked about, written as uniques
+ ["[Mass]\nDoubles current DMG every 8 hits [MAX: 64x DMG].",(P,M)=>M.dmgX>1&&full(P)&&!M.roles.includes("Gains Mass")],
+ ["[Space Quake]\n[On Placement] Creates a black hole on her body, pulling enemies within 2x her range and deals 50k, 1M, 100M DMG with [Gravity] based on the current wave: [less than 10, less than 100 and 100 or more] respectively [One use per enemy]",(P,M)=>P.unparsed.length===0&&M.apply.includes("Gravity")],
+ ["[The Protective Father]\n[Resistant]. 2x ATK as Team Leader. Ignore enemy defenses.",(P,M)=>near(M.dmgX,2)],
+ ["[Water Style: Water Prison]\nDeals 3x ATK every second, applying [Drown] to all enemies in RNG",(P,M)=>M.pulses.length===1&&M.pulses[0].x===3&&M.pulses[0].T===1&&M.apply.includes("Drown")],
+ ["[Cognitive Psience]\n[Resist] [Upgrade 6] buff allies ATK by 15% [Stack with category buff] [Upgrade 9] Removes stun effect from allies every 8 seconds",(P,M)=>M.kit.cleanse==="yes"&&(M.gates||[]).length===2&&full(P)],
  // v8.0 phrasing (lexis): typos, number words, word order, signs, synonyms, triggers
  ["inflcit burn on hit",(P,M)=>M.apply.includes('Burn')],
  ["deals fifty percent more dammage",(P,M)=>near(M.dmgX,1.5)],
@@ -182,7 +188,7 @@ const CASES=[
  ["+100% damage to air enemies",(P,M)=>near(M.dmgX,1.3)&&full(P)],
  ["+50% damage against flying enemies",(P,M)=>near(M.dmgX,1.15)],
  ["deal 2x damage to air enemies",(P,M)=>near(M.dmgX,1.3)],
- ["if this unit is the team leader, +50% damage",(P,M)=>near(M.dmgX,1.25)&&full(P)],
+ ["if this unit is the team leader, +50% damage",(P,M)=>near(M.dmgX,1.5)&&full(P)], // v8.3 max potential: it leads
  ["+40% damage when [Moss King] is on the field",(P,M)=>near(M.dmgX,1.32)],
  ["gains +100% damage for 10s after using its manual [90s CD]",(P,M)=>near(M.dmgX,1+10/90)&&full(P)],
  // v7.10 every Nth attack, crits, first hits, placement, cooldowns
@@ -369,7 +375,7 @@ const CASES=[
  ["enemies with 2 or more debuffs take 20% more damage",(P,M)=>M.kit.vulnerable==="yes"&&full(P)],
  ["when 5 or more enemies are in range, gain 50% SPA reduction",(P,M)=>near(M.spaX,1.25)&&full(P)],
  ["when placed next to [Moss King], deal 2x damage",(P,M)=>near(M.dmgX,1.8)],
- ["if [Moss King] is your leader, +50% damage",(P,M)=>near(M.dmgX,1.25)&&full(P)],
+ ["if [Moss King] is your leader, +50% damage",(P,M)=>near(M.dmgX,1.5)&&full(P)], // v8.3 max potential: it leads
  ["when this unit is your team leader, buff all units by 20% damage",(P,M)=>M.kit.ubuff==="yes"&&full(P)],
  ["+20% damage, doubled against bosses",(P,M)=>near(M.dmgX,1+0.2+0.2*0.3)&&full(P)],
  ["deal 2x damage. against bosses this is 4x instead",(P,M)=>near(M.dmgX,2*(1+1*0.3))&&full(P)],
