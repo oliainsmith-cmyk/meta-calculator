@@ -1110,6 +1110,21 @@ a.btn{text-decoration:none;color:inherit;display:inline-flex;align-items:center;
 .bal-rbar{position:relative;height:5px;border-radius:3px;background:rgba(255,255,255,.04);margin-top:4px;} .bal-rbar i{position:absolute;left:0;top:0;bottom:0;border-radius:3px;background:rgba(255,255,255,.18);} .bal-rbar i.m{background:var(--accent);}
 .bal-rm{text-align:center;font-weight:800;font-size:15px;line-height:1;} .bal-rm small{display:block;font-size:9.5px;color:var(--text-dim);font-weight:600;}
 .bal-tag{font-size:10.5px;text-align:center;padding:2px 6px;border-radius:999px;font-weight:700;text-transform:uppercase;letter-spacing:.03em;} .bal-tag.crowded{background:rgba(248,113,113,.14);color:#fca5a5;} .bal-tag.empty{background:rgba(156,163,175,.16);color:#d1d5db;} .bal-tag.thin{background:rgba(251,191,36,.12);color:#fcd34d;}
+.pc-line{font-size:12.5px;line-height:1.5;padding:8px 10px;border:1px solid var(--t-line);border-radius:var(--r-m,12px);background:var(--t-surface,rgba(255,255,255,.03));}
+.pc-line small{display:block;font-size:10.5px;color:var(--text-dim);margin-top:3px;} .pc-k{font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim);margin-right:4px;}
+.pc-ctl{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:12px;color:var(--text-dim);} .pc-ctl label{display:flex;align-items:center;gap:6px;} .pc-ctl select{max-width:100%;}
+.bal-chip.on{border-color:var(--accent);color:var(--accent);} .pc-dot{width:8px;height:8px;border-radius:50%;display:inline-block;}
+.pc-row{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.2fr) minmax(0,.9fr) 88px;gap:8px;align-items:center;padding:7px 0;border-bottom:1px solid var(--border);font-size:13px;} .pc-row>span{min-width:0;} .pc-row small{display:block;font-size:10.5px;color:var(--text-dim);overflow:hidden;text-overflow:ellipsis;white-space:nowrap;} .pc-rh{font-size:11px;color:var(--text-dim);}
+.pc-sp{width:84px;height:22px;display:block;} .h5-ch svg.pc-svg text{font-size:10.5px;} .pc-lg{font-style:normal;margin-right:8px;} .bal-u .bn small.pc-sub{display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;} .pc-lnk{font:inherit;font-weight:700;background:none;border:0;padding:0;color:inherit;cursor:pointer;text-decoration:underline dotted;text-underline-offset:3px;}
+.pc-inv{font-size:12.5px;padding:6px 0;border-bottom:1px solid var(--border);line-height:1.45;} .pc-inv small{color:var(--text-dim);}
+.ws-sum{font-size:13px;line-height:1.5;} .ws-sum small{display:block;font-size:11px;color:var(--text-dim);margin-top:3px;} .ws-dr{font-size:12.5px;margin-top:6px;}
+.ws-x{margin-top:8px;} .ws-x>summary,.ws-cfg>summary{cursor:pointer;font-size:12.5px;color:var(--accent);padding:4px 0;} .ws-cfg>summary{color:inherit;} .ws-cfg>summary small{color:var(--text-dim);margin-left:4px;} .ws-body{margin-top:8px;display:grid;gap:8px;}
+.ws-kv{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;} .ws-kv>div{border:1px solid var(--t-line);border-radius:10px;padding:8px;min-width:0;} .ws-kv small{display:block;font-size:10.5px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.06em;} .ws-kv b{display:block;font-size:19px;margin:2px 0;} .ws-kv em{display:block;font-style:normal;font-size:11px;color:var(--text-dim);line-height:1.35;}
+.ws-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:8px;margin-top:8px;} .ws-grid label{display:flex;flex-direction:column;gap:3px;font-size:11.5px;color:var(--text-dim);min-width:0;} .ws-grid input{width:100%;min-width:0;box-sizing:border-box;}
+.ws-team{display:grid;gap:6px;} .ws-slot{display:flex;gap:6px;align-items:center;} .ws-u{flex:1;min-width:0;display:flex;gap:8px;align-items:center;font:inherit;text-align:left;background:rgba(255,255,255,.03);border:1px solid var(--border);border-radius:10px;padding:6px 8px;color:inherit;cursor:pointer;} .ws-u>span:last-child{min-width:0;} .ws-u b{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;} .ws-u small{display:block;font-size:11px;color:var(--text-dim);}
+.ws-rm{font:inherit;background:none;border:1px solid var(--border);border-radius:8px;color:var(--text-dim);width:34px;height:34px;cursor:pointer;flex:none;}
+.ws-solo{display:grid;grid-template-columns:minmax(0,1fr) 48px minmax(0,auto);gap:8px;align-items:center;font-size:12.5px;padding:5px 0;border-bottom:1px solid var(--border);} .ws-solo span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;} .ws-solo small{color:var(--text-dim);font-size:11px;}
+@media (max-width:480px){ .pc-row{grid-template-columns:minmax(0,.8fr) minmax(0,1.1fr) minmax(0,.8fr) 62px;gap:6px;font-size:12.5px;} .pc-sp{width:60px;} .ws-kv b{font-size:16px;} }
 .bal-cr{display:grid;grid-template-columns:1.3fr 1fr 60px 52px;gap:8px;align-items:center;padding:6px 0;border-bottom:1px solid var(--border);font-size:13px;} .bal-cr small{display:block;font-size:10.5px;color:var(--text-dim);} .bal-crh{font-size:11px;color:var(--text-dim);}
 .why-sent{margin:12px 0 4px;font-size:14px;line-height:1.5;padding:10px 12px;border-radius:12px;background:rgba(0,224,198,.06);border:1px solid rgba(0,224,198,.2);}
 .why-r{display:grid;grid-template-columns:1fr 48px 48px 50px;gap:6px;padding:7px 0;border-bottom:1px solid var(--border);align-items:center;font-size:13px;} .why-r>span{text-align:right;font-variant-numeric:tabular-nums;}
@@ -6515,6 +6530,8 @@ const NV_IC={
  teambuilder:'<rect x="3" y="4" width="5" height="7" rx="1.5"/><rect x="9.5" y="4" width="5" height="7" rx="1.5"/><rect x="16" y="4" width="5" height="7" rx="1.5"/><rect x="3" y="13" width="5" height="7" rx="1.5"/><rect x="9.5" y="13" width="5" height="7" rx="1.5"/><rect x="16" y="13" width="5" height="7" rx="1.5"/>',
  balance:'<path d="M12 3v18M7 21h10M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/>',
  patch:'<path d="M4 7h16M4 12h10M4 17h7"/><path d="M17 14l3 3-3 3"/>',
+ creep:'<path d="M4 20h16"/><path d="M5 16l4-4 3 2 6-7"/><path d="M15 7h3v3"/>',
+ wavesim:'<path d="M3 17c2.5 0 2.5-4 5-4s2.5 4 5 4 2.5-8 5-8 2 2 3 2"/><path d="M3 21h18"/>',
  why:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.2v.3"/>',
  compare:'<rect x="3" y="5" width="7" height="14" rx="2"/><rect x="14" y="5" width="7" height="14" rx="2"/><path d="M12 9v6"/>',
  timeline:'<path d="M12 3v18"/><circle cx="12" cy="7" r="2"/><circle cx="12" cy="17" r="2"/><path d="M14 7h6M4 17h6"/>',
@@ -6539,6 +6556,8 @@ const NAV=[
  {id:"balance",label:"Balance Report",g:"Balance"},
  {id:"why",label:"Why A above B",g:"Balance"},
  {id:"patch",label:"Patch Preview",g:"Balance"},
+ {id:"creep",label:"Power Creep",g:"Balance"},
+ {id:"wavesim",label:"Wave Simulator",g:"Balance"},
  {id:"updates",label:"Content Updates",g:"App"},
  {id:"timeline",label:"Patch Timeline",g:"App"},
  {id:"updatelog",label:"Update Log",g:"App"},
@@ -6595,7 +6614,7 @@ function renderContent(resetScroll){
  c.innerHTML="";
  const map={
   home:buildHome, calculator:buildCalculator, units:buildUnits, roles:buildOfficialTiers, categories:buildCategories,
-  passives:buildPassives, abyss:buildAbyss, stats:buildStats, tierlist:buildTierList, h2h:buildH2H, updates:buildContentUpdates, wikiunit:buildWikiUnit, updatelog:buildUpdateLogView, settings:buildSettings, profiles:buildProfiles, traits:buildTraits, teambuilder:buildTeamBuilder, timeline:buildTimeline, compare:buildCompare, balance:buildBalance, why:buildWhy, patch:buildPatch
+  passives:buildPassives, abyss:buildAbyss, stats:buildStats, tierlist:buildTierList, h2h:buildH2H, updates:buildContentUpdates, wikiunit:buildWikiUnit, updatelog:buildUpdateLogView, settings:buildSettings, profiles:buildProfiles, traits:buildTraits, teambuilder:buildTeamBuilder, timeline:buildTimeline, compare:buildCompare, balance:buildBalance, why:buildWhy, patch:buildPatch, creep:buildPowerCreep, wavesim:buildWaveSim
  };
  const fn=map[state.tab]||buildHome;
  c.appendChild(fn());
@@ -13041,7 +13060,8 @@ function dpsStatsHTML(u){
    <div class="dst-kv"><div><small>Score</small><b>${O?score75(O.total):"–"}</b>${tier?`<em style="color:${tier.color}">${esc(tier.label)}</em>`:""}</div><div><small>Per placement</small><b>${B(D.field/D.P)}</b></div><div><small>Placements</small><b>${D.P}</b></div><div><small>On placement</small><b>${B(D.place||0)}</b></div></div>
    <div class="dst-bar">${segs.map(z=>`<i style="flex:${Math.max(z[1]/tot,0.004)};background:${z[2]}" title="${esc(z[0])}: ${B(z[1])}"></i>`).join("")}</div>
    <div class="dst-leg">${segs.map(z=>`<span><i style="background:${z[2]}"></i>${esc(z[0])} <b>${Math.round(z[1]/tot*100)}%</b></span>`).join("")}</div>
-   ${D.src!==D.u?`<div class="wk-note">Rated on its best form: <b>${esc(D.src.name)}</b>.</div>`:""}</div>
+   ${D.src!==D.u?`<div class="wk-note">Rated on its best form: <b>${esc(D.src.name)}</b>.</div>`:""}${pcLineHTML(D.u)}</div>
+  ${wsCardHTML(D.u)}
   <div class="card"><h3>1 · Attack</h3><table class="dst-t">
    ${row("Stored ATK",N(D.atk0),"upgrade "+D.row.n+" (max), as shown in game at level 100")}${D.lf!==1?row("Level "+D.L,x(D.lf),""):""}
    ${D.pool.map(p=>row(p[0],pc(p[1]),p[2])).join("")}${row("% pool total",x(D.poolX),"all +% ATK adds together first","dst-sub")}
@@ -13497,6 +13517,209 @@ function buildBalance(){
   const px=wrap.querySelector("#balProxy"); if(px) px.addEventListener("change",()=>{ _balUi.proxy=px.value; draw(); });
   wrap.insertAdjacentHTML("beforeend",fragileSectionHTML()); fragileBind(wrap); };
  draw(); return wrap; }
+/* ================= v7.10 POWER-CREEP TRACKER + WAVE SIMULATOR =================
+ Both are informative only: they read objAll() / what-if maps and never feed a score.
+ POWER CREEP. The data has no release dates. The order proxy is the same one the Balance Report uses (balOrderOf): wiki export order
+ (new pages land at the end) or the last wiki edit date. Units are walked in that order inside their rarity (family by default:
+ all LR forms together, or the exact rarity). The running ceiling of a rarity = the highest tier DPS (raw.field) seen so far.
+   creep flag: tier DPS > PC_FLAG_X × the ceiling before it, once at least PC_MIN_PRIOR units of that rarity came before (so the first
+               few units of a rarity are never flagged just for being early)
+   inversion:  a rarity whose best tier DPS is below the best of a lower rarity
+   drafts:     a rework draft's what-if tier DPS against the ceiling before the unit and the ceiling now (admin, on demand)
+ WAVE SIMULATOR. The app has no enemy HP or cash data, so the model is stated and editable (WS_DEF). Enemies per wave and seconds per
+ wave default to the numbers behind the gate weights (UQ_GATE_K: 300 takedowns / 300 s / wave 15 are "half a Progressive run" = 20 a wave, 20 s a wave).
+   need(w) = HP(w) × (enemies + boss HP on boss waves), HP(w) = h0 · g^(w−1), past the late wave the growth is g2 (nukes territory)
+   dealt(w) = DPS(w) × seconds per wave; whatever is not killed carries into the next wave (backlog)
+   DPS(w): the unit's tier DPS (raw.field, passives, DOT and vulnerability already in it) reached through its upgrade rows, bought from
+           cash = start + Σ (cash per wave + extra × wave). Placement row = raw.place (all placements), then each row scales by ATK/SPA
+           between place and field. Team mode: one placement of each unit first, then the best DPS per cash.
+   gates (rework drafts): the unique's gated effects (rwUniqParse) unlock at a wave: takedowns ÷ enemies per wave, seconds ÷ seconds per wave,
+           wave N, attacks × SPA ÷ seconds per wave. Before / after each unlock the DPS is scaled by the unique's value with those gates
+           off / on, against the weighted value the tier DPS was built with.
+   Keeps up until wave N = the last wave it clears in time (dealt ≥ that wave's HP). Falls behind = from there, the first wave whose
+   leftover HP is more than a whole wave. Progressive = the first c.prog waves with the cash limit; a leak there is the Progressive verdict. */
+const PC_FLAG_X=2, PC_MIN_PRIOR=3, PC_ERAS=6;
+let _pcCache={map:null,key:"",r:null}, _pcUi={proxy:"order",grp:"fam",fam:"",all:false,drafts:null};
+function pcGrpKey(u,grp){ return grp==="exact"?String(u.rarity||"?"):(balFam(u.rarity)||"?"); }
+function pcGroups(grp){ const R=(state.rarities&&state.rarities.length?state.rarities:DEFAULT_RARITIES), keys=[], col={};
+ R.forEach(r=>{ const k=grp==="exact"?r.key:balFam(r.key); if(!keys.includes(k)){ keys.push(k); col[k]=r.color||"#9ca3af"; } }); return {keys,col}; }
+function pcReport(proxy,grp){ proxy=proxy==="edit"?"edit":"order"; grp=grp==="exact"?"exact":"fam";
+ const m=objAll(), key=proxy+"|"+grp; if(_pcCache.map===m&&_pcCache.key===key&&_pcCache.r) return _pcCache.r;
+ const t0=performance.now(), G=pcGroups(grp), L=[]; let unm=0;
+ state.units.forEach(u=>{ if(u.archived) return; const o=m[u.id]; if(!o||!o.raw||o.raw.nodmg||o.raw.est||!(o.raw.field>0)) return; const q=balOrderOf(u); if(!q){ unm++; return; }
+  L.push({u,o,id:u.id,g:pcGrpKey(u,grp),dps:o.raw.field,s:Math.round(o.total*PTS_K),ord:q.i,ed:q.ed}); });
+ L.sort(proxy==="edit"?(a,b)=>a.ed-b.ed||a.ord-b.ord:(a,b)=>a.ord-b.ord); L.forEach((r,i)=>r.pos=i);
+ const run={}, cnt={}, byG={}, flags=[];
+ L.forEach(r=>{ const c=run[r.g]; r.prior=cnt[r.g]||0; r.ceil=c?c.dps:0; r.ceilBy=c?c.r:null; r.x=r.ceil>0?r.dps/r.ceil:0; r.flag=r.prior>=PC_MIN_PRIOR&&r.x>PC_FLAG_X; if(r.flag) flags.push(r);
+  if(!c||r.dps>c.dps) run[r.g]={dps:r.dps,r}; cnt[r.g]=r.prior+1; (byG[r.g]=byG[r.g]||[]).push(r); });
+ const N=L.length, eras=[]; for(let e=0;e<PC_ERAS;e++){ const a=Math.floor(e*N/PC_ERAS), b=Math.floor((e+1)*N/PC_ERAS); if(b>a) eras.push({e,a,b,ed:balQ(L.slice(a,b).map(r=>r.ed).sort((x,y)=>x-y),.5)}); }
+ const order=G.keys.concat(Object.keys(byG).filter(k=>!G.keys.includes(k)));
+ const groups=order.filter(k=>byG[k]).map(k=>{ const rs=byG[k], sc=rs.map(r=>r.s).sort((a,b)=>a-b), ds=rs.map(r=>r.dps).sort((a,b)=>a-b), top=rs.reduce((a,r)=>r.dps>a.dps?r:a,rs[0]), t5=rs.slice().sort((a,b)=>b.s-a.s).slice(0,5);
+  const trend=eras.map(E=>{ const inE=rs.filter(r=>r.pos>=E.a&&r.pos<E.b), upTo=rs.filter(r=>r.pos<E.b); return {n:inE.length,ceil:upTo.length?Math.max(...upTo.map(r=>r.dps)):0,eraTop:inE.length?Math.max(...inE.map(r=>r.dps)):0}; });
+  return {k,col:G.col[k]||"#9ca3af",rs,n:rs.length,top,t5,t5avg:t5.reduce((a,r)=>a+r.s,0)/t5.length,medS:balQ(sc,.5),medD:balQ(ds,.5),trend,flags:rs.filter(r=>r.flag).length}; });
+ const inv=[]; groups.forEach((g,i)=>{ const lower=groups.slice(0,i).filter(h=>h.top.dps>g.top.dps).sort((a,b)=>b.top.dps-a.top.dps); if(lower.length) inv.push({g,by:lower[0],n:lower.length,x:lower[0].top.dps/g.top.dps}); });
+ const invS=[]; groups.forEach((g,i)=>{ const lower=groups.slice(0,i).filter(h=>h.t5avg>g.t5avg+0.5).sort((a,b)=>b.t5avg-a.t5avg); if(lower.length) invS.push({g,by:lower[0]}); });
+ const r={L,N,unm,eras,groups,flags:flags.sort((a,b)=>b.x-a.x),inv:inv.sort((a,b)=>b.x-a.x),invS,proxy,grp,byId:new Map(L.map(x=>[x.id,x])),ms:0};
+ r.ms=Math.round(performance.now()-t0); _pcCache={map:m,key,r}; return r; }
+function pcDrafts(R){ if(typeof isAdmin!=="function"||!isAdmin()) return []; const out=[];
+ state.units.forEach(u=>{ if(u.archived||!rwWritten(u)) return; let W=null; try{ const md=reworkMods(u); W=md?whatIfScore(u,md):null; }catch(e){ W=null; } const h=W&&W.map&&W.map[u.id]; if(!h||!h.raw||!(h.raw.field>0)) return;
+  const me=R.byId.get(u.id), g=me?me.g:pcGrpKey(u,R.grp), G=R.groups.find(x=>x.k===g); if(!G) return;
+  const others=G.rs.filter(r=>r.id!==u.id), now=others.reduce((a,r)=>!a||r.dps>a.dps?r:a,null), cB=me?me.ceil:0;
+  out.push({u,g,dps:h.raw.field,dps0:me?me.dps:0,cB,by:me?me.ceilBy:null,x:cB>0?h.raw.field/cB:0,now,xNow:now&&now.dps>0?h.raw.field/now.dps:0,s:Math.round(h.total*PTS_K),prior:me?me.prior:0}); });
+ return out.sort((a,b)=>Math.max(b.x,b.xNow)-Math.max(a.x,a.xNow)); }
+function pcRow(u,big,col,sub,right){ return `<button type="button" class="bal-u" data-unit="${u.id}"><span class="sim-ic">${unitIconInner(u,"duo-img","duo-gl")}</span><span class="bn"><b>${esc(u.name)}</b><small class="pc-sub">${sub}</small></span><span class="bs"><b style="color:${col}">${big}</b>${right}</span></button>`; }
+function pcX(x){ return "x"+(x>=10?Math.round(x*10)/10:Math.round(x*100)/100); }
+function pcProxyNote(R){ return R.proxy==="edit"?"Order = last wiki edit date (an edit is not always a release).":"Order = wiki export order (new pages tend to land at the end, not always)."; }
+// The line on a unit's Stats tab
+function pcLineHTML(u){ let R; try{ R=pcReport(_pcUi.proxy,"fam"); }catch(e){ return ""; } const r=R.byId.get(u.id); if(!r) return ""; const G=R.groups.find(g=>g.k===r.g), B=v4Short;
+ let t; if(r.prior<PC_MIN_PRIOR||!(r.ceil>0)) t=`one of the first ${r.prior+1} ${esc(r.g)} units in the order, so there is no earlier ceiling to measure against`;
+ else t=`<b style="color:${r.flag?"#f87171":r.x>1?"#fbbf24":"#34d399"}">${pcX(r.x)}</b> ${r.x>=1?"above":"of"} the previous ${esc(r.g)} ceiling (${esc(r.ceilBy.u.name)}, ${B(r.ceil)})`;
+ let d=""; if(rwWritten(u)){ try{ const md=reworkMods(u), W=md?whatIfScore(u,md):null, h=W&&W.map&&W.map[u.id]; if(h&&h.raw&&h.raw.field>0&&G){ const oth=G.rs.filter(x=>x.id!==u.id), now=oth.reduce((a,x)=>!a||x.dps>a.dps?x:a,null);
+   if(now) d=`<div>With the draft: <b style="color:${h.raw.field>PC_FLAG_X*now.dps?"#f87171":"inherit"}">${pcX(h.raw.field/now.dps)}</b> the ${esc(r.g)} ceiling now (${esc(now.u.name)}, ${B(now.dps)})${h.raw.field>PC_FLAG_X*now.dps?' <span class="bal-tag crowded">creep flag</span>':""}</div>`; } }catch(e){} }
+ return `<div class="pc-line"><div><span class="pc-k">Power creep</span> ${t}${r.flag?' <span class="bal-tag crowded">creep flag</span>':""}</div>${G?`<div>${esc(r.g)} ceiling now ${B(G.top.dps)} (${G.top.id===u.id?"this unit":esc(G.top.u.name)})</div>`:""}${d}<small>${pcProxyNote(R)} No real release dates exist in the data.</small></div>`; }
+function pcSpark(tr,col){ const v=tr.map(t=>t.ceil>0?Math.log10(t.ceil):null), ok=v.filter(x=>x!=null); if(ok.length<2) return ""; const lo=Math.min(...ok), hi=Math.max(...ok), W=84, H=22;
+ const X=i=>2+(W-4)*i/Math.max(1,v.length-1), Y=x=>H-3-(H-6)*(hi>lo?(x-lo)/(hi-lo):.5); let d="", s=false; v.forEach((x,i)=>{ if(x==null) return; d+=(s?"L":"M")+X(i).toFixed(1)+" "+Y(x).toFixed(1); s=true; });
+ return `<svg class="pc-sp" viewBox="0 0 ${W} ${H}" aria-hidden="true"><path d="${d}" fill="none" stroke="${col}" stroke-width="1.8"/></svg>`; }
+function pcChartHTML(R,fam){ const pts=R.L; if(pts.length<2) return ""; const W=420,H=240,L=38,Rr=6,T=8,B=22, lg=v=>Math.log10(Math.max(1,v));
+ const ys=pts.map(r=>lg(r.dps)).sort((a,b)=>a-b); let y0=Math.floor(balQ(ys,.01)), y1=Math.ceil(ys[ys.length-1]); if(y1<=y0) y1=y0+1; // the bottom 1% sit on the floor line
+ const X=i=>L+(W-L-Rr)*i/Math.max(1,R.N-1), Y=v=>T+(H-T-B)*(1-(Math.max(y0,lg(v))-y0)/(y1-y0)), on=g=>!fam||g===fam;
+ let gy=""; for(let e=y0;e<=y1;e++) gy+=`<line x1="${L}" x2="${W-Rr}" y1="${Y(Math.pow(10,e)).toFixed(1)}" y2="${Y(Math.pow(10,e)).toFixed(1)}" stroke="var(--t-line)"/><text x="${L-5}" y="${(Y(Math.pow(10,e))+3).toFixed(1)}" text-anchor="end">${v4Short(Math.pow(10,e)).replace(/\.0+(?=[KMB]|$)|(\.\d*?)0+(?=[KMB])/,"$1")}</text>`;
+ const gx=R.eras.map((E,i)=>`<line x1="${X(E.a).toFixed(1)}" x2="${X(E.a).toFixed(1)}" y1="${T}" y2="${H-B}" stroke="var(--t-line)" stroke-dasharray="2 4"/><text x="${X((E.a+E.b-1)/2).toFixed(1)}" y="${H-9}" text-anchor="middle">${i===0?"old":i===R.eras.length-1?"new":"#"+(i+1)}</text>`).join("");
+ const lines=R.groups.filter(g=>on(g.k)).map(g=>{ let d="", c=0; g.rs.forEach(r=>{ if(r.dps>c){ d+=(d?"L"+X(r.pos).toFixed(1)+" "+Y(c).toFixed(1):"M"+X(r.pos).toFixed(1)+" "+Y(r.dps).toFixed(1))+"L"+X(r.pos).toFixed(1)+" "+Y(r.dps).toFixed(1); c=r.dps; } }); d+="L"+X(R.N-1).toFixed(1)+" "+Y(c).toFixed(1); return `<path d="${d}" fill="none" stroke="${g.col}" stroke-width="1.6" opacity=".9"/>`; }).join("");
+ const col={}; R.groups.forEach(g=>col[g.k]=g.col);
+ const dots=pts.filter(r=>on(r.g)).map(r=>`<circle cx="${X(r.pos).toFixed(1)}" cy="${Y(r.dps).toFixed(1)}" r="${fam?2.4:1.8}" fill="${col[r.g]}" opacity="${fam?.8:.5}"><title>${esc(r.u.name)} (${esc(r.u.rarity||"")}) ${v4Short(r.dps)}${r.ceil>0?" · "+pcX(r.x)+" the ceiling before":""}</title></circle>`).join("");
+ const fl=pts.filter(r=>r.flag&&on(r.g)).map(r=>`<circle cx="${X(r.pos).toFixed(1)}" cy="${Y(r.dps).toFixed(1)}" r="4.2" fill="none" stroke="#f87171" stroke-width="1.3"/>`).join("");
+ return `<div class="h5-ch"><h4>Tier DPS by order${fam?" · "+esc(fam):""}</h4><svg class="pc-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Tier DPS of each unit in release-order proxy, with each rarity's running ceiling">${gy}${gx}${lines}${dots}${fl}</svg>
+  <div class="h5-leg">${R.groups.filter(g=>on(g.k)).map(g=>`<i style="background:${g.col}"></i><em class="pc-lg">${esc(g.k)}</em>`).join("")}<span>Dots: units · lines: running ceiling · red ring: creep flag · log scale</span></div></div>`; }
+function buildPowerCreep(){
+ const wrap=document.createElement("div"); wrap.className="bal-wrap";
+ const draw=()=>{ const R=pcReport(_pcUi.proxy,_pcUi.grp), B=v4Short, fam=_pcUi.fam&&R.groups.some(g=>g.k===_pcUi.fam)?_pcUi.fam:"";
+  const head=`<div class="card"><h3 style="margin:0 0 4px;">Power creep</h3><div class="wk-note" style="margin:0 0 8px;">How the damage ceiling of each rarity moves as units are added. Tier DPS is the same figure the tier list uses (best trait, standard buffs, all placements).</div>
+   <div class="bal-flag warn" style="margin:0 0 8px;">No real release dates exist in the data. ${pcProxyNote(R)} ${R.N} units placed${R.unm?`, ${R.unm} not found on the wiki`:""}; units with no damage or estimated stats are left out. Read trends as a rough guide.</div>
+   <div class="pc-ctl"><label>Order <select id="pcProxy"><option value="order"${R.proxy==="order"?" selected":""}>wiki export order</option><option value="edit"${R.proxy==="edit"?" selected":""}>last wiki edit date</option></select></label><label>Group <select id="pcGrp"><option value="fam"${R.grp==="fam"?" selected":""}>rarity family (all LR forms)</option><option value="exact"${R.grp==="exact"?" selected":""}>exact rarity</option></select></label></div></div>`;
+  const chips=`<div class="bal-chips" style="margin:0 0 8px;"><button type="button" class="bal-chip${fam?"":" on"}" data-pcf="">All</button>${R.groups.map(g=>`<button type="button" class="bal-chip${fam===g.k?" on":""}" data-pcf="${esc(g.k)}"><i class="pc-dot" style="background:${g.col}"></i>${esc(g.k)}</button>`).join("")}</div>`;
+  const chart=`<div class="card">${chips}${pcChartHTML(R,fam)}</div>`;
+  const ceil=`<div class="card"><h3 style="margin:0 0 4px;">Ceiling by rarity</h3><div class="wk-note" style="margin:0 0 6px;">Top tier DPS, the average score of the top 5 and the median score. The small line is the ceiling at the end of each sixth of the order, oldest to newest.</div>
+   <div class="pc-row pc-rh"><span>Rarity</span><span>Top DPS</span><span>Top 5 · median</span><span>Trend</span></div>
+   ${R.groups.filter(g=>!fam||g.k===fam).map(g=>{ const tr=g.trend, a=tr.find(t=>t.ceil>0), z=tr[tr.length-1]; return `<div class="pc-row"><span><b style="color:${g.col}">${esc(g.k)}</b><small>${g.n} units${g.flags?` · ${g.flags} flag${g.flags===1?"":"s"}`:""}</small></span><span><button type="button" class="pc-lnk" data-unit="${g.top.id}">${B(g.top.dps)}</button><small>${esc(g.top.u.name)}</small></span><span><b>${Math.round(g.t5avg)}</b> · ${Math.round(g.medS)}<small>points</small></span><span>${pcSpark(tr,g.col)}<small>${a&&z&&a.ceil>0?pcX(z.ceil/a.ceil)+" overall":""}</small></span></div>`; }).join("")}</div>`;
+  const fl=R.flags.filter(r=>!fam||r.g===fam), lim=_pcUi.all?fl:fl.slice(0,10);
+  const flags=`<div class="card"><h3 style="margin:0 0 4px;">Creep flags <span class="bal-cnt">${fl.length}</span></h3><div class="wk-note" style="margin:0 0 6px;">Units with more than ${PC_FLAG_X}x the tier DPS of the best ${R.grp==="fam"?"unit of their rarity family":"unit of their rarity"} before them in the order (only once ${PC_MIN_PRIOR}+ came before).</div>
+   ${lim.length?lim.map(r=>pcRow(r.u,pcX(r.x),"#f87171",`${esc(r.u.rarity||"")} · before: ${esc(r.ceilBy.u.name)} ${B(r.ceil)}`,B(r.dps))).join(""):`<div class="wk-note">None.</div>`}${fl.length>10?`<button type="button" class="btn bal-more" id="pcAll">${_pcUi.all?"Show fewer":"Show all "+fl.length}</button>`:""}</div>`;
+  const inv=`<div class="card"><h3 style="margin:0 0 4px;">Rarity inversions <span class="bal-cnt">${R.inv.length}</span></h3><div class="wk-note" style="margin:0 0 6px;">Rarities whose best tier DPS is below the best of a lower rarity.</div>
+   ${R.inv.length?R.inv.map(x=>`<div class="pc-inv"><b style="color:${x.g.col}">${esc(x.g.k)}</b> top ${B(x.g.top.dps)} <small>(${esc(x.g.top.u.name)})</small> is below <b style="color:${x.by.col}">${esc(x.by.k)}</b> top ${B(x.by.top.dps)} <small>(${esc(x.by.top.u.name)}, ${pcX(x.x)})</small>${x.n>1?` <small>and ${x.n-1} more lower rarit${x.n===2?"y":"ies"}</small>`:""}${x.g.n<5?` <small>· only ${x.g.n} unit${x.g.n===1?"":"s"}</small>`:""}</div>`).join(""):`<div class="wk-note">None: every rarity's best unit out-damages every lower rarity's best.</div>`}
+   ${R.invS.length?`<div class="bal-sh">By top-5 average score</div>${R.invS.map(x=>`<div class="pc-inv"><b style="color:${x.g.col}">${esc(x.g.k)}</b> ${Math.round(x.g.t5avg)} below <b style="color:${x.by.col}">${esc(x.by.k)}</b> ${Math.round(x.by.t5avg)}</div>`).join("")}`:""}</div>`;
+  let dr=""; if(isAdmin()){ const D=_pcUi.drafts; dr=`<div class="card"><h3 style="margin:0 0 4px;">${RW_TAG_IC} Rework drafts</h3><div class="wk-note" style="margin:0 0 6px;">Each draft's what-if tier DPS against the ceiling before the unit (same order) and the ceiling now. Flagged over ${PC_FLAG_X}x.</div>
+   ${D==null?`<button type="button" class="btn" id="pcDr">Check the drafts</button>`:D.length?D.map(d=>pcRow(d.u,B(d.dps),Math.max(d.x,d.xNow)>PC_FLAG_X?"#f87171":"inherit",`${esc(d.u.rarity||"")} · now ${B(d.dps0)}${d.now?" · ceiling "+B(d.now.dps):""}`,`${d.cB>0&&d.prior>=PC_MIN_PRIOR?pcX(d.x)+" before":"early in order"} · ${d.now?pcX(d.xNow)+" now":""}`)).join(""):`<div class="wk-note">No written drafts.</div>`}</div>`; }
+  wrap.innerHTML=head+chart+ceil+flags+inv+dr+`<div class="wk-note" style="text-align:center;">Built from live scores in ${R.ms} ms. Nothing here changes a score.</div>`;
+  wrap.querySelectorAll("[data-unit]").forEach(b=>b.addEventListener("click",()=>openWikiUnit(b.dataset.unit)));
+  wrap.querySelectorAll("[data-pcf]").forEach(b=>b.addEventListener("click",()=>{ _pcUi.fam=b.dataset.pcf; draw(); }));
+  const px=wrap.querySelector("#pcProxy"); px.addEventListener("change",()=>{ _pcUi.proxy=px.value; _pcUi.drafts=null; draw(); });
+  const gp=wrap.querySelector("#pcGrp"); gp.addEventListener("change",()=>{ _pcUi.grp=gp.value; _pcUi.fam=""; _pcUi.drafts=null; draw(); });
+  const al=wrap.querySelector("#pcAll"); if(al) al.addEventListener("click",()=>{ _pcUi.all=!_pcUi.all; draw(); });
+  const db=wrap.querySelector("#pcDr"); if(db) db.addEventListener("click",()=>{ db.disabled=true; db.textContent="Checking…"; setTimeout(()=>{ try{ _pcUi.drafts=pcDrafts(pcReport(_pcUi.proxy,_pcUi.grp)); }catch(e){ console.error(e); _pcUi.drafts=[]; } draw(); },30); }); };
+ draw(); return wrap; }
+
+/* ----- Wave simulator ----- */
+const WS_DEF={h0:5000,g:1.17,late:50,g2:1.25,en:20,wt:20,boss:10,bossX:20,c0:6000,inc:1500,incW:300,prog:30,max:200};
+const WS_FIELDS=[["h0","Enemy HP, wave 1",100],["g","HP growth a wave (×)",0.01],["late","Late game from wave",1],["g2","Late HP growth a wave (×)",0.01],["en","Enemies a wave",1],["wt","Seconds a wave",1],["boss","Boss every N waves (0 off)",1],["bossX","Boss HP (× one enemy)",1],["c0","Starting cash",100],["inc","Cash a wave",100],["incW","Extra cash × wave number",10],["prog","Progressive (story) waves",1],["max","Waves to simulate",10]];
+let _wsCfg=null, _wsTeam=[], _wsDraft=true;
+function wsCfg(){ if(!_wsCfg){ let s={}; try{ s=JSON.parse(localStorage.getItem("awtd_wsim_v1")||"{}")||{}; }catch(e){ s={}; } _wsCfg=Object.assign({},WS_DEF,s.cfg||{}); _wsTeam=Array.isArray(s.team)?s.team.slice(0,6):[]; if(s.draft===false) _wsDraft=false; } return _wsCfg; }
+function wsSave(){ try{ localStorage.setItem("awtd_wsim_v1",JSON.stringify({cfg:_wsCfg,team:_wsTeam,draft:_wsDraft})); }catch(e){} }
+function wsHp(c,w){ return c.h0*Math.pow(c.g,Math.min(w,c.late)-1)*(w>c.late?Math.pow(c.g2,w-c.late):1); }
+function wsNeed(c,w){ return wsHp(c,w)*(c.en+(c.boss>0&&w%c.boss===0?c.bossX:0)); }
+function wsCash(c,w){ return c.c0+c.inc*(w-1)+c.incW*(w-1)*w/2; }
+function wsGateWave(g,c,spa){ const n=Number(g.n)||0; return Math.max(1,g.g==="kills"?Math.ceil(n/Math.max(1,c.en)):g.g==="time"?Math.ceil(n/Math.max(1,c.wt)):g.g==="wave"?n:g.g==="attacks"?Math.ceil(n*(spa>0?spa:1)/Math.max(1,c.wt)):1); }
+// A draft's gated unique effects: [{w, m, l}] steps, m = DPS factor against the tier DPS (which counted the gates at their Progressive weights)
+function wsGateSteps(u,rw,c,spa){ if(!rw||!String(rw.uniq||"").trim()) return [];
+ const val=X=>X.dmgX+X.pulses.reduce((a,q)=>a+(q.w==null?1:q.w)*(q.x||0)*3/Math.max(0.5,q.T),0);
+ let M0; try{ M0=rwUniqParse(rw.uniq,u,rw); }catch(e){ return []; } const G=(M0.gates||[]).filter(g=>g.g!=="upg"); if(!G.length) return [];
+ const base=val(M0); if(!(base>0)) return []; const gs=G.map(g=>({g,w:wsGateWave(g,c,spa)})).sort((a,b)=>a.w-b.w), orig=uqGateW, out=[];
+ for(let k=0;k<=gs.length;k++){ const on=new Set(gs.slice(0,k).map(x=>x.g.g+"|"+x.g.n)); let v=base;
+  try{ uqGateW=function(g,inf){ return g&&g.g!=="upg"?(on.has(g.g+"|"+g.n)?1:0):orig(g,inf); }; v=val(rwUniqParse(rw.uniq,u,rw)); }catch(e){ v=base; } finally{ uqGateW=orig; }
+  out.push({w:k?gs[k-1].w:0,m:Math.max(0.05,Math.min(10,v/base)),l:k?uqGateLabel(gs[k-1].g):"before any unlock"}); }
+ return out; }
+function wsProfile(u,useDraft,c){ const m=objAll(), o=m[u.id]; if(!o||!o.raw||o.raw.nodmg||!(o.raw.field>0)) return null; c=c||wsCfg();
+ let raw=o.raw, rows=bdRows(u), draft=false, steps=[], inf=(compFor(u)||{}).inf;
+ if(useDraft&&rwWritten(u)){ try{ const md=reworkMods(u), W=md?whatIfScore(u,md):null, h=W&&W.map&&W.map[u.id]; if(h&&h.raw&&h.raw.field>0){ raw=h.raw; rows=bdRows(rwUnit(u,md)); draft=true; if(W.comp) inf=W.comp.inf1;
+   const rw=(state.reworks||{})[u.name]||ADMIN_SHARED.reworks[u.name]; steps=wsGateSteps(u,rw,c,raw.spa); } }catch(e){ console.error(e); } }
+ if(!rows.length) rows=[{n:0,cost:0,atk:1,spa:1}];
+ const pl=Math.max(1,raw.pl||1), q=rows.map(r=>{ const a=Number(r.atk)||0, s=Number(r.spa)||0; return s>0?a/s:0; }), q0=q[0]||0, qN=q[q.length-1]||0, F=raw.field, P0=raw.place>0?Math.min(raw.place,F):0;
+ const at=i=>{ if(!(qN>q0)) return F; return P0>0?P0+(F-P0)*(q[i]-q0)/(qN-q0):F*Math.max(0,q[i])/qN; };
+ const buys=[], c0=Math.max(0,Number(rows[0].cost)||0); for(let k=0;k<pl;k++) buys.push({cost:c0,d:at(0)/pl});
+ for(let i=1;i<rows.length;i++){ const dd=(at(i)-at(i-1))/pl; for(let k=0;k<pl;k++) buys.push({cost:Math.max(0,Number(rows[i].cost)||0),d:dd}); }
+ return {u,F,P0,pl,buys,draft,steps,inf,total:buys.reduce((a,b)=>a+b.cost,0),early:!!raw.earlyUnknown}; }
+function wsSim(P,c){ P=P.filter(Boolean); const W=Math.max(1,Math.min(600,Math.round(c.max)||200)); if(!P.length) return null;
+ const st=P.map(p=>({p,i:0,d:0})), pts=[]; let spent=0, back=0, keep=0, fail=0, over=0, pFail=0, maxW=0;
+ for(let w=1;w<=W;w++){ let cash=wsCash(c,w)-spent;
+  st.forEach(s=>{ if(s.i===0){ const b=s.p.buys[0]; if(b&&b.cost<=cash){ cash-=b.cost; spent+=b.cost; s.d+=b.d; s.i=1; } } });
+  for(let guard=0;guard<5000;guard++){ let best=null, bv=-Infinity; st.forEach(s=>{ if(s.i===0) return; const b=s.p.buys[s.i]; if(!b||b.cost>cash) return; const v=b.cost>0?b.d/b.cost:1e15; if(v>bv){ bv=v; best=s; } }); if(!best) break; const b=best.p.buys[best.i]; cash-=b.cost; spent+=b.cost; best.d+=b.d; best.i++; }
+  const dps=st.reduce((a,s)=>{ let mm=1; (s.p.steps||[]).forEach(x=>{ if(w>=x.w) mm=x.m; }); return a+Math.max(0,s.d)*mm; },0);
+  const need=wsNeed(c,w), dealt=dps*c.wt, ok=dealt>=need; back=Math.max(0,back+need-dealt);
+  if(!maxW&&st.every(s=>s.i>=s.p.buys.length)) maxW=w;
+  if(ok) keep=w; else if(!fail) fail=w; if(w<=c.prog&&back>0&&!pFail) pFail=w;
+  pts.push({w,need,dealt,dps,back});
+  if(keep&&w>keep&&!over&&back>need) over=w;
+  if(over&&w>=Math.max(c.prog,over+6)) break; }
+ return {pts,keep,fail,over,pFail,maxW,W,end:pts.length,cost:P.reduce((a,p)=>a+p.total,0)}; }
+function wsVerdict(S,c){ if(!S) return {inf:"–",prog:"–"}; const inf=!S.keep?"Never clears a wave alone":S.keep>=S.W?`Keeps up past wave ${S.W}`:`Keeps up until wave ${S.keep}`;
+ const prog=S.pFail?`leaks from wave ${S.pFail} of ${c.prog} while upgrading`:`clears all ${c.prog} waves`; return {inf,prog}; }
+function wsChartHTML(S,c,steps){ if(!S||S.pts.length<2) return ""; const W=420,H=230,L=40,R=6,T=8,B=22, P=S.pts, lg=v=>Math.log10(Math.max(1,v)), xm=P[P.length-1].w;
+ const vs=P.map(p=>lg(p.need)).concat(P.map(p=>lg(Math.max(1,p.dealt)))); let y0=Math.floor(Math.min(...vs)), y1=Math.ceil(Math.max(...vs)); if(y1<=y0) y1=y0+1;
+ const X=w=>L+(W-L-R)*(w-1)/Math.max(1,xm-1), Y=v=>T+(H-T-B)*(1-(lg(v)-y0)/(y1-y0)), path=k=>P.map((p,i)=>(i?"L":"M")+X(p.w).toFixed(1)+" "+Y(Math.max(1,p[k])).toFixed(1)).join("");
+ let gy="", st=Math.max(1,Math.ceil((y1-y0)/6)); for(let e=y0;e<=y1;e+=st) gy+=`<line x1="${L}" x2="${W-R}" y1="${Y(Math.pow(10,e)).toFixed(1)}" y2="${Y(Math.pow(10,e)).toFixed(1)}" stroke="var(--t-line)"/><text x="${L-5}" y="${(Y(Math.pow(10,e))+3).toFixed(1)}" text-anchor="end">${v4Short(Math.pow(10,e)).replace(/\.0+(?=[KMB]|$)/,"")}</text>`;
+ const tk=xm<=20?5:xm<=60?10:xm<=150?25:50; let gx=""; for(let w=tk;w<=xm;w+=tk) gx+=`<text x="${X(w).toFixed(1)}" y="${H-9}" text-anchor="middle">${w}</text>`; gx+=`<text x="${L}" y="${H-9}" text-anchor="start">wave 1</text>`;
+ const pr=c.prog>1&&c.prog<xm?`<rect x="${L}" y="${T}" width="${(X(c.prog)-L).toFixed(1)}" height="${H-T-B}" fill="rgba(96,165,250,.07)"/><text x="${(X(c.prog)-4).toFixed(1)}" y="${H-B-5}" text-anchor="end" fill="#93c5fd">Progressive</text>`:"";
+ const vl=(w,col,l,side,dy)=>{ if(!(w>=1&&w<=xm)) return ""; const x=X(w), end=side==="l"||x>W-R-62; return `<line x1="${x.toFixed(1)}" x2="${x.toFixed(1)}" y1="${T}" y2="${H-B}" stroke="${col}" stroke-dasharray="3 3"/>${l?`<text x="${(x+(end?-3:3)).toFixed(1)}" y="${T+10+(dy||0)}" text-anchor="${end?"end":"start"}" fill="${col}">${l}</text>`:""}`; };
+ const gl=(steps||[]).filter(x=>x.w>0).map((x,i)=>vl(x.w,"#c084fc","unlock",null,36+12*i)).join("");
+ return `<div class="h5-ch"><h4>Damage needed vs dealt, per wave</h4><svg class="pc-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="Damage needed and damage dealt per wave">${pr}${gy}${gx}${gl}${vl(S.keep,"#34d399","keeps up "+S.keep,"l")}${S.over?vl(S.over,"#fbbf24","behind "+S.over,null,13):""}<path d="${path("need")}" fill="none" stroke="#f87171" stroke-width="2" stroke-dasharray="5 3"/><path d="${path("dealt")}" fill="none" stroke="#38bdf8" stroke-width="2.2"/></svg>
+  <div class="h5-leg"><i style="background:#f87171"></i><em class="pc-lg">Needed (wave HP)</em><i style="background:#38bdf8"></i><em class="pc-lg">Dealt (DPS × ${c.wt}s)</em><span>log scale</span></div></div>`; }
+function wsAssumptions(c){ return `HP of one enemy = ${fmtNum(c.h0)} × ${c.g}<sup>wave−1</sup>, growing ×${c.g2} a wave from wave ${c.late} (where nukes take over), × ${c.en} enemies${c.boss>0?`, plus a ${c.bossX}× boss every ${c.boss} waves`:""}. Damage dealt = DPS × ${c.wt}s; anything left carries to the next wave. Cash: ${fmtNum(c.c0)} to start, then ${fmtNum(c.inc)} + ${fmtNum(c.incW)} × wave each wave, spent on placements then the best DPS per cash. The app has no real enemy HP or cash data: these defaults are tuned so a mid-roster unit keeps up into the 40s, and are yours to change. Damage only: timestops, rewinds, slows, nukes, farms and buffs to other units are not counted.`; }
+function wsTableHTML(S,P,c){ const v=wsVerdict(S,c); return `<div class="ws-kv"><div><small>Infinite</small><b>${S&&S.keep?S.keep>=S.W?S.W+"+":S.keep:"0"}</b><em>${esc(v.inf)}</em></div><div><small>Falls behind</small><b>${S&&S.over?S.over:"–"}</b><em>${S&&S.over?"more than a wave of HP leaks":"not within "+(S?S.end:0)+" waves"}</em></div><div><small>Progressive</small><b>${S&&S.pFail?"wave "+S.pFail:"clear"}</b><em>${esc(v.prog)}</em></div></div>
+  <div class="wk-note" style="margin-top:6px;">Max DPS ${v4Short(P.reduce((a,p)=>a+p.F,0))} · full upgrades cost ${v4Short(S?S.cost:0)}${S&&S.maxW?`, all bought by wave ${S.maxW}`:", not all bought in the run"}${P.some(p=>p.early)?" · early upgrade rows missing on file, so the first row is treated as placement":""}</div>`; }
+// Stats tab card: summary on open, chart on expand
+function wsCardHTML(u){ let P=null; try{ P=wsProfile(u,false); }catch(e){ P=null; } if(!P) return ""; const c=wsCfg(), S=wsSim([P],c), v=wsVerdict(S,c);
+ let d=""; if(rwWritten(u)){ try{ const Q=wsProfile(u,true); if(Q&&Q.draft){ const S2=wsSim([Q],c), v2=wsVerdict(S2,c); d=`<div class="ws-dr">${RW_TAG_IC} With the draft: <b>${esc(v2.inf)}</b> · ${esc(v2.prog)}</div>`; } }catch(e){} }
+ return `<div class="card ws-card"><h3>Wave simulator</h3><div class="ws-sum"><b>${esc(v.inf)}</b> alone (Infinite) · Progressive: ${esc(v.prog)}${S&&S.over?` · falls behind from wave ${S.over}`:""}${P.inf!=null?`<small>Analyst Infinite rating ${fmtNum(P.inf)}/5 counts utility too; this is damage only.</small>`:""}</div>${d}
+  <details class="ws-x" data-wsu="${esc(u.id)}"><summary>Show the wave chart</summary><div class="ws-body"></div></details></div>`; }
+function wsFillCard(det){ const body=det.querySelector(".ws-body"); if(!body||body.firstChild) return; const u=state.units.find(x=>x.id===det.dataset.wsu); if(!u) return;
+ const c=wsCfg(), P=wsProfile(u,false), S=wsSim([P],c); let h=wsTableHTML(S,[P],c)+wsChartHTML(S,c,[]);
+ if(rwWritten(u)){ const Q=wsProfile(u,true); if(Q&&Q.draft){ const S2=wsSim([Q],c); h+=`<div class="bal-sh">${RW_TAG_IC} With the rework draft</div>`+wsTableHTML(S2,[Q],c)+wsChartHTML(S2,c,Q.steps)+(Q.steps.length>1?`<div class="wk-note">Unlocks: ${Q.steps.slice(1).map(x=>`${esc(x.l)} ≈ wave ${x.w} (DPS ${pcX(x.m)} the tier figure)`).join(" · ")}. Before them: ${pcX(Q.steps[0].m)}.</div>`:""); } }
+ body.innerHTML=h+`<div class="wk-note" style="margin-top:6px;">${wsAssumptions(c)} Change the model on Balance › Wave Simulator.</div>`; }
+document.addEventListener("toggle",e=>{ const d=e.target; if(d&&d.matches&&d.matches("details.ws-x")&&d.open){ try{ wsFillCard(d); }catch(err){ console.error(err); } } },true);
+function buildWaveSim(){
+ const wrap=document.createElement("div"); wrap.className="bal-wrap"; const c=wsCfg(); let rost=null;
+ const units=()=>{ const m=objAll(); return state.units.filter(u=>!u.archived&&m[u.id]&&m[u.id].raw&&!m[u.id].raw.nodmg&&m[u.id].raw.field>0).sort((a,b)=>a.name.localeCompare(b.name)); };
+ const draw=()=>{ const byId=new Map(state.units.map(u=>[u.id,u])); _wsTeam=_wsTeam.filter(id=>byId.has(id)); const T=_wsTeam.map(id=>byId.get(id)), dr=_wsDraft&&isAdmin();
+  const P=T.map(u=>wsProfile(u,dr,c)).filter(Boolean);
+  const slots=T.map(u=>{ const p=P.find(x=>x.u===u); return `<div class="ws-slot"><button type="button" class="ws-u" data-unit="${u.id}"><span class="sim-ic">${unitIconInner(u,"duo-img","duo-gl")}</span><span><b>${esc(u.name)}</b><small>${p?v4Short(p.F)+" DPS"+(p.draft?" · draft":""):"no damage stats"}</small></span></button><button type="button" class="ws-rm" data-wsrm="${u.id}" aria-label="Remove">✕</button></div>`; }).join("");
+  const team=`<div class="card"><h3 style="margin:0 0 4px;">Wave simulator</h3><div class="wk-note" style="margin:0 0 8px;">A wave-by-wave run: when does a unit, or a team of up to 6, stop keeping up? Progressive is the early, cash-limited part; Infinite is how far its damage carries.</div>
+   <div class="ws-team">${slots}${T.length<6?`<button type="button" class="btn" id="wsAdd">+ Add unit</button>`:""}</div>
+   <div class="row" style="gap:8px;margin-top:8px;flex-wrap:wrap;">${T.length?`<button type="button" class="btn" id="wsClr">Clear</button>`:`<button type="button" class="btn" id="wsTop">Try the 6 highest DPS</button>`}${isAdmin()?`<label class="h2h-chk"><input type="checkbox" id="wsDr"${_wsDraft?" checked":""}> Use rework drafts</label>`:""}</div></div>`;
+  const cfg=`<div class="card"><details class="ws-cfg"><summary><b>Model</b> <small>enemy HP, cash, wave length</small></summary><div class="ws-grid">${WS_FIELDS.map(([k,l,s])=>`<label>${esc(l)}<input type="number" inputmode="decimal" step="${s}" min="0" data-wsk="${k}" value="${c[k]}"></label>`).join("")}</div><div class="row" style="gap:8px;margin-top:8px;"><button type="button" class="btn" id="wsReset">Reset to defaults</button></div></details><div class="wk-note" id="wsAsm" style="margin-top:8px;">${wsAssumptions(c)}</div></div>`;
+  wrap.innerHTML=team+`<div id="wsRes"></div>`+cfg+`<div id="wsRo"></div>`; _P=P; drawRes();
+  wrap.querySelectorAll("[data-unit]").forEach(b=>b.addEventListener("click",()=>openWikiUnit(b.dataset.unit)));
+  wrap.querySelectorAll("[data-wsrm]").forEach(b=>b.addEventListener("click",()=>{ _wsTeam=_wsTeam.filter(id=>id!==b.dataset.wsrm); wsSave(); draw(); }));
+  const ad=wrap.querySelector("#wsAdd"); if(ad) ad.addEventListener("click",()=>unitPickModal("Add to the run",units(),_wsTeam,id=>{ if(!_wsTeam.includes(id)&&_wsTeam.length<6) _wsTeam.push(id); wsSave(); draw(); }));
+  const cl=wrap.querySelector("#wsClr"); if(cl) cl.addEventListener("click",()=>{ _wsTeam=[]; wsSave(); draw(); });
+  const tp=wrap.querySelector("#wsTop"); if(tp) tp.addEventListener("click",()=>{ const m=objAll(); _wsTeam=units().sort((a,b)=>m[b.id].raw.field-m[a.id].raw.field).slice(0,6).map(u=>u.id); wsSave(); draw(); });
+  const dc=wrap.querySelector("#wsDr"); if(dc) dc.addEventListener("change",()=>{ _wsDraft=dc.checked; wsSave(); draw(); });
+  let tm=null; wrap.querySelectorAll("[data-wsk]").forEach(inp=>inp.addEventListener("input",()=>{ const v=Number(inp.value); if(inp.value===""||!isFinite(v)||v<0) return; c[inp.dataset.wsk]=v; wsSave(); clearTimeout(tm); tm=setTimeout(()=>{ rost=null; _P=_wsTeam.map(id=>state.units.find(u=>u.id===id)).filter(Boolean).map(u=>wsProfile(u,_wsDraft&&isAdmin(),c)).filter(Boolean); drawRes(); wrap.querySelector("#wsAsm").innerHTML=wsAssumptions(c); bindRo(); },400); }));
+  const rs=wrap.querySelector("#wsReset"); if(rs) rs.addEventListener("click",()=>{ Object.assign(c,WS_DEF); wsSave(); rost=null; draw(); const d2=wrap.querySelector(".ws-cfg"); if(d2) d2.open=true; });
+  bindRo(); };
+ let _P=[];
+ const roHTML=()=>`<div class="card"><h3 style="margin:0 0 4px;">Roster check</h3><div class="wk-note" style="margin:0 0 6px;">Every unit alone through this model, grouped by its analyst Infinite rating, to see whether the rating's damage side holds up.</div>${rost?rost:`<button type="button" class="btn" id="wsRoB">Run the roster</button>`}</div>`;
+ const bindRo=()=>{ const box=wrap.querySelector("#wsRo"); if(!box) return; box.innerHTML=roHTML(); box.querySelectorAll("[data-unit]").forEach(b=>b.addEventListener("click",()=>openWikiUnit(b.dataset.unit)));
+  const rb=box.querySelector("#wsRoB"); if(rb) rb.addEventListener("click",()=>{ rb.disabled=true; rb.textContent="Running…"; setTimeout(()=>{ rost=wsRosterHTML(c); bindRo(); },30); }); };
+ const drawRes=()=>{ const box=wrap.querySelector("#wsRes"); if(!box) return; const P=_P, S=P.length?wsSim(P,c):null;
+  box.innerHTML=S?`<div class="card"><h3 style="margin:0 0 6px;">${P.length>1?"Team of "+P.length:"Result"}</h3>${wsTableHTML(S,P,c)}${wsChartHTML(S,c,P.length===1?P[0].steps:[])}${P.length>1?`<div class="bal-sh">Each alone</div>${P.map(p=>{ const S1=wsSim([p],c); return `<div class="ws-solo"><span>${esc(p.u.name)}</span><b>${S1&&S1.keep?S1.keep>=S1.W?S1.W+"+":S1.keep:0}</b><small>${S1&&S1.pFail?"leaks wave "+S1.pFail:"clears Progressive"}</small></div>`; }).join("")}`:""}${P.length===1&&P[0].steps.length>1?`<div class="wk-note">Unlocks: ${P[0].steps.slice(1).map(x=>`${esc(x.l)} ≈ wave ${x.w} (DPS ${pcX(x.m)} the tier figure)`).join(" · ")}.</div>`:""}</div>`:""; };
+ draw(); return wrap; }
+function wsRosterHTML(c){ const t0=performance.now(), m=objAll(), rows=[];
+ state.units.forEach(u=>{ if(u.archived) return; const o=m[u.id]; if(!o||!o.raw||o.raw.nodmg||o.raw.est||!(o.raw.field>0)) return; const cp=compFor(u); if(!cp) return; let P=null; try{ P=wsProfile(u,false,c); }catch(e){} if(!P) return; const S=wsSim([P],c); rows.push({u,inf:cp.inf,k:S?S.keep:0}); });
+ if(!rows.length) return `<div class="wk-note">No units with an Infinite rating and damage stats.</div>`;
+ const bk=[[0,1,"0–1"],[1,2,"1–2"],[2,3,"2–3"],[3,4,"3–4"],[4,5.01,"4–5"]].map(([a,b,l])=>{ const rs=rows.filter(r=>r.inf>=a&&r.inf<b), ks=rs.map(r=>r.k).sort((x,y)=>x-y); return {l,n:rs.length,med:ks.length?balQ(ks,.5):0,best:rs.slice().sort((x,y)=>y.k-x.k)[0]}; }).filter(b=>b.n);
+ const rho=balSpearman(rows.map(r=>r.inf),rows.map(r=>r.k)), mx=Math.max(1,...bk.map(b=>b.med));
+ return `<div class="bal-cr bal-crh"><span>Infinite rating</span><span>Median wave</span><span>Units</span><span>Best</span></div>${bk.map(b=>`<div class="bal-cr"><span>${b.l} / 5</span><span><b>${Math.round(b.med)}</b><div class="bal-rbar"><i class="m" style="width:${100*b.med/mx}%"></i></div></span><span>${b.n}</span><span>${b.best?`<button type="button" class="pc-lnk" data-unit="${b.best.u.id}">${b.best.k}</button>`:""}</span></div>`).join("")}
+  <div class="wk-note" style="margin-top:6px;">Rank correlation of rating with the damage-only wave ρ = ${rho.toFixed(2)} over ${rows.length} units (${Math.round(performance.now()-t0)} ms). A low ρ is expected where ratings reward timestops, rewinds and buffs, which this run leaves out.</div>`; }
 // ----- Why A above B -----
 let _why=[null,null];
 function whyData(u){ const o=objAll()[u.id]; if(!o||!o.raw.rub) return null; const x=o.raw, rub=x.rub, fin=Math.round(o.total*PTS_K), cmp=rub.cmp;
