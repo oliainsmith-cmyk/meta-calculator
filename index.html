@@ -16759,14 +16759,16 @@ function tbRoles(){
   const ut={nuke:o.kit&&o.kit.nuke&&on("nuke")?o.kit.nuke.r/10:0,tstop:on("tstop")||F.ts?1:0,rewind:on("rewind")||F.rw?1:0,protect:on("protect")||F.prot?1:0,heal:on("heal")||F.heal?1:0,cleanse:on("cleanse")||F.cln?1:0,
    cc:Math.min(1,cc.reduce((a,c)=>a+OBJ_UTIL[c],0))};
   const dbfK=((o.kit&&o.kit.dbf)||[]).slice().sort((a,b)=>b.r-a.r);
-  const x={u,id:u.id,name:u.name,leadOnly:TB_LEAD_ONLY.some(n=>normUnitName(n)===normUnitName(u.name)),smd:sm?sm.dN:0,smdU:smT?smT.dU:0,body:base,base,stdX,field,score:Number(o.total)||0,q:0.4+0.8*Math.min(1.1,(Number(o.total)||0)/100),qU:Math.max(0.1,Math.min(1,((Number(o.total)||0)-20)/50)),
+  const x={u,id:u.id,name:u.name,leadOnly:TB_LEAD_ONLY.some(n=>normUnitName(n)===normUnitName(u.name)),smd:sm?sm.dN:0,smdU:smT?smT.dU:0,body:base,base,stdX,field,score:Number(o.total)||0,cost:Number(raw.cost)||0,q:0.4+0.8*Math.min(1.1,(Number(o.total)||0)/100),qU:Math.max(0.1,Math.min(1,((Number(o.total)||0)-20)/50)),
    cats:unitCatNames(u).map(c=>c.toLowerCase()),dps1:field+(sm?sm.dps:0),pl,farm,cashX:mm,viaStruct,costCut:cr>1?Math.round((1-1/cr)*100*10)/10:0,li,bi,cb:up.cb,gbuf,ubuff,dbf:(up.dbf||[]).map(d=>d.l),dbfR:dbfK.length?dbfK[0].r/10:0,cc,hasTs,rb:Number(up.rb)||0,
    sm:!!(sm&&sm.S.s.some(y=>Number(y.base)>0||y.own)),ut,util:["heal","protect","cleanse","rewind","invuln"].filter(k=>up.flags&&up.flags[k]),bloody:isBloodyHunt(u),cls:0,roles:[],ri,fx};
   if(cr>1&&!x.costCut){ x.costCut=0; } if(!x.costCut){ const m=String((d&&d.w)||"").match(/decrease cost of units in range by[^\[]*\[max:?\s*(\d+)%\]/i); if(m) x.costCut=Number(m[1]); }
   x.gives=tbGives(u,x); x.partners=tbPartners(u); x.fx=null; R[u.id]=x; }catch(e){ console.warn("tbRoles",u&&u.name,e); } });
  // Tier DPS on a square-root scale around the roster's typical strong unit: one outlier DPS figure can't outweigh a category's lead and buffs.
  const bs=Object.values(R).filter(x=>x.score>=60&&x.base>0).map(x=>x.base).sort((a,b)=>a-b), REF=bs.length?bs[bs.length>>1]:1e6, C=v=>v>0?REF*Math.sqrt(v/REF):0;
- Object.values(R).forEach(x=>{ x.dmgB=C(x.base); x.dmgS=C(x.smd||0)+C((x.smdU||0)/Math.max(1,x.stdX)); });
+ // Total cost (placement + upgrades): a cheaper unit is maxed sooner, so its damage arrives earlier in the run (gentle: ^0.1).
+ const cs=Object.values(R).filter(x=>x.score>=60&&x.cost>0).map(x=>x.cost).sort((a,b)=>a-b), REFc=cs.length?cs[cs.length>>1]:1e5;
+ Object.values(R).forEach(x=>{ x.costF=x.cost>0?Math.max(0.7,Math.min(1.15,Math.pow(REFc/x.cost,0.1))):1; x.dmgB=C(x.base)*x.costF; x.dmgS=(C(x.smd||0)+C((x.smdU||0)/Math.max(1,x.stdX)))*x.costF; });
  _tb.REF=REF;
  const rank=Object.values(R).filter(x=>x.dps1>0&&!(x.farm>0)).sort((a,b)=>b.dps1-a.dps1);
  rank.forEach((x,i)=>{ const p=i/Math.max(1,rank.length-1); x.cls=p<=0.2?3:p<=0.55?2:1; });
@@ -16908,32 +16910,51 @@ function tbGenerate(TB,cat){
  cand.forEach(c=>{ const key=c.ids.slice().sort().join(","); if(seen.has(key)||out.length>=3) return; seen.add(key); out.push(c); });
  if(out.length>1){ const rest=out.slice(1).sort((a,b)=>b.ev.score-a.ev.score); out.splice(1,out.length-1,...rest); }
  return {cfg,fixed,pool,out,leadFix}; }
-// "LVL 50 support": placed for its passive (cash, cost cut, category ATK) and not levelled for damage.
+// "LVL 50 support" (the owner's term): a unit placed only for a passive that works without it fighting (cash generation boost, cost cut,
+// category ATK, shop structures) and that adds almost no damage itself, so it can sit at a low level: levelling it for DPS is wasted cash.
+// A farm that earns per takedown (The Pirate King) is not one: it has to fight to earn.
 function tbLvl50(m,E){ if(!m||!E) return false; const me=E.mem.find(x=>x.m.id===m.id), share=me&&E.total>0?me.d/E.total:0;
- return share<0.03&&!(E.Lm&&E.Lm.id===m.id)&&(m.farm>0||m.costCut>0||m.gives.some(g=>g.k==="pct"||g.k==="base"))&&!m.ut.nuke&&!m.ut.tstop&&!m.gives.some(g=>g.k==="x"); }
-// Why each unit is on the team: what it does in this team (from the model), then a leave-one-out check.
+ const passive=m.cashX>1||m.costCut>0||m.viaStruct||m.gives.some(g=>g.k==="pct"||g.k==="base"||g.k==="mul");
+ return share<0.03&&!(E.Lm&&E.Lm.id===m.id)&&passive&&(!(m.farm>0)||m.viaStruct)&&!m.ut.nuke&&!m.ut.tstop&&!m.gives.some(g=>g.k==="x"); }
+function tbCatName(lc){ const c=(state.categories||[]).find(c=>String(c.name).toLowerCase()===String(lc).toLowerCase()); return c?c.name:catAlias(lc); }
+// Why each unit is on the team. why[0] is a one-line reason (the page shows it collapsed); the rest is the detail, all from the same model,
+// ending with a leave-one-out check: how much team value the slot is worth and the best replacement.
 function tbExplain(ids,lead,cfg,pool,lockedIds){
  const R=tbRoles(), fl=lead&&ids.includes(lead)?lead:null, full=fl?{lead:fl,ev:tbEval(ids,fl,cfg)}:tbBestLead(ids,cfg,null), E=full.ev, out=[]; if(!E) return out;
- const pc=x=>Math.round(x*100), ids2=ids;
- ids.forEach(id=>{ const m=R[id]; if(!m) return; const why=[], me=E.mem.find(x=>x.m.id===id), share=E.total>0&&me?me.d/E.total:0;
-  const rest=ids2.filter(x=>x!==id), W=rest.length?tbBestLead(rest,Object.assign({},cfg,{size:ids.length}),full.lead!==id?full.lead:null).ev:null;
-  if(id===full.lead&&m.li) why.push(`Leader: +${m.li.atk}% ATK${m.li.spa?`, ${m.li.spa}% SPA`:""}${m.li.cost?`, cost ${m.li.cost}%`:""} to ${m.li.cats.join(", ")} (${E.leadHit} of ${E.n} units here).`);
-  if(me&&share>=0.04){ const lp=me.parts.find(p=>p.k==="lead"); why.push(`${lp&&lp.by!==id?"Category DPS":"DPS"}: ${v4Short(me.d)} (${pc(share)}% of team damage)${me.parts.length?" with "+me.parts.map(p=>p.t).join("; "):""}.`); }
+ const pc=x=>Math.round(x*100), cat=tbCatName, names=l=>l.map(x=>x.m.name).join(", ");
+ ids.forEach(id=>{ const m=R[id]; if(!m) return; const head=[], why=[], me=E.mem.find(x=>x.m.id===id), share=E.total>0&&me?me.d/E.total:0;
+  const rest=ids.filter(x=>x!==id), W=rest.length?tbBestLead(rest,Object.assign({},cfg,{size:ids.length}),full.lead!==id?full.lead:null).ev:null;
+  const dv=W&&E.value>0?(E.value-W.value)/E.value:0, lv=tbLvl50(m,E);
+  if(id===full.lead&&m.li){ head.push(`Leader: +${m.li.atk}% ATK${m.li.spa?`, ${m.li.spa}% SPA`:""}${m.li.cost?`, cost ${m.li.cost}%`:""} to ${m.li.cats.map(cat).join(", ")}`);
+   why.push(`Lead skill reaches ${E.leadHit} of ${E.n} units here.`); }
+  if(me&&share>=0.08) head.push(`${pc(share)}% of team damage`);
+  if(me&&share>=0.04) why.push(`Damage: ${v4Short(me.d)} (${pc(share)}% of the team)${me.parts.length?", with "+me.parts.map(p=>p.t).join("; "):""}.`);
   // what it gives the others
-  m.gives.forEach(g=>{ const hit=E.mem.filter(x=>x.m.id!==id&&_tbIn(g,x.m)); if(!hit.length) return;
-   if(g.k==="x"){ const got=hit.filter(x=>x.parts.some(p=>p.k==="x"&&p.by===id)); if(got.length) why.push(`Buffer: ${g.why} (${got.length} teammate${got.length===1?"":"s"}: ${got.map(x=>x.m.name).join(", ")}).`); else why.push(`Its ${g.why} is covered by a stronger buffer here.`); }
-   else why.push(`${g.k==="pct"&&g.cats?"Flat ":""}${g.why.replace(/^\+/,"+")} to ${hit.length} teammate${hit.length===1?"":"s"}${hit.length<=3?": "+hit.map(x=>x.m.name).join(", "):""} (stacks with the lead).`); });
-  m.partners.forEach(p=>{ const mate=E.mem.find(x=>x.m.id!==id&&p.ids.has(x.m.id)); if(mate) why.push(`Pair bonus: +${p.pct}% with ${mate.m.name}.`); });
-  E.mem.forEach(x=>{ if(x.m.id!==id) x.m.partners.forEach(p=>{ if(p.ids.has(id)) why.push(`Enables ${x.m.name}'s +${p.pct}% (${p.l}).`); }); });
-  if(m.farm>0) why.push(`Economy: farm${m.ri&&m.ri.place.some(p=>p.row==="farms")?` (official Farms #${m.ri.place.find(p=>p.row==="farms").pos})`:""}${m.cashX>1?", boosts cash generation of units in range":""}.`);
-  if(m.costCut>0) why.push(`Economy: cost −${m.costCut}% for units in range.`);
-  const u=[]; if(m.ut.nuke>0) u.push("nuke "+(m.ut.nuke*10).toFixed(1)+"/10"); if(m.ut.tstop) u.push("timestop"); if(m.ut.rewind) u.push("rewind"); if(m.ut.protect) u.push("base protect"); if(m.ut.cleanse) u.push("cleanse"); if(u.length) why.push(`Utility: ${u.join(", ")}.`);
+  const grp=[]; m.gives.forEach(g=>{ const hit=E.mem.filter(x=>x.m.id!==id&&_tbIn(g,x.m)); if(!hit.length) return;
+   if(g.k!=="x"&&g.cats){ const e=grp.find(z=>z.k===g.k&&z.v===g.v&&z.rng===g.rng&&z.cats); if(e){ g.cats.forEach(c=>{ if(!e.cats.includes(c)) e.cats.push(c); }); hit.forEach(h=>{ if(!e.hit.includes(h)) e.hit.push(h); }); return; } }
+   grp.push(Object.assign({},g,{cats:g.cats?g.cats.slice():null,hit})); });
+  grp.forEach(g=>{ const hit=E.mem.filter(x=>g.hit.includes(x)), who=g.cats?g.cats.map(cat).join("/"):"every unit";
+   if(g.k==="x"){ const got=hit.filter(x=>x.parts.some(p=>p.k==="x"&&p.by===id));
+    if(got.length){ head.push(`x${+g.v.toFixed(2)} buffer for ${got.length} teammate${got.length===1?"":"s"}`); why.push(`Buffer: ${g.why}${g.rng?" (units in its range)":""}: ${names(got)}.`); }
+    else why.push(`Its ${g.why} is covered by a stronger x buffer here (x buffers don't stack).`); return; }
+   const lab=g.k==="base"?`+${g.v}% base ATK to ${who}`:g.k==="pct"?`+${g.v}% ATK to ${who}`:g.why.replace(/ to units in range| to every unit/,"")+(g.cats?" ("+who+")":"");
+   head.push(`${lab} (${hit.length} teammate${hit.length===1?"":"s"})`);
+   why.push(`${g.k==="base"?"Base-ATK buff, multiplies with the lead and every other buff":g.k==="pct"?"Category buff, adds to the other % buffs and stacks with the lead":"Ally buff"}: ${lab}${g.rng?" in its range":""} → ${names(hit)}.`); });
+  m.partners.forEach(p=>{ const mate=E.mem.find(x=>x.m.id!==id&&p.ids.has(x.m.id)); if(mate){ head.push(`+${p.pct}% with ${mate.m.name}`); why.push(`Pair bonus: +${p.pct}% (${p.l}) with ${mate.m.name}.`); } });
+  E.mem.forEach(x=>{ if(x.m.id!==id) x.m.partners.forEach(p=>{ if(p.ids.has(id)){ head.push(`enables ${x.m.name}'s +${p.pct}%`); why.push(`Enables ${x.m.name}'s +${p.pct}% (${p.l}).`); } }); });
+  const fr=m.ri&&m.ri.place.find(p=>p.row==="farms"), boost=E.mem.find(x=>x.m.id!==id&&x.m.cashX>1);
+  if(m.farm>0){ head.push(fr?`farm #${fr.pos}`:"farm"); why.push(`Economy: makes cash${fr?` (official Farms #${fr.pos})`:""}${m.viaStruct?" through shop structures":""}${boost&&!m.viaStruct?`; ${boost.m.name} multiplies its cash generation`:""}.`); }
+  if(m.cashX>1){ const fm=E.mem.filter(x=>x.m.id!==id&&x.m.farm>0&&!x.m.viaStruct); head.push(`cash generation x${+m.cashX.toFixed(2)}${fm.length?" on "+fm.map(x=>x.m.name).join(", "):""}`); why.push(`Economy: boosts cash generation of units in range x${+m.cashX.toFixed(2)}${fm.length?` (${names(fm)})`:" (no farm here to boost)"}.`); }
+  if(m.costCut>0){ head.push(`cost −${m.costCut}%`); why.push(`Economy: cost −${m.costCut}% for units in range.`); }
+  const u=[]; if(m.ut.nuke>0) u.push("nuke "+(m.ut.nuke*10).toFixed(1)+"/10"); if(m.ut.tstop) u.push("timestop"); if(m.ut.rewind) u.push("rewind"); if(m.ut.protect) u.push("base protect"); if(m.ut.cleanse) u.push("cleanse");
+  if(u.length){ if(m.qU<0.6) why.push(`Utility: ${u.join(", ")} (counted at ${pc(m.qU)}%: a ${score75(m.score)}-point unit).`); else { why.push(`Utility: ${u.join(", ")}.`); if(head.length<2) head.push(u.slice(0,2).join(" + ")); } }
   if(m.dbf.length&&m.dbfR>=0.7) why.push(`Debuffs: ${m.dbf.join(", ")}.`);
-  if(tbLvl50(m,E)) why.push("LVL 50 support: place it for the passive; it adds almost no damage, so don't spend on levelling it for DPS.");
-  const dv=W&&E.value>0?(E.value-W.value)/E.value:0; if(W) why.push(dv>0.005?`Without it team value falls ${pc(dv)}%.`:"Little measurable value in this team: swap it.");
-  const alt=pool.filter(x=>!ids.includes(x)).slice(0,60).map(x=>({x,ev:tbBestLead(rest.concat(x),cfg,full.lead!==id?full.lead:null).ev})).filter(a=>a.ev).sort((a,b)=>b.ev.score-a.ev.score)[0];
-  if(alt&&dv>0.005) why.push(`Best alternative for this slot: ${R[alt.x].name} (${alt.ev.score-E.score>=0?"+":""}${((alt.ev.score-E.score)*100).toFixed(1)} score).`);
-  out.push({id,why,ds:W?E.score-W.score:0,share,lvl50:tbLvl50(m,E)}); });
+  if(lv){ head.unshift("LVL 50 support"); why.push("LVL 50 support: it is here for a passive that works without it fighting and adds almost no damage, so place it and leave it low level; levelling it for DPS is wasted cash."); }
+  if(W) why.push(dv>0.005?`Worth ${pc(dv)}% of team value (leave-one-out).`:"Adds little measurable value here: a good slot to swap.");
+  const alt=pool.filter(x=>!ids.includes(x)).slice(0,80).map(x=>({x,ev:tbBestLead(rest.concat(x),cfg,full.lead!==id?full.lead:null).ev})).filter(a=>a.ev).sort((a,b)=>b.ev.score-a.ev.score)[0];
+  if(alt&&W&&dv>0.005){ const d=Math.exp(alt.ev.score-E.score)-1; why.push(`Best replacement: ${R[alt.x].name} (${d>=0?"+":""}${pc(d)}% team value).`); }
+  if(!head.length) head.push(dv>0.005?`${pc(dv)}% of team value`:"little value in this team");
+  out.push({id,why:[head.slice(0,3).join(" · ")].concat(why),ds:W?E.score-W.score:0,share,lvl50:lv}); });
  return out; }
 // Single substitutions that would raise the score of the current team.
 function tbSwaps(ids,lead,cfg,pool,locked){
