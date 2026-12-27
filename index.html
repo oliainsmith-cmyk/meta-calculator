@@ -2319,6 +2319,35 @@ table.pf5-tbl{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-
 .pt-s{white-space:nowrap;font-size:13px;} .pt-s .up,.pt-sum .up{color:#4ade80;} .pt-s .dn,.pt-sum .dn{color:#f87171;}
 .pt-sum{display:grid;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));gap:8px;} .pt-sum>div{padding:10px;border-radius:12px;background:rgba(255,255,255,.04);} .pt-sum small{display:block;opacity:.7;font-size:11px;} .pt-sum b{font-size:18px;}
 .pt-tiers{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px;} .pt-tiers>div{padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.04);font-size:12px;display:flex;gap:6px;}
+.pch .pch-top{display:flex;align-items:center;gap:8px;margin:0 0 4px;} .pch .pch-top h3{margin:0;flex:1;} .pch h3 small{opacity:.55;font-weight:600;font-size:12px;margin-left:4px;}
+.pch-name{display:flex;gap:8px;align-items:center;} .pch-name input{flex:1;min-width:0;}
+.pch-sm{padding:5px 10px !important;font-size:12px !important;min-height:0;} .pch-x{min-width:30px;} .btn.armed{border-color:#f87171;color:#fca5a5;}
+.pch-saved{margin-top:12px;border-top:1px solid rgba(255,255,255,.06);padding-top:8px;} .pch-saved>summary{cursor:pointer;font-weight:700;font-size:13px;padding:4px 0;} .pch-saved>summary small{opacity:.6;margin-left:4px;}
+.pch-sv{display:flex;align-items:center;gap:6px;padding:6px 0;border-top:1px solid rgba(255,255,255,.05);} .pch-sv.on .pch-svn b{color:var(--accent);}
+.pch-svn{flex:1;min-width:0;display:flex;flex-direction:column;align-items:flex-start;background:none;border:0;color:inherit;text-align:left;cursor:pointer;padding:2px 0;} .pch-svn b{font-size:14px;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;} .pch-svn small{opacity:.6;font-size:11.5px;}
+.pch-ents{display:flex;flex-direction:column;gap:6px;margin-bottom:10px;}
+.pch-ent{border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:6px 8px;background:rgba(255,255,255,.02);} .pch-ent.open{border-color:color-mix(in srgb,var(--accent) 40%,transparent);}
+.pch-eh{display:flex;align-items:center;gap:8px;} .pch-eh .sim-ic{width:36px;height:36px;flex:0 0 36px;border-radius:9px;overflow:hidden;} .pch-eh .sim-ic img{width:100%;height:100%;object-fit:cover;} .pch-eh small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.pch-form{display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));gap:8px;margin-top:8px;} .pch-form .field{margin:0;font-size:12px;} .pch-form input{width:100%;} .pch-form .pch-note{grid-column:1/-1;} .pch-form textarea{width:100%;}
+.pch-cmd{grid-column:1/-1;display:flex;flex-direction:column;gap:2px;font-size:12px;} .pch-ok{color:#86efac;} .pch-left{color:#fca5a5;}
+.pch-add,.pch-run{display:flex;flex-wrap:wrap;gap:8px;} .pch-run{margin-top:10px;} .pch-run #pcRun{flex:1 1 100%;}
+.pt-n small i.up,.pch-els i.up,.rv-m i.up{color:#4ade80;font-style:normal;} .pt-n small i.dn,.pch-els i.dn,.rv-m i.dn{color:#f87171;font-style:normal;}
+.pt-tiers>div.pch-chg,.pch-els>div.pch-chg{background:rgba(245,158,11,.09);box-shadow:inset 0 0 0 1px rgba(245,158,11,.25);}
+.pch-els{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:6px;} .pch-els>div{display:flex;justify-content:space-between;gap:6px;align-items:center;padding:6px 10px;border-radius:10px;background:rgba(255,255,255,.04);font-size:12.5px;} .pch-els span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;display:flex;align-items:center;gap:4px;} .pch-els b{white-space:nowrap;} .pch-els span.pch-cn{display:block;}
+.pch-ov{position:fixed;inset:0;z-index:420;background:rgba(3,4,8,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);display:flex;align-items:center;justify-content:center;padding:14px;}
+.pch-ovc{width:min(860px,100%);max-height:calc(100vh - 28px);max-height:calc(100dvh - 28px);display:flex;flex-direction:column;border-radius:18px;overflow:hidden;background:linear-gradient(180deg,#14151f,#0b0c12);border:1px solid rgba(245,158,11,.35);box-shadow:0 30px 80px -20px #000;}
+.pch-ovh{display:flex;align-items:center;gap:10px;padding:12px 16px;border-bottom:1px solid rgba(255,255,255,.08);background:linear-gradient(90deg,rgba(245,158,11,.28),transparent 75%);} .pch-ovh b{flex:1;font-size:15px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.pch-ovb{padding:14px 16px 16px;overflow-y:auto;}
+.pch-cardimg img{display:block;width:100%;height:auto;border-radius:12px;} .pch-cardimg{margin-bottom:10px;}
+.rv-pick{display:flex;flex-wrap:wrap;gap:6px;align-items:center;margin:0 0 10px;font-size:12px;} .rv-pick>span{opacity:.7;margin-right:2px;}
+.rv-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;}
+.rv-col{border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:10px 12px;background:rgba(255,255,255,.03);display:flex;flex-direction:column;gap:4px;min-width:0;} .rv-live{background:rgba(255,255,255,.015);border-style:dashed;}
+.rv-h{display:flex;flex-direction:column;gap:2px;margin-bottom:4px;} .rv-h b{font-size:14px;} .rv-h small{opacity:.55;font-size:11px;} .rv-hr{display:flex;gap:6px;align-items:center;} .rv-h input{font-weight:700;font-size:14px;padding:4px 8px;flex:1;min-width:0;}
+.rv-m{display:flex;justify-content:space-between;gap:8px;font-size:13px;} .rv-m span{opacity:.7;} .rv-m i{font-size:11.5px;margin-left:3px;}
+.rv-o{font-size:12px;line-height:1.45;opacity:.9;} .rv-o span{display:block;opacity:.6;font-size:11px;text-transform:uppercase;letter-spacing:.05em;margin-top:4px;}
+.rv-b{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;}
+.rw-ver{display:grid;grid-template-columns:1fr auto auto auto;align-items:center;gap:6px;margin-top:10px;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);} .rw-ver>span{font-size:12.5px;font-weight:700;flex:1;min-width:90px;} .rw-ver>span small{opacity:.6;font-weight:500;margin-left:4px;}
+@media(max-width:480px){.rw-ver{grid-template-columns:repeat(3,1fr);} .rw-ver>span{grid-column:1/-1;} .pch-ov{padding:0;align-items:flex-end;} .pch-ovc{border-radius:18px 18px 0 0;max-height:92vh;max-height:92dvh;} .pch-ovb{padding-bottom:calc(16px + env(safe-area-inset-bottom));}}
 .obj-conf{margin-top:10px;} .cf-row{display:flex;gap:10px;align-items:center;padding:6px 0;flex-wrap:wrap;} .cf-row small{opacity:.8;font-size:12px;flex:1;min-width:160px;}
 .cf-q{padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(255,255,255,.08);white-space:nowrap;} .cf-q.q3{background:rgba(74,222,128,.15);color:#4ade80;} .cf-q.q2{background:rgba(163,230,53,.14);color:#a3e635;} .cf-q.q1{background:rgba(251,191,36,.15);color:#fbbf24;} .cf-q.q0{background:rgba(248,113,113,.15);color:#f87171;}
 .ap-inline{width:100%;margin:8px 0;box-shadow:0 14px 34px -18px #000,0 0 30px -16px var(--ac);}
@@ -4724,7 +4753,7 @@ function persistNow(){ if(_persistT){ clearTimeout(_persistT); _persistT=0; }
  try{
   const data={v:APP_VERSION,theme:state.theme,savedThemes:state.savedThemes,rarities:state.rarities,tiers:state.tiers,
    grades:state.grades,overallGrades:state.overallGrades,categories:state.categories,passives:state.passives,units:state.units,lastSeenVersion:state.lastSeenVersion,
-   abyssBuffCategoryIds:state.abyssBuffCategoryIds,passRules:state.passRules||{},peFight:state.peFight||30,passView:state.passView||"mech",scoreMode:state.scoreMode||"objective",uqScore:state.uqScore!==false,compDrift:state.compDrift!==false,scoreOverrides:state.scoreOverrides||{},tierLists:state.tierLists||null,activeTierList:state.activeTierList||"official",h2h:state.h2h||null,wikiRosterSeeded:!!state.wikiRosterSeeded,wikiRosterSeeded2:!!state.wikiRosterSeeded2,wikiRosterPurged:!!state.wikiRosterPurged,wikiCatSeedV:state.wikiCatSeedV||0,wikiPassiveSeedV:state.wikiPassiveSeedV||0,extraUnitsV:state.extraUnitsV||0,rolesSeedV:state.rolesSeedV||0,v30:state.v30||0,v33:state.v33||0,v40:state.v40||0,v44:!!state.v44,v53:!!state.v53,v381:!!state.v381,denisFarmV:state.denisFarmV||0,statsV434:state.statsV434||0,statsV435:state.statsV435||0,lvl3V:state.lvl3V,kaidoV:state.kaidoV||0,dfV:state.dfV||0,fkV:state.fkV||0,zpV:state.zpV||0,zp2V:state.zp2V||0,msV:state.msV||0,ms2V:state.ms2V||0,animOff:state.animOff||{},ms3V:state.ms3V||0,ms4V:state.ms4V||0,ms5V:state.ms5V||0,knV773:state.knV773||0,tb:state.tb||null,sim:state.sim||null,shelved:state.shelved||{},smCfg:state.smCfg||{},tmOverallTop:state.tmOverallTop||0,tmDenisFarm:state.tmDenisFarm||0,tmOpt:state.tmOpt||null,duoCfg:state.duoCfg||null,metaTierCfg:state.metaTierCfg||null,synergies:state.synergies||null,stdDr:!!state.stdDr,stdAm:!!state.stdAm,v3theme:state.v3theme||0,artMode:state.artMode||"cycle",profileEdits:state.profileEdits||{},buffNotes:state.buffNotes||{},reworks:state.reworks||{},summonEdits:state.summonEdits||{},catSortV70:state.catSortV70||0,pruneEvoV:state.pruneEvoV||0,tiersV:state.tiersV||0,upgradesV:state.upgradesV||0,seriesRemovedV1:!!state.seriesRemovedV1};
+   abyssBuffCategoryIds:state.abyssBuffCategoryIds,passRules:state.passRules||{},peFight:state.peFight||30,passView:state.passView||"mech",scoreMode:state.scoreMode||"objective",uqScore:state.uqScore!==false,compDrift:state.compDrift!==false,scoreOverrides:state.scoreOverrides||{},tierLists:state.tierLists||null,activeTierList:state.activeTierList||"official",h2h:state.h2h||null,wikiRosterSeeded:!!state.wikiRosterSeeded,wikiRosterSeeded2:!!state.wikiRosterSeeded2,wikiRosterPurged:!!state.wikiRosterPurged,wikiCatSeedV:state.wikiCatSeedV||0,wikiPassiveSeedV:state.wikiPassiveSeedV||0,extraUnitsV:state.extraUnitsV||0,rolesSeedV:state.rolesSeedV||0,v30:state.v30||0,v33:state.v33||0,v40:state.v40||0,v44:!!state.v44,v53:!!state.v53,v381:!!state.v381,denisFarmV:state.denisFarmV||0,statsV434:state.statsV434||0,statsV435:state.statsV435||0,lvl3V:state.lvl3V,kaidoV:state.kaidoV||0,dfV:state.dfV||0,fkV:state.fkV||0,zpV:state.zpV||0,zp2V:state.zp2V||0,msV:state.msV||0,ms2V:state.ms2V||0,animOff:state.animOff||{},ms3V:state.ms3V||0,ms4V:state.ms4V||0,ms5V:state.ms5V||0,knV773:state.knV773||0,tb:state.tb||null,sim:state.sim||null,shelved:state.shelved||{},smCfg:state.smCfg||{},tmOverallTop:state.tmOverallTop||0,tmDenisFarm:state.tmDenisFarm||0,tmOpt:state.tmOpt||null,duoCfg:state.duoCfg||null,metaTierCfg:state.metaTierCfg||null,synergies:state.synergies||null,stdDr:!!state.stdDr,stdAm:!!state.stdAm,v3theme:state.v3theme||0,artMode:state.artMode||"cycle",profileEdits:state.profileEdits||{},buffNotes:state.buffNotes||{},reworks:state.reworks||{},patches:state.patches||[],rwVersions:state.rwVersions||{},summonEdits:state.summonEdits||{},catSortV70:state.catSortV70||0,pruneEvoV:state.pruneEvoV||0,tiersV:state.tiersV||0,upgradesV:state.upgradesV||0,seriesRemovedV1:!!state.seriesRemovedV1};
   localStorage.setItem(STORE_KEY,JSON.stringify(data));
  }catch(e){ showToast("Save failed — storage may be full."); }
 }
@@ -4838,7 +4867,7 @@ function load(){ try{ state.portraitEdits=ptLoad(); }catch(e){}
    state.wikiPassiveSeedV=d.wikiPassiveSeedV||0;
    state.extraUnitsV=d.extraUnitsV||0;
    state.rolesSeedV=d.rolesSeedV||0;
-   state.v30=d.v30||0; state.v33=d.v33||0; state.v40=d.v40||0; state.v44=!!d.v44; state.v53=!!d.v53; state.v381=!!d.v381; state.denisFarmV=d.denisFarmV||0; state.statsV434=d.statsV434||0; state.statsV435=d.statsV435||0; state.knV773=d.knV773||0; state.lvl3V=d.lvl3V||0; state.kaidoV=d.kaidoV||0; state.dfV=d.dfV||0; state.fkV=d.fkV||0; state.zpV=d.zpV||0; state.zp2V=d.zp2V||0; state.msV=d.msV||0; state.ms2V=d.ms2V||0; state.animOff=(d.animOff&&typeof d.animOff==="object")?d.animOff:{}; state.ms3V=d.ms3V||0; state.ms4V=d.ms4V||0; state.ms5V=d.ms5V||0; if(d.tb&&!state.tb) state.tb=d.tb; if(d.sim) state.sim=d.sim; state.shelved=d.shelved||{}; state.smCfg=d.smCfg||{}; state.tmOverallTop=d.tmOverallTop||0; state.tmDenisFarm=d.tmDenisFarm||0; state.tmOpt=d.tmOpt||null; state.duoCfg=d.duoCfg||null; state.metaTierCfg=d.metaTierCfg||null; state.synergies=Array.isArray(d.synergies)?d.synergies:null; state.stdDr=!!d.stdDr; state.stdAm=!!d.stdAm; state.v3theme=d.v3theme||0; state.artMode=d.artMode||"cycle"; state.profileEdits=(d.profileEdits&&typeof d.profileEdits==="object")?d.profileEdits:{}; state.summonEdits=(d.summonEdits&&typeof d.summonEdits==="object")?d.summonEdits:{}; state.portraitEdits=ptLoad(); ptBump(); state.buffNotes=(d.buffNotes&&typeof d.buffNotes==="object")?d.buffNotes:{}; state.reworks=(d.reworks&&typeof d.reworks==="object")?d.reworks:{}; state.catSortV70=d.catSortV70||0;
+   state.v30=d.v30||0; state.v33=d.v33||0; state.v40=d.v40||0; state.v44=!!d.v44; state.v53=!!d.v53; state.v381=!!d.v381; state.denisFarmV=d.denisFarmV||0; state.statsV434=d.statsV434||0; state.statsV435=d.statsV435||0; state.knV773=d.knV773||0; state.lvl3V=d.lvl3V||0; state.kaidoV=d.kaidoV||0; state.dfV=d.dfV||0; state.fkV=d.fkV||0; state.zpV=d.zpV||0; state.zp2V=d.zp2V||0; state.msV=d.msV||0; state.ms2V=d.ms2V||0; state.animOff=(d.animOff&&typeof d.animOff==="object")?d.animOff:{}; state.ms3V=d.ms3V||0; state.ms4V=d.ms4V||0; state.ms5V=d.ms5V||0; if(d.tb&&!state.tb) state.tb=d.tb; if(d.sim) state.sim=d.sim; state.shelved=d.shelved||{}; state.smCfg=d.smCfg||{}; state.tmOverallTop=d.tmOverallTop||0; state.tmDenisFarm=d.tmDenisFarm||0; state.tmOpt=d.tmOpt||null; state.duoCfg=d.duoCfg||null; state.metaTierCfg=d.metaTierCfg||null; state.synergies=Array.isArray(d.synergies)?d.synergies:null; state.stdDr=!!d.stdDr; state.stdAm=!!d.stdAm; state.v3theme=d.v3theme||0; state.artMode=d.artMode||"cycle"; state.profileEdits=(d.profileEdits&&typeof d.profileEdits==="object")?d.profileEdits:{}; state.summonEdits=(d.summonEdits&&typeof d.summonEdits==="object")?d.summonEdits:{}; state.portraitEdits=ptLoad(); ptBump(); state.buffNotes=(d.buffNotes&&typeof d.buffNotes==="object")?d.buffNotes:{}; state.reworks=(d.reworks&&typeof d.reworks==="object")?d.reworks:{}; state.patches=Array.isArray(d.patches)?d.patches:[]; state.rwVersions=(d.rwVersions&&typeof d.rwVersions==="object")?d.rwVersions:{}; state.catSortV70=d.catSortV70||0;
    state.pruneEvoV=d.pruneEvoV||0;
    state.tiersV=d.tiersV||0;
    state.upgradesV=d.upgradesV||0;
@@ -6515,6 +6544,7 @@ const NV_IC={
  teambuilder:'<rect x="3" y="4" width="5" height="7" rx="1.5"/><rect x="9.5" y="4" width="5" height="7" rx="1.5"/><rect x="16" y="4" width="5" height="7" rx="1.5"/><rect x="3" y="13" width="5" height="7" rx="1.5"/><rect x="9.5" y="13" width="5" height="7" rx="1.5"/><rect x="16" y="13" width="5" height="7" rx="1.5"/>',
  balance:'<path d="M12 3v18M7 21h10M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/>',
  patch:'<path d="M4 7h16M4 12h10M4 17h7"/><path d="M17 14l3 3-3 3"/>',
+ patchsim:'<path d="M4 6h9M4 11h6M4 16h5"/><rect x="13" y="10" width="8" height="10" rx="2"/><path d="M15 14h4M15 17h4"/>',
  why:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.2v.3"/>',
  compare:'<rect x="3" y="5" width="7" height="14" rx="2"/><rect x="14" y="5" width="7" height="14" rx="2"/><path d="M12 9v6"/>',
  timeline:'<path d="M12 3v18"/><circle cx="12" cy="7" r="2"/><circle cx="12" cy="17" r="2"/><path d="M14 7h6M4 17h6"/>',
@@ -6539,6 +6569,7 @@ const NAV=[
  {id:"balance",label:"Balance Report",g:"Balance"},
  {id:"why",label:"Why A above B",g:"Balance"},
  {id:"patch",label:"Patch Preview",g:"Balance"},
+ {id:"patchsim",label:"Patch Simulator",g:"Balance",adm:1},
  {id:"updates",label:"Content Updates",g:"App"},
  {id:"timeline",label:"Patch Timeline",g:"App"},
  {id:"updatelog",label:"Update Log",g:"App"},
@@ -6551,8 +6582,8 @@ function setSidebarOpen(open){
 }
 function renderNav(){
  const list=document.getElementById("navList");
- const groups=[...new Set(NAV.map(n=>n.g))];
- list.innerHTML=groups.map(g=>`<div class="sb-group"><div class="sb-gh">${g}</div>${NAV.filter(n=>n.g===g).map(n=>`<button class="nav-item ${(state.tab===n.id||(n.id==="units"&&state.tab==="wikiunit"))?'on':''}" data-nav="${n.id}"><span class="ic"><svg viewBox="0 0 24 24">${NV_IC[n.id]||""}</svg></span>${n.label}<span class="nv-dot"></span></button>`).join("")}</div>`).join("");
+ const NV=NAV.filter(n=>!n.adm||isAdmin()), groups=[...new Set(NV.map(n=>n.g))];
+ list.innerHTML=groups.map(g=>`<div class="sb-group"><div class="sb-gh">${g}</div>${NV.filter(n=>n.g===g).map(n=>`<button class="nav-item ${(state.tab===n.id||(n.id==="units"&&state.tab==="wikiunit"))?'on':''}" data-nav="${n.id}"><span class="ic"><svg viewBox="0 0 24 24">${NV_IC[n.id]||""}</svg></span>${n.label}<span class="nv-dot"></span></button>`).join("")}</div>`).join("");
  list.querySelectorAll("[data-nav]").forEach(b=>b.addEventListener("click",()=>{
   state.tab=b.dataset.nav; setSidebarOpen(false);
   renderNav(); renderTop(); renderContent(true);
@@ -6595,7 +6626,7 @@ function renderContent(resetScroll){
  c.innerHTML="";
  const map={
   home:buildHome, calculator:buildCalculator, units:buildUnits, roles:buildOfficialTiers, categories:buildCategories,
-  passives:buildPassives, abyss:buildAbyss, stats:buildStats, tierlist:buildTierList, h2h:buildH2H, updates:buildContentUpdates, wikiunit:buildWikiUnit, updatelog:buildUpdateLogView, settings:buildSettings, profiles:buildProfiles, traits:buildTraits, teambuilder:buildTeamBuilder, timeline:buildTimeline, compare:buildCompare, balance:buildBalance, why:buildWhy, patch:buildPatch
+  passives:buildPassives, abyss:buildAbyss, stats:buildStats, tierlist:buildTierList, h2h:buildH2H, updates:buildContentUpdates, wikiunit:buildWikiUnit, updatelog:buildUpdateLogView, settings:buildSettings, profiles:buildProfiles, traits:buildTraits, teambuilder:buildTeamBuilder, timeline:buildTimeline, compare:buildCompare, balance:buildBalance, why:buildWhy, patch:buildPatch, patchsim:buildPatchSim
  };
  const fn=map[state.tab]||buildHome;
  c.appendChild(fn());
@@ -12267,6 +12298,7 @@ function openProfile(u,keepForm){
       <div class="wk-note" style="margin:8px 0;">Only this draft changes: the real summons stay as they are. Every field, passive, chance, summon and set rule can change; Preview on tier list, Patch Preview and the export use them.</div>
       <div class="sm-edg"><label class="field" title="Every summon's base ATK (or × owner's ATK), on top of its own fields">All summons ATK %<input type="number" step="5" data-rwsmp="atk" value="${Number(P.atk)||""}" placeholder="0"></label><label class="field" title="Every summon's SPA; negative = faster">All summons SPA %<input type="number" step="1" data-rwsmp="spa" value="${Number(P.spa)||""}" placeholder="0"></label></div>
       <div class="sm-edbody">${smEditHTML(u,smCtxRw(u,()=>state.reworks[u.name]||{}))}</div></details>`; })()}
+    <div class="rw-ver" id="rwVer"><span>Versions<small>${rwVerList(u.name).length?rwVerList(u.name).length+" saved":"none yet"}</small></span><button type="button" class="btn pch-sm" id="rwVerSave" title="Keep a copy of this draft as it is now, to compare alternatives">Save version</button><button type="button" class="btn pch-sm" id="rwVerCmp" title="Compare versions side by side against the live unit">Compare</button><button type="button" class="btn pch-sm" id="rwCardB" title="Shareable patch note card (PNG)">Card</button></div>
     <div class="row" style="gap:8px;justify-content:flex-end;margin-top:8px;flex-wrap:wrap;"><button class="btn rw-cancel" id="rwClear" title="Delete this draft for every admin">Cancel rework</button><button class="btn" id="rwExport">Export all changes</button><button class="btn btn-accent" id="rwPreview" title="Score this draft against the real roster and show where it would land. Nothing is changed.">Preview on tier list</button></div></details>`; })()}
    <details class="adm-edit sm-ed" id="smEdD"${ov._smeOpen?" open":""}><summary>Summons${smFor(u)?" ("+smFor(u).s.length+")":""} · stats, passives, buffs, pictures</summary><div class="sm-edbody">${smEditHTML(u)}</div></details>
    <details class="adm-edit"><summary>Edit profile text</summary><div class="st-grid" style="grid-template-columns:1fr 1fr;gap:8px;margin-top:10px;"><label class="field">Character<input id="admWho" value="${esc(PEx.who||"")}" placeholder="${esc(who)}"></label><label class="field">Series<input id="admSeries" value="${esc(PEx.series||"")}" placeholder="${esc(series)}"></label></div>
@@ -12326,7 +12358,11 @@ function openProfile(u,keepForm){
     box.querySelectorAll("[data-rwsu]").forEach(el=>el.addEventListener(el.tagName==="SELECT"?"change":"input",()=>{ const r=RW(); r.setup=r.setup||{}; const k=el.dataset.rwsu; if(el.value===""||el.value==="none"||(k!=="trait"&&isNaN(Number(el.value)))) delete r.setup[k]; else r.setup[k]=k==="trait"?el.value:Number(el.value); updAll(); sv(); }));
     box.querySelectorAll("[data-rwsc]").forEach(b=>b.addEventListener("click",()=>{ const r=RW(); r.setup=r.setup||{}; const k=b.dataset.rwsc; r.setup[k]=!r.setup[k]; b.classList.toggle("on",!!r.setup[k]); updAll(); sv(); }));
     box.querySelector("#rwClear").addEventListener("click",e=>rwArm(e.currentTarget,()=>{ rwCancel(u); drawAdmin(); if(ov._drawLab) ov._drawLab(); const pj=ov.querySelector(".pf-rwgrp"); if(pj) pj.remove(); }));
-    box.querySelector("#rwExport").addEventListener("click",openAdminExport); }
+    box.querySelector("#rwExport").addEventListener("click",openAdminExport);
+    { const vs=box.querySelector("#rwVerSave"), vc=box.querySelector("#rwVerCmp"), cb=box.querySelector("#rwCardB"), cnt=()=>{ const sm=box.querySelector("#rwVer small"); if(sm){ const n=rwVerList(u.name).length; sm.textContent=n?n+" saved":"none yet"; } };
+     if(vs) vs.addEventListener("click",()=>{ clearTimeout(nt); const r=RW(); rwApplyCmds(u,r); const v=rwVerSave(u); if(v){ showToast("Saved “"+v.label+"”"); cnt(); } });
+     if(vc) vc.addEventListener("click",()=>{ clearTimeout(nt); const r=RW(); if(rwApplyCmds(u,r)){ syncRw(); upd(); sv(); } openRwCompare(u,()=>{ drawAdmin(); if(ov._drawLab) ov._drawLab(); }); });
+     if(cb) cb.addEventListener("click",()=>{ clearTimeout(nt); const r=RW(); if(rwApplyCmds(u,r)){ syncRw(); upd(); sv(); } rwCardOpen(u,r,""); }); } }
    box.querySelector("#admReset").addEventListener("click",()=>{ delete state.profileEdits[u.name]; persist(); cloudRemoveKind("profile",u.name); openProfile(u); }); }); };
  ov._redrawAdmin=drawAdmin;
  drawAdmin();
@@ -13582,6 +13618,204 @@ function buildPatch(){ const wrap=document.createElement("div"), D=patchDrafts()
   const clr=wrap.querySelector("#ptClr"); if(clr) clr.addEventListener("click",()=>{ _patchRes=null; draw(); });
   wrap.querySelectorAll("[data-unit]").forEach(b=>b.addEventListener("click",()=>openWikiUnit(b.dataset.unit))); };
  draw(); return wrap; }
+
+/* ===== Patch Simulator (admin): stack rework drafts and quick buffs / nerfs into one patch, score them all at once, save patches locally ===== */
+function pchClone(o){ return JSON.parse(JSON.stringify(o==null?{}:o)); }
+function pchUnit(n){ return state.units.find(z=>z.name===n&&!z.archived)||null; }
+function pchDraft(n){ return (state.reworks||{})[n]||(ADMIN_SHARED.reworks||{})[n]||null; }
+function pchTI(t){ return t?state.tiers.findIndex(x=>x.key===t.key):-1; }
+function pchTL(t){ return t?String(t.label).replace(/\s+Tier$/i,""):"—"; }
+function pchSign(v,suf){ v=+(+v).toFixed(2); return (v>0?"+":v<0?"−":"")+Math.abs(v)+(suf||""); }
+// One line describing a patch entry
+function pchDesc(e){ if(e.kind==="draft"){ const d=pchDraft(e.unit)||e.snap||{}; return "Rework draft"+(d.title?": "+d.title:"")+(pchDraft(e.unit)?"":" (saved copy)"); }
+ const L=[]; if(+e.atk) L.push("ATK "+pchSign(e.atk,"%")); if(+e.spa) L.push("SPA "+pchSign(e.spa,"%")); if(+e.rng) L.push("Range "+pchSign(e.rng,"%")); if(parseInt(e.plim)>0) L.push("Placements "+parseInt(e.plim)); if(+e.dmgX>0&&+e.dmgX!==1) L.push("Damage ×"+(+e.dmgX)); if(String(e.note||"").trim()) L.push("“"+String(e.note).trim().slice(0,60)+(String(e.note).trim().length>60?"…":"")+"”");
+ return L.join(" · ")||"No change yet"; }
+// Every entry for one unit, folded into one set of what-if mods: the draft (if any) first, quick changes on top. Notes are read like rework notes.
+function pchMods(u,list){ const dr=list.find(e=>e.kind==="draft"); const rw=dr?pchClone(pchDraft(u.name)||dr.snap||{}):{}; rw.atk=rw.atk||{}; rw.spa=rw.spa||{}; if(dr){ try{ rwApplyCmds(u,rw); }catch(e){} } // the draft's command words fill its rows, as the editor does (on this copy only)
+ let aA=0,sA=0,rX=1,dX=1,pl=null; const notes=[];
+ list.filter(e=>e.kind==="quick").forEach(e=>{ aA+=Number(e.atk)||0; sA+=Number(e.spa)||0; if(Number(e.rng)) rX*=Math.max(0.05,1+Number(e.rng)/100); if(Number(e.dmgX)>0) dX*=Number(e.dmgX); if(parseInt(e.plim)>0) pl=parseInt(e.plim);
+  const t=String(e.note||"").trim(); if(t){ notes.push(t); const C=rwCmdParse(t,null); aA+=C.atk||0; sA+=C.spa||0; if(C.plim) pl=C.plim; } });
+ if(notes.length) rw.note=[rw.note||""].concat(notes).filter(Boolean).join("\n");
+ if(pl) rw.plim=pl;
+ const m=reworkMods(u,rw)||{}; if(aA) m.atkAll=+aA.toFixed(4); if(sA) m.spaAll=+sA.toFixed(4); if(Math.abs(rX-1)>1e-9) m.rngX=(m.rngX||1)*rX; if(Math.abs(dX-1)>1e-9) m.dmgX=(m.dmgX||1)*dX; return m; }
+function pchRun(entries){ const t0=performance.now(), by={};
+ (entries||[]).forEach(e=>{ const u=pchUnit(e.unit); if(u) (by[u.id]=by[u.id]||{u,l:[]}).l.push(e); });
+ const over={}, zero={}; Object.keys(by).forEach(id=>{ over[id]=pchMods(by[id].u,by[id].l); zero[id]={}; });
+ if(!Object.keys(over).length) return null;
+ const base=whatIfAll(zero), map=whatIfAll(over), R0=wiRanks(base), R1=wiRanks(map), byId=new Map(state.units.map(u=>[u.id,u]));
+ const rows=Object.keys(map).filter(id=>base[id]&&byId.get(id)&&!byId.get(id).archived).map(id=>{ const b=base[id], a=map[id], s0=+score75(b.total), s1=+score75(a.total);
+  return {u:byId.get(id),id,b,a,s0,s1,ds:s1-s0,ti0:pchTI(b.tier),ti1:pchTI(a.tier),dt:pchTI(a.tier)-pchTI(b.tier),r0:R0[id],r1:R1[id],dr:(R0[id]||0)-(R1[id]||0),pt:!!over[id],dpsB:b.raw&&b.raw.dps,dpsA:a.raw&&a.raw.dps}; });
+ const patched=rows.filter(r=>r.pt).sort((x,y)=>y.ds-x.ds), moved=rows.filter(r=>!r.pt&&(r.ds!==0||r.dt!==0)).sort((x,y)=>Math.abs(y.dt)-Math.abs(x.dt)||Math.abs(y.ds)-Math.abs(x.ds)||Math.abs(y.dr)-Math.abs(x.dr));
+ const ch=patched.concat(moved), up=ch.filter(r=>r.ds>0||(r.ds===0&&r.dt>0)).length, dn=ch.filter(r=>r.ds<0||(r.ds===0&&r.dt<0)).length;
+ const tb=state.tiers.map((t,i)=>rows.filter(r=>r.ti0===i).length), ta=state.tiers.map((t,i)=>rows.filter(r=>r.ti1===i).length);
+ const metaI=Math.max(0,state.tiers.findIndex(t=>t.key==="meta")), els=ELEMENTS.map(e=>{ const rs=rows.filter(r=>(elKey(r.u)||"neutral")===e.key); return {e,n:rs.length,b:rs.filter(r=>r.ti0>=metaI).length,a:rs.filter(r=>r.ti1>=metaI).length}; }).filter(x=>x.n);
+ const live=new Set((state.categories||[]).filter(c=>!c.archived).map(c=>c.name)), cm={}; rows.forEach(r=>{ let cs=[]; try{ cs=unitCatNames(r.u); }catch(e){} cs.forEach(c=>{ if(!live.has(c)) return; const o=cm[c]=cm[c]||{c,n:0,b:0,a:0}; o.n++; if(r.ti0>=metaI) o.b++; if(r.ti1>=metaI) o.a++; }); });
+ const cats=Object.values(cm).filter(x=>x.a!==x.b).sort((x,y)=>Math.abs(y.a-y.b)-Math.abs(x.a-x.b)||y.a-x.a);
+ const big=ch.slice().sort((x,y)=>Math.abs(y.ds)-Math.abs(x.ds)).filter(r=>r.ds).slice(0,6), jumps=ch.filter(r=>Math.abs(r.dt)>=2).sort((x,y)=>Math.abs(y.dt)-Math.abs(x.dt));
+ let hb=null, ha=null; try{ hb=balReport(8,"order",base).health; ha=balReport(8,"order",map).health; }catch(e){}
+ return {patched,moved,up,dn,tb,ta,els,cats,big,jumps,hb,ha,metaL:pchTL(state.tiers[metaI]),n:Object.keys(over).length,ms:Math.round(performance.now()-t0),at:Date.now()}; }
+let _pchCur=null, _pchRes=null, _pchEdit=null, _pchAll=false;
+function pchNew(){ return {id:null,name:"",entries:[]}; }
+function pchSaveCur(){ const P=_pchCur; state.patches=Array.isArray(state.patches)?state.patches:[]; const nm=String(P.name||"").trim()||("Patch "+(state.patches.length+1)); P.name=nm;
+ const doc={id:P.id||("p"+Date.now().toString(36)+Math.random().toString(36).slice(2,6)),name:nm,entries:pchClone(P.entries),ts:Date.now()}; P.id=doc.id;
+ const i=state.patches.findIndex(x=>x.id===doc.id); if(i>=0) state.patches[i]=doc; else state.patches.unshift(doc); persist(); showToast("Saved "+nm); }
+function pchEntryForm(e){ const n=(k,lab,step,ph,tip)=>`<label class="field" title="${esc(tip||"")}">${lab}<input type="number" step="${step}" data-pce="${k}" value="${e[k]!=null&&e[k]!==""?esc(String(e[k])):""}" placeholder="${ph}"></label>`;
+ return `<div class="pch-form">${n("atk","ATK %","5","0")}${n("spa","SPA % <small>(− faster)</small>","1","0","Negative SPA = attacks faster")}${n("rng","Range %","5","0")}${n("plim","Placements","1","—","New placement limit")}${n("dmgX","Damage ×","0.05","1","Multiplies all damage")}
+  <label class="field pch-note">Note <small>(read like a rework note)</small><textarea rows="2" data-pce="note" placeholder="e.g. 20% damage increase, range +10%, placement limit 3 > 2">${esc(e.note||"")}</textarea></label><div class="pch-cmd" data-pccmd></div></div>`; }
+function pchCmdLine(t){ const C=rwCmdParse(String(t||""),null), L=[]; if(C.atk) L.push("ATK "+pchSign(C.atk,"%")); if(C.spa) L.push("SPA "+pchSign(C.spa,"%")); if(C.rng) L.push("Range "+pchSign(C.rng,"%")); if(C.rngAdd) L.push("Range "+pchSign(C.rngAdd)+" flat"); if(C.cost) L.push("Cost "+pchSign(C.cost,"%")); if(C.plim) L.push("Placements "+(C.plFrom?C.plFrom+" → ":"")+C.plim); (C.support||[]).forEach(s=>L.push(s)); 
+ return (L.length?`<span class="pch-ok">Reads as: ${esc(L.join(" · "))}</span>`:"")+((C.left||[]).length?`<span class="pch-left">Not applied: ${esc(C.left.join("; "))}</span>`:""); }
+function buildPatchSim(){ const wrap=document.createElement("div"); wrap.className="pch";
+ if(!isAdmin()){ wrap.innerHTML=`<div class="card"><h3 style="margin:0 0 4px;">Patch Simulator</h3><div class="empty">Admins only. Sign in as an admin to simulate patches.</div></div>`; return wrap; }
+ if(!_pchCur) _pchCur=pchNew(); state.patches=Array.isArray(state.patches)?state.patches:[];
+ const D=patchDrafts(), sc=v=>v==null?"—":v;
+ const draw=()=>{ const P=_pchCur, R=_pchRes, SP=state.patches, has=n=>P.entries.some(e=>e.kind==="draft"&&e.unit===n), freeD=D.filter(d=>!has(d.u.name));
+  const ent=(e,i)=>{ const u=pchUnit(e.unit); return `<div class="pch-ent${_pchEdit===i?" open":""}" data-pci="${i}"><div class="pch-eh"><span class="sim-ic">${u?unitIconInner(u,"duo-img","duo-gl"):""}</span><span class="pt-n"><b>${esc(e.unit)}</b><small>${esc(pchDesc(e))}${u?"":" · unit not found"}</small></span>
+    ${e.kind==="quick"?`<button type="button" class="btn pch-sm" data-pca="edit">${_pchEdit===i?"Done":"Edit"}</button>`:""}<button type="button" class="btn pch-sm pch-x" data-pca="del" aria-label="Remove">✕</button></div>${_pchEdit===i&&e.kind==="quick"?pchEntryForm(e):""}</div>`; };
+  const unit=r=>`<button type="button" class="pt-row" data-unit="${r.id}"><span class="sim-ic">${unitIconInner(r.u,"duo-img","duo-gl")}</span><span class="pt-n"><b>${esc(r.u.name)}</b><small>${esc(pchTL(r.b.tier))} ➜ <span style="color:${r.a.tier.color}">${esc(pchTL(r.a.tier))}</span>${r.dt?` <i class="${r.dt>0?"up":"dn"}">(${r.dt>0?"+":"−"}${Math.abs(r.dt)} tier${Math.abs(r.dt)>1?"s":""})</i>`:""} · rank ${sc(r.r0)} ➜ ${sc(r.r1)}</small></span><span class="pt-s">${r.s0} ➜ <b class="${r.ds>=0?"up":"dn"}">${r.s1}</b></span></button>`;
+  const LIM=40, mv=R?(_pchAll?R.moved:R.moved.slice(0,LIM)):[];
+  wrap.innerHTML=`<div class="card"><div class="pch-top"><h3>Patch Simulator</h3><span class="wk-pill">Admin</span></div><div class="wk-note" style="margin:0 0 10px;">Stack several changes into one patch and see the whole tier list reshuffle at once. Nothing touches real scores.</div>
+   <div class="pch-name"><input id="pcName" placeholder="Patch name, e.g. Winter balance" value="${esc(P.name||"")}" maxlength="60"><button type="button" class="btn" id="pcSave">${P.id?"Save":"Save patch"}</button><button type="button" class="btn" id="pcNew" title="Start an empty patch">New</button></div>
+   ${SP.length?`<details class="pch-saved"${SP.length<=3?" open":""}><summary>Saved patches <small>${SP.length}</small></summary>${SP.map(p=>`<div class="pch-sv${p.id===P.id?" on":""}" data-pcs="${esc(p.id)}"><button type="button" class="pch-svn" data-pcsa="load"><b>${esc(p.name)}</b><small>${p.entries.length} change${p.entries.length===1?"":"s"} · ${new Date(p.ts||0).toLocaleDateString()}</small></button><button type="button" class="btn pch-sm" data-pcsa="run">Run</button><button type="button" class="btn pch-sm" data-pcsa="ren">Rename</button><button type="button" class="btn pch-sm pch-x" data-pcsa="del" aria-label="Delete">✕</button></div>`).join("")}</details>`:""}</div>
+  <div class="card"><div class="pch-top"><h3>Changes <small>${P.entries.length}</small></h3></div>
+   ${P.entries.length?`<div class="pch-ents">${P.entries.map(ent).join("")}</div>`:`<div class="empty" style="margin:0 0 8px;">No changes yet. Add a quick buff / nerf or a rework draft.</div>`}
+   <div class="pch-add"><button type="button" class="btn" id="pcQuick">＋ Buff / nerf</button><button type="button" class="btn" id="pcDraft"${freeD.length?"":" disabled"}>＋ Rework draft</button>${freeD.length>1?`<button type="button" class="btn" id="pcAllD">Add all drafts (${freeD.length})</button>`:""}</div>
+   <div class="pch-run"><button type="button" class="btn btn-accent" id="pcRun"${P.entries.length?"":" disabled"}>${R?"Run again":"Run patch"}</button></div></div>
+  ${R?`<div class="card"><div class="pch-top"><h3>Summary</h3><button type="button" class="btn pch-sm" id="pcCard">Patch notes card</button><button type="button" class="btn pch-sm pch-x" id="pcClr" aria-label="Clear result" title="Clear result">✕</button></div><div class="pt-sum">
+    <div><small>Units patched</small><b>${R.n}</b></div><div><small>Up / down</small><b><span class="up">${R.up}</span> / <span class="dn">${R.dn}</span></b></div>
+    <div><small>Others moved</small><b>${R.moved.length}</b></div>${R.hb!=null?`<div><small>Balance health</small><b>${R.hb} ➜ <span class="${R.ha>R.hb?"up":R.ha<R.hb?"dn":""}">${R.ha}</span></b></div>`:""}</div>
+    <div class="bal-sh">Tier counts, before ➜ after</div><div class="pt-tiers">${state.tiers.map((t,i)=>R.tb[i]||R.ta[i]?`<div class="${R.tb[i]!==R.ta[i]?"pch-chg":""}"><span style="color:${t.color}">${esc(pchTL(t))}</span><b>${R.tb[i]} ➜ ${R.ta[i]}</b></div>`:"").reverse().join("")}</div>
+    <div class="wk-note" style="margin:8px 0 0;">All changes scored together against the live roster in ${R.ms} ms. Competition ratings are element-relative, so rivals can move too.</div></div>
+   ${R.jumps.length||R.big.length?`<div class="card"><h3 style="margin:0 0 6px;">Outliers</h3>${R.jumps.length?`<div class="bal-sh">Jumping 2+ tiers</div>${R.jumps.map(unit).join("")}`:""}<div class="bal-sh">Biggest movers</div>${R.big.map(unit).join("")}</div>`:""}
+   <div class="card"><h3 style="margin:0 0 6px;">Patched units</h3>${R.patched.map(unit).join("")}</div>
+   <div class="card"><h3 style="margin:0 0 6px;">Moved because rivals moved <small>${R.moved.length}</small></h3>${R.moved.length?mv.map(unit).join("")+(R.moved.length>LIM&&!_pchAll?`<button type="button" class="btn" id="pcMore" style="margin-top:8px;width:100%;">Show all ${R.moved.length}</button>`:""):`<div class="empty">No other unit's score or tier changes.</div>`}</div>
+   <div class="card"><h3 style="margin:0 0 6px;">Crowding shifts</h3><div class="bal-sh">Units per element at ${esc(R.metaL)} and above</div>
+    <div class="pch-els">${R.els.map(x=>`<div class="${x.a!==x.b?"pch-chg":""}"><span>${elIco(x.e.key,14)} ${esc(x.e.label)}</span><b>${x.b} ➜ ${x.a!==x.b?`<i class="${x.a>x.b?"up":"dn"}">${x.a}</i>`:x.a}</b></div>`).join("")}</div>
+    <div class="bal-sh">Categories at ${esc(R.metaL)} and above</div>${R.cats.length?`<div class="pch-els">${R.cats.slice(0,24).map(x=>`<div class="pch-chg"><span class="pch-cn">${esc(x.c)}</span><b>${x.b} ➜ <i class="${x.a>x.b?"up":"dn"}">${x.a}</i></b></div>`).join("")}</div>`:`<div class="wk-note" style="margin:0;">No category gains or loses a ${esc(R.metaL)}+ unit.</div>`}</div>`:""}`;
+  bind(); };
+ const pickQuick=()=>{ const us=state.units.filter(u=>!u.archived).sort((a,b)=>a.name.localeCompare(b.name)); unitPickModal("Unit to buff / nerf",us,[],id=>{ const u=state.units.find(z=>z.id===id); if(!u) return; _pchCur.entries.push({kind:"quick",unit:u.name,atk:"",spa:"",rng:"",plim:"",dmgX:"",note:""}); _pchEdit=_pchCur.entries.length-1; _pchRes=null; draw(); }); };
+ const pickDraft=()=>{ const free=D.filter(d=>!_pchCur.entries.some(e=>e.kind==="draft"&&e.unit===d.u.name)); unitPickModal("Rework draft to add",free.map(d=>d.u),[],id=>{ const d=free.find(x=>x.u.id===id); if(!d) return; _pchCur.entries.push({kind:"draft",unit:d.u.name,snap:pchClone(d.rw)}); _pchRes=null; draw(); }); };
+ const run=btn=>{ if(btn){ btn.disabled=true; btn.textContent="Scoring…"; } setTimeout(()=>{ try{ _pchRes=pchRun(_pchCur.entries); _pchAll=false; if(!_pchRes) showToast("None of these units are in the roster"); }catch(e){ console.warn(e); showToast("Couldn't score the patch"); } draw(); },30); };
+ function bind(){ const q=s=>wrap.querySelector(s);
+  q("#pcName").addEventListener("input",e=>{ _pchCur.name=e.target.value; });
+  q("#pcSave").addEventListener("click",()=>{ pchSaveCur(); draw(); });
+  q("#pcNew").addEventListener("click",()=>{ _pchCur=pchNew(); _pchRes=null; _pchEdit=null; draw(); });
+  q("#pcQuick").addEventListener("click",pickQuick); { const b=q("#pcDraft"); if(b) b.addEventListener("click",pickDraft); }
+  { const b=q("#pcAllD"); if(b) b.addEventListener("click",()=>{ D.forEach(d=>{ if(!_pchCur.entries.some(e=>e.kind==="draft"&&e.unit===d.u.name)) _pchCur.entries.push({kind:"draft",unit:d.u.name,snap:pchClone(d.rw)}); }); _pchRes=null; draw(); }); }
+  q("#pcRun").addEventListener("click",e=>run(e.currentTarget));
+  { const b=q("#pcClr"); if(b) b.addEventListener("click",()=>{ _pchRes=null; draw(); }); }
+  { const b=q("#pcMore"); if(b) b.addEventListener("click",()=>{ _pchAll=true; draw(); }); }
+  { const b=q("#pcCard"); if(b) b.addEventListener("click",()=>pchPatchCard(_pchCur,_pchRes)); }
+  wrap.querySelectorAll("[data-pci]").forEach(row=>{ const i=+row.dataset.pci, e=_pchCur.entries[i];
+   row.querySelectorAll("[data-pca]").forEach(b=>b.addEventListener("click",()=>{ if(b.dataset.pca==="del"){ _pchCur.entries.splice(i,1); _pchEdit=null; } else _pchEdit=_pchEdit===i?null:i; _pchRes=null; draw(); }));
+   const cmd=row.querySelector("[data-pccmd]"); if(cmd) cmd.innerHTML=pchCmdLine(e.note);
+   row.querySelectorAll("[data-pce]").forEach(el=>el.addEventListener("input",()=>{ e[el.dataset.pce]=el.value; _pchRes=null; const sm=row.querySelector(".pch-eh small"); if(sm) sm.textContent=pchDesc(e); if(el.dataset.pce==="note"&&cmd) cmd.innerHTML=pchCmdLine(el.value); const rc=wrap.querySelector("#pcCard"); if(rc) rc.disabled=true; })); });
+  wrap.querySelectorAll("[data-pcs]").forEach(row=>{ const id=row.dataset.pcs, p=state.patches.find(x=>x.id===id); if(!p) return;
+   row.querySelectorAll("[data-pcsa]").forEach(b=>b.addEventListener("click",()=>{ const k=b.dataset.pcsa;
+    if(k==="load"||k==="run"){ _pchCur={id:p.id,name:p.name,entries:pchClone(p.entries)}; _pchRes=null; _pchEdit=null; if(k==="run") return run(null); draw(); }
+    else if(k==="ren"){ const nm=window.prompt?window.prompt("Rename patch",p.name):null; if(nm==null||!String(nm).trim()) return; p.name=String(nm).trim().slice(0,60); if(_pchCur.id===p.id) _pchCur.name=p.name; persist(); draw(); }
+    else if(k==="del"){ if(!b.dataset.armed){ b.dataset.armed="1"; b.textContent="Delete?"; b.classList.add("armed"); setTimeout(()=>{ if(b.isConnected){ delete b.dataset.armed; b.textContent="✕"; b.classList.remove("armed"); } },3000); return; }
+     state.patches=state.patches.filter(x=>x.id!==id); if(_pchCur.id===id) _pchCur.id=null; persist(); showToast("Deleted "+p.name); draw(); } })); });
+  wrap.querySelectorAll(".pt-row[data-unit]").forEach(b=>b.addEventListener("click",()=>openWikiUnit(b.dataset.unit))); }
+ draw(); return wrap; }
+
+/* ===== Rework versions (local): save alternatives of a draft, compare them against the live unit, make one active, export a patch note card ===== */
+function rwVerList(n){ state.rwVersions=state.rwVersions&&typeof state.rwVersions==="object"?state.rwVersions:{}; return state.rwVersions[n]||[]; }
+function rwVerSnap(rw){ const s=pchClone(rw); delete s.by; delete s.ts; return s; }
+function rwVerSave(u){ const rw=(state.reworks||{})[u.name]; if(!rw) return null; const L=rwVerList(u.name).slice(); const v={label:(rw.title?rw.title+" · ":"")+"v"+(L.length+1),rw:rwVerSnap(rw),ts:Date.now()}; L.push(v); state.rwVersions[u.name]=L; persist(); return v; }
+// Run fn with rw standing in as this unit's draft (rwData reads the draft from state.reworks), then put the real draft back.
+function rwWith(u,rw,fn){ state.reworks=state.reworks||{}; const had=Object.prototype.hasOwnProperty.call(state.reworks,u.name), old=state.reworks[u.name];
+ try{ if(rw) state.reworks[u.name]=rw; return fn(); } finally{ if(had) state.reworks[u.name]=old; else delete state.reworks[u.name]; } }
+function rwVerScore(u,rw){ const mods=reworkMods(u,rw)||{}, r=whatIfScore(u,mods), h=r.map&&r.map[u.id]; let D=null; try{ D=rwWith(u,rw,()=>rwData(u)); }catch(e){}
+ return {res:r,dps:h&&h.raw?h.raw.dps:null,rows:D}; }
+function rwVerLive(u){ const o=objAll()[u.id], R=wiRanks(objAll()); return {score:o?score75(o.total):null,tier:o?o.tier:null,rank:R[u.id]||null,dps:o&&o.raw?o.raw.dps:null}; }
+function pchOv(html,cls){ document.querySelectorAll(".pch-ov").forEach(e=>e.remove()); const ov=document.createElement("div"); ov.className="pch-ov"+(cls?" "+cls:""); ov.innerHTML=`<div class="pch-ovc" role="dialog">${html}</div>`; document.body.appendChild(ov);
+ const close=()=>{ ov.remove(); document.removeEventListener("keydown",key,true); }, key=e=>{ if(e.key==="Escape"){ e.stopPropagation(); close(); } }; document.addEventListener("keydown",key,true);
+ ov.addEventListener("click",e=>{ if(e.target===ov||e.target.closest("[data-pcx]")) close(); }); ov._close=close; return ov; }
+let _rvSel={};
+function openRwCompare(u,onChange){ const live=rwVerLive(u), cache=new Map();
+ const items=()=>{ const L=[]; const cur=(state.reworks||{})[u.name]||ADMIN_SHARED.reworks[u.name]; if(cur) L.push({k:"cur",label:"Current draft",rw:cur}); rwVerList(u.name).forEach((v,i)=>L.push({k:"v"+v.ts,i,label:v.label,rw:v.rw,ts:v.ts})); return L; };
+ const sel=()=>{ const L=items(); let S=(_rvSel[u.name]||[]).filter(k=>L.some(x=>x.k===k)); if(!S.length) S=L.slice(0,1).concat(L.slice(1).slice(-2)).map(x=>x.k); _rvSel[u.name]=S.slice(0,3); return _rvSel[u.name]; };
+ const T=t=>t?`<b style="color:${t.color}">${esc(pchTL(t))}</b>`:"—", F=v=>v==null?"—":fmtNum(v);
+ const nm=ids=>{ const n=ids.length, s=ids.slice(0,5).map(x=>esc(x)).join(", "); return n?s+(n>5?` +${n-5} more`:""):"nobody"; };
+ const ov=pchOv(`<div class="pch-ovh"><b>Compare versions · ${esc(u.name)}</b><button type="button" class="ap-x2" data-pcx aria-label="Close">✕</button></div><div class="pch-ovb" id="rvBody"><div class="wk-note">Scoring…</div></div>`,"rv-ov");
+ const draw=()=>{ const L=items(), S=sel(), body=ov.querySelector("#rvBody");
+  const col=it=>{ let R=cache.get(it.k+"|"+JSON.stringify(it.rw)); if(!R){ R=rwVerScore(u,it.rw); cache.set(it.k+"|"+JSON.stringify(it.rw),R); } const r=R.res, ds=r.score!=null&&live.score!=null?(+r.score)-(+live.score):0;
+   return `<div class="rv-col" data-rvk="${esc(it.k)}"><div class="rv-h">${it.k==="cur"?`<b>Current draft</b><small>active</small>`:`<div class="rv-hr"><input data-rvl value="${esc(it.label)}" maxlength="50" aria-label="Version name"><button type="button" class="btn pch-sm pch-x" data-rva="del" aria-label="Delete version" title="Delete version">✕</button></div><small>${new Date(it.ts).toLocaleString()}</small>`}</div>
+    <div class="rv-m"><span>Tier DPS</span><b>${F(R.dps)}</b></div><div class="rv-m"><span>Score</span><b>${r.score==null?"—":r.score} <i class="${ds>=0?"up":"dn"}">${ds?(ds>0?"+":"−")+Math.abs(ds):"±0"}</i></b></div><div class="rv-m"><span>Tier</span>${T(r.tier)}</div><div class="rv-m"><span>Rank</span><b>${r.rank||"—"}</b></div>
+    <div class="rv-o"><span>Overtakes</span>${nm(r.passed||[])}</div>${(r.passedBy||[]).length?`<div class="rv-o"><span>Falls behind</span>${nm(r.passedBy)}</div>`:""}
+    <div class="rv-b">${it.k==="cur"?"":`<button type="button" class="btn btn-accent pch-sm" data-rva="use">Make active</button>`}<button type="button" class="btn pch-sm" data-rva="card">Card</button></div></div>`; };
+  body.innerHTML=`${L.length>1?`<div class="rv-pick"><span>Show up to 3:</span>${L.map(it=>`<button type="button" class="bd-chip ${S.includes(it.k)?"on":""}" data-rvs="${esc(it.k)}">${esc(it.label)}</button>`).join("")}</div>`:`<div class="wk-note" style="margin:0 0 8px;">Save versions of the draft (Save as version) to compare alternatives here.</div>`}
+   <div class="rv-grid"><div class="rv-col rv-live"><div class="rv-h"><b>Live unit</b><small>now</small></div><div class="rv-m"><span>Tier DPS</span><b>${F(live.dps)}</b></div><div class="rv-m"><span>Score</span><b>${live.score==null?"—":live.score}</b></div><div class="rv-m"><span>Tier</span>${T(live.tier)}</div><div class="rv-m"><span>Rank</span><b>${live.rank||"—"}</b></div></div>
+   ${S.map(k=>L.find(x=>x.k===k)).filter(Boolean).map(col).join("")}</div>
+   <div class="wk-note" style="margin:8px 0 0;">Each version is scored against the live roster on its own. Nothing is changed until you press Make active.</div>`;
+  body.querySelectorAll("[data-rvs]").forEach(b=>b.addEventListener("click",()=>{ const k=b.dataset.rvs; let s=sel().slice(); if(s.includes(k)) s=s.filter(x=>x!==k); else { s.push(k); if(s.length>3) s.shift(); } _rvSel[u.name]=s; body.innerHTML='<div class="wk-note">Scoring…</div>'; setTimeout(draw,20); }));
+  body.querySelectorAll(".rv-col[data-rvk]").forEach(c=>{ const it=L.find(x=>x.k===c.dataset.rvk); if(!it) return;
+   const li=c.querySelector("[data-rvl]"); if(li) li.addEventListener("change",()=>{ const V=rwVerList(u.name).find(v=>"v"+v.ts===it.k); if(V){ V.label=li.value.trim()||V.label; persist(); draw(); } });
+   c.querySelectorAll("[data-rva]").forEach(b=>b.addEventListener("click",()=>{ const k=b.dataset.rva;
+    if(k==="card") return rwCardOpen(u,it.rw,it.k==="cur"?"":it.label);
+    if(k==="del"){ if(!b.dataset.armed){ b.dataset.armed="1"; b.textContent="Delete?"; return; } state.rwVersions[u.name]=rwVerList(u.name).filter(v=>"v"+v.ts!==it.k); if(!state.rwVersions[u.name].length) delete state.rwVersions[u.name]; persist(); draw(); if(onChange) onChange(); return; }
+    if(k==="use"){ if(!b.dataset.armed){ b.dataset.armed="1"; b.textContent="Tap again: replace draft"; return; } const cur=(state.reworks||{})[u.name]; if(cur&&!rwVerList(u.name).some(v=>JSON.stringify(v.rw)===JSON.stringify(rwVerSnap(cur)))){ const L2=rwVerList(u.name).slice(); L2.push({label:"Before switch · "+new Date().toLocaleTimeString(),rw:rwVerSnap(cur),ts:Date.now()}); state.rwVersions[u.name]=L2; } // the replaced draft is kept as a version
+     state.reworks=state.reworks||{}; const nw=pchClone(it.rw); nw.by=adminUser(); nw.ts=Date.now(); state.reworks[u.name]=nw; try{ _cloudDirty.add(u.name); }catch(e){} persist(); try{ cloudUpsert("rework",u.name,nw); }catch(e){} showToast("“"+it.label+"” is now the active draft"); _rvSel[u.name]=["cur"]; draw(); if(onChange) onChange(); } })); }); };
+ setTimeout(draw,30); return ov; }
+
+/* ===== Patch note cards (PNG, canvas): one rework / version, or a whole patch stacked ===== */
+const PCH_F="Inter,Segoe UI,system-ui,sans-serif";
+function pchRich(t){ const s=String(neutralText(t)), out=[], re=/(\[[^\]]+\])|(\d+(?:\.\d+)?x(?:\s*(?:Total\s+)?(?:ATK|DMG|damage|Damage))?)|([+-]?\d+(?:\.\d+)?%)|(\d+(?:\.\d+)?\s*(?:s|sec|seconds|second)\b)/g; let i=0, m;
+ while((m=re.exec(s))){ if(m.index>i) out.push([s.slice(i,m.index),"#e9ecf3"]); out.push([m[0],m[1]?"#c084fc":m[2]?"#f87171":m[3]?"#fbbf24":"#5eead4"]); i=m.index+m[0].length; } if(i<s.length) out.push([s.slice(i),"#e9ecf3"]); return out; }
+// Wraps coloured runs into lines; draw=false only measures. Returns the height used.
+function pchWrap(ctx,text,x,y,maxW,lh,draw,font,bullet){ ctx.font=font; const words=[]; pchRich(text).forEach(([t,c])=>t.split(/(\s+)/).forEach(w=>{ if(w) words.push([w,c]); }));
+ let cx=x+(bullet?22:0), cy=y, line=0; if(bullet&&draw){ ctx.fillStyle="#f59e0b"; ctx.fillText("•",x+4,cy); }
+ words.forEach(([w,c])=>{ const ww=ctx.measureText(w).width; if(/^\s+$/.test(w)){ if(cx>x+(bullet?22:0)) cx+=ww; return; } if(cx+ww>x+maxW&&cx>x+(bullet?22:0)){ cy+=lh; line++; cx=x+(bullet?22:0); } if(draw){ ctx.fillStyle=c; ctx.fillText(w,cx,cy); } cx+=ww; });
+ return cy-y+lh; }
+function pchUqLines(t){ return String(t||"").split(/\s+-\s+|\n+/).map(x=>x.trim()).filter(Boolean); }
+function pchCardData(u,rw){ const V=rwVerScore(u,rw), live=rwVerLive(u), rows=V.rows||[], S=uqTitleSplit(rw.uniq||""), r=V.res, last=rows[rows.length-1];
+ return {u,rw,title:S.title||rw.title||"Rework",uq:S.rest||"",rows,dps0:last?last.d0:null,dps1:last?last.d1:null,td0:live.dps,td1:V.dps,s0:live.score,s1:r.score,t0:live.tier,t1:r.tier,r0:live.rank,r1:r.rank,passed:r.passed||[],note:rw.note||"",img:rw.uqImg||portraitFor(u)}; }
+function pchCanvasBase(W,H){ const cv=document.createElement("canvas"); cv.width=W; cv.height=H; const c=cv.getContext("2d"); const bg=c.createLinearGradient(0,0,0,H); bg.addColorStop(0,"#14151f"); bg.addColorStop(1,"#0b0c12"); c.fillStyle=bg; c.fillRect(0,0,W,H);
+ c.strokeStyle="rgba(245,158,11,.55)"; c.lineWidth=3; roundRectPath(c,1.5,1.5,W-3,H-3,28); c.stroke(); c.textBaseline="top"; return {cv,c}; }
+function pchHead(c,W,title,tag){ const g=c.createLinearGradient(0,0,W,0); g.addColorStop(0,"#7a4f07"); g.addColorStop(.75,"#2a2116"); g.addColorStop(1,"#14151f"); c.save(); roundRectPath(c,3,3,W-6,88,26); c.clip(); c.fillStyle=g; c.fillRect(0,0,W,92); c.restore();
+ c.fillStyle="rgba(255,255,255,.08)"; c.fillRect(3,91,W-6,1); c.fillStyle="#fff"; c.font="italic 800 38px Georgia,serif"; let t=String(title); while(c.measureText(t).width>W-260&&t.length>4) t=t.slice(0,-2); if(t!==String(title)) t=t.slice(0,-1)+"…"; c.fillText(t,36,26);
+ c.fillStyle="#f5e6b8"; c.font="italic 22px Georgia,serif"; c.textAlign="right"; c.fillText(tag,W-36,34); c.textAlign="left"; }
+function pchPortrait(c,im,u,x,y,s,ec){ c.save(); roundRectPath(c,x,y,s,s,22); c.fillStyle="#1f2230"; c.fill(); c.clip(); if(im){ const iw=im.naturalWidth||im.width, ih=im.naturalHeight||im.height, k=Math.max(s/iw,s/ih); c.drawImage(im,x+(s-iw*k)/2,y+(s-ih*k)/2,iw*k,ih*k); } else { c.fillStyle="#6b7280"; c.font="800 "+Math.round(s/3)+"px "+PCH_F; c.textAlign="center"; c.fillText(String(u.name||"?")[0],x+s/2,y+s/3); c.textAlign="left"; } c.restore();
+ c.strokeStyle=ec; c.lineWidth=4; roundRectPath(c,x,y,s,s,22); c.stroke(); }
+function pchFmt(v){ return v==null?"—":rwFmt(v); }
+async function rwCardCanvas(d){ const W=1080, P=40, u=d.u, el=elementOf(elKey(u)), ec=(el&&el.color)||"#f59e0b", im=await loadImg(d.img);
+ const m=document.createElement("canvas").getContext("2d"), fB="600 26px "+PCH_F, uqL=pchUqLines(d.uq), tw=W-P*2-40;
+ const uqH=uqL.reduce((a,l)=>a+pchWrap(m,l,0,0,tw,38,false,fB,uqL.length>1)+6,0), rows=d.rows.filter(r=>Math.abs(r.na-r.atk)>1e-9||Math.abs(r.ns-r.spa)>1e-9), rowsH=rows.length?54+rows.length*40:0;
+ const H=92+40+220+40+(uqL.length?uqH+60:0)+(rowsH?rowsH+30:0)+190+70; const {cv,c}=pchCanvasBase(W,H); pchHead(c,W,d.title,"Patch note");
+ let y=92+40; pchPortrait(c,im,u,P,y,220,ec); const tx=P+220+36;
+ c.fillStyle="#fff"; c.font="800 44px "+PCH_F; let nm=u.name; while(c.measureText(nm).width>W-tx-P&&nm.length>4) nm=nm.slice(0,-2); c.fillText(nm,tx,y+8);
+ c.fillStyle=ec; c.font="700 22px "+PCH_F; c.fillText([(el&&el.label)||"",u.rarity||""].filter(Boolean).join(" · ").toUpperCase(),tx,y+66);
+ if(d.rw.title&&d.rw.title!==d.title){ c.fillStyle="#cbd5e1"; c.font="italic 24px Georgia,serif"; c.fillText(d.rw.title.slice(0,60),tx,y+104); }
+ const pill=(x,y2,lab,a,b,col)=>{ c.font="700 18px "+PCH_F; c.fillStyle="#94a3b8"; c.fillText(lab.toUpperCase(),x,y2); c.font="800 30px "+PCH_F; c.fillStyle="#e5e7eb"; const s0=String(a), s1=String(b); c.fillText(s0,x,y2+28); let w=c.measureText(s0+"  ").width; c.fillStyle="#f59e0b"; c.fillText("➜",x+w,y2+28); w+=c.measureText("➜  ").width; c.fillStyle=col||"#fff"; c.fillText(s1,x+w,y2+28); };
+ pill(tx,y+148,"Tier",pchTL(d.t0),pchTL(d.t1),d.t1&&d.t1.color);
+ y+=220+40;
+ if(uqL.length){ c.fillStyle="#f59e0b"; c.font="800 20px "+PCH_F; c.fillText("UNIQUE PASSIVE",P,y); y+=36; roundRectPath(c,P,y-8,W-P*2,uqH+28,18); c.fillStyle="rgba(255,255,255,.035)"; c.fill(); y+=6; uqL.forEach(l=>{ y+=pchWrap(c,l,P+20,y,tw,38,true,fB,uqL.length>1)+6; }); y+=24; }
+ if(rowsH){ c.fillStyle="#f59e0b"; c.font="800 20px "+PCH_F; c.fillText("STAT CHANGES",P,y); y+=40; const cx=[P,P+170,P+600]; c.font="700 18px "+PCH_F; c.fillStyle="#94a3b8"; c.fillText("UPGRADE",cx[0],y); c.fillText("ATK",cx[1],y); c.fillText("SPA",cx[2],y); y+=32;
+  rows.forEach((r,i)=>{ if(i%2===0){ c.fillStyle="rgba(255,255,255,.03)"; c.fillRect(P-10,y-8,W-P*2+20,40); } c.font="700 24px "+PCH_F; c.fillStyle="#cbd5e1"; c.fillText(r.n===0?"Place":"Upg "+r.n,cx[0],y);
+   const ch=(x,a,b,lowGood,fmt)=>{ const same=Math.abs(a-b)<1e-9, good=lowGood?b<a:b>a; c.fillStyle="#9ca3af"; const s0=fmt(a); c.fillText(s0,x,y); if(same) return; let w=c.measureText(s0+" ").width; c.fillStyle="#6b7280"; c.fillText("→",x+w,y); w+=c.measureText("→ ").width; c.fillStyle=good?"#facc15":"#f87171"; c.fillText(fmt(b),x+w,y); };
+   ch(cx[1],r.atk,r.na,false,v=>rwFmt(v)); ch(cx[2],r.spa,r.ns,true,v=>String(+v.toFixed(2))+"s"); y+=40; }); y+=30; }
+ roundRectPath(c,P,y,W-P*2,170,20); c.fillStyle="rgba(245,158,11,.07)"; c.fill(); c.strokeStyle="rgba(245,158,11,.3)"; c.lineWidth=1.5; c.stroke();
+ const q=(W-P*2)/3; pill(P+28,y+26,"Max DPS",pchFmt(d.dps0),pchFmt(d.dps1),d.dps1>=d.dps0?"#facc15":"#f87171"); pill(P+28+q,y+26,"Score",d.s0==null?"—":d.s0,d.s1==null?"—":d.s1,(+d.s1)>=(+d.s0)?"#4ade80":"#f87171"); pill(P+28+2*q,y+26,"Rank",d.r0||"—",d.r1||"—",(d.r1||0)<=(d.r0||0)?"#4ade80":"#f87171");
+ c.font="600 19px "+PCH_F; c.fillStyle="#94a3b8"; let ov="Overtakes: "+(d.passed.length?d.passed.slice(0,4).join(", ")+(d.passed.length>4?" +"+(d.passed.length-4)+" more":""):"nobody"); while(c.measureText(ov).width>W-P*2-56&&ov.length>10) ov=ov.slice(0,-2); c.fillText(ov,P+28,y+112);
+ c.fillStyle="#6b7280"; c.font="500 18px "+PCH_F; c.fillText("AWTD Meta Calculator · "+new Date().toLocaleDateString()+" · proposed change, not live",P,H-48); return cv; }
+async function pchPatchCanvas(P,R){ const W=1080, Pd=40, es=R.patched; const m=document.createElement("canvas").getContext("2d"), fB="600 22px "+PCH_F, tw=W-Pd*2-150-24;
+ const info=es.map(r=>{ const list=P.entries.filter(e=>e.unit===r.u.name), lines=[]; list.forEach(e=>{ if(e.kind==="draft"){ const d=pchDraft(e.unit)||e.snap||{}; const S=uqTitleSplit(d.uniq||""); if(d.title) lines.push(d.title); if(String(d.note||"").trim()) lines.push(String(d.note).trim().split(/\n+/)[0].slice(0,140)); if(S.title||S.rest) lines.push((S.title?"["+S.title+"] ":"")+String(S.rest||"").slice(0,160)); } else lines.push(pchDesc(e)); });
+  const L=lines.filter(Boolean).slice(0,4), h=Math.max(156,68+L.reduce((a,l)=>a+pchWrap(m,l,0,0,tw,32,false,fB,true),0)+22); return {r,L,h}; });
+ const moved=R.moved.filter(r=>r.dt), H=92+36+info.reduce((a,x)=>a+x.h+18,0)+(moved.length?70+Math.min(10,moved.length)*36:0)+90; const {cv,c}=pchCanvasBase(W,H); pchHead(c,W,P.name||"Patch notes","Patch notes");
+ const imgs=await Promise.all(info.map(x=>loadImg(portraitFor(x.r.u)))); let y=92+36;
+ info.forEach((x,i)=>{ const r=x.r, el=elementOf(elKey(r.u)), ec=(el&&el.color)||"#f59e0b"; roundRectPath(c,Pd,y,W-Pd*2,x.h,20); c.fillStyle="rgba(255,255,255,.035)"; c.fill(); c.strokeStyle="rgba(255,255,255,.07)"; c.lineWidth=1; c.stroke();
+  pchPortrait(c,imgs[i],r.u,Pd+18,y+18,120,ec); const tx=Pd+18+120+24; c.fillStyle="#fff"; c.font="800 30px "+PCH_F; let nm=r.u.name; while(c.measureText(nm).width>W-tx-Pd-260&&nm.length>4) nm=nm.slice(0,-2); c.fillText(nm,tx,y+20);
+  c.textAlign="right"; c.font="800 26px "+PCH_F; c.fillStyle=r.ds>=0?"#4ade80":"#f87171"; c.fillText(r.s0+" ➜ "+r.s1,W-Pd-22,y+22); c.font="700 19px "+PCH_F; c.fillStyle=r.a.tier.color; c.fillText(pchTL(r.b.tier)+" ➜ "+pchTL(r.a.tier),W-Pd-22,y+58); c.textAlign="left";
+  let yy=y+68; x.L.forEach(l=>{ yy+=pchWrap(c,l,tx,yy,tw,32,true,fB,true); }); y+=x.h+18; });
+ if(moved.length){ c.fillStyle="#f59e0b"; c.font="800 20px "+PCH_F; c.fillText("KNOCK-ON TIER CHANGES ("+moved.length+")",Pd,y+20); y+=58; moved.slice(0,10).forEach(r=>{ c.font="600 22px "+PCH_F; c.fillStyle="#cbd5e1"; c.fillText(r.u.name.slice(0,40),Pd,y); c.textAlign="right"; c.fillStyle=r.a.tier.color; c.fillText(pchTL(r.b.tier)+" ➜ "+pchTL(r.a.tier),W-Pd,y); c.textAlign="left"; y+=36; }); }
+ c.fillStyle="#6b7280"; c.font="500 18px "+PCH_F; c.fillText("AWTD Meta Calculator · "+new Date().toLocaleDateString()+" · simulated patch, not live",Pd,H-48); return cv; }
+function pchFile(s){ return String(s||"card").replace(/[^\w\- ]+/g,"").trim().replace(/\s+/g,"-").toLowerCase().slice(0,50)||"card"; }
+function pchSavePNG(cv,name){ cv.toBlob(bl=>{ if(!bl){ showToast("Couldn't make the image here"); return; } const a=document.createElement("a"); a.href=URL.createObjectURL(bl); a.download=name; document.body.appendChild(a); a.click(); setTimeout(()=>{ URL.revokeObjectURL(a.href); a.remove(); },8000); },"image/png"); }
+function pchShowCard(mk,name){ const ov=pchOv(`<div class="pch-ovh"><b>Card preview</b><button type="button" class="ap-x2" data-pcx aria-label="Close">✕</button></div><div class="pch-ovb"><div class="pch-cardimg"><div class="wk-note">Drawing…</div></div><div class="pch-run" style="justify-content:flex-end;"><button type="button" class="btn" data-pcx>Close</button><button type="button" class="btn btn-accent" id="pcDl" disabled>Download PNG</button></div></div>`);
+ mk().then(cv=>{ let url=""; try{ url=cv.toDataURL("image/png"); }catch(e){ ov.querySelector(".pch-cardimg").innerHTML=`<div class="empty">A picture couldn't be loaded safely, so this card can't be saved here.</div>`; return; }
+  ov.querySelector(".pch-cardimg").innerHTML=`<img src="${url}" alt="Patch note card">`; const b=ov.querySelector("#pcDl"); b.disabled=false; b.addEventListener("click",()=>pchSavePNG(cv,name)); }).catch(e=>{ console.warn(e); ov.querySelector(".pch-cardimg").innerHTML=`<div class="empty">Couldn't draw the card.</div>`; }); }
+function rwCardOpen(u,rw,label){ if(!rw) return; pchShowCard(()=>new Promise(res=>setTimeout(res,20)).then(()=>rwCardCanvas(pchCardData(u,rw))),pchFile(u.name+(label?"-"+label:"")+"-patch-note")+".png"); }
+function pchPatchCard(P,R){ if(!R||!R.patched.length) return showToast("Run the patch first"); pchShowCard(()=>pchPatchCanvas(P,R),pchFile((P.name||"patch")+"-notes")+".png"); }
 
 /* ===== v7.0 Score confidence: how solid is a score (data quality) and how fragile is its tier (±10% ATK check) ===== */
 const _confCache=new Map();
@@ -15655,7 +15889,7 @@ function buildTimeline(){ const wrap=document.createElement("div"), H=v4MetaHist
 /* ---- 11. Command palette ---- */
 function v4Nav(tab){ state.tab=tab; setSidebarOpen(false); renderNav(); renderTop(); renderContent(true); }
 function v4PalItems(){ const out=[];
- NAV.forEach(n=>out.push({t:n.label,s:"Page",ic:`<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">${NV_IC[n.id]||""}</svg>`,run:()=>v4Nav(n.id)}));
+ NAV.filter(n=>!n.adm||isAdmin()).forEach(n=>out.push({t:n.label,s:"Page",ic:`<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.8">${NV_IC[n.id]||""}</svg>`,run:()=>v4Nav(n.id)}));
  out.push({t:"Toggle element effects",s:state.v4fx===false?"Off":"On",ic:"✦",run:()=>{ state.v4fx=state.v4fx===false; persistSoon(); v4AfterRender(); showToast("Element effects "+(state.v4fx===false?"off":"on")); }});
  out.push({t:"Download tier list image",s:"Action",ic:"⬇",run:()=>{ v4Nav("tierlist"); setTimeout(()=>{ const b=document.getElementById("tlPng"); if(b) b.click(); },300); }});
  out.push({t:"Holographic card deck",s:"Tier List",ic:"🂠",run:()=>{ uiFilters.tierlist.view="cards"; v4Nav("tierlist"); }});
