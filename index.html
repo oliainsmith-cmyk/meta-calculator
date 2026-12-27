@@ -1241,7 +1241,11 @@ html,body{max-width:100%;overflow-x:hidden;}
 .bd-tablewrap{overflow-x:auto;-webkit-overflow-scrolling:touch;max-width:100%;}
 .bd-table td,.bd-table th{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
 .st-res>div{min-height:60px;min-width:0;}
-.st-res b,.st-res small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;font-variant-numeric:tabular-nums;}
+.st-res b,.st-res small{font-variant-numeric:tabular-nums;}
+/* v8.4.4 result boxes grow to fit the number instead of cutting it off (huge DPS included) */
+.st-res small{white-space:normal;overflow:visible;line-height:1.25;}
+.st-res b{white-space:normal;overflow:visible;text-overflow:clip;overflow-wrap:anywhere;line-height:1.15;font-size:clamp(14px,1.6vw + 6px,18px);}
+#bdOut,.st-res{grid-template-columns:repeat(auto-fit,minmax(min(170px,100%),1fr)) !important;}
 #bdOut>div[style*="grid-column"]{min-height:34px;}
 #bdOut>div[style*="grid-column"] small{white-space:normal;}
 #bfOut{min-height:150px;}
