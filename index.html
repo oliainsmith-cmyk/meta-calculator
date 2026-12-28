@@ -2395,8 +2395,10 @@ table.pf5-tbl{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-
 .dvl-h{display:flex;align-items:center;gap:8px;min-width:0;}
 .dvl-unit{flex:1;min-width:0;display:flex;align-items:center;gap:8px;background:none;border:0;color:inherit;text-align:left;padding:0;cursor:pointer;font:inherit;}
 .dvl-unit .sim-ic{width:34px;height:34px;flex:0 0 34px;border-radius:9px;overflow:hidden;background:rgba(255,255,255,.04);} .dvl-unit .sim-ic img{width:100%;height:100%;object-fit:cover;} .dvl-unit .pt-n small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
-.dvl-ed{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:6px;align-items:end;} .dvl-ed select,.dvl-ed input{width:100%;min-width:0;font-size:13px;padding:6px 8px;box-sizing:border-box;}
-.dvl-ed .btn,.dvl-ed .wk-pill{justify-self:start;} .dvl-edu{grid-template-columns:1fr;} .dvl-edu textarea{width:100%;font-size:13px;box-sizing:border-box;}
+.dvl-ed{display:flex;flex-direction:column;gap:6px;} .dvl-ed select,.dvl-ed input{width:100%;min-width:0;font-size:13px;padding:6px 8px;box-sizing:border-box;}
+.dvl-sel{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;align-items:center;} .dvl-nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;}
+.dvl-sel .btn,.dvl-sel .wk-pill{justify-self:start;} .dvl-edu textarea{width:100%;font-size:13px;box-sizing:border-box;}
+@media(min-width:760px){.dvl-ed:not(.dvl-edu){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.5fr);align-items:end;}}
 .dvl-f{display:flex;flex-direction:column;gap:2px;margin:0;min-width:0;} .dvl-f small{font-size:10.5px;opacity:.6;text-transform:uppercase;letter-spacing:.04em;}
 .dvl-res{display:flex;flex-direction:column;gap:2px;font-size:12px;} .dvl-res:empty{display:none;}
 .dvl-src{font-size:11.5px;opacity:.6;overflow-wrap:anywhere;display:flex;gap:6px;min-width:0;}
@@ -2407,7 +2409,7 @@ table.pf5-tbl{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-
 .dvl-done{margin-top:10px;font-size:13px;display:flex;align-items:center;gap:8px;}
 .dvl-cf{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:6px;font-size:13px;} .dvl-cf li{padding:7px 10px;border-radius:10px;background:rgba(255,255,255,.04);overflow-wrap:anywhere;} .dvl-cf span{opacity:.85;} .dvl-cf i{display:block;color:#fca5a5;font-style:normal;font-size:12px;}
 .dvl-ban{border-color:color-mix(in srgb,var(--accent) 35%,transparent) !important;}
-@media(max-width:480px){.dvl-ed{grid-template-columns:repeat(2,minmax(0,1fr));} .dvl-ed>select[data-dvf=kind]{grid-column:1/-1;} .dvl-row{padding:8px;gap:8px;}}
+@media(max-width:480px){.dvl-row{padding:8px;gap:8px;} .dvl-f small{font-size:9.5px;letter-spacing:.02em;} .dvl-nums input{padding:6px;}}
 /* end v9 dvl */
 .obj-conf{margin-top:10px;} .cf-row{display:flex;gap:10px;align-items:center;padding:6px 0;flex-wrap:wrap;} .cf-row small{opacity:.8;font-size:12px;flex:1;min-width:160px;}
 .cf-q{padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(255,255,255,.08);white-space:nowrap;} .cf-q.q3{background:rgba(74,222,128,.15);color:#4ade80;} .cf-q.q2{background:rgba(163,230,53,.14);color:#a3e635;} .cf-q.q1{background:rgba(251,191,36,.15);color:#fbbf24;} .cf-q.q0{background:rgba(248,113,113,.15);color:#f87171;}
@@ -15000,7 +15002,7 @@ function buildPatchSim(){ const wrap=document.createElement("div"); wrap.classNa
 // In-game / dev-log names -> app names (keys: lowercase letters and digits only). The dev-log uses the in-game display name, often the character
 // or the final form: these are the ones known so far (v7.8.1 removals, the owner's in-game list). Anything else goes through dvlMatch.
 const DVL_ALIAS={"whitebeard":"White Mustache","akame":"Cursed Katana","esdeath":"Frozen Night Queen","esdese":"Frozen Night Queen","shinra":"Firefighter Shun [Grace]","shinrakusakabe":"Firefighter Shun [Grace]","bloodqueen":"Blood Queen+","dragoneye":"Dragon Eyes [Dual]","dragoneyes":"Dragon Eyes [Dual]","exorcistflame":"Flame Exorcist [Limit]","darkstar":"Shadow\u2606Star",
- "darkbeard":"Dark Beard","blackbeard":"Dark Beard","idealist":"Idealist [First Mate]","lionheart":"Lion Heart+","ozy":"Ozy","grappler":"The Grappler","thegrappler":"The Grappler"};
+ "darkbeard":"Dark Beard","blackbeard":"Dark Beard","idealist":"Idealist [First Mate]","lionheart":"Lion Heart+","grappler":"The Grappler"};
 const DVL_RAR={ur:"UR",ultrarare:"UR",ultra:"UR",lr:"LR",legendary:"LR",legendaryrare:"LR",mr:"MR",miracle:"MR",miraclerare:"MR",mythic:"MR",mythical:"MR",scr:"SCR",secret:"SCR",secretrare:"SCR",sr:"SR",superrare:"SR",r:"R",rare:"R"};
 const DVL_STOPNAME=new Set("unit units the a an all every and or with for of buff buffs nerf nerfs fix fixes bug change changes update new".split(" "));
 // stat words (after typo repair) -> field
@@ -15124,7 +15126,7 @@ function dvlParse(text,pool){ const rows=[], unread=[], notes=[], lines=String(t
    if(L){ unitTxt=L; M=dvlMatch(L,pool,lr); rest=k<0?"":s.slice(k); } }
   if(unitTxt&&!rest.trim()){ // a unit heading ("**Ozy**", "Buffed Ozy", "Ozy (UR)") or a bare "Reworked X"
    if(M&&M.conf>=0.6){ cur=M.name; curLine=li; if(v==="rework"||v==="buff"||v==="nerf") mk({kind:"flag",raw:unitTxt,unit:M.name,match:M,conf:M.conf,verb:v,src:raw,line:li+1,inc:false}); ctx.sign=sign; return; }
-   if(v==="rework"||v==="buff"||v==="nerf"){ unread.push({line:li+1,src:raw,why:"unknown unit"}); return; }
+   if(v==="rework"||v==="buff"||v==="nerf"){ unread.push({line:li+1,src:raw,why:"no unit found"}); return; }
    unread.push({line:li+1,src:raw,why:M?"unsure which unit":"not a change"}); return; }
   let unit=M&&M.conf>=0.45?M.name:"", match=M;
   if(!unitTxt){ if(cur&&li-curLine<=40){ unit=cur; match={name:cur,conf:1,how:"heading above",alt:[]}; } else { unread.push({line:li+1,src:raw,why:"no unit named"}); return; } }
@@ -15168,7 +15170,7 @@ function dvlResolve(r){ const u=r.unit?pchUnit(r.unit):null, o={u,pct:null,pl:nu
  const pc=r.pct!=null&&r.pct!==""?+r.pct:null, old=r.old!=null&&r.old!==""?+r.old:null, nw=r.nw!=null&&r.nw!==""?+r.nw:null;
  if(pc!=null&&isFinite(pc)) o.pct=pc; else if(nw!=null&&old>0) o.pct=(nw/old-1)*100; else if(nw!=null&&o.now>0) o.pct=(nw/o.now-1)*100; else if(r.add!=null&&o.now>0) o.pct=+r.add/o.now*100; else o.warn=o.warn||"No current value to compare with";
  if(o.pct!=null){ o.pct=+o.pct.toFixed(2); if(o.pct<=-95) o.warn="A change this big looks wrong"; }
- if(!o.warn&&old!=null&&o.now>0&&Math.abs(old-o.now)/o.now>0.02) o.warn="Dev-log says "+dvlFmt(old)+", the app has "+dvlFmt(o.now);
+ if(!o.warn&&old!=null&&o.now>0&&Math.abs(old-o.now)/o.now>0.02) o.warn="Dev-log says "+dvlFmt(old)+", the app has "+dvlFmt(o.now)+(r.up==null?" at upgrade 0 (set Upgrade to change one row)":"");
  return o; }
 function dvlRowLine(r,o){ o=o||dvlResolve(r); const SN=(DVL_STATS.find(x=>x[0]===r.stat)||[,""])[1], at=r.up!=null?" at upgrade "+r.up:" at every upgrade";
  if(r.kind==="remove") return r.already?"Already removed from the app":"Takes the unit out of the roster";
@@ -15211,8 +15213,8 @@ function dvlConfirm(){ const R=_dvl.R; if(!R) return; const L=R.rows.filter(r=>r
  const ln=r=>{ const o=dvlResolve(r), t=dvlRowLine(r,o); return `<li><b>${esc(r.unit)}</b> <span>${esc(r.kind==="remove"?"Remove from the roster":t||"No change read")}</span>${o.warn?` <i>${esc(o.warn)}</i>`:""}</li>`; };
  const ov=pchOv(`<div class="pch-ovh"><b>Apply the dev-log</b><button type="button" class="ap-x2" data-pcx aria-label="Close">✕</button></div><div class="pch-ovb">
   ${L.length?`<div class="wk-note" style="margin:0 0 8px;">These change the real roster, so scores and tiers move. Undo (here or on the patch) puts the roster back; unique text goes to rework drafts, which Undo leaves in place.</div><ul class="dvl-cf">${L.map(ln).join("")}</ul>`:`<div class="empty">Nothing ticked to apply.</div>`}
-  <div class="pch-run" style="justify-content:flex-end;"><button type="button" class="btn" data-pcx>Cancel</button><button type="button" class="btn btn-accent" id="dvlGo"${L.length?"":" disabled"}>Apply ${L.length} change${L.length===1?"":"s"}</button></div></div>`);
- const go=ov.querySelector("#dvlGo"); if(go) go.addEventListener("click",()=>{ go.disabled=true; dvlApply(L); ov._close(); renderContent(); }); }
+  <div class="pch-run" style="justify-content:flex-end;"><button type="button" class="btn" data-pcx>Cancel</button><button type="button" class="btn btn-accent" id="dvlCfGo"${L.length?"":" disabled"}>Apply ${L.length} change${L.length===1?"":"s"}</button></div></div>`);
+ const go=ov.querySelector("#dvlCfGo"); if(go) go.addEventListener("click",()=>{ go.disabled=true; dvlApply(L); ov._close(); renderContent(); }); }
 // Patch Simulator hook: an "Import dev-log" button, and a banner on a patch drafted from a dev-log
 function dvlPchHook(wrap){ if(!isAdmin()) return; const add=wrap.querySelector(".pch-add");
  if(add&&!add.querySelector("#pcDvl")){ const b=document.createElement("button"); b.type="button"; b.className="btn"; b.id="pcDvl"; b.textContent="＋ From dev-log"; b.title="Read the game's patch notes into a patch"; b.addEventListener("click",dvlOpen); add.appendChild(b); }
@@ -15269,14 +15271,14 @@ function buildDevlog(){ const wrap=document.createElement("div"); wrap.className
 function dvlResHTML(r,o){ const t=dvlRowLine(r,o); return (t?`<span class="pch-ok">${esc(t)}</span>`:"")+(o.warn?`<span class="pch-left">${esc(o.warn)}</span>`:""); }
 function dvlRowHTML(r){ const u=r.unit?pchUnit(r.unit):null, o=dvlResolve(r), c=r.conf||0, q=c>=0.9?3:c>=0.75?2:c>=0.6?1:0, M=r.match||{}, v=x=>x==null||x===""?"":esc(String(x));
  const kindSel=`<select data-dvf="kind" aria-label="Kind of change">${DVL_KINDS.map(([k,l])=>`<option value="${k}"${r.kind===k?" selected":""}>${l}</option>`).join("")}</select>`;
- const ed=r.kind==="stat"?`<div class="dvl-ed">${kindSel}<select data-dvf="stat" aria-label="Stat">${DVL_STATS.map(([k,l])=>`<option value="${k}"${r.stat===k?" selected":""}>${l}</option>`).join("")}</select>
-   <label class="dvl-f"><small>Upgrade</small><input data-dvf="up" inputmode="numeric" value="${v(r.up)}" placeholder="All"></label><label class="dvl-f"><small>Old</small><input data-dvf="old" inputmode="decimal" value="${v(r.old)}" placeholder="—"></label>
-   <label class="dvl-f"><small>New</small><input data-dvf="nw" inputmode="decimal" value="${v(r.nw!=null?r.nw:r.add!=null?(r.add>0?"+":"")+r.add:null)}" placeholder="—"></label><label class="dvl-f"><small>Change %</small><input data-dvf="pct" inputmode="decimal" value="${v(r.pct)}" placeholder="${o.pct!=null?esc(String(o.pct)):"—"}"></label></div>`
-  :r.kind==="uniq"?`<div class="dvl-ed dvl-edu">${kindSel}<textarea data-dvf="text" rows="2" aria-label="Unique text">${esc(r.text||"")}</textarea></div>`:`<div class="dvl-ed">${kindSel}${r.kind==="add"&&!r.unit?`<button type="button" class="btn pch-sm" data-dva="new">Create unit…</button>`:""}${r.already?`<span class="wk-pill">Already removed</span>`:""}</div>`;
+ const ed=r.kind==="stat"?`<div class="dvl-ed"><div class="dvl-sel">${kindSel}<select data-dvf="stat" aria-label="Stat">${DVL_STATS.map(([k,l])=>`<option value="${k}"${r.stat===k?" selected":""}>${l}</option>`).join("")}</select></div>
+   <div class="dvl-nums"><label class="dvl-f"><small>Upgrade</small><input data-dvf="up" inputmode="numeric" value="${v(r.up)}" placeholder="All"></label><label class="dvl-f"><small>Old</small><input data-dvf="old" inputmode="decimal" value="${v(r.old)}" placeholder="—"></label>
+   <label class="dvl-f"><small>New</small><input data-dvf="nw" inputmode="decimal" value="${v(r.nw!=null?r.nw:r.add!=null?(r.add>0?"+":"")+r.add:null)}" placeholder="—"></label><label class="dvl-f"><small>Change %</small><input data-dvf="pct" inputmode="decimal" value="${v(r.pct)}" placeholder="${o.pct!=null?esc(String(o.pct)):"—"}"></label></div></div>`
+  :r.kind==="uniq"?`<div class="dvl-ed dvl-edu"><div class="dvl-sel">${kindSel}</div><textarea data-dvf="text" rows="2" aria-label="Unique text">${esc(r.text||"")}</textarea></div>`:`<div class="dvl-ed dvl-edu"><div class="dvl-sel">${kindSel}${r.kind==="add"&&!r.unit?`<button type="button" class="btn pch-sm" data-dva="new">Create unit…</button>`:""}${r.already?`<span class="wk-pill">Already removed</span>`:""}</div></div>`;
  const alt=(M.alt||[]).length&&c<0.97?`<div class="dvl-alt"><small>Or:</small>${M.alt.slice(0,3).map(n=>`<button type="button" class="bd-chip" data-dva="alt" data-n="${esc(n)}">${esc(n)}</button>`).join("")}</div>`:"";
  return `<div class="dvl-row${r.inc?"":" off"}" data-dvr="${esc(r.id)}"><label class="dvl-tick" title="Include"><input type="checkbox" data-dvf="inc"${r.inc?" checked":""}${r.kind==="flag"?" disabled":""} aria-label="Include this change"></label>
   <div class="dvl-main"><div class="dvl-h"><button type="button" class="dvl-unit" data-dva="unit" title="Change unit"><span class="sim-ic">${u?unitIconInner(u,"duo-img","duo-gl"):""}</span><span class="pt-n"><b>${r.unit?esc(r.unit):r.kind==="add"?esc(r.raw||"?"):"Pick a unit"}</b><small>${r.unit&&normUnitName(r.raw||"")!==normUnitName(r.unit)?"read as “"+esc(r.raw)+"” · "+esc(M.how||""):r.kind==="add"&&!r.unit?"new unit?":r.unit?esc(M.how||""):"“"+esc(r.raw||"")+"” not found"}</small></span></button>
-   <span class="cf-q q${q}" title="How sure the name match is">${Math.round(c*100)}%</span></div>${alt}${ed}<div class="dvl-res">${dvlResHTML(r,o)}</div><div class="dvl-src"><span class="dvl-ln">L${r.line}</span>${esc(r.src)}</div></div></div>`; }
+   ${r.kind==="add"&&!r.unit?`<span class="cf-q q1" title="No unit with this name">New</span>`:`<span class="cf-q q${q}" title="How sure the name match is">${Math.round(c*100)}%</span>`}</div>${alt}${ed}<div class="dvl-res">${dvlResHTML(r,o)}</div><div class="dvl-src"><span class="dvl-ln">L${r.line}</span>${esc(r.src)}</div></div></div>`; }
 
 /* ===== Rework versions (local): save alternatives of a draft, compare them against the live unit, make one active, export a patch note card ===== */
 function rwVerList(n){ state.rwVersions=state.rwVersions&&typeof state.rwVersions==="object"?state.rwVersions:{}; return state.rwVersions[n]||[]; }
