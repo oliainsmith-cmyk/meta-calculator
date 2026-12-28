@@ -2502,6 +2502,52 @@ table.pf5-tbl{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-
 /* end v9 dvl */
 .obj-conf{margin-top:10px;} .cf-row{display:flex;gap:10px;align-items:center;padding:6px 0;flex-wrap:wrap;} .cf-row small{opacity:.8;font-size:12px;flex:1;min-width:160px;}
 .cf-q{padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(255,255,255,.08);white-space:nowrap;} .cf-q.q3{background:rgba(74,222,128,.15);color:#4ade80;} .cf-q.q2{background:rgba(163,230,53,.14);color:#a3e635;} .cf-q.q1{background:rgba(251,191,36,.15);color:#fbbf24;} .cf-q.q0{background:rgba(248,113,113,.15);color:#f87171;}
+/* v9 fxl — the Effect library page and its links on new-effect rows */
+.fxl-ov{position:fixed;inset:0;z-index:460;overflow-y:auto;background:var(--bg,#07080c);color:var(--text);-webkit-overflow-scrolling:touch}
+.fxl-top{position:sticky;top:0;z-index:2;display:flex;align-items:center;gap:10px;padding:12px 16px;background:rgba(7,8,12,.94);border-bottom:1px solid var(--t-line);backdrop-filter:blur(8px)}
+.fxl-top b{font-size:16px;letter-spacing:.01em}.fxl-top .sp{flex:1}
+.fxl-pill{font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;padding:2px 8px;border-radius:999px;border:1px solid var(--t-line-hi);color:var(--text-dim)}
+.fxl-body{max-width:880px;margin:0 auto;padding:16px 16px 64px;box-sizing:border-box}
+.fxl-intro{margin:0 0 14px;font-size:13px;line-height:1.5;color:var(--text-dim)}
+.fxl-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+.fxl-q{flex:1 1 220px;min-width:0;height:40px;padding:0 12px;border-radius:var(--r-m);border:1px solid var(--t-line);background:rgba(0,0,0,.25);color:var(--text);font-size:14px;box-sizing:border-box}
+.fxl-q:focus{outline:none;border-color:var(--accent)}
+.fxl-seg{display:flex;border:1px solid var(--t-line);border-radius:var(--r-m);overflow:hidden}
+.fxl-seg button{background:transparent;border:0;color:var(--text-dim);font-size:12.5px;font-weight:600;padding:0 12px;height:38px;cursor:pointer}
+.fxl-seg button+button{border-left:1px solid var(--t-line)}.fxl-seg button.on{color:var(--text);background:var(--t-surface-hi)}
+.fxl-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px;margin:18px 2px 8px;font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim)}
+.fxl-h small{text-transform:none;letter-spacing:0;font-weight:500}
+.fxl-card{border:1px solid var(--t-line);border-radius:var(--r-l);background:var(--t-surface);margin-bottom:8px;overflow:hidden}
+.fxl-card.on{border-color:var(--t-line-hi)}.fxl-card.del{opacity:.6}
+.fxl-hd{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;width:100%;text-align:left;padding:12px 14px;background:transparent;border:0;color:var(--text);cursor:pointer;font:inherit}
+.fxl-hd:hover{background:var(--t-surface-hi)}.fxl-hd small{flex-basis:100%;font-size:12px;color:var(--text-dim);line-height:1.4}
+.fxl-nm{font-size:14px}.fxl-chips{display:flex;flex-wrap:wrap;gap:5px}
+.fxl-chip{font-style:normal;font-size:11px;font-weight:600;padding:1px 8px;border-radius:999px;border:1px solid var(--t-line-hi);color:var(--text-dim);white-space:nowrap}
+.fxl-chip-w{border-color:rgba(251,191,36,.45);color:#fcd34d}.fxl-chip-d{border-color:rgba(255,95,109,.45);color:#fda4af}
+.fxl-det{padding:4px 14px 14px;display:flex;flex-direction:column;gap:8px}
+.fxl-lab{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-dim);margin-top:4px}
+.fxl-ta,.fxl-in{width:100%;box-sizing:border-box;border-radius:var(--r-m);border:1px solid var(--t-line);background:rgba(0,0,0,.3);color:var(--text);font:13px/1.5 inherit;padding:9px 11px}
+.fxl-ta{resize:vertical;min-height:88px}.fxl-ta:focus,.fxl-in:focus{outline:none;border-color:var(--accent)}
+.fxl-und{font-size:12.5px;min-width:0;overflow-wrap:anywhere}.fxl-ov .fxl-lk{display:none}
+.fxl-und .uq-und{margin:0}
+.fxl-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
+.fxl-sel{height:34px;border-radius:var(--r-s);border:1px solid var(--t-line);background:rgba(0,0,0,.3);color:var(--text);padding:0 8px;font-size:12.5px;max-width:100%}
+.fxl-mut{font-size:12px;color:var(--text-dim);line-height:1.45}
+.fxl-uses{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.fxl-uses li{font-size:13px;padding:7px 10px;border:1px solid var(--t-line);border-radius:var(--r-m)}
+.fxl-rd{margin-top:6px;display:flex;flex-direction:column;gap:6px}.fxl-rd small{color:var(--text-dim);overflow-wrap:anywhere}
+.fxl-btns{display:flex;flex-wrap:wrap;gap:8px}.fxl-btns .btn:disabled{opacity:.45;cursor:default;box-shadow:none}
+.fxl-empty{padding:22px 14px;text-align:center;border:1px dashed var(--t-line);border-radius:var(--r-l);color:var(--text-dim);font-size:13px}
+.fxl-game{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
+.fxl-g{border:1px solid var(--t-line);border-radius:var(--r-m);padding:10px 12px;background:var(--t-surface);display:flex;flex-direction:column;gap:6px;min-width:0}
+.fxl-g small{font-size:12px;color:var(--text-dim);line-height:1.4}.fxl-gh{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.fxl-tg{display:flex;gap:6px;align-items:center;text-transform:none;letter-spacing:0;font-weight:500}.fxl-tg input{width:auto}
+.fxl-lk{margin-left:6px;padding:0 8px;height:22px;border-radius:999px;border:1px solid var(--t-line-hi);background:transparent;color:var(--accent);font-size:11px;font-weight:600;cursor:pointer;vertical-align:1px}
+.fxl-lk:hover{border-color:var(--accent)}
+.fxl-src{color:var(--text-dim)}
+.fxl-rdrow{margin-top:4px;padding:6px 8px;border-left:2px solid rgba(251,191,36,.6);background:rgba(251,191,36,.05);border-radius:0 8px 8px 0;display:flex;flex-direction:column;gap:6px}
+.fxl-rdrow .btn{padding:4px 10px;font-size:12px}
+@media(max-width:520px){.fxl-bar>.btn{margin-left:auto}.fxl-seg{flex:1 1 auto}.fxl-seg button{flex:1}.fxl-game{grid-template-columns:1fr}}
 .ap-inline{width:100%;margin:8px 0;box-shadow:0 14px 34px -18px #000,0 0 30px -16px var(--ac);}
 .rw-uqcard{padding:0;background:none;border:0;}
 @media(max-width:440px){.ap-inline .ap-body{gap:12px;padding:12px}.ap-inline .ap-ic{width:78px;height:78px}.ap-inline .ap-head b{font-size:17px}}
@@ -10078,7 +10124,7 @@ function buildSettings(opts){
   const tg=wrap.querySelector("#tierThemeTg"); if(tg) tg.addEventListener("change",()=>{ state.theme.tierTheme=tg.checked; applyTheme(); persist(); const sw=wrap.querySelector(".tl-swatches"); if(sw) sw.innerHTML=state.tiers.map(t=>`<i style="background:${t.color}" title="${esc(t.label)}"></i>`).join(""); });
   if(showBar){ const ac=document.createElement("div"); ac.className="card adm-card-s"; state.buffNotes=state.buffNotes||{}; state.profileEdits=state.profileEdits||{}; const draw=()=>{ const adm=isAdmin(), nN=Object.values(state.buffNotes||{}).reduce((a,l)=>a+l.length,0), nP=Object.keys(state.profileEdits||{}).length;
     ac.innerHTML=`<h3 style="margin:0 0 6px;">Admin</h3>${adm?`<div class="wk-note" style="margin:0 0 10px;">Signed in as <b>${adminUser()}</b>. ${nN} buff note${nN===1?"":"s"} and ${nP} edited profile${nP===1?"":"s"} in the shared database, seen by every admin. Edit them from any unit's Profile page.</div>
-     <div class="row" style="gap:8px;flex-wrap:wrap;"><button class="btn btn-accent" id="admView">Export all changes</button><button class="btn" id="admDh">Data health</button><button class="btn" id="admDvl">Import dev-log</button>${isAuditOwner()?`<button class="btn" id="admTiers">Edit meta tiers</button>`:""}${isAuditOwner()?`<button class="btn" id="admAudit">📜 Audit log</button><button class="btn" id="admRestore">♻ Restore backup</button>`:""}<button class="btn" id="admExp">⬇ JSON</button><label class="btn" style="cursor:pointer;">⬆ Import<input type="file" accept=".json" id="admImp" hidden></label><button class="btn" id="admOut">Sign out</button></div>`
+     <div class="row" style="gap:8px;flex-wrap:wrap;"><button class="btn btn-accent" id="admView">Export all changes</button><button class="btn" id="admDh">Data health</button><button class="btn" id="admDvl">Import dev-log</button>${isAuditOwner()?`<button class="btn" id="admTiers">Edit meta tiers</button>`:""}${isAuditOwner()?`<button class="btn" id="admAudit">📜 Audit log</button><button class="btn" id="admRestore">♻ Restore backup</button>`:""}<button class="btn" id="admFxl">Effect library</button><button class="btn" id="admExp">⬇ JSON</button><label class="btn" style="cursor:pointer;">⬆ Import<input type="file" accept=".json" id="admImp" hidden></label><button class="btn" id="admOut">Sign out</button></div>`
      :`<div class="wk-note" style="margin:0 0 10px;">Sign in to edit unit profiles and keep buff notes &amp; ideas.</div><button class="btn btn-accent" id="admIn">🔒 Admin login</button>`}`;
     const q=s=>ac.querySelector(s);
     if(q("#admIn")) q("#admIn").addEventListener("click",()=>openAdminLogin(draw));
@@ -10086,6 +10132,7 @@ function buildSettings(opts){
     if(q("#admDh")) q("#admDh").addEventListener("click",()=>v4Nav("datahealth"));
     if(q("#admDvl")) q("#admDvl").addEventListener("click",()=>dvlOpen()); // v9 dev-log importer
     if(q("#admTiers")) q("#admTiers").addEventListener("click",openMetaTierEditor);
+    if(q("#admFxl")) q("#admFxl").addEventListener("click",()=>fxlOpen());
     if(q("#admAudit")) q("#admAudit").addEventListener("click",openAuditLog);
     if(q("#admRestore")) q("#admRestore").addEventListener("click",openRestoreBackup);
     if(q("#admOut")) q("#admOut").addEventListener("click",()=>{ adminLogout(); draw(); showToast("Signed out"); });
@@ -10957,6 +11004,7 @@ async function cloudPull(redraw){ if(_cloudBusy) return; _cloudBusy=true;
   state.buffNotes=N; state.reworks=keepLocal(state.reworks,R); state.profileEdits=keepLocal(state.profileEdits,P);
   { const prevS=JSON.stringify(state.summonEdits||{}), nS=keepLocal(state.summonEdits,SM); state.summonEdits=nS; if(JSON.stringify(nS)!==prevS){ smBump(); setTimeout(()=>{ try{ if(!document.querySelector(".pf-ov,.mt-ov,.so-ov")&&!(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))) renderContent(false); }catch(e){} },0); } }
   { const prevP=JSON.stringify(state.portraitEdits||{}), nP=keepLocal(state.portraitEdits,PT); if(JSON.stringify(nP)!==prevP){ state.portraitEdits=nP; ptBump(); ptSave(); setTimeout(()=>{ try{ if(!document.querySelector(".pf-ov,.mt-ov,.so-ov")&&!(document.activeElement&&/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName))) renderContent(false); }catch(e){} },0); } }
+  try{ fxlFromRows(rows); }catch(e){ console.warn(e); } // v9 fxl: the Effect library and family overrides
   _cloudPulled=Date.now(); persist();
   if(redraw!==false){ const ov=document.querySelector(".pf-ov"); if(ov&&ov._redrawAdmin&&!ov.querySelector("#pfAdmin :focus")) ov._redrawAdmin(); }
  }catch(e){ console.warn("cloud pull failed",e); } finally{ _cloudBusy=false; } }
@@ -10975,7 +11023,7 @@ create policy "admins add audit rows" on admin_audit for insert to authenticated
 create policy "only Glyph reads the audit log" on admin_audit for select to authenticated using (auth.jwt()->>'email' = '${AUDIT_OWNER}');`;
 async function cloudAddNote(unit,note){ try{ const r=await sbREST("admin_changes",{method:"POST",auth:true,prefer:"return=representation",body:{unit,kind:"note",data:{t:note.t},author:adminUser()}}); if(r&&r[0]) note.id=r[0].id; persist(); auditLog("added","note",unit,null,{t:note.t}); return true; }catch(e){ showToast("Couldn't save to the shared database: "+String(e.message||e).slice(0,80)); return false; } }
 async function cloudDelete(id){ if(!id) return true; try{ let old=null; try{ old=((await sbREST(`admin_changes?select=*&id=eq.${id}`))||[])[0]||null; }catch(e){} await sbREST(`admin_changes?id=eq.${id}`,{method:"DELETE",auth:true}); if(old) auditLog("deleted",old.kind,old.unit,old.data,null); return true; }catch(e){ showToast("Couldn't delete from the shared database"); return false; } }
-async function cloudUpsert(kind,unit,obj){ _cloudDirty.add(unit); try{ const data=Object.assign({},obj); delete data.id;
+async function cloudUpsert(kind,unit,obj){ if(kind==="rework") try{ fxlSyncSoon(); }catch(e){} _cloudDirty.add(unit); try{ const data=Object.assign({},obj); delete data.id;
   const ex=(await sbREST(`admin_changes?select=id,data&kind=eq.${kind}&unit=eq.${encodeURIComponent(unit)}`))||[];
   if(ex.length){ await sbREST(`admin_changes?id=eq.${ex[0].id}`,{method:"PATCH",auth:true,body:{data,author:adminUser(),updated_at:new Date().toISOString()}}); obj.id=ex[0].id; for(const x of ex.slice(1)) await cloudDelete(x.id); if(JSON.stringify(ex[0].data)!==JSON.stringify(data)) auditLog("edited",kind,unit,ex[0].data,data); }
   else { const r=await sbREST("admin_changes",{method:"POST",auth:true,prefer:"return=representation",body:{unit,kind,data,author:adminUser()}}); if(r&&r[0]) obj.id=r[0].id; auditLog("added",kind,unit,null,data); }
@@ -10988,6 +11036,7 @@ async function cloudMigrateLocal(){ if(!isAdmin()) return; let n=0;
  for(const [unit,pe] of Object.entries(state.profileEdits||{})) if(!pe.id){ if(await cloudUpsert("profile",unit,pe)) n++; }
  for(const [unit,se] of Object.entries(state.summonEdits||{})) if(!se.id){ if(await cloudUpsert("summon",unit,se)) n++; }
  for(const [unit,pe] of Object.entries(state.portraitEdits||{})) if(pe&&pe.img&&!pe.id){ if(await cloudUpsert("portrait",unit,pe)) n++; } if(n) ptSave();
+ try{ n+=await fxlMigrate(); }catch(e){} // v9 fxl
  if(n) showToast(`Moved ${n} change${n===1?"":"s"} from this device to the shared database`); cloudPull(); }
 setTimeout(()=>cloudPull(false),1500);
 setInterval(()=>{ if(document.visibilityState==="visible"&&(document.querySelector(".pf-ov")||isAdmin())) cloudPull(); },20000);
@@ -11808,13 +11857,13 @@ function uqSelfAliases(unit){ const nm=unit&&unit.name||""; if(!nm) return null;
  "won't stack with itself from other units" / "does not stack with other slows": a restriction on the TARGET (X does not land / overlap on an enemy already under Y,
  and two units' X do not double up). Nothing is removed from the unit. Read into P.noStack (a "Doesn't stack" row); the sentence is taken out of the text. */
 const UQ_FAM_L={stun:"stun",slow:"slow",displace:"displacement",dot:"damage-over-time",debuff:"debuff",cc:"crowd-control"};
-function uqFamOf(n){ if(!n) return null; const c=UQ_CC_STATUS[n]; if(c==="stun"||c==="freeze"||c==="timestop") return "stun"; if(c==="slow") return "slow"; if(c==="knockback") return "displace";
+function uqFamOf(n){ if(!n) return null; { const ov=fxlFamOver(n); if(ov) return ov; } const c=UQ_CC_STATUS[n]; if(c==="stun"||c==="freeze"||c==="timestop") return "stun"; if(c==="slow") return "slow"; if(c==="knockback") return "displace";
  if(/^(?:timestop|sleep|knockout)$/i.test(n)) return "stun"; let q=null; try{ q=peRule(peCanon(n)||n)||PASSIVE_DEFAULTS[n]||null; }catch(e){} if(!q) return null; const d=String(q.desc||"");
  if(/\bstops?\s+enem/i.test(d)) return "stun"; if(/decreases?\s+enemy\s+spd|\[?slowness\]?/i.test(d)) return "slow"; if(/\b(?:pulls?|knocks?|reverses?)\s+enemy\b/i.test(d)) return "displace";
  if(q.model==="dot") return "dot"; if(q.model==="vuln") return "debuff"; return null; }
 function uqFamList(fam){ const S=new Set(); let N=[]; try{ N=Object.keys(Object.assign({},PASSIVE_DEFAULTS,(typeof state!=="undefined"&&state.passRules)||{})); }catch(e){}
  N.concat(Object.keys(UQ_CC_STATUS),["Timestop"]).forEach(n=>{ const f=uqFamOf(n); if(f===fam||(fam==="cc"&&/^(?:stun|slow|displace)$/.test(f||""))) S.add(n); });
- if(fam==="slow") N.forEach(n=>{ const q=PASSIVE_DEFAULTS[n]; if(q&&/decreases?\s+enemy\s+spd|\[slowness\]/i.test(q.desc||"")) S.add(n); }); // Freeze / Chaos / Drown also slow
+ if(fam==="slow") N.forEach(n=>{ const q=PASSIVE_DEFAULTS[n]; if(fxlFamOver(n)) return; if(q&&/decreases?\s+enemy\s+spd|\[slowness\]/i.test(q.desc||"")) S.add(n); }); // Freeze / Chaos / Drown also slow
  return [...S]; }
 function uqFamWord(w){ w=String(w||"").toLowerCase(); return /^(?:stun|stuns|stunning|stopp?|stops|stopping|freez|freeze|freezes|freezing|immobili|paraly|timestop|time\s*stop)/.test(w)?"stun":/^slow/.test(w)?"slow":/^(?:cc|crowd)/.test(w)?"cc":/^(?:knock|push|pull|displac)/.test(w)?"displace":/^(?:dot|burn|bleed|poison|damage\s+over)/.test(w)?"dot":/^(?:debuff|vuln)/.test(w)?"debuff":null; }
 function uqReEsc(x){ return String(x).replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/\s+/g,"\\s+"); }
@@ -11830,7 +11879,9 @@ function uqNewFxScan(s,opt){ opt=opt||{}; const lines=s.split("\n"), ne=[], note
  const isHead=L=>/^\s*(?:changes?|buffs?|nerfs?|manual|passive|ability|abilities|upgrades?|lvl\s*\d|level\s*\d|upg\s*\d|stats?)\b[^.]{0,30}:?\s*$/i.test(L)||/^\s*\[[^\[\]]{1,50}\]\s*:?\s*$/.test(L);
  for(let i=0;i<lines.length;i++){ const L=lines[i]; let m=!opt.sub&&L.match(UQ_NE_HEAD), h=m&&uqNeName(m[1],lines,i);
   if(h){ const name=uqTitleCase(h.name); cur={name,def:[],li:[]}; ne.push(cur); gap=false; lines[i]=h.def; if(h.def){ cur.def.push(h.def); cur.li.push(i); } if(h.eat){ for(let k=i+1;k<=h.eat;k++) lines[k]=""; i=h.eat; } continue; }
-  if(!cur) continue; if(!L.trim()){ if(cur.def.length) gap=true; continue; } if(gap||isHead(L)){ cur=null; continue; } cur.def.push(L); cur.li.push(i); }
+  if(!cur) continue; if(!L.trim()){ if(cur.def.length) gap=true; continue; } if(gap||isHead(L)){ cur=null; continue; }
+  { const B=fxlDefLine(L,cur); if(B===null){ lines[i]=""; continue; } if(B!==L){ lines[i]=B; } if(B.charAt(0)==="\u0005"){ const j=cur.li[cur.li.length-1]; if(j!=null){ lines[j]=lines[j].replace(/[\s.]*$/,"")+" "+B.slice(1); cur.def[cur.def.length-1]=lines[j]; } lines[i]=""; continue; } }
+  cur.def.push(lines[i]); cur.li.push(i); }
  if(opt.sub&&opt.ne) opt.ne.forEach(n=>ne.push({name:n,def:lines.slice(),li:lines.map((x,i)=>i),sub:1}));
  return {lines,ne}; }
 // the sentence-level "doesn't stack" reader: returns {x,fam,ex,with,self,src} or null
@@ -11878,11 +11929,13 @@ function uqNewFxVerdict(ne,sub,SM,P){ const fx=(sub&&sub.fx)||[], ut=[], dps=[],
 function uqNeDefRw(L,names){ (names||[]).forEach(nm=>{ const X="\\[\\s*"+uqReEsc(nm)+"\\s*\\]";
   L=L.replace(new RegExp(`(^|[.;!]\\s*)(?:the\\s+)?${X}(?:\\s+(?:effect|status|debuff|mark))?\\s*(?::\\s*|[-–—]\\s+|\\s+(?=(?:slows?|stuns?|freezes?|deals?|makes?|forces?|causes?|reduces?|increases?|prevents?|stops?|pulls?|pushes?|marks?|appl(?:y|ies)|inflicts?|lasts?|halts?|immobili[sz]es?|damages?|burns?|drains?|lowers?|decreases?|weakens?|will|does)\\b))`,"gi"),(a,p)=>p);
   L=L.replace(new RegExp(`\\b(enem(?:y|ies)|targets?|foes?|they|those)\\s+(?:that\\s+(?:are|is|have\\s+been)\\s+|who\\s+(?:are|is)\\s+|which\\s+(?:are|is)\\s+)?(?:afflicted|inflicted|affected|marked|hit|tagged|cursed|branded)\\s+(?:with|by)\\s+(?:an?\\s+|the\\s+)?${X}(?:\\s+(?:effect|status|mark|debuff))?`,"gi"),"$1");
-  L=L.replace(new RegExp(`\\b(enem(?:y|ies)|targets?|foes?)\\s+(?:with|under|holding|carrying|having|that\\s+have|who\\s+have)\\s+(?:an?\\s+|the\\s+)?${X}(?:\\s+(?:effect|status|mark|debuff))?(?:\\s+on\\s+them)?`,"gi"),"$1"); });
+  L=L.replace(new RegExp(`\\b(enem(?:y|ies)|targets?|foes?)\\s+(?:with|under|holding|carrying|having|that\\s+have|who\\s+have)\\s+(?:an?\\s+|the\\s+)?${X}(?:\\s+(?:effect|status|mark|debuff))?(?:\\s+on\\s+them)?`,"gi"),"$1");
+  L=fxlDefRw(L,X); });
  return L; }
 // plain wording for what such definitions say: a mark with its own name, "forces them to stop moving" (= stun), "each second in suspended motion" (while stunned), "slow down", proximity scaling
-function uqNeLex(s,note,marks){
- s=s.replace(/(?:,\s*)?\s*\b(?:and\s+)?(?:then\s+)?(?:also\s+)?mark(?:s|ing)?\s+(them|enemies|it|the\s+targets?|those\s+enemies|all\s+of\s+them)\s+with\s+(?:an?\s+|the\s+)?\[([^\[\]]{1,30})\](?:\s+(?:mark|sigil|seal|brand))?\s*,?\s*(?:(?:which|that|and\s+(?=(?:this|the|that|it)\s))\s*|(?=(?:this|the|that|said)\s+(?:mark|sigil|seal|brand)\b))/gi,(a,who,y)=>{ if(uqStatusNameF(y)||uqUnitName(y)) return a; const Y=uqTitleCase(y); if(marks&&!marks.includes(Y)) marks.push(Y); note("mark",Y); return ". "; });
+function uqNeLex(s,note,marks,names){
+ s=fxlLex(s,names||[]);
+ s=s.replace(/(?:,\s*)?\s*\b(?:and\s+)?(?:then\s+)?(?:also\s+)?mark(?:s|ing)?\s+(them|enemies|it|the\s+targets?|those\s+enemies|all\s+of\s+them)\s+with\s+(?:an?\s+|the\s+)?\[([^\[\]]{1,30})\](?:\s+(?:mark|sigil|seal|brand))?\s*,?\s*(?:(?:which|that|and\s+(?=(?:this|the|that|it)\s))\s*|(?=(?:this|the|that|said)\s+(?:mark|sigil|seal|brand)\b))/gi,(a,who,y)=>{ if(uqStatusNameF(y)||uqUnitName(y)||(names||[]).some(n=>n.toLowerCase()===y.trim().toLowerCase())) return a; const Y=uqTitleCase(y); if(marks&&!marks.includes(Y)) marks.push(Y); note("mark",Y); return ". "; });
  s=s.replace(/(^|[.;!]\s*)(?:this|the|that|said|each|its)\s+(?:mark|sigil|seal|brand)\s+(?:then\s+|also\s+|will\s+)?/gi,"$1");
  const WHO="(them|enemies|the\\s+enem(?:y|ies)|it|the\\s+targets?|targets?|all\\s+enemies(?:\\s+in\\s+range)?|enemies\\s+in\\s+range)";
  s=s.replace(new RegExp(`\\b(?:forces?|forcing|makes?|making|causes?|causing)\\s+${WHO}\\s+to\\s+(?:stop\\s+(?:moving|in\\s+place)|stand\\s+still|halt|freeze\\s+in\\s+place|be\\s+unable\\s+to\\s+move|not\\s+move|stay\\s+still)\\b`,"gi"),(a,w)=>"stun "+w);
@@ -11896,6 +11949,62 @@ function uqNeLex(s,note,marks){
  s=s.replace(/\b(enem(?:y|ies)|they|targets?|foes?)\s+(?:will\s+)?slow\s+down\b/gi,"$1 are slowed");
  s=s.replace(/,?\s*\b(?:the\s+)?(closer|nearer|further|farther)\s+(?:they|enemies|the\s+enem(?:y|ies)|it|targets?)\s+(?:are|is|get|gets|come|comes|move|moves|go|goes)\s+(?:to|from|towards?)\s+(?:the\s+|this\s+)?(?:units?['’]?s?\s+|unit['’]s\s+|tower['’]?s?\s+|its\s+)?(?:original\s+|own\s+|placed\s+|starting\s+|initial\s+|current\s+)?(?:position|location|spot|placement|place|body|cent(?:er|re))?/gi,(a,w)=>{ note("scale",(/closer|nearer/i.test(w)?"stronger the closer":"stronger the further")+" they are to this unit's position (proximity-scaled)"); return " "; });
  return s; }
+/* ===== v9 fxl: the Effect library, parser side (fxlLib / fxlResolve / fxlRedef / fxlLex / fxlDefRw / fxlDefLine / fxlFamOver) =====
+ state.fxLib = {"<lower-case name>": {name, def, by (the unit whose text defines it; "" when added directly), author, ts, src:"unit"|"direct",
+   fam (an admin's family override), vd (verdict snapshot {v,fam,like}), keepLib:[units whose own redefinition loses to the library], id (cloud row)}}
+ state.fxFam = {"Chaos":"stun", ...}: admin overrides of the game effects' families (uqFamOf / uqFamList read them; default = the game data).
+ A text that USES a library effect without defining it ("applies [Heavenly Decree]", "afflicts enemies with infinity", "enemies marked by [X]") gets the
+ library definition appended ("New effect: [X]" + definition), so it is read, judged and scored exactly as in the unit that wrote it (P.newFx[i].lib=1).
+ Mentions inside a "doesn't stack" sentence are not uses. A text that DEFINES an effect the library already has, differently (and is not the unit that
+ wrote it), is flagged (P.newFx[i].redef): an admin picks which wins: keep the library (this unit is then read with the library's definition) or this text
+ (the library takes it). Wiki texts ("Title · Kind · ...") are game data and are never changed by the library. */
+let _fxlV=0;
+function fxlKey(n){ return String(n||"").toLowerCase().replace(/[\[\]]/g,"").replace(/\s+/g," ").trim(); }
+function fxlLib(){ try{ if(typeof state!=="undefined"&&state){ if(state.fxLib===undefined&&typeof fxlLoad==="function") fxlLoad(); return state.fxLib||{}; } }catch(e){} return {}; }
+function fxlGet(n){ const e=fxlLib()[fxlKey(n)]; return e&&!e.del?e:null; }
+function fxlNames(){ return Object.values(fxlLib()).filter(e=>e&&e.name&&!e.del&&String(e.def||"").trim()).map(e=>e.name); }
+function fxlFamOver(n){ try{ if(typeof state==="undefined"||!state||!n) return null; fxlLib(); const F=state.fxFam||{}, k=Object.keys(F).find(x=>x.toLowerCase()===String(n).toLowerCase()); if(k&&F[k]) return F[k];
+  const e=fxlGet(n); if(e) return e.fam||(e.vd&&e.vd.fam)||null; }catch(e){} return null; }
+function fxlNorm(d){ return String(d||"").toLowerCase().replace(/^\s*(?:[-*•▪►➤→>·◦‣⁃]+|\d+[.)])\s+/gm,"").replace(/[\[\]'’"“”.,;:!()]/g," ").replace(/\s+/g," ").trim(); }
+function fxlMentionRe(nm){ return new RegExp("(?<![\\w])\\[?\\s*"+uqReEsc(nm)+"(?:e?s|['’]s|['’])?\\s*\\]?(?![\\w])","i"); }
+function fxlCleanDef(d){ return String(d||"").replace(/\r/g,"").split("\n").filter(x=>x.trim()).join("\n").trim(); }
+function fxlResolve(s,unit,note){ const E=Object.values(fxlLib()).filter(e=>e&&e.name&&!e.del&&String(e.def||"").trim()); if(!E.length) return {s,lib:[]};
+ const defd=new Set(), lines=s.split("\n"); lines.forEach((ln,i)=>{ const m=ln.match(UQ_NE_HEAD), h=m&&uqNeName(m[1],lines,i); if(h) defd.add(fxlKey(uqTitleCase(h.name))); });
+ const names=E.map(e=>e.name), used=[]; let add="", scan=uqNoStackScan(s,names).s; // "[Frost] can't stack with [X]" names X without using it
+ for(let round=0;round<4;round++){ let more=false; E.forEach(e=>{ const k=fxlKey(e.name); if(defd.has(k)||!fxlMentionRe(e.name).test(scan)) return;
+   defd.add(k); used.push(e.name); const d=fxlCleanDef(e.def); add+="\n\nNew effect: ["+e.name+"]\n"+d; scan+="\n"+uqNoStackScan(d,names).s; more=true; }); if(!more) break; }
+ used.forEach(n=>note("libfx",n));
+ return {s:add?s.replace(/\s+$/,"")+add:s,lib:used}; }
+function fxlRedef(n,L,unit,note){ const e=fxlGet(n.name); if(!e||!String(e.def||"").trim()) return; const un=unit&&unit.name||"";
+ if(fxlNorm(e.def)===fxlNorm(n.def.join("\n"))||(e.by&&e.by===un)) return; // same text, or the unit that wrote it (the library follows its text)
+ n.redef={by:e.by||"",author:e.author||"",def:e.def};
+ if((e.keepLib||[]).includes(un)&&n.li.length){ n.redef.kept=1; const D=fxlCleanDef(e.def).split("\n"); n.li.forEach((i,k)=>{ L[i]=k===0?D.join("\n"):""; }); n.def=D; } // the library wins
+ else note("redef",n.name); }
+// a definition line: bullets / numbers off; "Duration: 5s" / "lasts 5s" joins the line above; "Type: Stun" is a label; "Stackable: No" = it doesn't stack
+function fxlDefLine(L,cur){ let t=String(L).replace(/^\s*(?:[-*•▪►➤→>·◦‣⁃]+|\d+[.)])\s+/,""), m;
+ if((m=t.match(/^\s*(?:duration|lasts?(?:\s+for)?|length)\s*[:\-–—]?\s*(\d+(?:\.\d+)?)\s*(?:s|secs?|seconds?)\b\.?\s*$/i))) return "\u0005for "+m[1]+"s";
+ if(/^\s*(?:type|category|family|kind|class)\s*[:\-–—]/i.test(t)) return null;
+ if(/^\s*(?:stack(?:s|able|ing)?)\s*[:\-–—]\s*(?:no|false|none|never|x|not\s+stackable|unstackable)\b/i.test(t)) return "["+cur.name+"] is unstackable";
+ if(/^\s*(?:stack(?:s|able|ing)?)\s*[:\-–—]\s*(?:yes|true)\b/i.test(t)) return null;
+ return t.replace(/^\s*(?:effect|description|desc|what\s+it\s+does|details?)\s*[:\-–—]\s*/i,""); }
+const FXL_MK="(?:\\s+(?:sigil|mark|seal|brand|curse|effect|status|debuff|stigma))?";
+const FXL_HOLD="(?:bearing|carrying|wearing|stricken\\s+(?:by|with)|struck\\s+by|suffering\\s+(?:from|under)|under\\s+(?:the\\s+)?(?:effects?|influence|spell|weight)\\s+of|caught\\s+(?:in|by)|touched\\s+by|plagued\\s+by|gripped\\s+by)";
+// inside a definition: more ways of naming whoever holds X ("enemies bearing the [X] sigil", "[X]'s victims", "holders of [X]", "while under [X],")
+function fxlDefRw(L,X){
+ L=L.replace(new RegExp(`\\b(enem(?:y|ies)|targets?|foes?|they|those)\\s+(?:that\\s+are\\s+|who\\s+are\\s+|which\\s+are\\s+)?(?:${FXL_HOLD}|afflicted\\s+by|marked\\s+by|inflicted\\s+by)\\s+(?:an?\\s+|the\\s+)?${X}${FXL_MK}`,"gi"),"$1");
+ L=L.replace(new RegExp(`(?:the\\s+)?${X}\\s*(?:['’]s)?\\s+(?:holders?|bearers?|victims?|carriers?)\\b`,"gi"),"enemies");
+ L=L.replace(new RegExp(`\\b(?:the\\s+)?(?:holders?|bearers?|victims?|carriers?)\\s+of\\s+(?:an?\\s+|the\\s+)?${X}${FXL_MK}`,"gi"),"enemies");
+ L=L.replace(new RegExp(`\\b(?:anyone|anything|whoever|any\\s+enemy|every\\s+enemy|each\\s+enemy)\\s+(?:that\\s+|who\\s+)?(?:holds?|bears?|carries?|has)\\s+(?:an?\\s+|the\\s+)?${X}${FXL_MK}`,"gi"),"enemies");
+ L=L.replace(new RegExp(`\\bwhile\\s+(?:under\\s+|affected\\s+by\\s+|marked\\s+(?:by|with)\\s+)?(?:an?\\s+|the\\s+)?${X}${FXL_MK}(?:\\s+(?:lasts|is\\s+active|is\\s+on\\s+them|holds))?\\s*,\\s*`,"gi"),"");
+ return L; }
+// anywhere (not wiki): holders and appliers written literarily -> the plain wording ("enemies with [X]", "applies [X] to enemies")
+function fxlLex(s,names){ const X="(\\[[^\\[\\]\\n]{1,40}\\])", WHO="(them|enemies|targets|foes|all\\s+enemies(?:\\s+in\\s+range)?|enemies\\s+in\\s+range|the\\s+enem(?:y|ies)|every\\s+enemy)";
+ s=s.replace(new RegExp(`\\b(?:brands?|branding|stamps?|stamping|sears?|searing|engraves?|engraving)\\s+${WHO}\\s+with\\s+(?:an?\\s+|the\\s+)?${X}${FXL_MK}`,"gi"),"applies $2 to $1");
+ s=s.replace(new RegExp(`\\b(?:places?|placing|puts?|putting|lays?|laying|casts?|casting|bestows?|bestowing|imposes?|imposing|stamps?|brands?|leaves?|leaving)\\s+(?:an?\\s+|the\\s+)?${X}${FXL_MK}\\s+(?:on|upon|onto|over)\\s+${WHO}`,"gi"),"applies $1 to $2");
+ s=s.replace(new RegExp(`\\b(?:puts?|putting|places?|placing|leaves?|leaving|sends?|sending|plunges?|plunging|throws?|throwing)\\s+${WHO}\\s+(?:under|into|in\\s+a\\s+state\\s+of|suffering\\s+(?:from|under)|afflicted\\s+(?:with|by)|inflicted\\s+with)\\s+(?:an?\\s+|the\\s+)?${X}${FXL_MK}`,"gi"),"applies $2 to $1");
+ s=s.replace(new RegExp(`\\b(enem(?:y|ies)|targets?|foes?|those)\\s+(?:that\\s+are\\s+|who\\s+are\\s+|which\\s+are\\s+)?${FXL_HOLD}\\s+(?:an?\\s+|the\\s+)?${X}${FXL_MK}`,"gi"),"$1 with $2");
+ (names||[]).forEach(nm=>{ const N="\\[\\s*"+uqReEsc(nm)+"\\s*\\]"; s=s.replace(new RegExp(`\\bmark(?:s|ing)?\\s+${WHO}\\s+with\\s+(?:an?\\s+|the\\s+)?(${N})${FXL_MK}`,"gi"),"applies $2 to $1"); });
+ return s; }
 function uqAbstract(text,unit,opt){ opt=opt||{}; const notes=[], note=(k,v)=>{ v=String(v||"").replace(/\s+/g," ").trim(); if(v&&!notes.some(n=>n.k===k&&n.v===v)) notes.push({k,v}); };
  let s=String(text||"").replace(/\r/g,"");
  if(!s.trim()) return {text:s,notes};
@@ -11907,12 +12016,14 @@ function uqAbstract(text,unit,opt){ opt=opt||{}; const notes=[], note=(k,v)=>{ v
  s=s.replace(/\*\*|__|~~/g,"").replace(/^[ \t]*#{1,6}[ \t]+/gm,""); // v8.2 Discord markdown: **bold**, __underline__, ~~strike~~, "## Heading"
  let NEW=[], NSK=[], NEN=[], MARKS=[];
  if(!wiki){ // ---- v8.6 new effects ("New effect: [X]" + its definition beneath) and non-stacking clauses (uqNewFxScan / uqNoStackScan)
-  const R=uqNewFxScan(s,opt); NEW=R.ne; NEN=NEW.map(n=>n.name); let L=R.lines; NEW.forEach(n=>{ if(!n.sub) note("neweff",n.name); n.defRaw=n.def.join("\n"); });
-  if(NEN.length) L=L.map(line=>{ NEN.forEach(nm=>{ const re=uqReEsc(nm); line=line.replace(new RegExp("\\[\\s*"+re+"\\s*\\]","gi"),"["+nm+"]").replace(new RegExp("(?<![\\w\\[])"+re+"(?![\\w\\]])","gi"),"["+nm+"]"); }); return line; });
-  L=L.map(line=>{ const q=uqNoStackScan(line,NEN); q.ns.forEach(x=>{ NSK.push(x); note("nostack",x.src); }); return q.s; });
+  const FL=opt.sub?{s,lib:[]}:fxlResolve(s,unit,note); s=FL.s; // v9 fxl: effects this text uses from the Effect library (their definition is appended)
+  const R=uqNewFxScan(s,opt); NEW=R.ne; NEN=NEW.map(n=>n.name); let L=R.lines; NEW.forEach(n=>{ if(!n.sub&&FL.lib.includes(n.name)) n.lib=1; else if(!n.sub){ note("neweff",n.name); fxlRedef(n,L,unit,note); } n.defRaw=n.def.join("\n"); });
+  if(NEN.length) L=L.map(line=>{ NEN.forEach(nm=>{ const re=uqReEsc(nm); line=line.replace(new RegExp("\\[\\s*"+re+"(?:e?s|['’]s)?\\s*\\](?:['’]s\\b|['’](?!\\w))?","gi"),"["+nm+"]").replace(new RegExp("(?<![\\w\\[])"+re+"(?:e?s|['’]s|['’])?(?![\\w\\]])","gi"),"["+nm+"]"); }); return line; });
+  const NSN=NEN.concat(fxlNames().filter(n=>!NEN.includes(n)));
+  L=L.map(line=>{ const q=uqNoStackScan(line,NSN); q.ns.forEach(x=>{ NSK.push(x); note("nostack",x.src); }); return q.s; });
   const inDef=new Set(); NEW.forEach(n=>n.li.forEach(i=>inDef.add(i)));
-  L=L.map((line,i)=>inDef.has(i)?uqNeDefRw(line,NEN):line); s=L.join("\n");
-  s=uqNeLex(s,note,MARKS); }
+  L=L.map((line,i)=>inDef.has(i)?line.split("\n").map(x=>uqNeDefRw(x,NEN)).join("\n"):line); s=L.join("\n");
+  s=uqNeLex(s,note,MARKS,NEN); }
  else { const q=uqNoStackScan(s,[]); s=q.s; q.ns.forEach(x=>{ NSK.push(x); note("nostack",x.src); }); }
  if(!wiki){ // ---- line structure: headings, labels, titles, bullets
   const SA=unit?uqSelfAliases(unit):null, isSelfW=w=>{ const k=String(w||"").toLowerCase().replace(/[^a-z0-9]/g,"").replace(/s$/,""); return !!SA&&(SA.strict.has(k)||SA.words.has(k)||SA.baseKey===k||SA.strict.has(k+"s")); };
@@ -11996,7 +12107,7 @@ function uqAbstract(text,unit,opt){ opt=opt||{}; const notes=[], note=(k,v)=>{ v
  return {text:s,notes,newFx:NEW.filter(n=>!n.sub),neNames:NEN,noStack:NSK,marks:MARKS}; }
 /* ===== v8.2 ABSTRACT INTENT end ===== */
 function uqParse(text,unit,picks,popt){ popt=popt||{}; const src0=String(text||""); if(!src0.trim()) return {title:"",kind:"",clauses:[],fx:[],unparsed:[],unknown:[],stats:{n:0,full:0,part:0,none:0},intent:[],notes:[]};
- const ck=src0+"\u0001"+(unit&&unit.name||"")+"\u0001"+((state.units||[]).length)+"\u0001"+(picks?JSON.stringify(picks):"")+(popt.sub?"\u0001sub:"+(popt.ne||[]).join("|"):""); if(_uqCache.has(ck)) return _uqCache.get(ck);
+ const ck=src0+"\u0001"+(unit&&unit.name||"")+"\u0001"+((state.units||[]).length)+"\u0001"+(picks?JSON.stringify(picks):"")+(popt.sub?"\u0001sub:"+(popt.ne||[]).join("|"):"")+"\u0001fx"+_fxlV; if(_uqCache.has(ck)) return _uqCache.get(ck);
  const AB=uqAbstract(src0,unit,popt.sub?{sub:1,ne:popt.ne}:null), srcA=AB.text; // v8.2 headings / own name / elements / references / flavour notes (uqAbstract)
  const IR=intentRewrite(uqUpgNorm(srcA),{mode:"uq",picks:picks||{}}); // v7.3: the owner's wording (amplify, dampen, double, "a 30% boost"...) -> the plain wording read below
  const self=unit&&unit.name?normUnitName(unit.name):null;
@@ -12611,7 +12722,7 @@ R(/\b(?:deal|deals)\s+damage\s+to\s+all\s+enemies\s+equal\s+to\s+§[VN]\d+§|\b(
  { const fc=fxAll.find(f=>f.t==="form"&&f.step==="count"); if(fc) fxAll.forEach(f=>{ if(f.t==="form"&&f.step==="stage"&&f.i+1===fc.n) f.toFinal=1; }); } // v8.4 the last stage leads to the final form
  const out={title,kind,clauses,fx:fxAll,unparsed,unknown,stats,intent:IR.items,notes:AB.notes,neNames:AB.neNames||[],noStack:AB.noStack||[],newFx:[]};
  if((AB.neNames||[]).length) fxAll.forEach(f=>{ if(f.t==="status"&&AB.neNames.includes(f.name)) f.neu=1; });
- if(!popt.sub) (AB.newFx||[]).forEach(n=>{ let sub=null, SM=null; try{ sub=uqParse(n.defRaw,unit,picks,{sub:1,ne:AB.neNames}); SM=uqModel(sub,unit); }catch(e){} const ne={name:n.name,names:AB.neNames,marks:AB.marks||[],def:n.defRaw,sub}; ne.vd=uqNewFxVerdict(ne,sub,SM,out);
+ if(!popt.sub) (AB.newFx||[]).forEach(n=>{ let sub=null, SM=null; try{ sub=uqParse(n.defRaw,unit,picks,{sub:1,ne:AB.neNames}); SM=uqModel(sub,unit); }catch(e){} const ne={name:n.name,names:AB.neNames,marks:AB.marks||[],def:n.defRaw,sub,lib:n.lib||0,redef:n.redef||null,unit:unit&&unit.name||""}; ne.vd=uqNewFxVerdict(ne,sub,SM,out);
   ne.on=fxAll.find(f=>f.t==="status"&&f.name===n.name&&f.tgt!=="allies")||null; out.newFx.push(ne); }); // v8.6 // v8.2 notes: titles, labels, own-name mentions, references, scaling / flavour notes
  if(_uqCache.size>400) _uqCache.delete(_uqCache.keys().next().value); _uqCache.set(ck,out); return out; }
 /* ===== uqEffects -> scoring inputs =====
@@ -12925,7 +13036,10 @@ function uqNewFxRows(P){ const rows=[], NE=(P&&P.newFx)||[], NS=(P&&P.noStack)||
   ((sub.notes||[]).filter(n=>n.k==="scale")).forEach(n=>what.push(esc(n.v)));
   const on=ne.on?uqWhoOf(ne.on).toLowerCase():(sub.fx||[]).some(f=>f.t==="dmg"&&/^(?:range|all|aoe)$/.test(f.tgt||""))?"all enemies in range":"the enemies it hits";
   const fam=vd.fam&&UQ_FAM_L[vd.fam], dpsL=(vd.dps||[]).length?" · DPS: "+esc(vd.dps.join(" + ")):"";
-  rows.push(`<li class="uq-ne"><b class="uq-kd uq-kd-n" style="color:#fda4af" title="A status effect this ability invents: its definition is read on its own">New effect</b> ${st(ne.name)}: <b>${esc(vd.v||"")}</b>${vd.like?` — works like ${st(vd.like)}${fam?" ("+esc(fam)+"-type)":""}`:""} <span class="uq-tr">— on ${esc(on)}</span>${what.length?`<br><small>what it does: ${what.join(", ")}${(ne.marks||[]).length?" (via the mark "+ne.marks.map(st).join(", ")+")":""}</small>`:""}${dpsL?`<br><small>${dpsL.slice(3)}</small>`:""}</li>`); });
+  const adm=typeof isAdmin==="function"&&isAdmin(), rd=ne.redef, lk=adm?` <button type="button" class="fxl-lk" data-fxl-open="${esc(ne.name)}">Effect library ›</button>`:"";
+  const libL=ne.lib?`<br><small class="fxl-src">From the Effect library${(()=>{ const e=typeof fxlGet==="function"&&fxlGet(ne.name); return e&&e.by?" (defined by "+esc(e.by)+")":""; })()}: this text names it, so its definition is read here.</small>`:"";
+  const rdL=rd?(rd.kept?`<br><small class="fxl-src">Redefines ${st(ne.name)}: the library's definition wins for this unit (its own is not read).</small>`:`<div class="fxl-rdrow"><small>Redefines ${st(ne.name)}: the library has “${esc(String(rd.def).length>140?String(rd.def).slice(0,138)+"…":rd.def)}”${rd.by?" (from "+esc(rd.by)+")":""}. This text's own definition is read for now. Which wins?</small>${adm&&ne.unit?`<span class="fxl-btns"><button type="button" class="btn" data-fxl-win="lib" data-fxl-n="${esc(ne.name)}" data-fxl-u="${esc(ne.unit)}">Keep the library's</button><button type="button" class="btn" data-fxl-win="own" data-fxl-n="${esc(ne.name)}" data-fxl-u="${esc(ne.unit)}" data-fxl-d="${esc(ne.def)}">Use this one</button></span>`:""}</div>`):"";
+  rows.push(`<li class="uq-ne"><b class="uq-kd uq-kd-n" style="color:#fda4af" title="${ne.lib?"A new effect from the Effect library: this text names it, so its saved definition is read":"A status effect this ability invents: its definition is read on its own"}">${ne.lib?"Library effect":"New effect"}</b> ${st(ne.name)}: <b>${esc(vd.v||"")}</b>${vd.like?` — works like ${st(vd.like)}${fam?" ("+esc(fam)+"-type)":""}`:""} <span class="uq-tr">— on ${esc(on)}</span>${what.length?`<br><small>what it does: ${what.join(", ")}${(ne.marks||[]).length?" (via the mark "+ne.marks.map(st).join(", ")+")":""}</small>`:""}${dpsL?`<br><small>${dpsL.slice(3)}</small>`:""}${libL}${rdL}${lk}</li>`); });
  NS.forEach(ns=>{ const xN=ns.x||ns.pre||(NE.length===1?NE[0].name:null), xE=xN&&nm(xN), selfFam=ns.fam.length&&!xN?ns.fam[0]:null;
   const xF=xE?xE.vd&&xE.vd.fam:xN?uqFamOf(xN):selfFam, X=xN?st(xN):selfFam?"this "+esc(UQ_FAM_L[selfFam]):"this effect", parts=[];
   ns.with.forEach(y=>{ const yF=uqFamOf(y); parts.push(yF&&xF&&yF===xF?`${X} is ${esc(UQ_FAM_L[xF])}-type like ${st(y)}, so it can't overlap ${st(y)} on the same enemy`:`${X} won't overlap ${st(y)} on the same enemy`); });
@@ -13254,6 +13368,151 @@ function rwBlockHTML(D,ro){ // changed values: yellow when it's a buff (more ATK
  const cell=(v,old,k)=>{ const ch=Math.abs(v-old)>1e-9*Math.max(1,Math.abs(old)); const up=k==="spa"?v<old:v>old; return `<span class="${ch?(up?"rw-buff":"rw-nerf"):""}">${k==="spa"?+v.toFixed(2):k==="atk"?expRound(v,ro).toLocaleString("en-GB"):dpsExact(v)}</span>`; };
  const P=rwPlChanged(D)?D[0]:null; // placement limit changed: show the field total too (DPS × placements on the field)
  return `<div class="rw-block"><div><b>ATK</b> = {${D.map(r=>cell(r.na,r.atk,"atk")).join(", ")}}</div><div><b>SPA</b> = {${D.map(r=>cell(r.ns,r.spa,"spa")).join(", ")}}</div><div><b>DPS</b> = {${D.map(r=>cell(r.d1,r.d0,"dps")).join(", ")}}</div>${P?`<div><b>Team DPS</b> <small class="rw-plx">(placements ${P.pl0} → ${P.pl1}${P.e1===1&&P.pl1>1?", trait keeps 1 on the field":""})</small> = {${D.map(r=>cell(r.t1,r.t0,"dps")).join(", ")}}</div>`:""}</div>`; }
+/* ===== v9 fxl: the Effect library, app side (storage, cloud sync, team conflicts, the library page) =====
+ Storage: state.fxLib / state.fxFam (see the parser-side comment above uqAbstract), saved on this device under FXL_KEY and mirrored in the shared
+ admin_changes table: kind "effect" (unit "effect:<Name>", data = the entry) and kind "fxfam" (unit "fxfam:<Effect>", data {n,fam}). A deleted effect
+ is kept with del:1 (so the text that defines it does not add it back) until that text's definition changes. Local first: a failed upload keeps the
+ entry (no id) and cloudMigrateLocal uploads it on the next sign-in. fxlSync() adds every new effect defined in a rework's unique text. */
+const FXL_KEY="awtd_fxlib_v1";
+function fxlLoad(){ let d=null; try{ d=JSON.parse(localStorage.getItem(FXL_KEY)||"null"); }catch(e){} state.fxLib=(d&&d.lib)||{}; state.fxFam=(d&&d.fam)||{}; state.fxFamPend=(d&&d.pend)||{}; }
+function fxlSave(){ try{ localStorage.setItem(FXL_KEY,JSON.stringify({lib:state.fxLib||{},fam:state.fxFam||{},pend:state.fxFamPend||{}})); }catch(e){} }
+function fxlBump(){ _fxlV++; try{ _uqCache.clear(); }catch(e){} try{ _uqReal.clear(); }catch(e){} try{ _objCache={sig:null,map:null}; _lbCache=null; invalidateLeaderboard(); }catch(e){} try{ _wiCache.clear(); _confCache.clear(); }catch(e){} fxlSave(); }
+function fxlRowKey(e){ return "effect:"+e.name; }
+async function fxlPut(e){ fxlSave(); if(typeof isAdmin!=="function"||!isAdmin()) return false; const ok=await cloudUpsert("effect",fxlRowKey(e),e); fxlSave(); return ok; }
+async function fxlPutFam(n,fam){ state.fxFam=state.fxFam||{}; state.fxFamPend=state.fxFamPend||{}; if(fam) state.fxFam[n]=fam; else delete state.fxFam[n]; state.fxFamPend[n]=fam||"-"; fxlBump();
+ if(!isAdmin()) return; const ok=fam?await cloudUpsert("fxfam","fxfam:"+n,{n,fam}):await cloudRemoveKind("fxfam","fxfam:"+n); if(ok){ delete state.fxFamPend[n]; fxlSave(); } }
+function fxlFromRows(rows){ fxlLib(); const L={}, F={}; (rows||[]).forEach(x=>{ const d=x.data||{}; if(x.kind==="effect"&&d.name) L[fxlKey(d.name)]=Object.assign({},d,{id:x.id,author:d.author||x.author||""}); else if(x.kind==="fxfam"&&d.n&&d.fam) F[d.n]=d.fam; });
+ const cur=state.fxLib||{}; Object.keys(cur).forEach(k=>{ const e=cur[k]; if(e&&(!e.id||_cloudDirty.has(fxlRowKey(e)))) L[k]=e; });
+ const pend=state.fxFamPend||{}; Object.keys(pend).forEach(n=>{ if(pend[n]==="-") delete F[n]; else F[n]=pend[n]; });
+ if(JSON.stringify(L)!==JSON.stringify(cur)||JSON.stringify(F)!==JSON.stringify(state.fxFam||{})){ state.fxLib=L; state.fxFam=F; fxlBump(); const ov=document.querySelector(".fxl-ov"); if(ov&&ov._draw&&!ov.querySelector(":focus")) ov._draw(); }
+ setTimeout(()=>{ try{ fxlSync(); }catch(e){} },0); }
+async function fxlMigrate(){ let n=0; for(const e of Object.values(state.fxLib||{})) if(e&&e.name&&!e.id){ if(await cloudUpsert("effect",fxlRowKey(e),e)) n++; }
+ for(const [k,v] of Object.entries(state.fxFamPend||{})){ const ok=v==="-"?await cloudRemoveKind("fxfam","fxfam:"+k):await cloudUpsert("fxfam","fxfam:"+k,{n:k,fam:v}); if(ok){ delete state.fxFamPend[k]; n++; } } fxlSave(); return n; }
+// the new effects a text defines: [{name, def}] (game effects' names are not new effects)
+function fxlDefsIn(t){ t=String(t||"").replace(/\r/g,"").replace(/\*\*|__|~~/g,""); if(!/\bnew\b|introduc/i.test(t)||/\s·\s/.test(t)) return []; let R; try{ R=uqNewFxScan(t,{}); }catch(e){ return []; }
+ return R.ne.filter(n=>n.def.length&&!uqStatusNameF(n.name)).map(n=>({name:n.name,def:fxlCleanDef(n.def.join("\n"))})); }
+function fxlAllRw(){ return Object.assign({},(typeof ADMIN_SHARED!=="undefined"&&ADMIN_SHARED.reworks)||{},state.reworks||{}); }
+function fxlAnalyse(name,def,by){ const u={name:by||"Effect library"}; let P=null, M=null; try{ P=uqParse("New effect: ["+name+"]\n"+fxlCleanDef(def),u); M=uqModel(P,u); }catch(e){}
+ const ne=P&&(P.newFx||[]).find(e=>fxlKey(e.name)===fxlKey(name))||null; return {P,M,ne,vd:ne&&ne.vd||null,ns:P?P.noStack.filter(n=>!n.x||fxlKey(n.x)===fxlKey(name)):[]}; }
+function fxlSnap(e){ const A=fxlAnalyse(e.name,e.def,e.by); const v=A.vd||{}; e.vd={v:v.v||"",fam:v.fam||null,like:v.like||null,dps:!!v.dpsReal};
+ e.ns=A.ns.map(n=>({fam:n.fam,with:n.with,ex:n.ex,self:!!n.self}));
+ e.fx=((A.ne&&A.ne.sub&&A.ne.sub.fx)||[]).filter(f=>!(f.t==="status"&&fxlKey(f.name)===fxlKey(e.name))).map(f=>{ try{ return String(uqSayOf(f)).replace(/<[^>]+>/g,""); }catch(x){ return f.t; } }).slice(0,8); return A; }
+let _fxlSyncT=0; function fxlSyncSoon(){ clearTimeout(_fxlSyncT); _fxlSyncT=setTimeout(()=>{ try{ fxlSync(); }catch(e){ console.warn(e); } },900); }
+function fxlSync(){ if(typeof isAdmin!=="function"||!isAdmin()) return 0; fxlLib(); state.fxLib=state.fxLib||{}; let n=0; const me=adminUser();
+ Object.entries(fxlAllRw()).forEach(([un,rw])=>{ if(!rw||typeof rw!=="object") return; fxlDefsIn(rw.uniq).forEach(d=>{ const k=fxlKey(d.name); let e=state.fxLib[k];
+   if(!e){ e=state.fxLib[k]={name:d.name,def:d.def,by:un,author:rw.by||me,ts:Date.now(),src:"unit"}; }
+   else if(e.by===un&&fxlNorm(e.def)!==fxlNorm(d.def)){ e.def=d.def; e.ts=Date.now(); e.author=rw.by||e.author||me; delete e.del; } // the unit that wrote it edited its text
+   else return;
+   fxlSnap(e); fxlPut(e); n++; }); });
+ if(n) fxlBump(); return n; }
+// which units define / use / redefine an effect (rework texts), and game texts that merely name it
+function fxlUses(name){ const out=[], k=fxlKey(name), e=(state.fxLib||{})[k], re=fxlMentionRe(name);
+ Object.entries(fxlAllRw()).forEach(([un,rw])=>{ const t=String(rw&&rw.uniq||""); if(!t.trim()) return; const d=fxlDefsIn(t).find(x=>fxlKey(x.name)===k);
+  if(d){ const diff=e&&!e.del&&e.by!==un&&fxlNorm(e.def)!==fxlNorm(d.def); out.push({unit:un,how:diff?((e.keepLib||[]).includes(un)?"redefines (library wins)":"redefines"):"defines",def:d.def,src:"rework"}); return; }
+  let sc=t; try{ sc=uqNoStackScan(t,[name]).s; }catch(e2){} if(re.test(sc)) out.push({unit:un,how:"uses",src:"rework"}); });
+ try{ Object.keys(UQ_DATA).forEach(un=>{ if(re.test(String(UQ_DATA[un].w||""))) out.push({unit:un,how:"named in its game text (not read from the library)",src:"wiki"}); }); }catch(e3){}
+ return out; }
+// the admin's choice when a text redefines a library effect: "lib" = the library wins for that unit; "own" = the library takes that unit's text
+async function fxlWin(name,unit,how,def){ const e=fxlGet(name); if(!e||!isAdmin()) return; e.keepLib=(e.keepLib||[]).filter(x=>x!==unit);
+ if(how==="lib") e.keepLib.push(unit); else { e.def=fxlCleanDef(def||e.def); e.by=unit; e.author=adminUser(); e.ts=Date.now(); fxlSnap(e); }
+ fxlBump(); showToast(how==="lib"?"["+e.name+"]: the library's definition wins for "+unit:"["+e.name+"]: the library now uses "+unit+"'s definition"); fxlRedraw(); await fxlPut(e); }
+function fxlRedraw(){ try{ const ov=document.querySelector(".fxl-ov"); if(ov&&ov._draw) ov._draw(); const pf=document.querySelector(".pf-ov"); if(pf){ if(pf._redrawAdmin) pf._redrawAdmin(); if(pf._drawLab) pf._drawLab(); } else if(!ov) renderContent(false); }catch(e){} }
+
+/* ===== fxlTeamConflicts(units): team-level non-stacking. STABLE API (v9.0) — the Team Builder calls it; keep the shape.
+ units: an array of unit objects (state.units items), unit names, or {u, text} (text = a unique / rework text to read instead of the unit's own).
+ Each unit's effects come from its game passives (unitPassives) and its unique (the rework draft's when one is written, else the wiki text), read with
+ uqParse, so new effects and Effect-library effects count. Returns [] or a list of overlaps, largest loss first:
+   {a, b      unit names: b's effect y is the one wasted (it can't land, or does nothing, while a's x holds the enemy)
+    x, y      effect names (equal for a self-overlap)
+    fam       the shared family ("stun" | "slow" | "displace" | "dot" | "debuff") or null
+    kind      "self":   both apply the same effect and it doesn't stack with itself (written rule, a game effect marked [Unstackable], or a stun-type)
+              "rule":   a written non-stacking rule on x covers y ("[X] can't stack with another form of stun" / "with [Y]")
+              "family": two different stun-type effects (an enemy already stopped can't be stopped more)
+    upA, upB  estimated uptimes (0..1) of x and y on one enemy
+    lost      uptime lost = upA × upB (the share of time both would hold the same enemy, when one of them is wasted)
+    lostDps   true when the wasted effect also carries damage (e.g. a new effect's per-second damage while stopped), lost with it
+    why}      one plain sentence
+ Reads state only, changes nothing, never throws. */
+function fxlUnitFx(it){ const u=it&&it.u?it.u:typeof it==="string"?(state.units||[]).find(x=>x.name===it||normUnitName(x.name)===normUnitName(it)):it; if(!u||!u.name) return null;
+ const out=new Map(), add=(name,o)=>{ if(!name) return; const k=fxlKey(name), cur=out.get(k); if(!cur||o.up>cur.up) out.set(k,Object.assign({name,fam:null,up:0.5,dps:false,ns:[],unstack:false,src:""},cur||{},o)); };
+ const upOf=desc=>{ const d=String(desc||""); if(/indefinite/i.test(d)) return 1; const a=d.match(/for\s+(\d+(?:\.\d+)?)\s*s/i), c=d.match(/CD:\s*(\d+(?:\.\d+)?)\s*s/i); if(a&&c) return Math.min(1,+a[1]/Math.max(+a[1],+c[1])); return 0.5; };
+ try{ unitPassives(u).forEach(n=>{ const f=uqFamOf(n); if(!f) return; const q=PASSIVE_DEFAULTS[n]||{}; add(n,{fam:f,up:upOf(q.desc),unstack:/unstackable|not\s+stackable/i.test(q.desc||""),src:"passive"}); }); }catch(e){}
+ let text=it&&it.text; if(text==null){ try{ const rw=(state.reworks||{})[u.name]||((typeof ADMIN_SHARED!=="undefined"&&ADMIN_SHARED.reworks)||{})[u.name]; if(rw&&String(rw.uniq||"").trim()&&rwWritten(u)) text=rw.uniq; else { const d=uqFor(u); text=d&&d.w||""; } }catch(e){ text=""; } }
+ if(String(text||"").trim()){ let P=null; try{ P=uqParse(text,u); }catch(e){} if(P){ const NE=P.newFx||[], nsOf=n=>(P.noStack||[]).filter(r=>r.x?fxlKey(r.x)===fxlKey(n):NE.length===1&&fxlKey(NE[0].name)===fxlKey(n));
+   const per=f=>{ const t=f&&f.trig||{}; return t.t==="every"&&t.T?t.T:f&&f.cd?f.cd:null; };
+   NE.forEach(ne=>{ const sub=ne.sub||{}, cc=(sub.fx||[]).find(f=>f.t==="cc"&&f.dur), on=(P.fx||[]).find(f=>f.t==="status"&&f.name===ne.name), T=per(on), D=cc&&isFinite(cc.dur)?cc.dur:null;
+    add(ne.name,{fam:uqFamOf(ne.name)||ne.vd&&ne.vd.fam||null,up:D&&T?Math.min(1,D/Math.max(D,T)):D?0.8:0.5,dps:!!(ne.vd&&ne.vd.dpsReal),ns:nsOf(ne.name),unstack:nsOf(ne.name).some(r=>r.self),src:ne.lib?"library":"new effect"}); });
+   (P.fx||[]).forEach(f=>{ if(f.t==="status"&&!NE.some(e=>e.name===f.name)){ const fm=uqFamOf(f.name); if(fm){ const q=PASSIVE_DEFAULTS[f.name]||{}; add(f.name,{fam:fm,up:upOf(q.desc),unstack:/unstackable|not\s+stackable/i.test(q.desc||""),ns:nsOf(f.name),src:"unique"}); } }
+    else if(f.t==="cc"&&!NE.some(ne=>((ne.sub||{}).fx||[]).some(g=>g.t==="cc"&&g.k===f.k))){ const nm={stun:"Stun",freeze:"Freeze",timestop:"Timestop",slow:"Slow",knockback:"Knockback"}[f.k]; if(!nm||out.has(fxlKey(nm))) return; const T=per(f), D=f.dur&&isFinite(f.dur)?f.dur:null; add(nm,{fam:uqFamOf(nm),up:D&&T?Math.min(1,D/Math.max(D,T)):0.5,src:"unique"}); } }); } }
+ return {u,fx:[...out.values()]}; }
+function fxlTeamConflicts(units){ const out=[]; try{ const T=(units||[]).map(fxlUnitFx).filter(Boolean), seen=new Set(), r2=x=>+(+x).toFixed(3);
+  const covers=(e,y)=>e.ns.some(r=>(r.fam||[]).includes(y.fam)||(r.with||[]).concat(r.ex||[]).some(n=>fxlKey(n)===fxlKey(y.name)));
+  for(let i=0;i<T.length;i++) for(let j=0;j<T.length;j++){ if(i===j||T[i].u.name===T[j].u.name) continue; const A=T[i], B=T[j];
+   A.fx.forEach(x=>B.fx.forEach(y=>{ let kind=null, why="";
+    if(fxlKey(x.name)===fxlKey(y.name)){ if(i>j) return; if(x.unstack||y.unstack||x.ns.some(r=>r.self)||x.fam==="stun"){ kind="self"; why=`${A.u.name} and ${B.u.name} both apply [${x.name}]; it doesn't stack, so the second one is wasted while the first holds the enemy`; } }
+    else if(covers(x,y)){ kind="rule"; why=`[${x.name}] (${A.u.name}) can't stack with [${y.name}] (${B.u.name})${x.fam&&x.fam===y.fam?": both are "+UQ_FAM_L[x.fam]+"-type":""}`; }
+    else if(x.fam==="stun"&&y.fam==="stun"&&i<j&&!covers(y,x)){ kind="family"; why=`[${x.name}] (${A.u.name}) and [${y.name}] (${B.u.name}) are both stuns: an enemy already stopped can't be stopped more`; }
+    if(!kind) return; const key=[A.u.name,B.u.name,x.name,y.name,kind].join("|"); if(seen.has(key)) return; seen.add(key);
+    out.push({a:A.u.name,b:B.u.name,x:x.name,y:y.name,fam:x.fam&&x.fam===y.fam?x.fam:(kind==="rule"?y.fam:null),kind,upA:r2(x.up),upB:r2(y.up),lost:r2(x.up*y.up),lostDps:!!y.dps,why}); })); } }catch(e){ console.warn("fxlTeamConflicts",e); }
+ return out.sort((a,b)=>b.lost-a.lost); }
+
+/* ===== the Effect library page (admin): Settings > Admin > Effect library, the command palette, and the "Effect library" link on every new-effect row ===== */
+const FXL_FAMS=[["","auto (from its definition)"],["stun","stun"],["slow","slow"],["displace","displacement"],["dot","damage-over-time"],["debuff","debuff"],["cc","crowd-control"]];
+function fxlGameList(){ const S=new Set(); try{ Object.keys(PASSIVE_DEFAULTS).forEach(n=>{ const q=PASSIVE_DEFAULTS[n]; if(q&&(q.neg||/^(?:util|vuln|dot)$/.test(q.model||""))) S.add(n); }); }catch(e){} Object.keys(UQ_CC_STATUS).concat(["Timestop"]).forEach(n=>S.add(n));
+ return [...S].filter(n=>!/^(?:random)$/i.test(n)).sort(); }
+function fxlFamDefault(n){ const F=state.fxFam; state.fxFam={}; try{ return uqFamOf(n); }catch(e){ return null; } finally{ state.fxFam=F; } }
+function fxlOpen(focus){ document.querySelectorAll(".fxl-ov").forEach(x=>x.remove()); fxlLib(); const ov=document.createElement("div"); ov.className="fxl-ov"; ov.setAttribute("role","dialog"); ov.setAttribute("aria-label","Effect library");
+ let q="", flt="all", open=focus?fxlKey(focus):null, adding=false, draft={name:"",def:""}, showDel=false; const edits={};
+ const st=x=>`<b class="uq-st">[${esc(x)}]</b>`, famL=f=>f?esc(UQ_FAM_L[f]||f):"—", when=t=>t?new Date(t).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}):"";
+ const und=(name,def,by)=>{ if(!String(def||"").trim()) return `<div class="fxl-mut">Write what it does: the reading appears here as you type.</div>`; const A=fxlAnalyse(name||"New effect",def,by); return A.P?uqUnderstoodHTML(A.P,{model:A.M}):`<div class="fxl-mut">Couldn't read this definition.</div>`; };
+ const famSel=(id,cur)=>`<select class="fxl-sel" data-fam="${esc(id)}" aria-label="Family">${FXL_FAMS.map(([v,l])=>`<option value="${v}"${(cur||"")===v?" selected":""}>${esc(v?l:id.startsWith("g:")?"as in the game data":l)}</option>`).join("")}</select>`;
+ const card=e=>{ const k=fxlKey(e.name), U=fxlUses(e.name), vd=e.vd||{}, fam=e.fam||vd.fam, isO=open===k, ed=edits[k]!=null?edits[k]:e.def, rd=U.filter(x=>/^redefines/.test(x.how));
+  const users=U.filter(x=>x.src==="rework"), defBy=e.by?`defined by <b>${esc(e.by)}</b>`:"added directly";
+  return `<div class="fxl-card${isO?" on":""}${e.del?" del":""}" data-k="${esc(k)}"><button type="button" class="fxl-hd" data-tog="${esc(k)}" aria-expanded="${isO}"><span class="fxl-nm">${st(e.name)}${e.del?` <i class="fxl-chip fxl-chip-d">deleted</i>`:""}</span><span class="fxl-chips">${fam?`<i class="fxl-chip">${famL(fam)}${e.fam?" ✎":""}</i>`:""}${vd.like?`<i class="fxl-chip">like [${esc(vd.like)}]</i>`:""}${rd.length?`<i class="fxl-chip fxl-chip-w">${rd.length} redefinition${rd.length>1?"s":""}</i>`:""}</span><small>${esc(vd.v||"not read yet")} · ${defBy} · ${users.length} unit${users.length===1?"":"s"}${e.author?" · by "+esc(e.author):""}${e.ts?" · "+when(e.ts):""}</small></button>
+   ${isO?`<div class="fxl-det"><label class="fxl-lab">Definition</label><textarea class="fxl-ta" data-def="${esc(k)}" rows="4" spellcheck="false">${esc(ed)}</textarea>
+    <div class="fxl-und" data-und="${esc(k)}">${und(e.name,ed,e.by)}</div>
+    <div class="fxl-row"><label class="fxl-lab" style="margin:0">Family</label>${famSel(k,e.fam||"")}<span class="fxl-mut">read from its definition: ${famL(vd.fam)}</span></div>
+    ${(e.ns||[]).length?`<div class="fxl-mut">Doesn't stack: ${e.ns.map(n=>[...(n.fam||[]).map(f=>"any "+esc(UQ_FAM_L[f]||f)+"-type effect"),...(n.with||[]).map(x=>"["+esc(x)+"]"),...(n.ex||[]).map(x=>"["+esc(x)+"]"),n.self?"itself from another unit":""].filter(Boolean).join(", ")).join("; ")}</div>`:""}
+    <div class="fxl-lab">Units</div>${U.length?`<ul class="fxl-uses">${U.map(x=>`<li><b>${esc(x.unit)}</b> <span class="fxl-mut">${esc(x.how)}</span>${/^redefines$/.test(x.how)?`<div class="fxl-rd"><small>Its text: “${esc(x.def.length>160?x.def.slice(0,158)+"…":x.def)}”</small><div class="fxl-btns"><button type="button" class="btn" data-fxl-win="lib" data-fxl-n="${esc(e.name)}" data-fxl-u="${esc(x.unit)}">Keep the library's</button><button type="button" class="btn" data-fxl-win="own" data-fxl-n="${esc(e.name)}" data-fxl-u="${esc(x.unit)}" data-fxl-d="${esc(x.def)}">Use ${esc(x.unit)}'s</button></div></div>`:""}</li>`).join("")}</ul>`:`<div class="fxl-mut">No unit's text uses it yet. Any unique that names it (“applies [${esc(e.name)}]”) reads this definition.</div>`}
+    <div class="fxl-btns"><button type="button" class="btn btn-accent" data-save="${esc(k)}"${fxlNorm(ed)===fxlNorm(e.def)&&!e.del?" disabled":""}>${e.del?"Restore":"Save"}</button>${e.del?"":`<button type="button" class="btn" data-del="${esc(k)}">Delete</button>`}</div></div>`:""}</div>`; };
+ const draw=()=>{ const L=Object.values(state.fxLib||{}).filter(e=>e&&e.name&&(showDel||!e.del)), G=fxlGameList(), ql=q.toLowerCase();
+  const mt=e=>!ql||(e.name+" "+e.def+" "+(e.by||"")+" "+(e.author||"")).toLowerCase().includes(ql)||fxlUses(e.name).some(x=>x.unit.toLowerCase().includes(ql));
+  const LC=L.filter(mt).sort((a,b)=>a.name.localeCompare(b.name)), GC=G.filter(n=>!ql||n.toLowerCase().includes(ql)||String((PASSIVE_DEFAULTS[n]||{}).desc||"").toLowerCase().includes(ql)), nDel=Object.values(state.fxLib||{}).filter(e=>e&&e.del).length;
+  ov.innerHTML=`<div class="fxl-top"><b>Effect library</b><span class="fxl-pill">Admin</span><span class="sp"></span><button type="button" class="btn" data-x="close" aria-label="Close">✕</button></div>
+  <div class="fxl-body"><p class="fxl-intro">New effects written in unique and rework texts (“New effect: [X]” and what it does) are saved here. Any unit whose text names one (“applies [X]”, “enemies marked by [X]”) is read with this definition, so its score includes it.</p>
+  <div class="fxl-bar"><input class="fxl-q" type="search" placeholder="Search effects, definitions or units" value="${esc(q)}" aria-label="Search the library"><div class="fxl-seg" role="tablist">${[["all","All"],["custom","New ("+L.length+")"],["game","Game ("+G.length+")"]].map(([v,l])=>`<button type="button" data-f="${v}" class="${flt===v?"on":""}" aria-pressed="${flt===v}">${l}</button>`).join("")}</div>${adding?"":`<button type="button" class="btn btn-accent" data-x="add">+ Add effect</button>`}</div>
+  ${adding?`<div class="fxl-card on fxl-add"><div class="fxl-det"><label class="fxl-lab">Name</label><input class="fxl-in" data-new="name" placeholder="e.g. Heavenly Decree" value="${esc(draft.name)}"><label class="fxl-lab">Definition</label><textarea class="fxl-ta" data-new="def" rows="4" spellcheck="false" placeholder="deal 100% of damage to all enemies in range and stop them for 5s…">${esc(draft.def)}</textarea><div class="fxl-und" data-und="__new">${und(draft.name,draft.def,"")}</div><div class="fxl-btns"><button type="button" class="btn btn-accent" data-x="create">Add to library</button><button type="button" class="btn" data-x="cancel">Cancel</button></div></div></div>`:""}
+  ${flt!=="game"?`<div class="fxl-h"><span>New effects</span>${nDel?`<label class="fxl-mut fxl-tg"><input type="checkbox" data-x="showdel"${showDel?" checked":""}> show deleted (${nDel})</label>`:""}</div>${LC.length?LC.map(card).join(""):`<div class="fxl-empty">${L.length?"Nothing matches.":"No new effects yet. They're added when a unique or rework text says “New effect: [Name]” followed by what it does, or with + Add effect."}</div>`}`:""}
+  ${flt!=="custom"?`<div class="fxl-h"><span>Game effects</span><small class="fxl-mut">built in · ${isAdmin()?"admins can change a family":"read-only"}</small></div><div class="fxl-game">${GC.map(n=>{ const q2=PASSIVE_DEFAULTS[n]||{}, f=uqFamOf(n), d0=fxlFamDefault(n), ov2=(state.fxFam||{})[n];
+    return `<div class="fxl-g"><div class="fxl-gh">${st(n)} <i class="fxl-chip">${famL(f)}</i>${ov2?`<i class="fxl-chip fxl-chip-w" title="Changed by an admin; the game data says ${esc(UQ_FAM_L[d0]||d0||"none")}">changed</i>`:""}</div><small>${esc(q2.desc||(UQ_CC_STATUS[n]?"Crowd control ("+UQ_CC_STATUS[n]+")":""))}</small>${isAdmin()?`<div class="fxl-row">${famSel("g:"+n,ov2||"")}<span class="fxl-mut">game data: ${famL(d0)}</span></div>`:""}</div>`; }).join("")||`<div class="fxl-empty">Nothing matches.</div>`}</div>`:""}</div>`;
+  wire(); };
+ const reUnd=(k,name,def,by)=>{ const box=ov.querySelector(`[data-und="${CSS.escape(k)}"]`); if(box) box.innerHTML=und(name,def,by); };
+ const wire=()=>{ const Q=s=>ov.querySelector(s), QA=s=>ov.querySelectorAll(s);
+  const qi=Q(".fxl-q"); qi.addEventListener("input",()=>{ q=qi.value; const p=qi.selectionStart; draw(); const n=Q(".fxl-q"); n.focus(); try{ n.setSelectionRange(p,p); }catch(e){} });
+  QA("[data-f]").forEach(b=>b.addEventListener("click",()=>{ flt=b.dataset.f; draw(); }));
+  QA("[data-tog]").forEach(b=>b.addEventListener("click",()=>{ open=open===b.dataset.tog?null:b.dataset.tog; draw(); }));
+  QA("[data-x]").forEach(b=>b.addEventListener(b.type==="checkbox"?"change":"click",async()=>{ const a=b.dataset.x;
+   if(a==="close") close(); else if(a==="add"){ adding=!adding; draw(); const n=Q('[data-new="name"]'); if(n) n.focus(); } else if(a==="cancel"){ adding=false; draft={name:"",def:""}; draw(); } else if(a==="showdel"){ showDel=b.checked; draw(); }
+   else if(a==="create"){ const nm=uqTitleCase(String(draft.name||"").replace(/[\[\]]/g,"").trim()), df=fxlCleanDef(draft.def); if(!nm||!df){ showToast("Give it a name and a definition"); return; }
+    if(uqStatusNameF(nm)){ showToast("["+nm+"] is a game effect: pick another name"); return; } const k=fxlKey(nm), ex=(state.fxLib||{})[k]; if(ex&&!ex.del){ showToast("["+nm+"] is already in the library"); open=k; draw(); return; }
+    const e=Object.assign(ex||{},{name:nm,def:df,by:"",author:adminUser(),ts:Date.now(),src:"direct"}); delete e.del; state.fxLib[k]=e; fxlSnap(e); fxlBump(); adding=false; draft={name:"",def:""}; open=k; draw(); showToast("["+nm+"] added to the library"); await fxlPut(e); } }));
+  QA("[data-new]").forEach(el=>el.addEventListener("input",()=>{ draft[el.dataset.new]=el.value; clearTimeout(ov._t); ov._t=setTimeout(()=>reUnd("__new",draft.name,draft.def,""),220); }));
+  QA("[data-def]").forEach(el=>el.addEventListener("input",()=>{ const k=el.dataset.def, e=state.fxLib[k]; edits[k]=el.value; const sv=Q(`[data-save="${CSS.escape(k)}"]`); if(sv) sv.disabled=fxlNorm(el.value)===fxlNorm(e.def)&&!e.del; clearTimeout(ov._t); ov._t=setTimeout(()=>reUnd(k,e.name,el.value,e.by),220); }));
+  QA("[data-save]").forEach(b=>b.addEventListener("click",async()=>{ const k=b.dataset.save, e=state.fxLib[k]; if(!e) return; const df=fxlCleanDef(edits[k]!=null?edits[k]:e.def); if(!df){ showToast("The definition is empty"); return; }
+   if(fxlNorm(df)!==fxlNorm(e.def)&&e.by){ e.firstBy=e.firstBy||e.by; e.by=""; } // edited here: the unit that wrote it now redefines it (and is asked which wins)
+   e.def=df; e.ts=Date.now(); e.author=adminUser(); delete e.del; delete edits[k]; fxlSnap(e); fxlBump(); draw(); showToast("["+e.name+"] saved"); await fxlPut(e); }));
+  QA("[data-del]").forEach(b=>b.addEventListener("click",async()=>{ const k=b.dataset.del, e=state.fxLib[k]; if(!e) return; const U=fxlUses(e.name).filter(x=>x.src==="rework");
+   if(!confirm(`Delete [${e.name}] from the library?${U.length?"\n\n"+U.length+" unit"+(U.length>1?"s":"")+" name it; they'll be read without it (as an unknown effect).":""}`)) return;
+   e.del=1; e.ts=Date.now(); e.author=adminUser(); fxlBump(); open=null; draw(); showToast("["+e.name+"] deleted"); await fxlPut(e); }));
+  QA("[data-fam]").forEach(s=>s.addEventListener("change",async()=>{ const id=s.dataset.fam, v=s.value||null;
+   if(id.startsWith("g:")){ const n=id.slice(2); await fxlPutFam(n,v); draw(); showToast("["+n+"] "+(v?"now counts as "+(UQ_FAM_L[v]||v):"is back to the game data's family")); return; }
+   const e=state.fxLib[id]; if(!e) return; if(v) e.fam=v; else delete e.fam; e.ts=Date.now(); fxlBump(); draw(); await fxlPut(e); })); };
+ const key=e=>{ if(e.key==="Escape"&&!e.defaultPrevented){ close(); } }; const close=()=>{ ov.remove(); document.removeEventListener("keydown",key); fxlRedraw(); };
+ ov._draw=draw; document.addEventListener("keydown",key); document.body.appendChild(ov);
+ if(!isAdmin()){ ov.innerHTML=`<div class="fxl-top"><b>Effect library</b><span class="sp"></span><button type="button" class="btn" data-x="close">✕</button></div><div class="fxl-body"><div class="fxl-empty">Admins only. Sign in as an admin to see and edit the Effect library.</div></div>`; ov.querySelector("[data-x]").addEventListener("click",close); return ov; }
+ try{ fxlSync(); }catch(e){} draw(); if(open){ const c=ov.querySelector(`.fxl-card[data-k="${CSS.escape(open)}"]`); if(c) setTimeout(()=>c.scrollIntoView({block:"start"}),30); } return ov; }
+document.addEventListener("click",e=>{ const b=e.target&&e.target.closest&&e.target.closest("[data-fxl-open],[data-fxl-win]"); if(!b||b.closest(".fxl-ov")&&b.dataset.fxlOpen!=null) return; e.preventDefault(); e.stopPropagation();
+ if(b.dataset.fxlOpen!=null) fxlOpen(b.dataset.fxlOpen); else fxlWin(b.dataset.fxlN,b.dataset.fxlU,b.dataset.fxlWin,b.dataset.fxlD); },true);
 // ===== v4.1: Glyph's shared score overrides =====
 const OWNER_LOCK_SQL=`-- Only Glyph can add, change or remove score overrides and the meta tier settings.
 create policy "only Glyph sets tiers (add)" on admin_changes as restrictive for insert to authenticated
@@ -18341,6 +18600,7 @@ function v4PalItems(){ const out=[];
  out.push({t:"Holographic card deck",s:"Tier List",ic:"🂠",run:()=>{ uiFilters.tierlist.view="cards"; v4Nav("tierlist"); }});
  out.push({t:"Replay the 4.0 intro",s:"Action",ic:"▶",run:()=>v4Intro(true)});
  out.push({t:"Lock screen",s:"Action",ic:"🔒",run:()=>lockApp()});
+ if(typeof isAdmin==="function"&&isAdmin()) out.push({t:"Effect library",s:"Admin",ic:"✦",run:()=>fxlOpen()}); // v9 fxl
  if(typeof isAdmin==="function"){ if(isAdmin()) out.push({t:"Export all admin changes",s:"Admin",ic:"⇪",run:()=>openAdminExport()}); else out.push({t:"Admin login",s:"Admin",ic:"🔒",run:()=>openAdminLogin(()=>{})}); }
  if(typeof tlCanSeeAll==="function"&&tlCanSeeAll()) out.push({t:"Everyone's tier lists",s:"Admin",ic:"👁",run:()=>{ v4Nav("roles"); setTimeout(()=>{ const b=document.getElementById("tlAll"); if(b) b.click(); },300); }});
  if(typeof isAuditOwner==="function"&&isAuditOwner()){ out.push({t:"Audit log",s:"Admin",ic:"📜",run:()=>openAuditLog()}); out.push({t:"Restore backup",s:"Admin",ic:"♻",run:()=>openRestoreBackup()}); }
