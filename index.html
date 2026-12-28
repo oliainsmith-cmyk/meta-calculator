@@ -2197,6 +2197,33 @@ body.no-anim .bt-prog i{transition:none}.bt-pl,.bt-miss{display:block;font-size:
 .bt-sub{display:block;color:var(--t-mut,#9ca3af);font-size:11.5px;margin-top:2px}.bt-res{font-size:12.5px;margin:6px 0 2px;font-variant-numeric:tabular-nums}
 .bt-li{font-size:12px;color:var(--t-mut,#cbd5e1);margin-top:3px;overflow-wrap:anywhere}.bt-li em{font-style:normal;font-weight:600;color:var(--t-txt,#e5e7eb);margin-right:4px}.bt-li.dn em{color:#f87171}.bt-li.up em{color:#4ade80}
 .bt-apply{margin-top:8px;width:100%}
+/* v9 chk */
+.chk-h{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--t-mut,#9ca3af);margin:10px 0 6px}
+.chk-g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.chk-g .field{min-width:0}.chk-g input,.chk-g select{width:100%;min-width:0}
+.chk-g input[type=checkbox]{width:18px;height:18px;min-height:0;flex:0 0 18px;margin:0;padding:0;accent-color:var(--accent)}
+.chk-w2{grid-column:span 2}.chk-tg span,.chk-uq{display:flex;align-items:center;gap:6px;min-height:36px}.chk-uq input[type=text]{flex:1}.chk-tg span{font-size:13px}
+@media (max-width:520px){.chk-g{grid-template-columns:repeat(2,minmax(0,1fr))}.chk-w2{grid-column:1/-1}}
+.chk-act{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chk-out:not(:empty){margin-top:12px;padding-top:12px;border-top:1px solid var(--t-line)}
+.chk-pred{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13px;font-variant-numeric:tabular-nums}.chk-pred small{flex-basis:100%;font-size:11.5px;color:var(--t-mut,#9ca3af);overflow-wrap:anywhere}
+.chk-empty{font-size:12.5px;color:var(--t-mut,#9ca3af);margin-top:8px}
+.chk-res{margin-top:10px;padding:10px 12px;border:1px solid var(--t-line);border-radius:12px;background:rgba(255,255,255,.02)}
+.chk-rh{display:flex;align-items:center;gap:8px;flex-wrap:wrap}.chk-rh b{font-size:13.5px}.chk-v{flex:1;min-width:0;font-size:12px;color:var(--t-mut,#9ca3af);font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.chk-b{font-size:11px;font-weight:700;padding:2px 9px;border-radius:999px;border:1px solid var(--t-line);font-variant-numeric:tabular-nums;white-space:nowrap}.chk-b.ok{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,transparent)}.chk-b.off{color:var(--t-txt,#e5e7eb)}
+.chk-list{list-style:none;margin:8px 0 0;padding:0;counter-reset:chk}.chk-list li{display:flex;gap:10px;align-items:flex-start;padding:7px 0;border-top:1px solid rgba(255,255,255,.05);counter-increment:chk}
+.chk-list li::before{content:counter(chk);flex:0 0 18px;font-size:11px;font-weight:700;color:var(--t-mut,#9ca3af);padding-top:1px}.chk-list li>div{flex:1;min-width:0}.chk-list li span{display:block;font-size:13px;overflow-wrap:anywhere}
+.chk-list li small{display:block;font-size:11.5px;color:var(--t-mut,#9ca3af);font-variant-numeric:tabular-nums}.chk-list li.top span{font-weight:700}.chk-list li.top::before{color:var(--accent)}
+.chk-t{font-style:normal;font-size:10.5px;font-weight:700;padding:2px 8px;border-radius:999px;white-space:nowrap;border:1px solid var(--t-line);color:var(--t-mut,#9ca3af)}.chk-t.b0{color:var(--accent);border-color:color-mix(in srgb,var(--accent) 45%,transparent)}
+/* v9 dh */
+.dh-th,.dh-gh{display:flex;align-items:center;gap:8px}.dh-th h3,.dh-gh h3{margin:0}.dh-gh{margin-bottom:4px}.dh-cnt{margin-left:auto;font-size:12px;font-weight:700;color:var(--t-mut,#9ca3af);font-variant-numeric:tabular-nums}
+.dh-sum{font-size:13px;margin-bottom:10px}.dh-scan{color:var(--t-mut,#9ca3af);font-size:12px}
+.dh-bar{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:10px}.dh-q{flex:1 1 200px;min-width:0}.dh-bar .btn{flex:0 0 auto}
+.dh-chips .bal-chip b{font-variant-numeric:tabular-nums;opacity:.8}.dh-chips .dh-zero{opacity:.45}
+.dh-list .card{margin-bottom:12px}
+@media (max-width:520px){.dh-q{flex-basis:100%}.dh-bar .btn{flex:1 1 0}}
+.dh-row{display:flex;align-items:center;gap:10px;padding:7px 0;border-top:1px solid rgba(255,255,255,.05)}.dh-row .sim-ic{width:32px;height:32px;flex:0 0 32px;border-radius:8px;overflow:hidden}
+.dh-n{flex:1;min-width:0;display:flex;flex-direction:column}.dh-n b{font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.dh-n small{font-size:11.5px;color:var(--t-mut,#9ca3af);overflow-wrap:anywhere}
+.dh-fix{flex:0 0 auto;font-size:12px;padding:5px 10px;min-height:32px}
 .dp-row{display:flex;align-items:center;gap:10px;padding:8px 0;border-top:1px solid rgba(255,255,255,.06)}.dp-row:first-child{border-top:0}.dp-l{flex:1;min-width:0}.dp-l b{display:block;font-size:13px}.dp-l small{display:block;font-size:11.5px;color:var(--t-mut,#9ca3af);overflow-wrap:anywhere}
 .dp-r{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}.dp-r b{font-size:14px}.dp-r b.dn{color:#f87171}.dp-r small{display:block;font-size:11px}.dp-k{display:block;font-style:normal;font-size:10px;color:var(--t-mut,#9ca3af);text-transform:uppercase;letter-spacing:.04em}
 .dp-row.frag .dp-l b{color:#fbbf24}.dp-warn{font-size:12.5px;padding:8px 10px;border-radius:10px;background:rgba(248,113,113,.12);color:#fecaca;margin-bottom:6px}.dp-warn.soft{background:rgba(251,191,36,.12);color:#fde68a}
@@ -6600,6 +6627,7 @@ const NV_IC={
  updates:'<path d="M4 10v4a1 1 0 0 0 1 1h2l5 4V5L7 9H5a1 1 0 0 0-1 1z"/><path d="M16 9a4 4 0 0 1 0 6M18.5 6.5a7.5 7.5 0 0 1 0 11"/>',
  updatelog:'<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>',
  teambuilder:'<rect x="3" y="4" width="5" height="7" rx="1.5"/><rect x="9.5" y="4" width="5" height="7" rx="1.5"/><rect x="16" y="4" width="5" height="7" rx="1.5"/><rect x="3" y="13" width="5" height="7" rx="1.5"/><rect x="9.5" y="13" width="5" height="7" rx="1.5"/><rect x="16" y="13" width="5" height="7" rx="1.5"/>',
+ datahealth:'<path d="M3 12h4l2-5 4 10 2-5h6"/>',
  depmap:'<circle cx="6" cy="6" r="2.5"/><circle cx="18" cy="6" r="2.5"/><circle cx="12" cy="18" r="2.5"/><path d="M7.6 7.9l3.2 7.8M16.4 7.9l-3.2 7.8M8.5 6h7"/>',
  balance:'<path d="M12 3v18M7 21h10M5 7h14"/><path d="M5 7l-3 7a3 3 0 0 0 6 0zM19 7l-3 7a3 3 0 0 0 6 0z"/>',
  patch:'<path d="M4 7h16M4 12h10M4 17h7"/><path d="M17 14l3 3-3 3"/>',
@@ -6634,6 +6662,7 @@ const NAV=[
  {id:"depmap",label:"Dependency Map",g:"Balance",adm:1},
  {id:"creep",label:"Power Creep",g:"Balance"},
  {id:"wavesim",label:"Wave Simulator",g:"Balance"},
+ {id:"datahealth",label:"Data Health",g:"Balance",adm:1},
  {id:"updates",label:"Content Updates",g:"App"},
  {id:"timeline",label:"Patch Timeline",g:"App"},
  {id:"updatelog",label:"Update Log",g:"App"},
@@ -6690,7 +6719,7 @@ function renderContent(resetScroll){
  c.innerHTML="";
  const map={
   home:buildHome, calculator:buildCalculator, units:buildUnits, roles:buildOfficialTiers, categories:buildCategories,
-  passives:buildPassives, abyss:buildAbyss, stats:buildStats, tierlist:buildTierList, h2h:buildH2H, updates:buildContentUpdates, wikiunit:buildWikiUnit, updatelog:buildUpdateLogView, settings:buildSettings, profiles:buildProfiles, traits:buildTraits, teambuilder:buildTeamBuilder, timeline:buildTimeline, compare:buildCompare, balance:buildBalance, why:buildWhy, patch:buildPatch, patchsim:buildPatchSim, depmap:buildDepMap, creep:buildPowerCreep, wavesim:buildWaveSim
+  passives:buildPassives, abyss:buildAbyss, stats:buildStats, tierlist:buildTierList, h2h:buildH2H, updates:buildContentUpdates, wikiunit:buildWikiUnit, datahealth:buildDataHealth, updatelog:buildUpdateLogView, settings:buildSettings, profiles:buildProfiles, traits:buildTraits, teambuilder:buildTeamBuilder, timeline:buildTimeline, compare:buildCompare, balance:buildBalance, why:buildWhy, patch:buildPatch, patchsim:buildPatchSim, depmap:buildDepMap, creep:buildPowerCreep, wavesim:buildWaveSim
  };
  const fn=map[state.tab]||buildHome;
  c.appendChild(fn());
@@ -9960,11 +9989,12 @@ function buildSettings(opts){
   const tg=wrap.querySelector("#tierThemeTg"); if(tg) tg.addEventListener("change",()=>{ state.theme.tierTheme=tg.checked; applyTheme(); persist(); const sw=wrap.querySelector(".tl-swatches"); if(sw) sw.innerHTML=state.tiers.map(t=>`<i style="background:${t.color}" title="${esc(t.label)}"></i>`).join(""); });
   if(showBar){ const ac=document.createElement("div"); ac.className="card adm-card-s"; state.buffNotes=state.buffNotes||{}; state.profileEdits=state.profileEdits||{}; const draw=()=>{ const adm=isAdmin(), nN=Object.values(state.buffNotes||{}).reduce((a,l)=>a+l.length,0), nP=Object.keys(state.profileEdits||{}).length;
     ac.innerHTML=`<h3 style="margin:0 0 6px;">Admin</h3>${adm?`<div class="wk-note" style="margin:0 0 10px;">Signed in as <b>${adminUser()}</b>. ${nN} buff note${nN===1?"":"s"} and ${nP} edited profile${nP===1?"":"s"} in the shared database, seen by every admin. Edit them from any unit's Profile page.</div>
-     <div class="row" style="gap:8px;flex-wrap:wrap;"><button class="btn btn-accent" id="admView">Export all changes</button>${isAuditOwner()?`<button class="btn" id="admTiers">Edit meta tiers</button>`:""}${isAuditOwner()?`<button class="btn" id="admAudit">📜 Audit log</button><button class="btn" id="admRestore">♻ Restore backup</button>`:""}<button class="btn" id="admExp">⬇ JSON</button><label class="btn" style="cursor:pointer;">⬆ Import<input type="file" accept=".json" id="admImp" hidden></label><button class="btn" id="admOut">Sign out</button></div>`
+     <div class="row" style="gap:8px;flex-wrap:wrap;"><button class="btn btn-accent" id="admView">Export all changes</button><button class="btn" id="admDh">Data health</button>${isAuditOwner()?`<button class="btn" id="admTiers">Edit meta tiers</button>`:""}${isAuditOwner()?`<button class="btn" id="admAudit">📜 Audit log</button><button class="btn" id="admRestore">♻ Restore backup</button>`:""}<button class="btn" id="admExp">⬇ JSON</button><label class="btn" style="cursor:pointer;">⬆ Import<input type="file" accept=".json" id="admImp" hidden></label><button class="btn" id="admOut">Sign out</button></div>`
      :`<div class="wk-note" style="margin:0 0 10px;">Sign in to edit unit profiles and keep buff notes &amp; ideas.</div><button class="btn btn-accent" id="admIn">🔒 Admin login</button>`}`;
     const q=s=>ac.querySelector(s);
     if(q("#admIn")) q("#admIn").addEventListener("click",()=>openAdminLogin(draw));
     if(q("#admView")) q("#admView").addEventListener("click",openAdminExport);
+    if(q("#admDh")) q("#admDh").addEventListener("click",()=>v4Nav("datahealth"));
     if(q("#admTiers")) q("#admTiers").addEventListener("click",openMetaTierEditor);
     if(q("#admAudit")) q("#admAudit").addEventListener("click",openAuditLog);
     if(q("#admRestore")) q("#admRestore").addEventListener("click",openRestoreBackup);
@@ -13620,7 +13650,7 @@ function buildWikiUnit(opts){
    </div>
   </div>
   <div class="wk-body">
-   <div>${smCardHTML(u)}${DUO&&dv==="both"?duoBothHTML(u,DUO,"max"):""}${calc?statsCard+placementCardHTML(u)+synCardHTML(u)+roleCard+aboutTeaserHTML(u)+article:aboutTeaserHTML(u)+placementCardHTML(u)+roleCard+statsCard+synCardHTML(u)+article}</div>
+   <div>${smCardHTML(u)}${DUO&&dv==="both"?duoBothHTML(u,DUO,"max"):""}${calc?statsCard+(()=>{ try{ return chkCardHTML(u); }catch(e){ console.warn(e); return ""; } })()+placementCardHTML(u)+synCardHTML(u)+roleCard+aboutTeaserHTML(u)+article:aboutTeaserHTML(u)+placementCardHTML(u)+roleCard+statsCard+synCardHTML(u)+article}</div>
    <div class="card"><h3>Infobox</h3><table class="wk-info">${rows.map(r=>`<tr><th>${r[0]}</th><td>${r[1]}</td></tr>`).join("")}</table></div>
   </div>
   <div id="ulLabHost"></div>`;
@@ -13635,6 +13665,7 @@ function buildWikiUnit(opts){
  wrap.querySelector("#wkEdit").addEventListener("click",()=>openUnitModal(u.id));
  if(!calc) wrap.querySelector("#wkCalc").addEventListener("click",()=>{ state.activeUnitId=u.id; state.tab="calculator"; renderNav(); renderTop(); renderContent(true); });
  bindStatsCard(wrap,u);
+ if(calc){ try{ chkBind(wrap,u); }catch(e){ console.warn(e); } }
  bindBuffCard(wrap,u);
  const oc=wrap.querySelector(".obj-card"); if(oc) bindObjCard(oc,u);
  bindGameCard(wrap,u);
@@ -14119,8 +14150,229 @@ function dpsStatsHTML(u){
    ${D.cal!==1?row("In-game calibration",x(D.cal),"scaled to a recorded in-game DPS"):""}${row("Placements",x(D.P),"")}${row("Tier DPS",`<b>${B(D.field)}</b>`,"","dst-tot")}</table></div>
   <div class="card"><h3>4 · Setup the tier list assumes</h3><table class="dst-t">${row("Trait",esc(D.trait||"None"),"the best one for this unit")}${row("Level",String(D.L),"")}${row("Leader",pc(Number(D.b.lAtk)||0)+" ATK","standard")}${row("Buffer",x(Number(D.b.cMult)||1),D.S.sb&&D.S.sb.bufBy||"")}${row("Category",x(Number(D.b.sMult)||1),D.S.sb&&D.S.sb.catBy||"")}${row("Unique abilities counted",D.uqOn.length?D.uqOn.map(esc).join(", "):"none","at max uptime")}</table></div>
   ${c?`<div class="card"><h3>5 · Competition rating</h3><table class="dst-t">${row("Progressive",fmtNum(c.prog)+" / 5","")}${row("Infinite",fmtNum(c.inf)+" / 5","")}${c.drift?row("Updated from",fmtNum(c.drift.prog0)+" / "+fmtNum(c.drift.inf0),"the written rating was for "+B(c.drift.from)+" DPS; it now does "+B(c.drift.to)):""}</table>${c.why?`<div class="wk-note">${esc(c.why)}</div>`:""}</div>`:""}
-  ${(()=>{ try{ return depCardHTML(D.u); }catch(e){ console.warn(e); return ""; } })()}${(()=>{ try{ return btCardHTML(D.u); }catch(e){ console.warn(e); return ""; } })()}${rwq}</div>`;
+  ${(()=>{ try{ return chkCardHTML(D.u); }catch(e){ console.warn(e); return ""; } })()}${(()=>{ try{ return depCardHTML(D.u); }catch(e){ console.warn(e); return ""; } })()}${(()=>{ try{ return btCardHTML(D.u); }catch(e){ console.warn(e); return ""; } })()}${rwq}</div>`;
 }
+/* ===== v9 chk: in-game stat checker (Stats tab + calculator). The user types what the game shows and the buffs they run; the app predicts the same
+   numbers with its own formula, then tests one-factor explanations (a missing ×k, a buff that should multiply instead of add or the other way round,
+   a wrong level / upgrade / placement count, the stat modifier counted twice, the unique not counted, a lead % that would match, a missing range buff)
+   and ranks them by how exactly each one reproduces the game's number. Nothing here changes scores. ===== */
+const CHK_IN={};
+// The app's formula (bdCalc): +% ATK buffs add into one pool, × buffs multiply on top. chkModel takes the modes so the solver can try the other one.
+const CHK_MODES={trait:"add",lead:"add",exP:"add",hon:"mul",cat:"mul",buf:"mul",uq:"mul",exX:"mul"};
+const CHK_NAMES={trait:"Trait ATK",lead:"Lead ATK",exP:"Extra +% ATK",hon:"Honored One",cat:"Category buff",buf:"Buffer",uq:"Unique",exX:"Extra ×",mod:"Stat modifier"};
+function chkNum(v){ const s=String(v==null?"":v).trim().toLowerCase().replace(/[,\s]/g,"").replace(/^[x×+]/,"").replace(/%$/,""); if(!s) return NaN;
+ const m=s.match(/^(-?\d*\.?\d+)(k|m|b|t|qa)?$/); if(!m) return NaN; return Number(m[1])*({k:1e3,m:1e6,b:1e9,t:1e12,qa:1e15}[m[2]]||1); }
+// Half of the last digit the person typed: "271.91M" is good to ±0.005M, "201" to ±0.5. A prediction inside that is as exact as the game shows.
+function chkHalfUnit(v){ const s=String(v==null?"":v).trim().toLowerCase().replace(/[,\s]/g,""), m=s.match(/^-?\d*(?:\.(\d+))?(k|m|b|t|qa)?$/); if(!m) return 0;
+ return 0.5*Math.pow(10,-(m[1]?m[1].length:0))*({k:1e3,m:1e6,b:1e9,t:1e12,qa:1e15}[m[2]]||1); }
+function chkFmt(v){ v=Number(v)||0; const a=Math.abs(v); if(a>=1e12) return (v/1e12).toFixed(2)+"T"; if(a>=1e9) return (v/1e9).toFixed(2)+"B"; if(a>=1e6) return (v/1e6).toFixed(2)+"M"; if(a>=1e4) return (v/1e3).toFixed(1)+"K"; return String(Math.round(v*100)/100); }
+function chkUq(u){ let x=1; const names=[]; try{ (uqList(u)||[]).forEach(a=>{ const fx=a.ti?((a.ti[a.tier]||{}).fx||{}):(a.fx||{}); const k=Number(fx.aX); if(k>0&&k!==1){ x*=k; names.push(String(a.n||"").split(":")[0]); } }); }catch(e){} return {x,names}; }
+function chkDefaults(u){ const b=bdState(u), rows=bdRows(u), up=rows.some(r=>r.n===b.up)?b.up:(rows.length?rows[rows.length-1].n:0), Q=chkUq(u);
+ return {g:{atk:"",spa:"",rng:""},up,lvl:Math.round(b.lvl)||LEVEL_MAX,mod:b.mod!==false,trait:b.tOn!==false&&b.trait?b.trait:"none",pl:Math.max(1,parseInt(b.pl)||1),
+  lead:b.lOn?Number(b.lAtk)||0:0,lRng:b.lOn?Number(b.lRng)||0:0,lSpa:b.lOn?Number(b.lSpa)||0:0,cat:b.cOn?Number(b.cMult)||1:1,buf:b.sOn?Number(b.sMult)||1:1,uq:Q.x,uqOn:Q.x!==1,exX:1,exP:0}; }
+function chkIn(u){ return CHK_IN[u.id]||(CHK_IN[u.id]=chkDefaults(u)); }
+function chkModel(u,I,modes){ modes=Object.assign({},CHK_MODES,modes||{}); const rows=bdRows(u); if(!rows.length) return null;
+ const row=rows.find(r=>r.n===Number(I.up))||rows[rows.length-1], T=TRAIT_BY_ID[I.trait]||TRAIT_BY_ID.none, tOn=T.id!=="none";
+ const L=Math.max(1,Math.min(LEVEL_MAX,Math.round(Number(I.lvl))||LEVEL_MAX)), lf=1+(LEVEL_MAX_MULT-1)*(L-1)/(LEVEL_MAX-1), P=Math.max(1,parseInt(I.pl)||1);
+ const base=(Number(row.atk)||0)/(LEVEL_MAX_MULT*STAT_MULT_ATK)*lf*(I.mod!==false?STAT_MULT_ATK:1);
+ const F=[]; const f=(k,v)=>{ v=Number(v); if(v>0&&Math.abs(v-1)>1e-9) F.push({k,v,mode:modes[k]}); };
+ if(tOn&&T.atk) f("trait",1+T.atk/100); if(tOn&&T.honored) f("hon",2*P); f("lead",1+(Number(I.lead)||0)/100); f("exP",1+(Number(I.exP)||0)/100);
+ f("cat",Number(I.cat)||1); f("buf",Number(I.buf)||1); if(I.uqOn) f("uq",Number(I.uq)||1); f("exX",Number(I.exX)||1);
+ const pool=Math.max(0,1+F.filter(x=>x.mode==="add").reduce((a,x)=>a+x.v-1,0)), mul=F.filter(x=>x.mode==="mul").reduce((a,x)=>a*x.v,1);
+ const rng=(Number(row.rng)||0)*(tOn?1+(Number(T.rng)||0)/100:1)*(1+(Number(I.lRng)||0)/100), spa0=Number(row.spa)||0, spa=spa0>0?spa0*Math.max(0.01,(tOn?1+(Number(T.spa)||0)/100:1)*(1+(Number(I.lSpa)||0)/100)):0;
+ return {row,T,L,lf,P,base,F,pool,mul,atk:base*pool*mul,rng,spa}; }
+// The same setup through the calculator's own bdCalc (used by the tests to prove chkModel is the app's formula).
+function chkViaBd(u,I){ const rows=bdRows(u), row=rows.find(r=>r.n===Number(I.up))||rows[rows.length-1]; if(!row) return null;
+ const b=Object.assign({},bdState(u),{up:row.n,lvl:Number(I.lvl)||LEVEL_MAX,mod:I.mod!==false,trait:I.trait,tOn:I.trait!=="none",pl:I.pl,lOn:true,lAtk:(Number(I.lead)||0)+(Number(I.exP)||0),lSpa:Number(I.lSpa)||0,lRng:Number(I.lRng)||0,lCost:0,cOn:true,cMult:Number(I.cat)||1,sOn:true,sMult:Number(I.buf)||1,rOn:false,aOn:false,amOn:false,bqOn:false,drOn:false});
+ const c=bdCalc(row,b); return {atk:c.atk*(I.uqOn?Number(I.uq)||1:1)*(Number(I.exX)||1),rng:c.rng,spa:c.spa}; }
+// Known multipliers a missing ×k can be matched to.
+function chkKnownX(u){ const L=[["the stat modifier",STAT_MULT_ATK],["Dr Stone",1.3],["Blood Queen+",1.3],["All Might+",1.25]];
+ (typeof BUFFER_OPTS!=="undefined"?BUFFER_OPTS:[]).forEach(([v,l])=>L.push([String(l).replace(/\s*\(.*$/,"")+" buffer",v]));
+ Object.keys(CATBUFF_DATA).forEach(c=>{ const cb=Number(CATBUFF_DATA[c].cb); if(cb>1) L.push([c+" category buff",cb]); });
+ return L; } // the unit's own unique is tested on its own (counted / not active / twice)
+function chkKnownRng(){ const L=[]; TRAIT_DATA.forEach(t=>{ if(t.rng>0) L.push([t.name+" trait",t.rng]); }); const seen={};
+ Object.keys(CATBUFF_DATA).forEach(c=>{ const lb=CATBUFF_DATA[c].lb; if(lb&&lb.rng>0&&!seen[lb.rng]){ seen[lb.rng]=1; L.push([(lb.unit||c)+"'s lead",lb.rng]); } }); return L; }
+// Same value, one line: "×1.5 (Obliterator, Hero category buff…)".
+function chkGroup(L){ const m=new Map(); L.forEach(([n,v])=>{ const k=Math.round(Number(v)*1e4)/1e4; if(!m.has(k)) m.set(k,[]); if(!m.get(k).includes(n)) m.get(k).push(n); });
+ return [...m.entries()].map(([v,ns])=>[ns.length>3?ns.slice(0,3).join(", ")+" +"+(ns.length-3)+" more":ns.join(", "),v]); }
+// Solve: every candidate is one change to the setup or to the formula. err = how far its number lands from the game's, in log terms.
+function chkSolve(u,I,modes){ modes=Object.assign({},CHK_MODES,modes||{}); const M=chkModel(u,I,modes); if(!M) return null;
+ const G={atk:chkNum(I.g&&I.g.atk),rng:chkNum(I.g&&I.g.rng),spa:chkNum(I.g&&I.g.spa)}, H={atk:chkHalfUnit(I.g&&I.g.atk),rng:chkHalfUnit(I.g&&I.g.rng),spa:chkHalfUnit(I.g&&I.g.spa)};
+ const band=(k,v)=>{ const O=G[k], d=Math.abs(v-O); if(!(O>0)||!(v>0)) return 9; const e=Math.abs(Math.log(v/O)); return (d<=H[k]+1e-9||e<=0.001)?0:e<=0.01?1:e<=0.05?2:9; };
+ const out={M,G,stats:{}};
+ ["atk","rng","spa"].forEach(k=>{ const O=G[k]; if(!(O>0)) return; const P=M[k]; const S={k,game:O,app:P,ratio:P>0?O/P:0,band:band(k,P),c:[]}; out.stats[k]=S; if(S.band===0||!(P>0)) return;
+  const C=S.c, seen=new Set(), add=(label,val,fit,why,fix,pri)=>{ if(!(val>0)) return; const b=band(k,val); if(b>2) return; const key=label; if(seen.has(key)) return; seen.add(key); C.push({label,val,fit:!!fit,band:b,err:Math.abs(Math.log(val/O)),why:why||"",fix:fix||null,pri:pri||0}); };
+  const with_=(p,md)=>{ const r=chkModel(u,Object.assign({},I,p),Object.assign({},modes,md||{})); return r?r[k]:0; };
+  const r=O/P;
+  if(k==="atk"){
+   // 1. a buff in the wrong bucket (the 8.4.2 class of error: a category buff added into the % pool when the game multiplies it)
+   // A +% buff (trait, lead, extra %) turning into a multiplier is less likely than a × buff (category, buffer, unique) going back to multiplying,
+   // so when both give the same number (they do with two buffs in the pool) the × buff is listed first.
+   M.F.forEach(x=>{ const pct=CHK_MODES[x.k]==="add", nm=CHK_NAMES[x.k]+(pct?" +"+fmtNum(Math.round((x.v-1)*1000)/10)+"%":" ×"+fmtNum(x.v)); const to=x.mode==="add"?"mul":"add";
+    add(to==="mul"?nm+" should multiply, not add into the % pool":nm+" should add into the % pool, not multiply",with_({},{[x.k]:to}),0,"same buffs, other formula",{mode:{[x.k]:to}},pct===(to==="mul")?1:0); });
+   // 2. something the app counts that the game doesn't apply
+   const zero={trait:{trait:"none"},hon:{trait:"none"},lead:{lead:0},exP:{exP:0},cat:{cat:1},buf:{buf:1},uq:{uqOn:false},exX:{exX:1}};
+   const lab={trait:"The trait's ATK isn't applied in game",hon:"Honored One isn't applied in game",lead:"The lead buff isn't reaching this unit (wrong category, or not the leader)",exP:"The extra +% isn't applied in game",cat:"The category buff isn't applied in game",buf:"The buffer isn't reaching this unit",uq:"The unique isn't active in game right now",exX:"The extra × isn't applied in game"};
+   M.F.forEach(x=>add(lab[x.k]+" ("+(x.mode==="add"?"+"+fmtNum(Math.round((x.v-1)*1000)/10)+"%":"×"+fmtNum(x.v))+")",with_(zero[x.k]),0,"",{set:zero[x.k]}));
+   if(I.mod!==false) add("Stat modifier counted twice (the stored ATK already includes the ×"+STAT_MULT_ATK+")",with_({mod:false}),0,"",{set:{mod:false}});
+   else add("Stat modifiers are on in game",with_({mod:true}),0,"",{set:{mod:true}});
+   // 3. a factor that applies twice in game
+   M.F.forEach(x=>{ if(x.mode==="mul") add(CHK_NAMES[x.k]+" ×"+fmtNum(x.v)+" applies twice in game",P*x.v,0,"it stacks with a second copy"); });
+   // 4. the unique not counted
+   { const Q=chkUq(u); if(!I.uqOn&&Q.x!==1) add("The unique (×"+fmtNum(Q.x)+") isn't counted",with_({uqOn:true,uq:Q.x}),0,(Q.names[0]||""),{set:{uqOn:true,uq:Q.x}}); }
+   // 5. level: solve the level factor, then test the nearest whole levels
+   { const lfN=M.lf*r, Ls=1+(lfN-1)*(LEVEL_MAX-1)/(LEVEL_MAX_MULT-1); if(Ls>=0.5&&Ls<=LEVEL_MAX+0.5){ [Math.floor(Ls),Math.ceil(Ls)].forEach(L=>{ if(L>=1&&L<=LEVEL_MAX&&L!==M.L) add("The unit is level "+L+", not "+M.L,with_({lvl:L}),0,"",{set:{lvl:L}}); }); } }
+   // 6. another upgrade row
+   bdRows(u).forEach(rw=>{ if(rw.n!==M.row.n) add("The game is at "+(rw.n===0?"placement":"upgrade "+rw.n)+", not "+(M.row.n===0?"placement":"upgrade "+M.row.n),with_({up:rw.n}),0,"",{set:{up:rw.n}}); });
+   // 7. Honored One placements
+   if(M.T.honored) for(let p=1;p<=6;p++) if(p!==M.P) add("Honored One with "+p+" original placement"+(p===1?"":"s")+", not "+M.P,with_({pl:p}),0,"",{set:{pl:p}});
+   // 8. a missing ×k, matched to known multipliers first
+   { const KX=chkGroup(chkKnownX(u)); KX.forEach(([n,v])=>{ if(r>1) add("A missing ×"+fmtNum(v)+" ("+n+")",P*v,0,"",{set:{exX:(Number(I.exX)||1)*v}},1); else add("Something the app counts isn't in game: ÷"+fmtNum(v)+" ("+n+")",P/v,0,"",null,1); });
+    const kk=Math.round(r*100)/100; if(kk>0&&kk!==1) add(r>1?"A missing ×"+fmtNum(kk)+" the app doesn't know about":"The game is ×"+fmtNum(kk)+" lower: something the app counts is too high",P*kk,1,"fitted to the game's number",{set:{exX:(Number(I.exX)||1)*kk}}); }
+   // 9. a lead % (or any +% ATK in the pool) that would match
+   { const lm=modes.lead||"add"; if(lm==="add"&&M.pool>0){ const need=M.pool*r, nl=Math.round((Number(I.lead)||0)+(need-M.pool)*100); if(nl>=0&&nl!==(Number(I.lead)||0)) add((Number(I.lead)?"Lead ATK +"+nl+"% would match (you entered +"+fmtNum(Number(I.lead))+"%)":"A missing +"+nl+"% ATK in the % pool (e.g. a lead)")+(Number(I.lead)?", or another "+(nl>=Number(I.lead)?"+":"−")+fmtNum(Math.abs(nl-Number(I.lead)))+"% ATK in the pool":""),with_({lead:nl}),1,"fitted to the game's number",{set:{lead:nl}}); } }
+  } else if(k==="rng"){
+   const cur=Number(I.lRng)||0, T=M.T, tR=T.id!=="none"?Number(T.rng)||0:0;
+   if(r>1){ const N=Math.round((r-1)*100); add("A range buff of about +"+N+"% is missing (e.g. a lead RNG %)",P*(1+N/100),1,"fitted to the game's number",{set:{lRng:Math.round(((1+cur/100)*(1+N/100)-1)*100)}});
+    chkGroup(chkKnownRng()).forEach(([n,v])=>add("A missing +"+v+"% range ("+n+")",P*(1+v/100),0,"",null,1)); }
+   else { const N=Math.round((1-r)*100); add("The game's range is "+N+"% lower: a range buff the app counts isn't applied",P*(1-N/100),1,"fitted to the game's number"); }
+   if(cur){ const nl=Math.round(((1+cur/100)*r-1)*100); add("Lead RNG +"+nl+"% would match (you entered +"+fmtNum(cur)+"%)",with_({lRng:nl}),1,"",{set:{lRng:nl}}); add("The lead's range isn't applied in game",with_({lRng:0}),0,"",{set:{lRng:0}}); }
+   if(tR) add("The trait's range (+"+tR+"%) isn't applied in game",P/(1+tR/100),0,"");
+   bdRows(u).forEach(rw=>{ if(rw.n!==M.row.n) add("The game is at "+(rw.n===0?"placement":"upgrade "+rw.n)+" (range "+fmtNum(rw.rng)+")",with_({up:rw.n}),0,"",{set:{up:rw.n}}); });
+  } else if(k==="spa"){
+   const cur=Number(I.lSpa)||0, N=Math.round((r-1)*100);
+   add(N<0?"A missing −"+Math.abs(N)+"% SPA (faster attacks, e.g. a lead or trait SPA %)":"The game attacks "+N+"% slower: an SPA cut the app counts isn't applied",P*(1+N/100),1,"fitted to the game's number",{set:{lSpa:Math.round(((1+cur/100)*(1+N/100)-1)*100)}});
+   chkGroup(TRAIT_DATA.filter(t=>t.spa<0).map(t=>[t.name,t.spa])).forEach(([n,v])=>add("A missing −"+Math.abs(v)+"% SPA ("+n+" trait"+(n.includes(",")?"s":"")+")",P*(1+v/100),0,"",null,1));
+   bdRows(u).forEach(rw=>{ if(rw.n!==M.row.n) add("The game is at "+(rw.n===0?"placement":"upgrade "+rw.n)+" (SPA "+fmtNum(rw.spa)+")",with_({up:rw.n}),0,"",{set:{up:rw.n}}); });
+  }
+  // rank: exactness band, then single-factor tests before fitted numbers, then distance
+  C.sort((a,b)=>a.band-b.band||a.fit-b.fit||a.pri-b.pri||a.err-b.err);
+  S.c=C.filter((c,i)=>!(c.fit&&C.slice(0,i).some(d=>!d.fit&&Math.abs(c.val/d.val-1)<1e-6))).slice(0,8); // a fitted ×k that repeats a named explanation adds nothing
+ });
+ return out; }
+const CHK_BAND=["Exact","Close","Rough"];
+function chkSetupText(u,I){ const T=TRAIT_BY_ID[I.trait]||TRAIT_BY_ID.none, p=[];
+ p.push((Number(I.up)===0?"placement":"upg "+I.up)+" Lv"+I.lvl+(I.mod===false?" (no stat mods)":""));
+ if(T.id!=="none") p.push(T.name+(T.honored?" "+I.pl+" placement"+(Number(I.pl)===1?"":"s"):""));
+ if(Number(I.lead)) p.push("lead +"+fmtNum(Number(I.lead))+"%"); if(Number(I.lRng)) p.push("lead RNG +"+fmtNum(Number(I.lRng))+"%"); if(Number(I.lSpa)) p.push("lead SPA "+fmtNum(Number(I.lSpa))+"%");
+ if(Number(I.cat)!==1) p.push("category ×"+fmtNum(Number(I.cat))); if(Number(I.buf)!==1) p.push("buffer ×"+fmtNum(Number(I.buf))); if(I.uqOn&&Number(I.uq)!==1) p.push("unique ×"+fmtNum(Number(I.uq)));
+ if(Number(I.exX)!==1) p.push("extra ×"+fmtNum(Number(I.exX))); if(Number(I.exP)) p.push("extra +"+fmtNum(Number(I.exP))+"%"); return p.join(", "); }
+function chkPct(d){ const a=Math.abs(d); return (d>=0?"+":"−")+(a<0.1?a.toFixed(3):a.toFixed(2))+"%"; }
+function chkNoteText(u,I,R){ const lab={atk:"ATK",rng:"Range",spa:"SPA"}, f=(k,v)=>k==="atk"?chkFmt(v):fmtNum(Math.round(v*100)/100);
+ const parts=Object.values(R.stats).map(S=>{ const d=S.app>0?(S.game/S.app-1)*100:0; let t=`${lab[S.k]} game ${f(S.k,S.game)} vs app ${f(S.k,S.app)} (${S.band===0?"matches, ":""}${chkPct(d)})`; if(S.band!==0&&S.c[0]) t+=`: ${S.c[0].label}`; return t; });
+ return `Checked in game: ${chkSetupText(u,I)}. ${parts.join("; ")}.`; }
+function chkCardHTML(u){ if(!u||!bdRows(u).length) return ""; const I=chkIn(u), rows=bdRows(u);
+ const n=(k,l,v,ph,step)=>`<label class="field">${l}<input type="text" inputmode="decimal" data-chk="${k}" value="${esc(v==null?"":String(v))}"${ph?` placeholder="${esc(ph)}"`:""}></label>`;
+ return `<div class="card chk-card" data-chku="${esc(u.id)}"><h3>Check against the game</h3>
+  <div class="wk-note" style="margin:0 0 10px;">Type what the game shows and the buffs you're running. The app works out the same numbers, and if they differ it finds the one change that explains the gap.</div>
+  <div class="chk-h">In game</div>
+  <div class="chk-g">${n("g.atk","ATK",I.g.atk,"e.g. 271.91M")}${n("g.spa","SPA (s)",I.g.spa,"optional")}${n("g.rng","Range",I.g.rng,"optional")}
+   <label class="field">Upgrade<select data-chk="up">${rows.map(r=>`<option value="${r.n}"${r.n===Number(I.up)?" selected":""}>${r.n===0?"Placement":"Upgrade "+r.n}</option>`).join("")}</select></label>
+   ${n("lvl","Level",I.lvl)}<label class="field chk-tg">Stat modifiers<span><input type="checkbox" data-chk="mod"${I.mod!==false?" checked":""}> on</span></label></div>
+  <div class="chk-h">Buffs running</div>
+  <div class="chk-g"><label class="field chk-w2">Trait<select data-chk="trait">${bdTraitSelect(I.trait)}</select></label>${n("pl","Placements (Honored One)",I.pl)}
+   ${n("lead","Lead ATK %",I.lead)}${n("lRng","Lead RNG %",I.lRng)}${n("lSpa","Lead SPA %",I.lSpa)}
+   ${n("cat","Category buff ×",I.cat)}${n("buf","Buffer ×",I.buf)}
+   <label class="field">Unique ×<span class="chk-uq"><input type="checkbox" data-chk="uqOn"${I.uqOn?" checked":""} aria-label="Unique active"><input type="text" inputmode="decimal" data-chk="uq" value="${esc(String(I.uq))}"></span></label>
+   ${n("exX","Any extra ×",I.exX)}${n("exP","Any extra +% ATK",I.exP)}</div>
+  <div class="chk-act"><button type="button" class="btn" data-chkfill>Use my Build setup</button><button type="button" class="btn" data-chkclear>Clear</button></div>
+  <div class="chk-out" aria-live="polite"></div></div>`; }
+function chkOutHTML(u,I,R){ if(!R) return ""; const lab={atk:"ATK",rng:"Range",spa:"SPA"}, f=(k,v)=>k==="atk"?chkFmt(v):fmtNum(Math.round(v*100)/100);
+ const M=R.M, sts=Object.values(R.stats);
+ const ap=`<div class="chk-pred"><span>App: ATK <b>${chkFmt(M.atk)}</b></span>${M.spa?`<span>SPA <b>${fmtNum(Math.round(M.spa*100)/100)}s</b></span>`:""}<span>Range <b>${fmtNum(Math.round(M.rng*100)/100)}</b></span><small>${esc(chkSetupText(u,I))} · % pool ×${fmtNum(Math.round(M.pool*1000)/1000)}, multipliers ×${fmtNum(Math.round(M.mul*1000)/1000)}</small></div>`;
+ if(!sts.length) return ap+`<div class="chk-empty">Enter the game's ATK (and SPA or range if you like) to check.</div>`;
+ const res=sts.map(S=>{ const d=S.app>0?(S.game/S.app-1)*100:0, ok=S.band===0;
+  const head=`<div class="chk-rh"><b>${lab[S.k]}</b><span class="chk-v">game ${f(S.k,S.game)} · app ${f(S.k,S.app)} · ×${(S.ratio).toFixed(4)}</span><span class="chk-b ${ok?"ok":"off"}">${ok?"Matches":chkPct(d)}</span></div>`;
+  if(ok) return `<div class="chk-res">${head}</div>`;
+  const L=S.c.length?`<ol class="chk-list">${S.c.map((c,i)=>`<li${i===0?' class="top"':""}><div><span>${esc(c.label)}</span><small>gives ${f(S.k,c.val)} (${chkPct((c.val/S.game-1)*100)})${c.why?" · "+esc(c.why):""}${i>0&&Math.abs(c.val/S.c[i-1].val-1)<1e-9?" · same number as above":""}</small></div><em class="chk-t b${c.band}">${CHK_BAND[c.band]}</em></li>`).join("")}</ol>`:`<div class="chk-empty">No single change explains this within 5%. Check the upgrade and the buffs above.</div>`;
+  return `<div class="chk-res">${head}${L}</div>`; }).join("");
+ const adm=isAdmin()?`<div class="chk-act"><button type="button" class="btn btn-accent" data-chksave>Save as a verified note</button></div>`:"";
+ return ap+res+adm; }
+function chkBind(root,u){ root.querySelectorAll(".chk-card").forEach(c=>{ if(c._chk) return; c._chk=1; const uu=state.units.find(z=>z.id===c.dataset.chku)||u; if(!uu) return;
+ const out=c.querySelector(".chk-out"); let R=null;
+ const read=()=>{ const I=chkIn(uu); c.querySelectorAll("[data-chk]").forEach(el=>{ const k=el.dataset.chk; let v=el.type==="checkbox"?el.checked:el.value;
+   if(k.startsWith("g.")){ I.g[k.slice(2)]=v; return; } if(k==="trait") I.trait=v; else if(el.type==="checkbox") I[k]=v; else { const x=chkNum(v); I[k]=k==="up"?Number(v):(isNaN(x)?(["cat","buf","uq","exX"].includes(k)?1:k==="lvl"?LEVEL_MAX:k==="pl"?1:0):x); } }); return I; };
+ const draw=()=>{ const I=read(); try{ R=chkSolve(uu,I); }catch(e){ console.warn(e); R=null; } out.innerHTML=chkOutHTML(uu,I,R); };
+ c.addEventListener("input",e=>{ if(e.target.closest("[data-chk]")) draw(); }); c.addEventListener("change",e=>{ const t=e.target.closest("[data-chk]"); if(t&&(t.tagName==="SELECT"||t.type==="checkbox")) draw(); }); // text boxes already redrew on input; a blur redraw would eat the Save tap
+ c.addEventListener("click",e=>{ const t=e.target.closest("button"); if(!t) return;
+  if(t.hasAttribute("data-chkfill")||t.hasAttribute("data-chkclear")){ const g=t.hasAttribute("data-chkfill")?chkIn(uu).g:{atk:"",spa:"",rng:""}; CHK_IN[uu.id]=Object.assign(chkDefaults(uu),{g}); const nw=document.createElement("div"); nw.innerHTML=chkCardHTML(uu); const n2=nw.firstElementChild; c.replaceWith(n2); chkBind(n2.parentNode,uu); return; }
+  if(t.hasAttribute("data-chksave")&&R&&isAdmin()){ const I=read(), txt=chkNoteText(uu,I,R), nt={t:txt,ts:Date.now(),by:adminUser(),chk:1}; state.buffNotes=state.buffNotes||{}; (state.buffNotes[uu.name]=state.buffNotes[uu.name]||[]).push(nt); persist();
+   t.disabled=true; t.textContent="Saved to this unit's notes"; if(typeof cloudAddNote==="function"&&!window.__chkNoCloud) cloudAddNote(uu.name,nt).then(ok=>{ if(ok) showToast("Check saved for every admin"); }); } });
+ draw(); }); }
+/* ===== v9 dh: Data health (admin page). Everything incomplete in the data, grouped, with a fix-it link per row. Groups are computed lazily
+   (cheap ones at once, the unique parser group in slices so the page never freezes) and cached until the data changes. ===== */
+let _dhCache=null, _dhUi={q:"",g:"",open:{}};
+// Same rule as the Build card's "Missing upgrade rows" note: every row from 0 to the last one, row 1 excepted.
+function dhMissingRows(u){ const rows=bdRows(u); if(!rows.length) return []; const have=new Set(rows.map(r=>r.n)), maxN=rows[rows.length-1].n, miss=[]; for(let i=0;i<=maxN;i++) if(!have.has(i)&&i!==1) miss.push(i); return miss; }
+const DH_GROUPS=[
+ {k:"rows",l:"Missing upgrade rows",d:"Upgrade rows absent between placement and the last upgrade (row 1 is never listed). Import a CSV with those rows.",fix:"calc"},
+ {k:"nodmg",l:"No damage on file",d:"No usable stats, so the unit isn't scored.",fix:"calc"},
+ {k:"est",l:"Estimated stats",d:"Scored from guessed stats (no upgrade rows yet).",fix:"calc"},
+ {k:"lead",l:"Leads with no category",d:"The unit has a lead skill but no category is on file for it, so the lead buff reaches nobody.",fix:"profile"},
+ {k:"cat",l:"No category",d:"Not in any category, so category buffs and leads skip it.",fix:"edit"},
+ {k:"icon",l:"No icon or art",d:"No in-game icon, override or portrait: shows a placeholder glyph.",fix:"profile"},
+ {k:"wiki",l:"No wiki text",d:"No wiki entry, or the entry has no description.",fix:"page"},
+ {k:"uq",l:"Unparsed unique text",d:"Units whose wiki unique has words the parser couldn't read (shown in quotes). Those parts are left out of the score.",fix:"unique"},
+ {k:"sm",l:"Summons missing stats",d:"Summons with no ATK or SPA on file.",fix:"summon"},
+ {k:"rw",l:"Rework drafts in progress",d:"Draft reworks written but not confirmed.",fix:"rework"}];
+const DH_FIX={calc:"Calculator",profile:"Profile",edit:"Edit unit",page:"Unit page",unique:"Unique editor",summon:"Summons",rework:"Rework"};
+function dhSig(){ let n=0; state.units.forEach(u=>{ n+=(u.upgrades||[]).length+(u.catIds||[]).length*7; }); return [state.units.length,n,Object.keys(state.reworks||{}).length,Object.keys(state.summonEdits||{}).length,Object.keys(state.portraitEdits||{}).length,Object.keys(state.profileEdits||{}).length].join(":"); }
+function dhScanSync(){ const L=state.units.filter(u=>!u.archived), m=(()=>{ try{ return objAll(); }catch(e){ return {}; } })(), G={};
+ DH_GROUPS.forEach(g=>G[g.k]=[]); const catOk=id=>state.categories.some(c=>c.id===id&&!c.archived);
+ L.forEach(u=>{ const w=wikiInfoFor(u), o=m[u.id];
+  { const mr=dhMissingRows(u); if(mr.length) G.rows.push({u,t:"Rows "+mr.join(", ")}); }
+  if(!o){ G.nodmg.push({u,t:nodmgFor(u)||(bdRows(u).length?"Stats on file but not scored":"No ATK or upgrade rows")}); }
+  else if(o.raw&&o.raw.est) G.est.push({u,t:"Scored "+score75(o.total)+" on estimated stats"});
+  { const lt=String((u.game&&u.game.leader)||"").trim(), isLead=!!(lt||(w&&w.lb)); if(isLead){ let li=null; try{ li=leaderInfo(u); }catch(e){} if(!li||!(li.cats||[]).length) G.lead.push({u,t:lt?"Lead text: "+lt.slice(0,90):"Lead ATK +"+((w.lb&&w.lb.atk)||0)+"% with no category"}); } }
+  if(!(u.catIds||[]).some(catOk)) G.cat.push({u,t:"No category"});
+  if(!iconOverride(u)&&!(w&&w.i&&WIKI_ICONS[w.i])&&!portraitFor(u)) G.icon.push({u,t:w&&w.i?"Wiki icon file missing":"No icon on file"});
+  if(!w) G.wiki.push({u,t:"No wiki entry"}); else if(!String(w.o||"").trim()) G.wiki.push({u,t:"No description"+(w.a||w.n?"":", ability or notes")});
+  { let S=null; try{ S=smFor(u); }catch(e){} if(S&&S.s){ const bad=S.s.filter(x=>!x.own&&!(Number(x.base)>0)||!(Number(x.spa)>0)); if(bad.length) G.sm.push({u,t:bad.map(x=>(x.name||x.key||"summon")+(!(Number(x.spa)>0)?" (no SPA)":" (no ATK)")).join(", ").slice(0,120)}); } }
+  try{ if(rwWritten(u)){ const rw=(state.reworks||{})[u.name]||(ADMIN_SHARED.reworks||{})[u.name]||{}; G.rw.push({u,t:String(rw.title||rw.note||rw.uniq||"Draft").replace(/\s+/g," ").slice(0,90)+(rw.by?" · "+rw.by:"")}); } }catch(e){} });
+ return {G,L,done:{uq:false},uqI:0,sig:dhSig(),t:Date.now()}; }
+// The unique group runs the parser on every wiki unique: done in slices, a progress bar meanwhile.
+function dhScanUq(C,onStep){ const step=()=>{ if(C!==_dhCache) return; const t0=performance.now();
+  while(C.uqI<C.L.length&&performance.now()-t0<24){ const u=C.L[C.uqI++]; const d=uqFor(u); if(!d||!d.w) continue; let P=null; try{ P=uqParse(d.w,u); }catch(e){ P=null; }
+   const up=P?(P.unparsed||[]).map(t=>String(t).trim()).filter(Boolean):[]; if(up.length) C.G.uq.push({u,t:(up.length>1?up.length+" clauses: ":"")+up.map(t=>"\u201c"+t.slice(0,120)+"\u201d").join(" · ")}); }
+  if(C.uqI>=C.L.length) C.done.uq=true; onStep&&onStep(); if(!C.done.uq) setTimeout(step,0); }; setTimeout(step,0); }
+function dhData(force){ if(force||!_dhCache||_dhCache.sig!==dhSig()) _dhCache=dhScanSync(); return _dhCache; }
+function dhSm(){ return document.body.classList.contains("no-anim")||matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth"; }
+function dhFix(u,how){ if(!u) return;
+ const go=(tab,sel)=>{ state.activeUnitId=u.id; v4Nav(tab); if(sel) setTimeout(()=>{ const t=document.querySelector(sel); if(t) t.scrollIntoView({behavior:dhSm(),block:"start"}); },350); };
+ if(how==="calc") go("calculator","#wkStats"); else if(how==="unique") go("calculator",".uq-card");
+ else if(how==="profile") openProfile(u); else if(how==="edit") openUnitModal(u.id);
+ else if(how==="page"){ state.wkTab="ov"; openWikiUnit(u.id); } else if(how==="summon"){ state.wkTab="ab"; openWikiUnit(u.id); }
+ else if(how==="rework"){ openProfile(u); setTimeout(()=>{ const t=document.querySelector(".rw-edit")||document.querySelector("#pfAdmin"); if(t) t.scrollIntoView({behavior:dhSm(),block:"start"}); },380); } }
+function dhExportText(C){ const out=["AWTD Meta Calculator · Data health · "+new Date().toISOString().slice(0,10),""];
+ DH_GROUPS.forEach(g=>{ const it=C.G[g.k]; out.push(g.l+" ("+it.length+(g.k==="uq"&&!C.done.uq?", still scanning":"")+")"); it.forEach(x=>out.push("  - "+x.u.name+": "+x.t)); out.push(""); }); return out.join("\n"); }
+function buildDataHealth(){ const wrap=document.createElement("div"); wrap.className="dh-wrap";
+ if(!isAdmin()){ wrap.innerHTML=`<div class="card"><h3>Data health</h3><div class="wk-note">Admins only. Sign in as an admin from Settings.</div></div>`; return wrap; }
+ const C=dhData(false), U=_dhUi;
+ wrap.innerHTML=`<div class="card dh-top"><div class="dh-th"><h3>Data health</h3><span class="wk-pill">Admin</span></div><div class="wk-note" style="margin:0 0 10px;">Everything incomplete in the data, grouped. Each row opens the place to fix it.</div>
+  <div class="dh-sum"></div><div class="dh-bar"><input type="search" class="dh-q" placeholder="Search units or details" value="${esc(U.q)}" aria-label="Search"><button type="button" class="btn" data-dhexp>Export as text</button><button type="button" class="btn" data-dhre>Rescan</button></div>
+  <div class="bal-chips dh-chips"></div></div><div class="dh-list"></div>`;
+ const sum=wrap.querySelector(".dh-sum"), chips=wrap.querySelector(".dh-chips"), list=wrap.querySelector(".dh-list"), q=wrap.querySelector(".dh-q");
+ const match=x=>{ const s=U.q.trim().toLowerCase(); return !s||x.u.name.toLowerCase().includes(s)||String(x.t).toLowerCase().includes(s); };
+ const drawHead=()=>{ const tot=DH_GROUPS.reduce((a,g)=>a+C.G[g.k].length,0), units=new Set(); DH_GROUPS.forEach(g=>C.G[g.k].forEach(x=>units.add(x.u.id)));
+  sum.innerHTML=`<b>${tot}</b> issue${tot===1?"":"s"} on <b>${units.size}</b> of ${C.L.length} units${C.done.uq?"":` <span class="dh-scan">· reading uniques ${Math.round(100*C.uqI/Math.max(1,C.L.length))}%</span>`}`;
+  chips.innerHTML=`<button type="button" class="bal-chip${!U.g?" on":""}" data-dhg="">All</button>`+DH_GROUPS.map(g=>{ const n=C.G[g.k].filter(match).length; return `<button type="button" class="bal-chip${U.g===g.k?" on":""}${n?"":" dh-zero"}" data-dhg="${g.k}">${esc(g.l)} <b>${n}${g.k==="uq"&&!C.done.uq?"…":""}</b></button>`; }).join(""); };
+ const rowHTML=(g,x)=>`<div class="dh-row"><span class="sim-ic">${unitIconInner(x.u,"duo-img","duo-gl")}</span><span class="dh-n"><b>${esc(x.u.name)}</b><small>${esc(x.t)}</small></span><button type="button" class="btn dh-fix" data-dhfix="${g.fix}" data-dhu="${esc(x.u.id)}">${DH_FIX[g.fix]} →</button></div>`;
+ const drawList=()=>{ const gs=DH_GROUPS.filter(g=>!U.g||U.g===g.k); let any=0;
+  list.innerHTML=gs.map(g=>{ const it=C.G[g.k].filter(match); if(!it.length&&!(g.k==="uq"&&!C.done.uq)) return ""; any++; const lim=U.open[g.k]?it.length:(U.g?60:6);
+   return `<div class="card dh-g" data-dhgrp="${g.k}"><div class="dh-gh"><h3>${esc(g.l)}</h3><span class="dh-cnt">${it.length}${g.k==="uq"&&!C.done.uq?"…":""}</span></div><div class="wk-note" style="margin:0 0 6px;">${esc(g.d)}</div>
+    ${g.k==="uq"&&!C.done.uq?`<div class="bt-prog"><i style="width:${Math.round(100*C.uqI/Math.max(1,C.L.length))}%"></i></div>`:""}
+    ${it.slice(0,lim).map(x=>rowHTML(g,x)).join("")}${it.length>lim?`<button type="button" class="btn bal-more" data-dhmore="${g.k}">Show all ${it.length}</button>`:""}</div>`; }).join("")||`<div class="card"><div class="empty">${U.q?"Nothing matches.":"Nothing incomplete. All clear."}</div></div>`; };
+ const draw=()=>{ drawHead(); drawList(); };
+ draw(); if(!C.done.uq&&!C._run){ C._run=1; let last=0; dhScanUq(C,()=>{ if(!wrap.isConnected) return; const now=performance.now(); if(C.done.uq){ draw(); return; } if(now-last>400){ last=now; drawHead(); const bar=list.querySelector('[data-dhgrp="uq"] .bt-prog i'); if(bar) bar.style.width=Math.round(100*C.uqI/Math.max(1,C.L.length))+"%"; } }); }
+ q.addEventListener("input",()=>{ U.q=q.value; draw(); });
+ wrap.addEventListener("click",e=>{ const b=e.target.closest("button"); if(!b) return;
+  if(b.dataset.dhg!=null){ U.g=b.dataset.dhg; draw(); return; }
+  if(b.dataset.dhmore){ U.open[b.dataset.dhmore]=1; drawList(); return; }
+  if(b.dataset.dhfix){ dhFix(state.units.find(z=>z.id===b.dataset.dhu),b.dataset.dhfix); return; }
+  if(b.hasAttribute("data-dhre")){ _dhCache=null; v4Nav("datahealth"); return; }
+  if(b.hasAttribute("data-dhexp")){ const txt=dhExportText(C); const done=()=>showToast("Data health copied as text"); try{ navigator.clipboard.writeText(txt).then(done,()=>dhDownload(txt)); }catch(err){ dhDownload(txt); } } });
+ return wrap; }
+function dhDownload(txt){ const a=document.createElement("a"); a.href=URL.createObjectURL(new Blob([txt],{type:"text/plain"})); a.download="awtd-data-health.txt"; a.click(); setTimeout(()=>URL.revokeObjectURL(a.href),2000); }
 function smTierDps(u){ const S=smFor(u); if(!S) return 0; const c={mark:true,lvl:{},ext:{},spa:{},adapt:S.adapt?S.adapt.def:0}; S.ext.forEach(e=>{ if(e[4]) c.ext[e[0]]=true; });
  const UQS=u&&u._uqSm; if(UQS&&UQS.g) c.guar=true; // v7.4.2 a rework's unique (what-if copy only): summons' passives guaranteed, summon damage x
  let a=0,b=0; S.s.forEach(x=>{ const r=smCalc(S,x,c,u); if(x.solo){ if(S.soloAll) b+=r.dps||0; else b=Math.max(b,r.dps||0); } else a+=r.dps||0; }); if(S.adapt&&c.adapt<4) b=0; return Math.max(a,b)*(UQS&&UQS.x>0?UQS.x:1); }
@@ -15245,7 +15497,7 @@ function depBind(root,u){ const c=root.querySelector(`.dp-card[data-dp="${CSS.es
     +(R.drop.length?`<div class="dp-h" style="margin-top:8px;">Lose points but keep their tier</div><small class="bt-miss">${R.drop.slice(0,10).map(r=>esc(r.u.name)+" −"+r.d).join(", ")}${R.drop.length>10?` +${R.drop.length-10} more`:""}</small>`:""); } });
  if(!c.querySelector("[data-dpgo]")) setTimeout(run,120); }
 // Called whenever the Stats panel is filled.
-function stExtrasBind(root,u){ if(!root||!u) return; try{ btBind(root,u); }catch(e){ console.warn(e); } try{ depBind(root,u); }catch(e){ console.warn(e); } }
+function stExtrasBind(root,u){ if(!root||!u) return; try{ chkBind(root,u); }catch(e){ console.warn(e); } try{ btBind(root,u); }catch(e){ console.warn(e); } try{ depBind(root,u); }catch(e){ console.warn(e); } }
 // Admin page: the most depended-on units and the most fragile Meta units (computed only when asked).
 let _dmFrag=null;
 function buildDepMap(){ const wrap=document.createElement("div");
@@ -16339,7 +16591,7 @@ function bindStatsCard(wrap,u){
   }).join("");
   tbl.innerHTML=`<thead><tr><th>Upg</th><th>Cost</th><th>ATK (shown)</th><th>ATK (built)</th><th>RNG</th><th>SPA</th><th>DPS</th></tr></thead><tbody>${trs}</tbody>`;
   tbl.querySelectorAll("tr[data-up]").forEach(tr=>tr.addEventListener("click",()=>{ b.up=parseInt(tr.dataset.up); save(); render(); }));
-  const have=new Set(rows.map(r=>r.n)), maxN=rows[rows.length-1].n, missing=[]; for(let i=0;i<=maxN;i++) if(!have.has(i)&&i!==1) missing.push(i);
+  const missing=dhMissingRows(u);
   if(missing.length) tbl.insertAdjacentHTML("afterend",`<div class="wk-note" id="bdGap" style="margin:6px 0 0;">Missing upgrade rows: ${missing.join(", ")}. Import a CSV with those rows to fill them.</div>`);
   const old=bc.querySelectorAll("#bdGap"); if(old.length>1) old[0].remove();
   l1();
