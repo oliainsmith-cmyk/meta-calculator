@@ -513,3 +513,4 @@ console.log(`${CASES.length-fail}/${CASES.length} cases pass`); process.exitCode
 
 require("./intent-cases.js"); // v7.3 intent lexicon cases (amplify / dampen / double / allies / enemies / SPA / ambiguity picks)
 require("./abstract-cases.js"); // v8.2 abstract intent cases (headings, own name, elements, references, flavour, gates, self-triggers)
+require("./devlog-cases.js"); // v9.0 dev-log importer cases (patch notes -> draft changes, in-game names -> app names)

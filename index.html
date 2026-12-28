@@ -2385,6 +2385,30 @@ table.pf5-tbl{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-
 .rv-b{display:flex;flex-wrap:wrap;gap:6px;margin-top:6px;}
 .rw-ver{display:grid;grid-template-columns:1fr auto auto auto;align-items:center;gap:6px;margin-top:10px;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);} .rw-ver>span{font-size:12.5px;font-weight:700;flex:1;min-width:90px;} .rw-ver>span small{opacity:.6;font-weight:500;margin-left:4px;}
 @media(max-width:480px){.rw-ver{grid-template-columns:repeat(3,1fr);} .rw-ver>span{grid-column:1/-1;} .pch-ov{padding:0;align-items:flex-end;} .pch-ovc{border-radius:18px 18px 0 0;max-height:92vh;max-height:92dvh;} .pch-ovb{padding-bottom:calc(16px + env(safe-area-inset-bottom));}}
+/* v9 dvl */
+.dvl-ta{width:100%;min-height:140px;resize:vertical;font:13px/1.45 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;box-sizing:border-box;}
+.dvl .dvl-sum{margin-top:6px;} .dvl .pt-sum b.dn{color:#fbbf24;}
+.dvl-rows{display:flex;flex-direction:column;gap:8px;margin-top:12px;}
+.dvl-row{display:flex;gap:10px;align-items:flex-start;border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:8px 10px;background:rgba(255,255,255,.02);min-width:0;} .dvl-row.off{opacity:.5;}
+.dvl-tick{padding-top:8px;flex:0 0 auto;} .dvl-tick input{width:18px;height:18px;accent-color:var(--accent);margin:0;}
+.dvl-main{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px;}
+.dvl-h{display:flex;align-items:center;gap:8px;min-width:0;}
+.dvl-unit{flex:1;min-width:0;display:flex;align-items:center;gap:8px;background:none;border:0;color:inherit;text-align:left;padding:0;cursor:pointer;font:inherit;}
+.dvl-unit .sim-ic{width:34px;height:34px;flex:0 0 34px;border-radius:9px;overflow:hidden;background:rgba(255,255,255,.04);} .dvl-unit .sim-ic img{width:100%;height:100%;object-fit:cover;} .dvl-unit .pt-n small{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.dvl-ed{display:grid;grid-template-columns:repeat(auto-fit,minmax(86px,1fr));gap:6px;align-items:end;} .dvl-ed select,.dvl-ed input{width:100%;min-width:0;font-size:13px;padding:6px 8px;box-sizing:border-box;}
+.dvl-ed .btn,.dvl-ed .wk-pill{justify-self:start;} .dvl-edu{grid-template-columns:1fr;} .dvl-edu textarea{width:100%;font-size:13px;box-sizing:border-box;}
+.dvl-f{display:flex;flex-direction:column;gap:2px;margin:0;min-width:0;} .dvl-f small{font-size:10.5px;opacity:.6;text-transform:uppercase;letter-spacing:.04em;}
+.dvl-res{display:flex;flex-direction:column;gap:2px;font-size:12px;} .dvl-res:empty{display:none;}
+.dvl-src{font-size:11.5px;opacity:.6;overflow-wrap:anywhere;display:flex;gap:6px;min-width:0;}
+.dvl-ln{font-variant-numeric:tabular-nums;opacity:.75;flex:0 0 auto;font-weight:700;}
+.dvl-alt{display:flex;flex-wrap:wrap;gap:4px;align-items:center;font-size:11.5px;} .dvl-alt small{opacity:.6;margin-right:2px;}
+.dvl-ul>div{display:flex;flex-wrap:wrap;gap:2px 8px;padding:7px 0;border-top:1px solid rgba(255,255,255,.05);font-size:12.5px;} .dvl-ul>div:first-child{border-top:0;} .dvl-q{flex:1;min-width:0;overflow-wrap:anywhere;} .dvl-ul small{flex-basis:100%;opacity:.6;font-size:11.5px;}
+.dvl-notes>summary{cursor:pointer;font-weight:700;font-size:14px;} .dvl-notes>summary small{opacity:.55;margin-left:4px;font-weight:600;} .dvl-notes[open]>summary{margin-bottom:6px;}
+.dvl-done{margin-top:10px;font-size:13px;display:flex;align-items:center;gap:8px;}
+.dvl-cf{list-style:none;margin:0 0 12px;padding:0;display:flex;flex-direction:column;gap:6px;font-size:13px;} .dvl-cf li{padding:7px 10px;border-radius:10px;background:rgba(255,255,255,.04);overflow-wrap:anywhere;} .dvl-cf span{opacity:.85;} .dvl-cf i{display:block;color:#fca5a5;font-style:normal;font-size:12px;}
+.dvl-ban{border-color:color-mix(in srgb,var(--accent) 35%,transparent) !important;}
+@media(max-width:480px){.dvl-ed{grid-template-columns:repeat(2,minmax(0,1fr));} .dvl-ed>select[data-dvf=kind]{grid-column:1/-1;} .dvl-row{padding:8px;gap:8px;}}
+/* end v9 dvl */
 .obj-conf{margin-top:10px;} .cf-row{display:flex;gap:10px;align-items:center;padding:6px 0;flex-wrap:wrap;} .cf-row small{opacity:.8;font-size:12px;flex:1;min-width:160px;}
 .cf-q{padding:3px 9px;border-radius:999px;font-size:12px;font-weight:700;background:rgba(255,255,255,.08);white-space:nowrap;} .cf-q.q3{background:rgba(74,222,128,.15);color:#4ade80;} .cf-q.q2{background:rgba(163,230,53,.14);color:#a3e635;} .cf-q.q1{background:rgba(251,191,36,.15);color:#fbbf24;} .cf-q.q0{background:rgba(248,113,113,.15);color:#f87171;}
 .ap-inline{width:100%;margin:8px 0;box-shadow:0 14px 34px -18px #000,0 0 30px -16px var(--ac);}
@@ -6631,6 +6655,7 @@ const NAV=[
  {id:"why",label:"Why A above B",g:"Balance"},
  {id:"patch",label:"Patch Preview",g:"Balance"},
  {id:"patchsim",label:"Patch Simulator",g:"Balance",adm:1},
+ {id:"devlog",label:"Dev-log Import",g:"Balance",adm:1},
  {id:"depmap",label:"Dependency Map",g:"Balance",adm:1},
  {id:"creep",label:"Power Creep",g:"Balance"},
  {id:"wavesim",label:"Wave Simulator",g:"Balance"},
@@ -6690,7 +6715,7 @@ function renderContent(resetScroll){
  c.innerHTML="";
  const map={
   home:buildHome, calculator:buildCalculator, units:buildUnits, roles:buildOfficialTiers, categories:buildCategories,
-  passives:buildPassives, abyss:buildAbyss, stats:buildStats, tierlist:buildTierList, h2h:buildH2H, updates:buildContentUpdates, wikiunit:buildWikiUnit, updatelog:buildUpdateLogView, settings:buildSettings, profiles:buildProfiles, traits:buildTraits, teambuilder:buildTeamBuilder, timeline:buildTimeline, compare:buildCompare, balance:buildBalance, why:buildWhy, patch:buildPatch, patchsim:buildPatchSim, depmap:buildDepMap, creep:buildPowerCreep, wavesim:buildWaveSim
+  passives:buildPassives, abyss:buildAbyss, stats:buildStats, tierlist:buildTierList, h2h:buildH2H, updates:buildContentUpdates, wikiunit:buildWikiUnit, updatelog:buildUpdateLogView, settings:buildSettings, profiles:buildProfiles, traits:buildTraits, teambuilder:buildTeamBuilder, timeline:buildTimeline, compare:buildCompare, balance:buildBalance, why:buildWhy, patch:buildPatch, patchsim:buildPatchSim, devlog:buildDevlog, depmap:buildDepMap, creep:buildPowerCreep, wavesim:buildWaveSim
  };
  const fn=map[state.tab]||buildHome;
  c.appendChild(fn());
@@ -9960,11 +9985,12 @@ function buildSettings(opts){
   const tg=wrap.querySelector("#tierThemeTg"); if(tg) tg.addEventListener("change",()=>{ state.theme.tierTheme=tg.checked; applyTheme(); persist(); const sw=wrap.querySelector(".tl-swatches"); if(sw) sw.innerHTML=state.tiers.map(t=>`<i style="background:${t.color}" title="${esc(t.label)}"></i>`).join(""); });
   if(showBar){ const ac=document.createElement("div"); ac.className="card adm-card-s"; state.buffNotes=state.buffNotes||{}; state.profileEdits=state.profileEdits||{}; const draw=()=>{ const adm=isAdmin(), nN=Object.values(state.buffNotes||{}).reduce((a,l)=>a+l.length,0), nP=Object.keys(state.profileEdits||{}).length;
     ac.innerHTML=`<h3 style="margin:0 0 6px;">Admin</h3>${adm?`<div class="wk-note" style="margin:0 0 10px;">Signed in as <b>${adminUser()}</b>. ${nN} buff note${nN===1?"":"s"} and ${nP} edited profile${nP===1?"":"s"} in the shared database, seen by every admin. Edit them from any unit's Profile page.</div>
-     <div class="row" style="gap:8px;flex-wrap:wrap;"><button class="btn btn-accent" id="admView">Export all changes</button>${isAuditOwner()?`<button class="btn" id="admTiers">Edit meta tiers</button>`:""}${isAuditOwner()?`<button class="btn" id="admAudit">📜 Audit log</button><button class="btn" id="admRestore">♻ Restore backup</button>`:""}<button class="btn" id="admExp">⬇ JSON</button><label class="btn" style="cursor:pointer;">⬆ Import<input type="file" accept=".json" id="admImp" hidden></label><button class="btn" id="admOut">Sign out</button></div>`
+     <div class="row" style="gap:8px;flex-wrap:wrap;"><button class="btn btn-accent" id="admView">Export all changes</button><button class="btn" id="admDvl">Import dev-log</button>${isAuditOwner()?`<button class="btn" id="admTiers">Edit meta tiers</button>`:""}${isAuditOwner()?`<button class="btn" id="admAudit">📜 Audit log</button><button class="btn" id="admRestore">♻ Restore backup</button>`:""}<button class="btn" id="admExp">⬇ JSON</button><label class="btn" style="cursor:pointer;">⬆ Import<input type="file" accept=".json" id="admImp" hidden></label><button class="btn" id="admOut">Sign out</button></div>`
      :`<div class="wk-note" style="margin:0 0 10px;">Sign in to edit unit profiles and keep buff notes &amp; ideas.</div><button class="btn btn-accent" id="admIn">🔒 Admin login</button>`}`;
     const q=s=>ac.querySelector(s);
     if(q("#admIn")) q("#admIn").addEventListener("click",()=>openAdminLogin(draw));
     if(q("#admView")) q("#admView").addEventListener("click",openAdminExport);
+    if(q("#admDvl")) q("#admDvl").addEventListener("click",()=>dvlOpen()); // v9 dev-log importer
     if(q("#admTiers")) q("#admTiers").addEventListener("click",openMetaTierEditor);
     if(q("#admAudit")) q("#admAudit").addEventListener("click",openAuditLog);
     if(q("#admRestore")) q("#admRestore").addEventListener("click",openRestoreBackup);
@@ -14877,16 +14903,18 @@ function pchTL(t){ return t?String(t.label).replace(/\s+Tier$/i,""):"—"; }
 function pchSign(v,suf){ v=+(+v).toFixed(2); return (v>0?"+":v<0?"−":"")+Math.abs(v)+(suf||""); }
 // One line describing a patch entry
 function pchDesc(e){ if(e.kind==="draft"){ const d=pchDraft(e.unit)||e.snap||{}; return "Rework draft"+(d.title?": "+d.title:"")+(pchDraft(e.unit)?"":" (saved copy)"); }
- const L=[]; if(+e.atk) L.push("ATK "+pchSign(e.atk,"%")); if(+e.spa) L.push("SPA "+pchSign(e.spa,"%")); if(+e.rng) L.push("Range "+pchSign(e.rng,"%")); if(parseInt(e.plim)>0) L.push("Placements "+parseInt(e.plim)); if(+e.dmgX>0&&+e.dmgX!==1) L.push("Damage ×"+(+e.dmgX)); if(String(e.note||"").trim()) L.push("“"+String(e.note).trim().slice(0,60)+(String(e.note).trim().length>60?"…":"")+"”");
+ const L=[]; if(+e.atk) L.push("ATK "+pchSign(e.atk,"%")); if(+e.spa) L.push("SPA "+pchSign(e.spa,"%")); if(+e.rng) L.push("Range "+pchSign(e.rng,"%")); if(parseInt(e.plim)>0) L.push("Placements "+parseInt(e.plim)); if(+e.dmgX>0&&+e.dmgX!==1) L.push("Damage ×"+(+e.dmgX));
+ if(+e.cost) L.push("Cost "+pchSign(e.cost,"%")); ["atk","spa"].forEach(k=>Object.keys(e[k+"Up"]||{}).forEach(n=>L.push("Upg "+n+" "+k.toUpperCase()+" "+pchSign(e[k+"Up"][n],"%")))); if(String(e.uniq||"").trim()) L.push("New unique"); // v9 dev-log entries if(String(e.note||"").trim()) L.push("“"+String(e.note).trim().slice(0,60)+(String(e.note).trim().length>60?"…":"")+"”");
  return L.join(" · ")||"No change yet"; }
 // Every entry for one unit, folded into one set of what-if mods: the draft (if any) first, quick changes on top. Notes are read like rework notes.
 function pchMods(u,list){ const dr=list.find(e=>e.kind==="draft"); const rw=dr?pchClone(pchDraft(u.name)||dr.snap||{}):{}; rw.atk=rw.atk||{}; rw.spa=rw.spa||{}; if(dr){ try{ rwApplyCmds(u,rw); }catch(e){} } // the draft's command words fill its rows, as the editor does (on this copy only)
- let aA=0,sA=0,rX=1,dX=1,pl=null; const notes=[];
- list.filter(e=>e.kind==="quick").forEach(e=>{ aA+=Number(e.atk)||0; sA+=Number(e.spa)||0; if(Number(e.rng)) rX*=Math.max(0.05,1+Number(e.rng)/100); if(Number(e.dmgX)>0) dX*=Number(e.dmgX); if(parseInt(e.plim)>0) pl=parseInt(e.plim);
+ let aA=0,sA=0,rX=1,dX=1,pl=null,cX=1; const notes=[];
+ list.filter(e=>e.kind==="quick").forEach(e=>{ ["atk","spa"].forEach(k=>Object.keys(e[k+"Up"]||{}).forEach(n=>{ rw[k][n]=(Number(rw[k][n])||0)+(Number(e[k+"Up"][n])||0); })); if(Number(e.cost)) cX*=Math.max(0.05,1+Number(e.cost)/100); if(String(e.uniq||"").trim()) rw.uniq=String(e.uniq); // v9 dev-log entries: per-upgrade ATK / SPA, cost, a new unique
+  aA+=Number(e.atk)||0; sA+=Number(e.spa)||0; if(Number(e.rng)) rX*=Math.max(0.05,1+Number(e.rng)/100); if(Number(e.dmgX)>0) dX*=Number(e.dmgX); if(parseInt(e.plim)>0) pl=parseInt(e.plim);
   const t=String(e.note||"").trim(); if(t){ notes.push(t); const C=rwCmdParse(t,null); aA+=C.atk||0; sA+=C.spa||0; if(C.plim) pl=C.plim; } });
  if(notes.length) rw.note=[rw.note||""].concat(notes).filter(Boolean).join("\n");
  if(pl) rw.plim=pl;
- const m=reworkMods(u,rw)||{}; if(aA) m.atkAll=+aA.toFixed(4); if(sA) m.spaAll=+sA.toFixed(4); if(Math.abs(rX-1)>1e-9) m.rngX=(m.rngX||1)*rX; if(Math.abs(dX-1)>1e-9) m.dmgX=(m.dmgX||1)*dX; return m; }
+ const m=reworkMods(u,rw)||{}; if(Math.abs(cX-1)>1e-9) m.costX=(m.costX||1)*cX; if(aA) m.atkAll=+aA.toFixed(4); if(sA) m.spaAll=+sA.toFixed(4); if(Math.abs(rX-1)>1e-9) m.rngX=(m.rngX||1)*rX; if(Math.abs(dX-1)>1e-9) m.dmgX=(m.dmgX||1)*dX; return m; }
 function pchRun(entries){ const t0=performance.now(), by={};
  (entries||[]).forEach(e=>{ const u=pchUnit(e.unit); if(u) (by[u.id]=by[u.id]||{u,l:[]}).l.push(e); });
  const over={}, zero={}; Object.keys(by).forEach(id=>{ over[id]=pchMods(by[id].u,by[id].l); zero[id]={}; });
@@ -14964,8 +14992,291 @@ function buildPatchSim(){ const wrap=document.createElement("div"); wrap.classNa
     else if(k==="ren"){ const nm=window.prompt?window.prompt("Rename patch",p.name):null; if(nm==null||!String(nm).trim()) return; p.name=String(nm).trim().slice(0,60); if(_pchCur.id===p.id) _pchCur.name=p.name; persist(); draw(); }
     else if(k==="del"){ if(!b.dataset.armed){ b.dataset.armed="1"; b.textContent="Delete?"; b.classList.add("armed"); setTimeout(()=>{ if(b.isConnected){ delete b.dataset.armed; b.textContent="✕"; b.classList.remove("armed"); } },3000); return; }
      state.patches=state.patches.filter(x=>x.id!==id); if(_pchCur.id===id) _pchCur.id=null; persist(); showToast("Deleted "+p.name); draw(); } })); });
-  wrap.querySelectorAll(".pt-row[data-unit]").forEach(b=>b.addEventListener("click",()=>openWikiUnit(b.dataset.unit))); }
+  wrap.querySelectorAll(".pt-row[data-unit]").forEach(b=>b.addEventListener("click",()=>openWikiUnit(b.dataset.unit)));
+  try{ dvlPchHook(wrap); }catch(e){ console.warn(e); } } // v9 dev-log importer: button + banner
  draw(); return wrap; }
+
+/* ===== v9 Dev-log parser (dvl): the game's patch notes / Discord dev-log text -> draft changes for review. Pure (no DOM, no state writes): dvlParse(text, pool) ===== */
+// In-game / dev-log names -> app names (keys: lowercase letters and digits only). The dev-log uses the in-game display name, often the character
+// or the final form: these are the ones known so far (v7.8.1 removals, the owner's in-game list). Anything else goes through dvlMatch.
+const DVL_ALIAS={"whitebeard":"White Mustache","akame":"Cursed Katana","esdeath":"Frozen Night Queen","esdese":"Frozen Night Queen","shinra":"Firefighter Shun [Grace]","shinrakusakabe":"Firefighter Shun [Grace]","bloodqueen":"Blood Queen+","dragoneye":"Dragon Eyes [Dual]","dragoneyes":"Dragon Eyes [Dual]","exorcistflame":"Flame Exorcist [Limit]","darkstar":"Shadow\u2606Star",
+ "darkbeard":"Dark Beard","blackbeard":"Dark Beard","idealist":"Idealist [First Mate]","lionheart":"Lion Heart+","ozy":"Ozy","grappler":"The Grappler","thegrappler":"The Grappler"};
+const DVL_RAR={ur:"UR",ultrarare:"UR",ultra:"UR",lr:"LR",legendary:"LR",legendaryrare:"LR",mr:"MR",miracle:"MR",miraclerare:"MR",mythic:"MR",mythical:"MR",scr:"SCR",secret:"SCR",secretrare:"SCR",sr:"SR",superrare:"SR",r:"R",rare:"R"};
+const DVL_STOPNAME=new Set("unit units the a an all every and or with for of buff buffs nerf nerfs fix fixes bug change changes update new".split(" "));
+// stat words (after typo repair) -> field
+const DVL_STAT=[[/^(?:atk|attack|attacks|damage|dmg|dmgs|power|base\s*atk|base\s*damage|base\s*dmg|hit\s*damage)$/i,"atk"],[/^(?:spa|cooldown|cd|attack\s*cooldown|seconds\s*per\s*attack)$/i,"spa"],[/^(?:attack\s*speed|speed|aspd|as)$/i,"aspd"],
+ [/^(?:range|rng|radius)$/i,"rng"],[/^(?:cost|price|placement\s*cost|deploy\s*cost|upgrade\s*cost)$/i,"cost"],[/^(?:placements?|placement\s*limit|max\s*placements?|place\s*limit|limit|units?\s*placed)$/i,"plim"]];
+const DVL_WORDS=["damage","attack","range","cost","placement","placements","cooldown","buffed","nerfed","reworked","removed","added","increased","decreased","reduced","upgrade","unique","passive","speed","ability","fixed"];
+const DVL_KEEP=new Set("fixes fixing buffs nerfs units notes changes change stacks stack rarity ranged ranges costs speeds attacks attacker levels level limit limits upgrades abilities passives uniques reworks reduce raised lower lowered boost boosted added adds adding removes remove ranges damages seconds second enemy enemies allies every while where there these those their which wave waves boss bosses shop prices price event events banner banners".split(" "));
+const DVL_STAT_RE=/\b(?:base\s+)?(?:atk|attack\s+speed|attack\s+cooldown|attack|damage|dmg|power|spa|cooldown|cd|speed|aspd|range|rng|radius|cost|price|placement\s+limit|max\s+placements?|placements?|place\s+limit)\b/i;
+function dvlKey(s){ return String(s==null?"":s).toLowerCase().replace(/[^a-z0-9]/g,""); }
+function dvlLev(a,b,max){ if(a===b) return 0; const la=a.length, lb=b.length; if(Math.abs(la-lb)>max) return max+1; let p=new Array(lb+1), c=new Array(lb+1), pp=null; for(let j=0;j<=lb;j++) p[j]=j;
+ for(let i=1;i<=la;i++){ c[0]=i; let mn=i; for(let j=1;j<=lb;j++){ const k=a[i-1]===b[j-1]?0:1; let v=Math.min(p[j]+1,c[j-1]+1,p[j-1]+k); if(pp&&i>1&&j>1&&a[i-1]===b[j-2]&&a[i-2]===b[j-1]) v=Math.min(v,pp[j-2]+1); c[j]=v; if(v<mn) mn=v; }
+  if(mn>max) return max+1; pp=p.slice(); const t=p; p=c; c=t; } return p[lb]; }
+function dvlRarFam(r){ return String(r||"").toUpperCase().replace(/\+/g,""); }
+function dvlRarTag(t){ const k=dvlKey(String(t).replace(/\+/g,"")); return DVL_RAR[k]||null; }
+// typo repair for the handful of words the parser keys on ("dammage", "rnage", "buffd", "placment")
+function dvlFixWord(w,I){ const k=w.toLowerCase(); if(k.length<5||DVL_WORDS.includes(k)||DVL_KEEP.has(k)||(I&&I.tok.has(k))) return w; let best=null; for(const t of DVL_WORDS){ const d=dvlLev(k,t,1); if(d<=1&&Math.abs(t.length-k.length)<=2){ best=t; break; } } return best||w; }
+function dvlNum(s){ if(s==null) return null; let t=String(s).trim().toLowerCase().replace(/[−–]/g,"-").replace(/\s+/g,""); const m=/^([+-]?)(\d+(?:\.\d+)?)(k|m|b|t|mil|million|bil|billion)?(%|x|s|sec|secs|seconds)?$/.exec(t); if(!m) return null;
+ let v=Number(m[2]); const mul={k:1e3,m:1e6,mil:1e6,million:1e6,b:1e9,bil:1e9,billion:1e9,t:1e12}[m[3]||""]||1; v*=mul; if(m[1]==="-") v=-v; return v; }
+// ---- name pool: [{name, rar, removed, chars:[character names]}] -> lookup index
+function dvlIndex(pool){ if(pool&&pool._dvl) return pool._dvl; const full=new Map(), loose=new Map(), base=new Map(), chr=new Map(), all=[], tok=new Set();
+ const push=(m,k,e)=>{ if(!k) return; const a=m.get(k)||[]; if(!a.includes(e)) a.push(e); m.set(k,a); };
+ (pool||[]).forEach(e=>{ if(!e||!e.name) return; const nk=normUnitName(e.name), lk=dvlKey(e.name); if(!full.has(nk)) full.set(nk,e); push(loose,lk,e);
+  const b=String(e.name).replace(/\s*[\[(].*$/,"").replace(/\++$/,"").trim(); push(base,dvlKey(b),e);
+  (e.chars||[]).forEach(c=>{ c=String(c||"").replace(/\s*Currently Unobtainable/i,"").trim(); if(!c) return; push(chr,dvlKey(c),e); const w=c.split(/[\s\-]+/)[0]; if(w&&w.length>=4&&!DVL_STOPNAME.has(w.toLowerCase())) push(chr,dvlKey(w),e); });
+  all.push([lk,e]); [e.name].concat(e.chars||[]).forEach(n=>String(n||"").toLowerCase().split(/[^a-z]+/).forEach(w=>{ if(w.length>=5) tok.add(w); })); });
+ const I={full,loose,base,chr,all,tok}; try{ Object.defineProperty(pool,"_dvl",{value:I,enumerable:false,configurable:true}); }catch(e){} return I; }
+// higher = later / stronger form (used to pick among forms of one character)
+function dvlFormRank(e){ const r=String(e.rar||""), fam=["R","SR","UR","SCR","LR","MR"].indexOf(dvlRarFam(r)); return fam*10+(r.match(/\+/g)||[]).length*2+(/\[/.test(e.name)?1:0)+(/\+$/.test(e.name)?1:0); }
+function dvlPick(list,rar){ if(!list||!list.length) return null; let L=list.slice(); if(rar){ const f=L.filter(e=>dvlRarFam(e.rar)===rar); if(f.length) L=f; } L.sort((a,b)=>dvlFormRank(b)-dvlFormRank(a)); return L; }
+// Resolve one written name: {name, conf 0-1, how, alt:[names], removed} or null when nothing is close (a new unit?)
+function dvlMatch(raw,pool,rar){ const I=dvlIndex(pool); let s=String(raw||"").replace(/\[(?:[^\]]*)\]/g,m=>dvlRarTag(m.slice(1,-1))?" ":m).replace(/\((ur|lr|mr|scr|sr|secret|mythic|legendary)\)/ig," ").replace(/['’]s\b/g,"").replace(/^[\s:\-–—,.]+|[\s:\-–—,.!]+$/g,"").replace(/\s+/g," ").trim();
+ if(!s||s.length<2) return null; const nk=normUnitName(s), lk=dvlKey(s); if(!lk||DVL_STOPNAME.has(lk)) return null;
+ const out=(e,conf,how,alt)=>{ alt=(alt||[]).filter(x=>x&&x.name!==e.name).map(x=>x.name).filter((x,i,a)=>a.indexOf(x)===i).slice(0,4); if(rar&&e.rar){ if(dvlRarFam(e.rar)===rar) conf=Math.min(1,conf+0.03); else if(conf<1) conf=Math.max(0.3,conf-0.1); } return {name:e.name,conf:+conf.toFixed(2),how,alt,removed:!!e.removed,rar:e.rar||""}; };
+ const byName=n=>{ const L=I.loose.get(dvlKey(n)); return L&&L.find(e=>e.name===n)||(L&&L[0])||null; };
+ if(DVL_ALIAS[lk]){ const e=byName(DVL_ALIAS[lk]); if(e){ const ex=I.full.get(nk); return out(e,ex&&ex!==e?0.88:0.97,"known in-game name",ex&&ex!==e?[ex]:[]); } }
+ if(I.full.has(nk)) return out(I.full.get(nk),1,"exact");
+ { const L=I.loose.get(lk); if(L&&L.length){ const P=dvlPick(L,rar); return out(P[0],L.length===1?0.97:0.8,"same name",P.slice(1)); } }
+ { const L=I.base.get(lk); if(L&&L.length){ const P=dvlPick(L,rar); return out(P[0],L.length===1?0.85:0.68,"base name",P.slice(1)); } }
+ { const L=I.chr.get(lk); if(L&&L.length){ const P=dvlPick(L,rar); return out(P[0],L.length===1?0.8:0.66,"character",P.slice(1)); } }
+ if(lk.length>=4){ const max=lk.length>=9?3:lk.length>=6?2:1; const sc=[]; for(const [k,e] of I.all){ if(Math.abs(k.length-lk.length)>max) continue; const d=dvlLev(lk,k,max); if(d<=max) sc.push([d,e]); }
+  if(sc.length){ sc.sort((a,b)=>a[0]-b[0]||(rar?(dvlRarFam(b[1].rar)===rar)-(dvlRarFam(a[1].rar)===rar):0)); const d=sc[0][0], tie=sc.filter(x=>x[0]===d).length; return out(sc[0][1],Math.max(0.45,0.86-0.12*d-(tie>1?0.12:0)),"close spelling",sc.slice(1,5).map(x=>x[1])); }
+  if(lk.length>=5){ const sub=I.all.filter(([k])=>k.includes(lk)||(k.length>=5&&lk.includes(k))).map(x=>x[1]); if(sub.length){ const P=dvlPick(sub,rar); return out(P[0],sub.length===1?0.7:0.55,"part of the name",P.slice(1)); } } }
+ return null; }
+// ---- line cleanup: markdown, bullets, emoji, Discord shortcodes, arrows
+function dvlClean(line,I){ let s=String(line||"");
+ s=s.replace(/<a?:\w+:\d+>/g," ").replace(/(^|\s):[a-z0-9_+\-]{2,}:(?=\s|$)/gi,"$1 ").replace(/[\u{1F000}-\u{1FAFF}\u{2700}-\u{27BF}\u{2600}-\u{2605}\u{2607}-\u{26FF}\u{2B50}\u{2B06}\u{2B07}\u{2B05}\u{27A1}\uFE0F\u200D\u20E3]/gu," ");
+ s=s.replace(/\*\*|__|~~|\|\||`+/g,"").replace(/^\s*>+\s?/,"").replace(/^\s*#{1,6}\s*/,"").replace(/^\s*(?:[-*•·▪▸►▶➤◆◇○●]+|\+(?=\s)|\d{1,2}[.)](?=\s))\s*/,"").replace(/(^|\s)\*(\S[^*]*\S|\S)\*(?=\s|$|[:,.])/g,"$1$2");
+ s=s.replace(/\s*(?:→|➜|➔|⇒|⟶|=>|->|—>|-->|»|>)\s*/g," → ").replace(/[“”]/g,'"').replace(/[‘’]/g,"'").replace(/[−–](?=\d)/g,"-");
+ s=s.replace(/(\d),(\d{3})(?!\d)/g,"$1$2").replace(/(\d),(\d{3})(?!\d)/g,"$1$2"); // 2,500,000
+ s=s.replace(/[$£€](?=\d)/g,"").replace(/[A-Za-z]{5,}/g,w=>dvlFixWord(w,I));
+ return s.replace(/\s+/g," ").trim(); }
+const DVL_HEAD=/^(?:dev[\s-]*log|devlog|patch(?:\s*notes?)?|update(?:\s*log)?|change\s*log|changelog|changes|balance(?:\s*(?:changes|update|patch))?|unit\s*changes|(?:unit\s*)?(?:buffs?|nerfs?|reworks?|removals?|additions?|adjustments?)|removed(?:\s*units?)?|added(?:\s*units?)?|new\s*units?|qol|misc(?:ellaneous)?|other|general|(?:bug\s*)?fix(?:es)?|known\s*issues|notes?)(?:\s*(?:v|version)?\s*\d[\w.]*)?(?:\s*\(.*\))?\s*:?$/i;
+const DVL_VERB=[["remove",/^(?:removed|remove|removing|deleted|retired|taken\s+out|removal(?:s)?)\b(?:\s+(?:the\s+)?(?:following\s+)?units?\b)?\s*(?:from\s+the\s+game\b)?\s*:?\s*/i],
+ ["add",/^(?:added|adding|introduced|introducing|released|new\s+units?|new\s+addition(?:s)?)\b(?:\s+(?:the\s+)?(?:following\s+)?(?:new\s+)?units?\b)?\s*:?\s*/i],
+ ["buff",/^(?:buffed|buffs?|increased|improved|strengthened)\b\s*:?\s*/i],["nerf",/^(?:nerfed|nerfs?|decreased|weakened|lowered)\b\s*:?\s*/i],
+ ["rework",/^(?:reworked|reworks?|revamped|remade|redesigned)\b\s*:?\s*/i],["change",/^(?:changed|adjusted|tweaked|updated|balanced|modified)\b\s*:?\s*/i]];
+function dvlSecVerb(h){ h=h.toLowerCase(); return /remov|retire/.test(h)?"remove":/add|new\s*unit|addition/.test(h)?"add":/buff/.test(h)?"buff":/nerf/.test(h)?"nerf":/rework/.test(h)?"rework":/fix|known\s*issue/.test(h)?"fix":/^notes?$/.test(h)?"fix":null; }
+function dvlIsFix(s){ return /^(?:fixed|fixes?|fixing|bug\s*fix(?:es)?|hot\s*fix(?:ed)?|resolved|patched\s+(?:a|an|the)\s+(?:bug|issue|exploit)|(?:a\s+)?bug\s+(?:where|that|with|causing)|known\s+issues?|(?:qol|quality\s+of\s+life)\b|improved\s+(?:performance|loading|ui|the\s+ui)|optimi[sz]ed)\b/i.test(s); }
+// one stat chunk ("ATK 20k → 25k", "+15% damage", "SPA 5 → 4.5", "placements 3 → 4", "range +5") -> {stat, old, nw, pct, add, up} or null
+const DVL_COND=/\b(?:when|whenever|while|if|against|vs\.?|versus|per\s+(?:kill|wave|second|hit|attack|enemy|stack)|for\s+each|every|on\s+(?:hit|kill|placement)|chance|for\s+\d+(?:\.\d+)?\s*(?:s|secs?|seconds?)\b|to\s+(?:all\s+)?(?:enem\w*|boss\w*|allies|units|summons)|stacks?|stacking|up\s+to|applies|inflicts?|grants?|summons?)\b/i;
+function dvlStatChunk(t,sign,up0){ let s=" "+t.trim()+" ", up=up0; if(DVL_COND.test(s)) return null;
+ { const g=/\b(?:(?:at|on|from)\s+)?(?:upgrade|upg|upgr|lvl|level|up)\s*\.?\s*#?\s*(\d{1,2})\b\s*:?/i.exec(s); if(g){ up=+g[1]; s=s.slice(0,g.index)+" "+s.slice(g.index+g[0].length); } }
+ s=s.replace(/\(\s*\)/g," ");
+ const sm=DVL_STAT_RE.exec(s); let stat=null; if(sm){ const w=sm[0].replace(/^base\s+/i,"").replace(/\s+/g," "); for(const [re,f] of DVL_STAT) if(re.test(w)){ stat=f; break; } }
+ const NUM="([+-]?\\d+(?:\\.\\d+)?\\s*(?:k|m|b|t|mil|million|bil|billion)?\\b\\s*(?:%|x\\b|s\\b|sec\\b|secs\\b|seconds\\b)?)";
+ const ar=new RegExp("(?:from\\s+)?"+NUM+"\\s*(?:→|\\bto\\b)\\s*"+NUM,"i").exec(s);
+ const neg=/\b(?:reduc|decreas|lower|nerf|cut|less|slower|weaker|minus)\w*/i.test(s), pos=/\b(?:increas|rais|boost|buff|more|faster|stronger|extra|bonus|plus|improv)\w*/i.test(s);
+ const r={stat,up,old:null,nw:null,pct:null,add:null,guess:false};
+ if(ar){ const a=ar[1], b=ar[2], va=dvlNum(a), vb=dvlNum(b); if(va==null||vb==null) return null; const pa=/%/.test(a)||/%/.test(b), xa=/x\b/i.test(a)||/x\b/i.test(b);
+  if(!stat){ if(pa||xa){ stat="atk"; r.guess=true; } else return null; }
+  if(pa&&stat!=="plim"){ r.pct=+((100+vb)/(100+va)*100-100).toFixed(4); if(stat==="aspd"){ r.stat="spa"; r.pct=+((100+va)/(100+vb)*100-100).toFixed(4); } r.old=va; r.nw=vb; r.unitPct=true; return r; }
+  if(xa){ r.pct=+(vb/va*100-100).toFixed(4); r.old=va; r.nw=vb; return r; }
+  r.old=Math.abs(va); r.nw=Math.abs(vb); if(stat==="aspd"){ r.stat="spa"; } if(r.old>0&&stat!=="plim") r.pct=+(r.nw/r.old*100-100).toFixed(4); return r; }
+ const pm=/([+-]?\d+(?:\.\d+)?)\s*%/.exec(s), xm=/(?:\bx\s*(\d+(?:\.\d+)?)\b|\b(\d+(?:\.\d+)?)\s*x\b|\b(double[sd]?)\b|\b(triple[sd]?)\b|\b(halve[sd]?)\b)/i.exec(s);
+ if(pm){ let v=Number(pm[1]); if(!/^[+-]/.test(pm[1])){ if(neg) v=-v; else if(!pos&&sign<0) v=-v; } else if(/^\+/.test(pm[1])&&neg&&!pos) v=-Math.abs(v);
+  if(!stat){ stat="atk"; r.guess=true; }
+  if(stat==="aspd"){ r.stat="spa"; r.pct=-v; return r; } if(stat==="plim") return null; r.stat=stat; r.pct=v; return r; }
+ if(xm){ const f=xm[3]?2:xm[4]?3:xm[5]?0.5:Number(xm[1]||xm[2]); if(!(f>0)) return null; if(!stat){ stat="atk"; r.guess=true; } if(stat==="plim") return null; if(stat==="aspd"){ r.stat="spa"; r.pct=+(100/f-100).toFixed(4); return r; } r.stat=stat; r.pct=+(f*100-100).toFixed(4); return r; }
+ const nm=/(?:^|\s)([+-]?\d+(?:\.\d+)?\s*(?:k|m|b|t|mil|million|bil|billion)?\b\s*(?:s|sec|secs|seconds)?)(?=\s|$|[,.;:)])/i.exec(s);
+ if(nm&&stat){ const v=dvlNum(nm[1]); if(v==null) return null;
+  if(/^[+-]/.test(nm[1].trim())||(/\bby\b/i.test(s)&&(neg||pos))){ let a=Math.abs(v); if(/^-/.test(nm[1].trim())||neg) a=-a; if(stat==="aspd") return null; r.stat=stat; r.add=a; return r; }
+  if(stat==="aspd") return null; r.stat=stat; r.nw=v; return r; }
+ return null; }
+// split "X: a, b and c" change text into chunks; an "Upgrade N:" head carries to the chunks after it
+function dvlChunks(t){ return String(t).split(/\s*[,;|]\s*|\s+(?:and|&|plus)\s+|\s*\/\s*(?=\D)|\.\s+(?=[A-Z+\-\d])/).map(x=>x.trim()).filter(Boolean); }
+function dvlParse(text,pool){ const rows=[], unread=[], notes=[], lines=String(text||"").replace(/\r/g,"").split("\n"); let sec=null, rar=null, cur=null, curLine=-1;
+ const ctx={}; let id=0;
+ const mk=(o)=>{ o.id="r"+(id++); rows.push(o); return o; };
+ const nameRow=(kind,nm,src,li,r0)=>{ const M=dvlMatch(nm,pool,r0); return mk({kind,raw:nm.trim(),unit:M&&M.conf>=0.45?M.name:"",match:M,conf:M?M.conf:0,src,line:li+1,rar:r0||"",inc:kind==="add"?!M||M.conf<0.9:!!(M&&M.conf>=0.6&&!(kind==="remove"&&M.removed)),already:kind==="remove"&&M&&M.removed}); };
+ const names=(t,kind,src,li,rs)=>{ let r0=rs||rar; const parts=t.split(/\s*[,;|\/]\s*|\s+(?:and|&)\s+/); const out=[];
+  for(let i=0;i<parts.length;i++){ let p=parts[i], rl=null; if(!p) continue;
+   p=p.replace(/^\s*[\[(]([^\])]+)[\])]\s*/,(m,g)=>{ const f=dvlRarTag(g); if(f){ r0=f; return ""; } return m; }).replace(/\s*[\[(]([^\])]+)[\])]\s*$/,(m,g)=>{ const f=dvlRarTag(g); if(f){ rl=f; return ""; } return m; });
+   { const tg=/^(ur|lr|mr|scr|sr|secret|mythic|legendary)\s*[:\-]\s*/i.exec(p); if(tg){ r0=dvlRarTag(tg[1]); p=p.slice(tg[0].length); } }
+   if(i+1<parts.length){ const j=p+", "+parts[i+1], M=dvlMatch(j,pool,r0); if(M&&M.conf>=0.97){ p=j; i++; } }
+   p=p.replace(/\b(?:units?|from\s+the\s+game|from\s+banners?|permanently)\b/gi,"").trim(); if(!p||!/[a-z]/i.test(p)) continue;
+   out.push(nameRow(kind,p,src,li,rl||r0)); }
+  return out; };
+ lines.forEach((L0,li)=>{ const raw=String(L0).trim(); if(!raw) return; let s=dvlClean(raw,dvlIndex(pool)); if(!s||!/[a-z0-9]/i.test(s)) return;
+  // a rarity heading on its own ("[UR]", "Secret units:", "## Mythic")
+  { const m=/^[\[(]?\s*([a-z ]+?)\s*[\])]?\s*(?:units?)?\s*:?$/i.exec(s); if(m&&dvlRarTag(m[1])&&s.length<24){ rar=dvlRarTag(m[1]); return; } }
+  // "Dev-Log" / "Patch notes v1.2" prefix on a content line
+  { const m=/^(?:dev[\s-]*log|devlog|patch\s*notes?|update(?:\s*v?\d[\w.]*)?)\s*[:\-–—|]?\s+(?=\S)/i.exec(s); if(m&&!DVL_HEAD.test(s)) s=s.slice(m[0].length); }
+  if(DVL_HEAD.test(s)){ const v=dvlSecVerb(s.replace(/:$/,"")); sec=v; if(!/^(?:fix|known)/i.test(s)) rar=null; cur=null; return; }
+  if(dvlIsFix(s)||sec==="fix"&&!DVL_STAT_RE.test(s)){ notes.push({line:li+1,src:raw}); return; }
+  // rarity tag at the very start of a line applies to that line ("[UR] Ozy: ATK +10%")
+  let lr=rar; { const m=/^[\[(]\s*([a-z ]+?)\s*[\])]\s*/i.exec(s); if(m&&dvlRarTag(m[1])){ lr=dvlRarTag(m[1]); s=s.slice(m[0].length); } }
+  let verb=null; for(const [v,re] of DVL_VERB){ const m=re.exec(s); if(m){ verb=v; s=s.slice(m[0].length).trim(); break; } }
+  { const m=/^[\[(]\s*([a-z ]+?)\s*[\])]\s*/i.exec(s); if(m&&dvlRarTag(m[1])){ lr=dvlRarTag(m[1]); s=s.slice(m[0].length); } }
+  const v=verb||sec, sign=v==="nerf"?-1:v==="buff"?1:0;
+  // new unique / passive text for a unit
+  { const m=/^(?:new|updated|changed|reworked)?\s*(?:unique(?:\s+(?:ability|passive|skill))?|passive|ability|skill)\s+(?:for|on|to|of)\s+(.+?)\s*(?::|\s-\s|\s–\s|\s—\s)\s*(.+)$/i.exec(s)||/^(.+?)(?:'s)?\s+(?:new\s+|updated\s+|reworked\s+)?(?:unique(?:\s+(?:ability|passive|skill))?|passive|ability|skill)\s*(?::|\s-\s|\s–\s|\s—\s)\s*(.+)$/i.exec(s);
+   if(m){ const M=dvlMatch(m[1],pool,lr); if(M&&M.conf>=0.45){ mk({kind:"uniq",raw:m[1].trim(),unit:M.name,match:M,conf:M.conf,text:m[2].trim(),src:raw,line:li+1,inc:M.conf>=0.6}); cur=M.name; curLine=li; return; } } }
+  if(v==="remove"||v==="add"){ if(!s){ sec=v; return; } // "Removed units:" as a heading with a rarity tag
+   if(v==="remove"&&(verb||!/\d/.test(s))||v==="add"&&!DVL_STAT_RE.test(s)){ names(s,v,raw,li,lr); return; } }
+  // unit + changes: the longest leading words that name a unit exactly, else the words before the first stat / number
+  let unitTxt="", rest=s, M=null;
+  { const ci=s.search(/:\s|:$|\s[-–—]\s/); if(ci>0){ const L=s.slice(0,ci).trim(); const M2=/^(?:upgrade|upg|upgr|lvl|level)\s*\.?\s*#?\d/i.test(L)?null:dvlMatch(L,pool,lr); if(M2&&M2.conf>=0.6&&!DVL_STAT_RE.test(L.replace(/\[[^\]]*\]/g,""))||M2&&M2.conf>=0.95){ unitTxt=L; M=M2; rest=s.slice(ci).replace(/^\s*(?::|[-–—])\s*/,""); } } }
+  if(!M){ const W=s.split(" "); for(let n=Math.min(7,W.length);n>=1;n--){ const c=W.slice(0,n).join(" ").replace(/[:,]$/,""); const M2=dvlMatch(c,pool,lr); if(M2&&M2.conf>=0.97&&(M2.how==="exact"||M2.how==="known in-game name"||M2.how==="same name")){ unitTxt=c; M=M2; rest=W.slice(n).join(" ").replace(/^\s*[:\-–—]\s*/,""); break; } } }
+  if(!M){ const k=s.search(new RegExp("(?:\\b(?:upgrade|upg|lvl|level)\\s*\\d|"+DVL_STAT_RE.source.slice(0)+"|(?:^|\\s)[+-]?\\d|\\bx\\d|\\b(?:by|from)\\s+\\d|\\b(?:double|triple|halve)[sd]?\\b|\\b(?:increased|decreased|reduced|raised|lowered)\\b)","i"));
+   const L=(k<0?s:s.slice(0,k)).replace(/[:\-–—,\s]+$/,"").replace(/\b(?:has|have|had|gets?|got|now|is|are|their|its|the\s+units?'?s?)\s*$/i,"").replace(/\b(?:has|have|had|gets?|got|now|is|are|their|its)\s*$/i,"").trim();
+   if(L){ unitTxt=L; M=dvlMatch(L,pool,lr); rest=k<0?"":s.slice(k); } }
+  if(unitTxt&&!rest.trim()){ // a unit heading ("**Ozy**", "Buffed Ozy", "Ozy (UR)") or a bare "Reworked X"
+   if(M&&M.conf>=0.6){ cur=M.name; curLine=li; if(v==="rework"||v==="buff"||v==="nerf") mk({kind:"flag",raw:unitTxt,unit:M.name,match:M,conf:M.conf,verb:v,src:raw,line:li+1,inc:false}); ctx.sign=sign; return; }
+   if(v==="rework"||v==="buff"||v==="nerf"){ unread.push({line:li+1,src:raw,why:"unknown unit"}); return; }
+   unread.push({line:li+1,src:raw,why:M?"unsure which unit":"not a change"}); return; }
+  let unit=M&&M.conf>=0.45?M.name:"", match=M;
+  if(!unitTxt){ if(cur&&li-curLine<=40){ unit=cur; match={name:cur,conf:1,how:"heading above",alt:[]}; } else { unread.push({line:li+1,src:raw,why:"no unit named"}); return; } }
+  const sg=sign||(!verb&&cur&&ctx.sign)||0;
+  // rework text that isn't stat changes -> unique draft
+  if(unit&&(v==="rework"||sec==="rework")&&DVL_COND.test(rest)){ mk({kind:"uniq",raw:unitTxt||cur,unit,match,conf:match?match.conf:0,text:rest,src:raw,line:li+1,inc:(match?match.conf:0)>=0.6}); return; }
+  const chunks=dvlChunks(rest); let up=null, got=0, pend=[]; const bad=[];
+  chunks.forEach(c=>{ const g=/^(?:upgrade|upg|upgr|lvl|level)\s*\.?\s*#?\s*(\d{1,2})\s*:?\s*$/i.exec(c); if(g){ up=+g[1]; return; }
+   const g2=/^(?:upgrade|upg|upgr|lvl|level)\s*\.?\s*#?\s*(\d{1,2})\s*[:\-]\s*(.+)$/i.exec(c); let cc=c; if(g2){ up=+g2[1]; cc=g2[2]; }
+   const R=dvlStatChunk(cc,sg,up); const row=(st,pct,add)=>{ got++; mk({kind:"stat",raw:unitTxt||cur,unit,match,stat:st,up:R.up,old:R.old,nw:R.nw,pct,add,guess:R.guess,conf:+((match?match.conf:0)*(R.guess?0.7:1)).toFixed(2),src:raw,line:li+1,inc:!!unit&&(match?match.conf:0)>=0.6}); };
+   if(R&&R.stat){ row(R.stat,R.pct,R.add); if(!R.guess&&(R.pct!=null||R.add!=null)&&R.old==null&&R.nw==null) pend.forEach(st=>{ if(st==="aspd") row("spa",R.pct!=null?-R.pct:null,null); else if(st!=="plim"||R.add!=null) row(st,st==="plim"?null:R.pct,st==="plim"?R.add:R.add); }); pend=[]; return; }
+   const sw=DVL_STAT_RE.exec(cc); if(sw&&!/\d/.test(cc)&&cc.replace(sw[0],"").trim().length<3){ const w=sw[0].replace(/^base\s+/i,""); for(const [re,f] of DVL_STAT) if(re.test(w)){ pend.push(f); return; } }
+   bad.push(cc); });
+  if(pend.length) bad.push(pend.join(" and "));
+  if(!got&&(v==="rework"||/\b(?:now|deals?|applies|inflicts?|grants?|summons?|gains?|every|when|on\s+hit|on\s+placement)\b/i.test(rest))&&unit){ mk({kind:"uniq",raw:unitTxt||cur,unit,match,conf:match?match.conf:0,text:rest,src:raw,line:li+1,inc:(match?match.conf:0)>=0.6}); return; }
+  if(!got){ unread.push({line:li+1,src:raw,why:unit?"no numbers read":"not a change"}); return; }
+  if(bad.length) unread.push({line:li+1,src:raw,why:"part not read: "+bad.join("; ")});
+  if(unitTxt&&unit){ cur=unit; curLine=li; } });
+ return {rows,unread,notes}; }
+/* ===== Dev-log parser end ===== */
+/* ===== v9 Dev-log importer (admin): paste the game's patch notes / Discord dev-log, review the changes it read, open them as a Patch Simulator patch, apply on confirm ===== */
+let _dvl={text:"",R:null,applied:null,poolN:-1,pool:null};
+const DVL_EXAMPLE="Dev-Log Removed unit [UR] DarkBeard, Idealist, Lion Heart, Ozy, TheGrappler";
+const DVL_STATS=[["atk","ATK"],["spa","SPA"],["rng","Range"],["cost","Cost"],["plim","Placements"]];
+const DVL_KINDS=[["stat","Stat change"],["uniq","Unique / rework"],["remove","Remove unit"],["add","New unit"],["flag","Mention only"]];
+// names the parser matches against: the live roster, plus units already taken out (so "Removed X" can say "already removed")
+function dvlPool(){ const L=state.units.filter(u=>!u.archived); if(_dvl.pool&&_dvl.poolN===L.length) return _dvl.pool; const seen=new Set(), out=[];
+ const ch=n=>{ const A=(typeof ABOUT_AUTO!=="undefined"&&ABOUT_AUTO[n])||(typeof ABOUT_DATA!=="undefined"&&ABOUT_DATA[n])||null, pe=(state.profileEdits||{})[n], r=[]; if(pe&&pe.who) r.push(String(pe.who)); if(A&&A.sub) r.push(String(A.sub).split(" · ")[0]); return r; };
+ L.forEach(u=>{ seen.add(u.name); out.push({name:u.name,rar:u.rarity||"",chars:ch(u.name)}); });
+ (typeof REMOVE_UNITS!=="undefined"?REMOVE_UNITS:[]).concat(typeof HIDDEN_UNITS!=="undefined"?HIDDEN_UNITS:[]).forEach(n=>{ if(seen.has(n)) return; seen.add(n); let r=null; try{ r=rosterInfo(n); }catch(e){} out.push({name:n,rar:r?r[1]:"",removed:true,chars:ch(n)}); });
+ _dvl.pool=out; _dvl.poolN=L.length; return out; }
+function dvlRead(text){ _dvl.text=String(text||""); _dvl.R=dvlParse(_dvl.text,dvlPool()); _dvl.applied=null; return _dvl.R; }
+function dvlFmt(v){ if(v==null||v==="") return "—"; const n=Number(v); if(!isFinite(n)) return String(v); return Math.abs(n)>=1e4?v4Short(n):String(+n.toFixed(2)); }
+function dvlStatNow(u,stat,up){ const R=rwRows(u)||[], row=up!=null?R.find(x=>x.n===up):(R.find(x=>x.n===0)||R[0]); return row&&Number(row[stat])>0?Number(row[stat]):null; }
+function dvlPlNow(u){ const w=wikiInfoFor(u)||{}; return Math.max(1,parseInt((u.game&&u.game.plim)||w.pl)||1); }
+// what one reviewed row means against the live unit: {u, pct (stat change in %), pl (new placement limit), now, warn}
+function dvlResolve(r){ const u=r.unit?pchUnit(r.unit):null, o={u,pct:null,pl:null,now:null,warn:""};
+ if(r.kind!=="stat") return o; if(!u){ o.warn=r.unit?"Not in the roster":"Pick a unit"; return o; }
+ if(r.stat==="plim"){ o.now=dvlPlNow(u); const n=r.nw!=null&&r.nw!==""?Math.round(+r.nw):r.add!=null?o.now+Math.round(+r.add):null; if(n>=1&&n<=20) o.pl=n; else o.warn="No placement number"; return o; }
+ o.now=dvlStatNow(u,r.stat,r.up); if(r.up!=null&&!(rwRows(u)||[]).some(x=>x.n===r.up)) o.warn="No upgrade "+r.up+" in this unit's data";
+ const pc=r.pct!=null&&r.pct!==""?+r.pct:null, old=r.old!=null&&r.old!==""?+r.old:null, nw=r.nw!=null&&r.nw!==""?+r.nw:null;
+ if(pc!=null&&isFinite(pc)) o.pct=pc; else if(nw!=null&&old>0) o.pct=(nw/old-1)*100; else if(nw!=null&&o.now>0) o.pct=(nw/o.now-1)*100; else if(r.add!=null&&o.now>0) o.pct=+r.add/o.now*100; else o.warn=o.warn||"No current value to compare with";
+ if(o.pct!=null){ o.pct=+o.pct.toFixed(2); if(o.pct<=-95) o.warn="A change this big looks wrong"; }
+ if(!o.warn&&old!=null&&o.now>0&&Math.abs(old-o.now)/o.now>0.02) o.warn="Dev-log says "+dvlFmt(old)+", the app has "+dvlFmt(o.now);
+ return o; }
+function dvlRowLine(r,o){ o=o||dvlResolve(r); const SN=(DVL_STATS.find(x=>x[0]===r.stat)||[,""])[1], at=r.up!=null?" at upgrade "+r.up:" at every upgrade";
+ if(r.kind==="remove") return r.already?"Already removed from the app":"Takes the unit out of the roster";
+ if(r.kind==="add") return r.unit?"Already in the roster as "+r.unit:"Not in the roster: create it with New unit";
+ if(r.kind==="uniq") return "Goes to the unit's rework draft as its unique";
+ if(r.kind==="flag") return (r.verb==="rework"?"Reworked":r.verb==="nerf"?"Nerfed":"Buffed")+", no numbers given";
+ if(r.stat==="plim") return o.pl?"Placements "+o.now+" → "+o.pl:"";
+ if(o.pct==null) return ""; return SN+" "+pchSign(o.pct,"%")+at+(o.now?" ("+dvlFmt(o.now)+" → "+dvlFmt(r.stat==="spa"||r.stat==="rng"?+(o.now*(1+o.pct/100)).toFixed(2):Math.round(o.now*(1+o.pct/100)))+")":""); }
+// the reviewed rows -> Patch Simulator entries (one quick entry per unit). Per-upgrade range / cost changes are written on Apply but not previewed.
+function dvlToPatch(rows){ const by={}, mul=(a,p)=>+(((1+(Number(a)||0)/100)*(1+p/100)-1)*100).toFixed(2);
+ (rows||[]).filter(r=>r.inc&&r.unit&&(r.kind==="stat"||r.kind==="uniq")).forEach(r=>{ const u=pchUnit(r.unit); if(!u) return; const e=by[u.name]=by[u.name]||{kind:"quick",unit:u.name,atk:"",spa:"",rng:"",plim:"",dmgX:"",note:"",dvl:1};
+  if(r.kind==="uniq"){ if(String(r.text||"").trim()) e.uniq=(e.uniq?e.uniq+"\n":"")+String(r.text).trim(); return; }
+  const o=dvlResolve(r); if(r.stat==="plim"){ if(o.pl) e.plim=o.pl; return; } if(o.pct==null) return;
+  if(r.up!=null){ if(r.stat==="atk"||r.stat==="spa"){ const k=r.stat+"Up"; e[k]=e[k]||{}; e[k][r.up]=mul(e[k][r.up],o.pct); } return; }
+  e[r.stat]=mul(e[r.stat],o.pct); });
+ return Object.values(by); }
+function dvlSum(rows){ rows=(rows||[]).filter(r=>r.inc); const c=k=>rows.filter(r=>r.kind===k&&r.unit).length;
+ return {n:rows.length,stat:c("stat"),uniq:c("uniq"),rem:rows.filter(r=>r.kind==="remove"&&r.unit&&!r.already).length,add:rows.filter(r=>r.kind==="add"&&!r.unit).length,units:new Set(rows.filter(r=>r.unit).map(r=>r.unit)).size}; }
+function dvlOpenPatch(){ const R=_dvl.R; if(!R) return; const E=dvlToPatch(R.rows), d=new Date();
+ _pchCur={id:null,name:"Dev-log "+d.toLocaleDateString(),entries:E,dvl:1}; _pchRes=null; _pchEdit=null;
+ state.tab="patchsim"; setSidebarOpen(false); renderNav(); renderTop(); renderContent(true);
+ if(E.length) setTimeout(()=>{ const b=document.getElementById("pcRun"); if(b&&!b.disabled) b.click(); },60); }
+function dvlOpen(){ state.tab="devlog"; setSidebarOpen(false); renderNav(); renderTop(); renderContent(true); }
+// write the ticked changes into the real data. Called only from the confirm sheet; commit() first so Undo puts the roster back.
+function dvlApply(rows){ const L=(rows||[]).filter(r=>r.inc&&r.unit), lab="Dev-log import ("+L.length+" change"+(L.length===1?"":"s")+")", done=[];
+ commit(lab); const rnd=(k,v)=>k==="atk"||k==="cost"?Math.round(v):+v.toFixed(2);
+ L.filter(r=>r.kind==="stat").forEach(r=>{ const u=pchUnit(r.unit); if(!u) return; const o=dvlResolve(r);
+  if(r.stat==="plim"){ if(!o.pl) return; u.game=Object.assign({},u.game||{},{plim:String(o.pl)}); if(u.build&&u.build.pl) u.build.pl=o.pl; done.push(u.name+" placements "+o.pl); return; }
+  if(o.pct==null) return; const src=(u.upgrades&&u.upgrades.length?u.upgrades:bdRows(u)).map(x=>({n:x.n,cost:x.cost,atk:x.atk,rng:x.rng,spa:x.spa})); let hit=0;
+  src.forEach(x=>{ if(r.up!=null&&x.n!==r.up) return; const v=Number(x[r.stat]); if(!(v>0)) return; hit++;
+   x[r.stat]=r.up!=null&&r.nw!=null&&r.nw!==""&&r.pct==null&&!(r.old>0)?rnd(r.stat,+r.nw):rnd(r.stat,v*(1+o.pct/100)); });
+  if(hit){ setUnitUpgrades(u,src,"manual"); done.push(u.name+" "+r.stat.toUpperCase()+" "+pchSign(o.pct,"%")); } });
+ L.filter(r=>r.kind==="uniq"&&String(r.text||"").trim()).forEach(r=>{ const u=pchUnit(r.unit); if(!u) return; state.reworks=state.reworks||{}; const rw=state.reworks[u.name]=state.reworks[u.name]||{atk:{},spa:{},by:adminUser(),ts:Date.now()};
+  rw.uniq=String(r.text).trim(); if(!rw.title) rw.title="Dev-log: new unique"; rw.ts=Date.now(); rw.by=adminUser(); try{ _cloudDirty.add(u.name); }catch(e){} try{ cloudUpsert("rework",u.name,rw); }catch(e){} done.push(u.name+" unique → rework draft"); });
+ const rm=new Set(L.filter(r=>r.kind==="remove"&&!r.already).map(r=>r.unit)); if(rm.size){ state.units=state.units.filter(u=>!rm.has(u.name)); if(!state.units.some(u=>u.id===state.activeUnitId)) state.activeUnitId=(state.units[0]||{}).id||null; rm.forEach(n=>done.push("Removed "+n)); }
+ dvlBust(); persist(); _dvl.applied={label:lab,at:Date.now(),done}; _dvl.pool=null; showToast("Applied "+done.length+" change"+(done.length===1?"":"s")+" from the dev-log"); return done; }
+function dvlBust(){ try{ _objCache={sig:null,map:null}; _lbCache=null; invalidateLeaderboard(); _wiCache.clear(); }catch(e){} try{ _confCache.clear(); }catch(e){} }
+function dvlUndo(){ const A=_dvl.applied, H=state.history||[]; if(!A||!H.length||H[H.length-1].label!==A.label){ showToast("Nothing from the dev-log to undo"); return; } undo(); dvlBust(); _dvl.applied=null; _dvl.pool=null; renderContent(); }
+function dvlConfirm(){ const R=_dvl.R; if(!R) return; const L=R.rows.filter(r=>r.inc&&r.unit&&r.kind!=="flag"&&r.kind!=="add"&&!(r.kind==="remove"&&r.already));
+ const ln=r=>{ const o=dvlResolve(r), t=dvlRowLine(r,o); return `<li><b>${esc(r.unit)}</b> <span>${esc(r.kind==="remove"?"Remove from the roster":t||"No change read")}</span>${o.warn?` <i>${esc(o.warn)}</i>`:""}</li>`; };
+ const ov=pchOv(`<div class="pch-ovh"><b>Apply the dev-log</b><button type="button" class="ap-x2" data-pcx aria-label="Close">✕</button></div><div class="pch-ovb">
+  ${L.length?`<div class="wk-note" style="margin:0 0 8px;">These change the real roster, so scores and tiers move. Undo (here or on the patch) puts the roster back; unique text goes to rework drafts, which Undo leaves in place.</div><ul class="dvl-cf">${L.map(ln).join("")}</ul>`:`<div class="empty">Nothing ticked to apply.</div>`}
+  <div class="pch-run" style="justify-content:flex-end;"><button type="button" class="btn" data-pcx>Cancel</button><button type="button" class="btn btn-accent" id="dvlGo"${L.length?"":" disabled"}>Apply ${L.length} change${L.length===1?"":"s"}</button></div></div>`);
+ const go=ov.querySelector("#dvlGo"); if(go) go.addEventListener("click",()=>{ go.disabled=true; dvlApply(L); ov._close(); renderContent(); }); }
+// Patch Simulator hook: an "Import dev-log" button, and a banner on a patch drafted from a dev-log
+function dvlPchHook(wrap){ if(!isAdmin()) return; const add=wrap.querySelector(".pch-add");
+ if(add&&!add.querySelector("#pcDvl")){ const b=document.createElement("button"); b.type="button"; b.className="btn"; b.id="pcDvl"; b.textContent="＋ From dev-log"; b.title="Read the game's patch notes into a patch"; b.addEventListener("click",dvlOpen); add.appendChild(b); }
+ if(!(_pchCur&&_pchCur.dvl&&_dvl.R)) return; const S=dvlSum(_dvl.R.rows), A=_dvl.applied, c=document.createElement("div"); c.className="card dvl-ban";
+ const bits=[S.stat?S.stat+" stat change"+(S.stat===1?"":"s"):"",S.uniq?S.uniq+" unique"+(S.uniq===1?"":"s"):"",S.rem?S.rem+" removal"+(S.rem===1?"":"s")+" (not in the preview)":"",S.add?S.add+" new unit"+(S.add===1?"":"s")+" to create":""].filter(Boolean);
+ c.innerHTML=`<div class="pch-top"><h3>From a dev-log</h3><span class="wk-pill">Draft</span></div><div class="wk-note" style="margin:0 0 10px;">${bits.length?esc(bits.join(" · ")):"No ticked changes"}. ${A?"Applied to the roster.":_pchRes?"Preview below. Nothing is applied until you confirm.":"Run the patch to see the score and tier impact."}</div>
+  <div class="pch-add"><button type="button" class="btn" data-dvb="back">Back to review</button>${A?`<button type="button" class="btn" data-dvb="undo">Undo apply</button>`:`<button type="button" class="btn btn-accent" data-dvb="apply"${_pchRes||!_pchCur.entries.length?"":" disabled"}>Apply to roster…</button>`}</div>`;
+ c.querySelectorAll("[data-dvb]").forEach(b=>b.addEventListener("click",()=>{ const k=b.dataset.dvb; if(k==="back") dvlOpen(); else if(k==="apply") dvlConfirm(); else if(k==="undo") dvlUndo(); }));
+ wrap.prepend(c); }
+function buildDevlog(){ const wrap=document.createElement("div"); wrap.className="pch dvl";
+ if(!isAdmin()){ wrap.innerHTML=`<div class="card"><h3 style="margin:0 0 4px;">Dev-log importer</h3><div class="empty">Admins only. Sign in as an admin to import dev-logs.</div></div>`; return wrap; }
+ let only=false;
+ const draw=()=>{ const R=_dvl.R, rows=R?R.rows:[], S=dvlSum(rows), A=_dvl.applied;
+  const look=r=>{ const o=dvlResolve(r); return (r.conf||0)<0.75||!!o.warn||r.kind==="stat"&&!r.unit; };
+  const shown=only?rows.filter(look):rows, nLook=rows.filter(look).length;
+  wrap.innerHTML=`<div class="card"><div class="pch-top"><h3>Dev-log importer</h3><span class="wk-pill">Admin</span></div>
+   <div class="wk-note" style="margin:0 0 10px;">Paste the game's patch notes or a Discord dev-log. Each change is read into a row you can check and edit, then opened as a patch to preview. Nothing changes until you apply it.</div>
+   <textarea id="dvlTxt" class="dvl-ta" rows="7" spellcheck="false" placeholder="e.g. Dev-Log Removed unit [UR] DarkBeard, Idealist, Lion Heart, Ozy, TheGrappler&#10;Buffed Whitebeard: ATK 20k → 25k, SPA 5 → 4.5">${esc(_dvl.text)}</textarea>
+   <div class="pch-add" style="margin-top:8px;"><button type="button" class="btn btn-accent" id="dvlGo">${R?"Read again":"Read dev-log"}</button><button type="button" class="btn" id="dvlEx">Example</button>${_dvl.text?`<button type="button" class="btn" id="dvlClr">Clear</button>`:""}</div></div>
+  ${R?`<div class="card"><div class="pch-top"><h3>Changes read <small>${rows.length}</small></h3>${rows.length?`<button type="button" class="btn pch-sm" id="dvlAll">${rows.every(r=>r.inc||!r.unit)?"Untick all":"Tick all"}</button>`:""}</div>
+    ${rows.length?`<div class="pt-sum dvl-sum"><div><small>Ticked</small><b>${S.n}</b></div><div><small>Units</small><b>${S.units}</b></div><div><small>Need a look</small><b class="${nLook?"dn":""}">${nLook}</b></div><div><small>Unread lines</small><b>${R.unread.length}</b></div></div>
+    ${nLook?`<div class="rv-pick" style="margin:10px 0 0;"><button type="button" class="bd-chip ${only?"":"on"}" data-dvo="0">All rows</button><button type="button" class="bd-chip ${only?"on":""}" data-dvo="1">Need a look (${nLook})</button></div>`:""}
+    <div class="dvl-rows">${shown.map(dvlRowHTML).join("")||`<div class="empty">Nothing needs a look.</div>`}</div>
+    <div class="pch-run"><button type="button" class="btn btn-accent" id="dvlPatch"${S.n?"":" disabled"}>Open as patch</button></div>
+    ${A?`<div class="dvl-done"><b>Applied</b> ${esc(A.done.length+" change"+(A.done.length===1?"":"s"))} · <button type="button" class="btn pch-sm" id="dvlUndo">Undo</button></div>`:""}`
+    :`<div class="empty">No unit changes found in this text.</div>`}</div>
+   ${R.unread.length?`<div class="card"><h3 style="margin:0 0 6px;">Lines it couldn't read <small>${R.unread.length}</small></h3><div class="dvl-ul">${R.unread.map(x=>`<div><span class="dvl-ln">L${x.line}</span><span class="dvl-q">${esc(x.src)}</span><small>${esc(x.why)}</small></div>`).join("")}</div></div>`:""}
+   ${R.notes.length?`<details class="card dvl-notes"><summary>Bug fixes and notes, ignored <small>${R.notes.length}</small></summary><div class="dvl-ul">${R.notes.map(x=>`<div><span class="dvl-ln">L${x.line}</span><span class="dvl-q">${esc(x.src)}</span></div>`).join("")}</div></details>`:""}`:""}`;
+  bind(); };
+ const row=id=>_dvl.R&&_dvl.R.rows.find(r=>r.id===id);
+ const refresh=el=>{ const r=row(el.dataset.dvr); if(!r) return; const o=dvlResolve(r), res=el.querySelector(".dvl-res"); if(res) res.innerHTML=dvlResHTML(r,o); };
+ function bind(){ const q=s=>wrap.querySelector(s), ta=q("#dvlTxt");
+  ta.addEventListener("input",()=>{ _dvl.text=ta.value; });
+  q("#dvlGo").addEventListener("click",()=>{ if(!ta.value.trim()){ ta.focus(); return; } dvlRead(ta.value); only=false; draw(); });
+  q("#dvlEx").addEventListener("click",()=>{ _dvl.text=DVL_EXAMPLE; dvlRead(DVL_EXAMPLE); draw(); });
+  { const b=q("#dvlClr"); if(b) b.addEventListener("click",()=>{ _dvl.text=""; _dvl.R=null; _dvl.applied=null; draw(); }); }
+  { const b=q("#dvlAll"); if(b) b.addEventListener("click",()=>{ const R=_dvl.R, on=!R.rows.every(r=>r.inc||!r.unit); R.rows.forEach(r=>{ r.inc=on&&(!!r.unit||r.kind==="add")&&!(r.kind==="remove"&&r.already)&&r.kind!=="flag"; }); draw(); }); }
+  { const b=q("#dvlPatch"); if(b) b.addEventListener("click",dvlOpenPatch); }
+  { const b=q("#dvlUndo"); if(b) b.addEventListener("click",dvlUndo); }
+  wrap.querySelectorAll("[data-dvo]").forEach(b=>b.addEventListener("click",()=>{ only=b.dataset.dvo==="1"; draw(); }));
+  wrap.querySelectorAll(".dvl-row[data-dvr]").forEach(el=>{ const r=row(el.dataset.dvr); if(!r) return;
+   el.querySelectorAll("[data-dvf]").forEach(f=>f.addEventListener(f.tagName==="SELECT"||f.type==="checkbox"?"change":"input",()=>{ const k=f.dataset.dvf;
+    if(k==="inc"){ r.inc=f.checked; el.classList.toggle("off",!r.inc); return; }
+    if(k==="kind"){ r.kind=f.value; if(r.kind==="stat"&&!r.stat) r.stat="atk"; draw(); return; }
+    if(k==="stat"){ r.stat=f.value; refresh(el); return; }
+    if(k==="text"){ r.text=f.value; return; }
+    const v=f.value.trim()===""?null:dvlNum(f.value); if(k==="up") r.up=v==null?null:Math.round(v); else if(k==="pct") r.pct=v; else { r[k]=v; r.pct=null; r.add=null; const p=el.querySelector('[data-dvf="pct"]'); if(p) p.value=""; }
+    refresh(el); }));
+   el.querySelectorAll("[data-dva]").forEach(b=>b.addEventListener("click",()=>{ const k=b.dataset.dva;
+    if(k==="unit"){ const us=state.units.filter(u=>!u.archived).sort((a,b)=>a.name.localeCompare(b.name)); unitPickModal("Unit for this change",us,[],id=>{ const u=state.units.find(z=>z.id===id); if(!u) return; r.unit=u.name; r.match={name:u.name,conf:1,how:"picked",alt:[]}; r.conf=1; if(r.kind!=="add") r.inc=true; draw(); }); }
+    else if(k==="alt"){ r.unit=b.dataset.n; r.match=Object.assign({},r.match||{},{name:r.unit,how:"picked"}); r.conf=1; r.inc=r.kind!=="flag"&&!(r.kind==="add"); draw(); }
+    else if(k==="new"){ openUnitModal(null); setTimeout(()=>{ const f=document.getElementById("f_name"); if(f){ f.value=r.raw||""; f.focus(); } },30); } })); }); }
+ draw(); return wrap; }
+function dvlResHTML(r,o){ const t=dvlRowLine(r,o); return (t?`<span class="pch-ok">${esc(t)}</span>`:"")+(o.warn?`<span class="pch-left">${esc(o.warn)}</span>`:""); }
+function dvlRowHTML(r){ const u=r.unit?pchUnit(r.unit):null, o=dvlResolve(r), c=r.conf||0, q=c>=0.9?3:c>=0.75?2:c>=0.6?1:0, M=r.match||{}, v=x=>x==null||x===""?"":esc(String(x));
+ const kindSel=`<select data-dvf="kind" aria-label="Kind of change">${DVL_KINDS.map(([k,l])=>`<option value="${k}"${r.kind===k?" selected":""}>${l}</option>`).join("")}</select>`;
+ const ed=r.kind==="stat"?`<div class="dvl-ed">${kindSel}<select data-dvf="stat" aria-label="Stat">${DVL_STATS.map(([k,l])=>`<option value="${k}"${r.stat===k?" selected":""}>${l}</option>`).join("")}</select>
+   <label class="dvl-f"><small>Upgrade</small><input data-dvf="up" inputmode="numeric" value="${v(r.up)}" placeholder="All"></label><label class="dvl-f"><small>Old</small><input data-dvf="old" inputmode="decimal" value="${v(r.old)}" placeholder="—"></label>
+   <label class="dvl-f"><small>New</small><input data-dvf="nw" inputmode="decimal" value="${v(r.nw!=null?r.nw:r.add!=null?(r.add>0?"+":"")+r.add:null)}" placeholder="—"></label><label class="dvl-f"><small>Change %</small><input data-dvf="pct" inputmode="decimal" value="${v(r.pct)}" placeholder="${o.pct!=null?esc(String(o.pct)):"—"}"></label></div>`
+  :r.kind==="uniq"?`<div class="dvl-ed dvl-edu">${kindSel}<textarea data-dvf="text" rows="2" aria-label="Unique text">${esc(r.text||"")}</textarea></div>`:`<div class="dvl-ed">${kindSel}${r.kind==="add"&&!r.unit?`<button type="button" class="btn pch-sm" data-dva="new">Create unit…</button>`:""}${r.already?`<span class="wk-pill">Already removed</span>`:""}</div>`;
+ const alt=(M.alt||[]).length&&c<0.97?`<div class="dvl-alt"><small>Or:</small>${M.alt.slice(0,3).map(n=>`<button type="button" class="bd-chip" data-dva="alt" data-n="${esc(n)}">${esc(n)}</button>`).join("")}</div>`:"";
+ return `<div class="dvl-row${r.inc?"":" off"}" data-dvr="${esc(r.id)}"><label class="dvl-tick" title="Include"><input type="checkbox" data-dvf="inc"${r.inc?" checked":""}${r.kind==="flag"?" disabled":""} aria-label="Include this change"></label>
+  <div class="dvl-main"><div class="dvl-h"><button type="button" class="dvl-unit" data-dva="unit" title="Change unit"><span class="sim-ic">${u?unitIconInner(u,"duo-img","duo-gl"):""}</span><span class="pt-n"><b>${r.unit?esc(r.unit):r.kind==="add"?esc(r.raw||"?"):"Pick a unit"}</b><small>${r.unit&&normUnitName(r.raw||"")!==normUnitName(r.unit)?"read as “"+esc(r.raw)+"” · "+esc(M.how||""):r.kind==="add"&&!r.unit?"new unit?":r.unit?esc(M.how||""):"“"+esc(r.raw||"")+"” not found"}</small></span></button>
+   <span class="cf-q q${q}" title="How sure the name match is">${Math.round(c*100)}%</span></div>${alt}${ed}<div class="dvl-res">${dvlResHTML(r,o)}</div><div class="dvl-src"><span class="dvl-ln">L${r.line}</span>${esc(r.src)}</div></div></div>`; }
 
 /* ===== Rework versions (local): save alternatives of a draft, compare them against the live unit, make one active, export a patch note card ===== */
 function rwVerList(n){ state.rwVersions=state.rwVersions&&typeof state.rwVersions==="object"?state.rwVersions:{}; return state.rwVersions[n]||[]; }
