@@ -575,7 +575,69 @@ input[type=range]:not(.slider)::-moz-range-track{background:transparent;}
 .uq-who{color:#e5e7eb;font-weight:700}.uq-gate{color:#c4b5fd}.uq-gw{color:#9ca3af;font-size:11px;margin-left:4px}.int-dym{margin:6px 0 4px;display:flex;flex-direction:column;gap:4px}.int-row{display:flex;flex-wrap:wrap;align-items:center;gap:4px;font-size:12px}.int-q{color:#fbbf24;font-weight:700;margin-right:2px}.int-q i{color:#9ca3af;font-weight:400}
 .int-chip{border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.04);color:var(--text-dim);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:600;cursor:pointer;touch-action:manipulation}.int-chip.on{border-color:#fbbf24;color:#fde68a;background:rgba(251,191,36,.12)}
 .int-say{margin:1px 0}.int-unk{color:#fca5a5;font-size:12px;margin-top:2px}
-.uq-tr{color:#93c5fd;font-weight:600}.uq-kd{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.02em;padding:0 5px;margin-right:4px;border-radius:6px;border:1px solid currentColor;line-height:15px;vertical-align:1px;white-space:nowrap}.uq-kd-m{color:#f9a8d4}.uq-kd-p{color:#86efac}.uq-kd-a{color:#a5b4fc}.uq-kd-f{color:#fcd34d}.uq-if{color:#fcd34d}.uq-tg{color:#86efac}.uq-du{opacity:.75}.uq-acc{display:block;color:#9ca3af;font-size:11px;margin-top:1px;line-height:1.35}.uq-unk{color:#fbbf24;font-size:11px;border:1px solid #fbbf2466;border-radius:6px;padding:0 4px}
+.uq-tr{color:#93c5fd;font-weight:600}.uq-kd{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.02em;padding:0 5px;margin-right:4px;border-radius:6px;border:1px solid currentColor;line-height:15px;vertical-align:1px;white-space:nowrap}.uq-kd-m{color:#f9a8d4}.uq-kd-p{color:#86efac}.uq-kd-a{color:#a5b4fc}.uq-kd-f{color:#fcd34d}
+/* v9 wri */
+.wri{margin-top:10px;display:grid;gap:10px;min-width:0;grid-template-areas:"ed" "side" "card"}
+.wri-ed,.wri-side,.wri-card{min-width:0;display:flex;flex-direction:column;gap:8px}.wri-ed{grid-area:ed}.wri-side{grid-area:side}.wri-card{grid-area:card}
+.wri-card .rw-prev{margin-top:0}.wri-card .rw-prev:empty{display:none}
+.wri-p .uq-nuh,.wri-p .uq-nu{display:none}
+@media (min-width:900px){.wri{grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);grid-template-areas:"ed side" "card side";align-items:start;gap:10px 14px}}
+.wri-lab{display:flex;align-items:baseline;justify-content:space-between;gap:8px;font-size:12px;color:var(--text-dim);letter-spacing:.02em}
+.wri-lab>span{font-weight:700}
+#wriStat{font-size:11.5px;color:var(--text-dim)}#wriStat.ok{color:#86efac}#wriStat.warn{color:#fcd34d}
+.wri-snips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;padding-bottom:2px;-webkit-overflow-scrolling:touch}
+.wri-snips::-webkit-scrollbar{display:none}
+.wri-snip{flex:0 0 auto;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.035);color:var(--text-dim);border-radius:999px;padding:5px 11px;font:600 11.5px/1.2 inherit;cursor:pointer;touch-action:manipulation;white-space:nowrap}
+.wri-snip:hover,.wri-snip:focus-visible{border-color:var(--accent);color:var(--accent);outline:none}
+.wri-wrap{position:relative;border-radius:11px;background:rgba(255,255,255,.04)}
+.wri-wrap textarea{position:relative;z-index:1;display:block;width:100%;box-sizing:border-box;background:transparent!important;resize:none;overflow:hidden;min-height:84px;margin:0}
+.wri-hl{position:absolute;inset:0;z-index:0;pointer-events:none;box-sizing:border-box;margin:0;white-space:pre-wrap;overflow-wrap:break-word;word-break:normal;overflow:hidden;color:transparent;border-style:solid;border-color:transparent}
+.wri-m{color:transparent;border-radius:3px;padding:0;background:rgba(251,191,36,.13);box-shadow:inset 0 -2px 0 rgba(251,191,36,.8)}
+.wri-m-none{background:rgba(248,113,113,.12);box-shadow:inset 0 -2px 0 rgba(248,113,113,.8)}
+.wri-tip{border:1px solid rgba(251,191,36,.28);background:rgba(255,255,255,.025);border-radius:12px;padding:2px 12px 2px;font-size:12.5px;line-height:1.45}
+.wri-tip .wri-is{padding:8px 0}
+.wri-p{border:1px solid var(--t-line,rgba(255,255,255,.1));border-radius:12px;background:rgba(255,255,255,.025);min-width:0}
+.wri-p>summary{display:flex;align-items:center;gap:8px;padding:9px 12px;cursor:pointer;list-style:none;font-weight:700;font-size:13px;user-select:none}
+.wri-p>summary::-webkit-details-marker{display:none}
+.wri-p>summary>span{flex:1}
+.wri-chev{width:8px;height:8px;border-right:2px solid var(--text-dim);border-bottom:2px solid var(--text-dim);transform:rotate(-45deg);margin-right:2px}
+.wri-p[open]>summary>.wri-chev{transform:rotate(45deg)}
+.wri-pb{padding:0 12px 10px;font-size:12.5px;line-height:1.5}
+.wri-p .uq-und{border:0;background:none;padding:0;margin:0}
+.wri-p .int-dym{margin:0 0 6px}
+.wri-cnt{font-size:11px;min-width:20px;text-align:center;padding:1px 6px;border-radius:999px;background:rgba(251,191,36,.14);color:#fcd34d}
+.wri-sum{font-size:12px;color:var(--text-dim);font-weight:600}
+.wri-p-iss{border-color:rgba(251,191,36,.22)}
+.wri-is{padding:8px 0 10px;border-top:1px solid var(--t-line,rgba(255,255,255,.08))}
+.wri-is:first-child{border-top:0;padding-top:2px}
+.wri-is-h{display:flex;gap:8px;align-items:baseline}
+.wri-is-h b{flex:0 0 auto;font-size:10.5px;letter-spacing:.03em;text-transform:uppercase;color:#fcd34d}
+.wri-is.none .wri-is-h b{color:#fca5a5}
+.wri-is-h q{quotes:"“" "”";color:#e5e7eb;min-width:0;overflow-wrap:anywhere}
+.wri-is-w{color:var(--text-dim);margin-top:3px}
+.wri-is-w ul{margin:2px 0 0;padding-left:16px}
+.wri-is-s{font-size:11px;color:var(--text-dim);margin-top:6px;letter-spacing:.02em}
+.wri-sugs{display:flex;flex-direction:column;gap:6px;margin-top:6px}
+.wri-sug{display:flex;flex-direction:column;align-items:flex-start;gap:2px;width:100%;text-align:left;padding:8px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04);color:inherit;font:inherit;cursor:pointer;touch-action:manipulation}
+.wri-sug span{font-size:12.5px;color:#f1f5f9;overflow-wrap:anywhere}
+.wri-sug small{font-size:11px;color:var(--text-dim)}
+.wri-sug:hover,.wri-sug:focus-visible{border-color:var(--accent);outline:none}
+.wri-nosug,.wri-empty{color:var(--text-dim);font-size:12px;margin-top:4px}
+.wri-vd-k{display:flex;align-items:baseline;gap:8px;margin-bottom:4px}.wri-vd-k b{font-size:13.5px}.wri-vd-k small{color:var(--text-dim)}
+.wri-vd-g{display:grid;grid-template-columns:74px minmax(0,1fr);gap:8px;padding:6px 0;border-top:1px solid var(--t-line,rgba(255,255,255,.08))}
+.wri-vd-g>span{font-size:11.5px;color:var(--text-dim);padding-top:2px}.wri-vd-g i{color:var(--text-dim);font-style:normal}
+.wri-pill{display:inline-block;font-size:11.5px;padding:2px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.04);margin:0 4px 4px 0}
+.wri-pill.dps{border-color:color-mix(in srgb,var(--accent) 45%,transparent);color:var(--accent)}
+.wri-sc.busy{opacity:.55}
+.wri-sc-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px;padding:6px 0;border-top:1px solid var(--t-line,rgba(255,255,255,.08))}
+.wri-sc-row:first-child{border-top:0}
+.wri-sc-k{font-size:12px;color:var(--text-dim);flex:0 0 auto}
+.wri-sc-v{display:flex;align-items:baseline;justify-content:flex-end;gap:6px;flex-wrap:wrap;text-align:right;min-width:0}
+.wri-sc-v>b{font-size:15px}.wri-sc-v small{color:var(--text-dim);font-size:11px}
+.wri-sc-now .wri-sc-v>b{color:var(--accent)}
+.wri-tier{font-size:11px;font-weight:700;padding:1px 8px;border-radius:999px;border:1px solid color-mix(in srgb,var(--tc) 50%,transparent);color:var(--tc)}
+.wri-d{font-weight:700;font-size:12px}.wri-d.up{color:#86efac}.wri-d.dn{color:#fca5a5}.wri-d.eq{color:var(--text-dim)}
+.uq-if{color:#fcd34d}.uq-tg{color:#86efac}.uq-du{opacity:.75}.uq-acc{display:block;color:#9ca3af;font-size:11px;margin-top:1px;line-height:1.35}.uq-unk{color:#fbbf24;font-size:11px;border:1px solid #fbbf2466;border-radius:6px;padding:0 4px}
 .uq-roles{margin-top:4px}.uq-roles>span{font-weight:600;opacity:.8;margin-right:4px}.uq-roles .wk-pill{margin:2px 2px 0 0}
 .uq-nuh{color:#fca5a5;margin-top:4px}.uq-nu li{color:#fecaca;background:rgba(248,113,113,.12);border-radius:6px;padding:1px 6px;list-style:none;margin-left:-18px}
 .rw-grid{display:grid;grid-template-columns:44px 1fr 64px .7fr 56px 1fr;gap:4px 6px;align-items:center;margin-top:6px;font-size:12.5px;font-variant-numeric:tabular-nums;max-height:420px;overflow:auto}
@@ -11911,6 +11973,7 @@ function uqParse(text,unit,picks,popt){ popt=popt||{}; const src0=String(text||"
  const IR=intentRewrite(uqUpgNorm(srcA),{mode:"uq",picks:picks||{}}); // v7.3: the owner's wording (amplify, dampen, double, "a 30% boost"...) -> the plain wording read below
  const self=unit&&unit.name?normUnitName(unit.name):null;
  let s=IR.text.replace(/\r/g,"").replace(/\(https?:\/\/[^)\s]*\)/g," ").replace(/\]\]\(\/[^)\s]*\)/g,"]]").replace(/\]\(\/[^)\s]*\)/g,"]").replace(/[`´]+([^`´\[\]]{2,30})[`´]+/g,"[$1]").replace(/\[deal\s+(?:dmg|damage)\]\s*statistic/gi,"total damage").replace(/\[deal\s+(?:dmg|damage)\]/gi,"deal");
+ s=s.replace(/\[([A-Za-z][A-Za-z'’ ]{0,20}?)(\s+enem(?:y|ies)\b)(?=[^\]]*(?:\[|$))/g,"[$1]$2").replace(/(^|[\s.;,])req(?:uires?|uirement)?\s*:\s*(\d+)\s*\[([^\[\]]{1,40})\]/gi,"$1[Req: $2 $3]"); // v9 wri: "[Metal enemies" (bracket left open) = "[Metal] enemies"; a plain "req: 1 [Reaper Apple]" = the [Req: ...] meta
  let title="", kind=""; { const P=s.split(/\s+·\s+/); if(P.length>=3){ title=P[0].trim(); kind=P[1].trim(); s=P.slice(2).join(" · "); } else if(P.length===2&&P[0].length<40){ kind=P[0].trim(); s=P[1]; } s=s.replace(/\s+·\s+(?:Manual|Passive|Unique Ability|Special Ability|Ability|Shop)\s+·\s+/g,": ").replace(/\s+·\s+/g," "); }
  // v7.4.2 the first [bracketed] words at the very start, followed by text on the same line, are the passive's title (as on its card), not a status / unit
  if(!title&&!kind){ const tre=/^\s*\[([^\[\]\n]{1,60})\][^\S\n]+(?=[^\s:\-–—])/, r0=srcA.match(tre), m0=r0&&s.match(tre), t0=m0&&m0[1].trim(); if(t0&&r0[1].trim()===t0&&!(uqElemName(t0)&&/^\s*-?\s*(?:element(?:al)?|type|units?|allies|ally|teammates|towers|members)\b/i.test(s.slice(m0[0].length)))&&!(uqCatName(t0)&&/^\s*(?:units?|allies|ally|teammates|towers|summons?|members?|categor(?:y|ies)|tags?)\b/i.test(s.slice(m0[0].length)))&&!/\d|^(?:gate|req|requires?|requirement|max(?:imum)?|passive|pasive|manual|ability|sub-?passive|unique|special|upgrade|upg|every|once|on\s+placement|when\s+placed|after|stack|one\s+use|usage|usable|cd|cooldown)\b/i.test(t0)&&!/\b(?:cd|cooldown|chance|stack|duration)\b/i.test(t0)&&!/^\s*(?:is|are|was|becomes?|became|turns?|now|deals?|does|gets?|will|can|has|have|and|or|replaced|changes?|swaps?|stacks?|procs?|triggers?|applies|lasts?|ticks?|->|→|=>)(?![\w])/i.test(s.slice(m0[0].length))){ title=t0; s=s.slice(m0[0].length); } }
@@ -11994,7 +12057,7 @@ function uqParse(text,unit,picks,popt){ popt=popt||{}; const src0=String(text||"
  const blocks=[]; { const re=/(§[MN]\d+§)\s*:|\b(?:sub-?\s*)?(?:manual|passive|ability)\s*\d*\s*:(?!\d)|\[?(?:passive|manual|ability)\]?\s*:/gi; let m, a=0, head=null; const cuts=[];
   while((m=re.exec(w))) cuts.push({i:m.index,j:m.index+m[0].length,tok:m[1]||null});
   let man=null; cuts.forEach(c=>{ blocks.push({txt:w.slice(a,c.i),head,man}); head=c.tok; man=/manual/i.test(w.slice(c.i,c.j))?1:/passive/i.test(w.slice(c.i,c.j))?0:null; a=c.j; }); blocks.push({txt:w.slice(a),head,man}); } // v8.1 "Manual: ..." / "Passive: ..." heads set the trigger of their block
- const clauses=[]; let lastFx=null; // v8.1 the previous clause's effects ("... this is 4x instead")
+ const clauses=[]; let lastFx=null; const wriFxLog=[]; // v8.1 the previous clause's effects ("... this is 4x instead")
  const V=UQ_V, SLN=UQ_SLN, SL=UQ_SL, CL=UQ_CL, OWN=UQ_OWN, STAT=UQ_STAT;
  const pv=str=>{ str=String(str||""); const tv=str.match(/§V(\d+)§/); if(tv){ const vs=T[+tv[1]].vals, l=String(vs[vs.length-1]); const n=parseFloat(l.replace(/[^\d.]/g,"")); return /%/.test(l)||/%/.test(vs.join(""))?{x:n/100,pct:n,list:vs}:{x:n,list:vs}; }
   const neg=/^\s*-/.test(str); if(/\?/.test(str)) return {unk:true,x:null,pct:/%/.test(str)?null:undefined,neg}; const n=parseFloat(str.replace(/^[^\d]*/,"")); return /%/.test(str)?{x:n/100,pct:n,neg}:{x:n,neg}; };
@@ -12041,6 +12104,23 @@ function uqParse(text,unit,picks,popt){ popt=popt||{}; const src0=String(text||"
   const sc=(a,l)=>{ const cats=clOf(a), mp=/map|world|all\s+(?:your\s+)?units|all\s+units/i.test(a); return Object.assign({scope:cats.length?"cat":mp?"map":/range/i.test(a)?"range":"range",cats},cats.length?{area:mp&&!/range/i.test(a)?"map":"range"}:{}); };
   const stK=st=>{ st=String(st||"").toLowerCase(); return /spa/.test(st)?"spa":/range/.test(st)?"range":/aoe/.test(st)?"aoe":/crit/.test(st)?"crit":/summon/.test(st)?"summon":/cash/.test(st)?"cash":/cost/.test(st)?"cost":/exp/.test(st)?"exp":/stamina/.test(st)?"stamina":/dot/.test(st)?"dot":/effect/.test(st)?"effect":/duration/.test(st)?"duration":"atk"; };
   const bv=(v,neg)=>{ const q=v?pv(v):{unk:true}; neg=neg||!!q.neg; if(q.unk){ q.pct=10; q.x=1.1; } else if(q.pct!=null) q.x=1+(neg?-1:1)*q.pct/100; if(neg&&q.pct==null&&q.x) q.x=1/q.x; return q; };
+  // v9 wri literary expansion (early): phrasings found unread in UQ_DATA (tools/uq-coverage.js -v)
+  c=c.replace(/\b(?:the\s+)?(?:attacked\s+|hit\s+)?(?:target|enemy)\s+(?:has|gets)\s+(?:an?\s+)?(?=\d+(?:\.\d+)?\s*%\s*chance\s+to\s+be\s+(?:inflicted|afflicted|applied|given)\b)/gi,""); // "the target has a 5% chance to be inflicted with [X]"
+  c=c.replace(/\b(target|targets|targeting|attack|attacks|focus|focuses)\s+([A-Z][\w'-]{3,})\b/g,(a,v,nm)=>{ const b=unit&&unit.name?String(unit.name).replace(/\s*[\[(].*$/,"").replace(/\+$/,"").trim():""; return b&&b.toLowerCase()===nm.toLowerCase()?v+" this unit":a; }); // "will always target Veshikun" (its own name, "+" form)
+  c=c.replace(/\b(kill|kills|execute|executes)\s+all\s+enemy\b(?!\s+(?:units?|types?))/gi,"$1 all enemies"); // "Kill all enemy"
+  R(/,?\s*\bthe\s+(closer|nearer|further|farther)\s+(?:the\s+)?(?:enem(?:y|ies)|targets?|they|it)\s+(?:is|are|gets?|comes?)\s+(?:to|from)\s+(?:this\s+unit|it|the\s+unit|its\s+position)\s*,?/gi,(a,w)=>{ cond.push({t:"scale",v:(/closer|nearer/i.test(w)?"stronger the closer":"stronger the further")+" the enemy is to this unit"}); }); // "The closer the enemy is to this unit, the slower it gets"
+  R(/\b(?:all\s+)?(?:of\s+)?(?:the\s+|its\s+|your\s+)?summons\s+(?:in|within)\s+(?:this\s+unit'?s?|its|the)\s+range\b/gi,()=>{}); // "all summons in this unit's range will ..." (who gets it; the effect follows)
+  R(/\b(?:it\s+will\s+be\s+|is\s+|are\s+|they\s+are\s+)?leveled\s+up\s+to\s+(?:level\s+)?\d+\b/gi,()=>{ add("summon",{stats:true}); }); // "When a summon is called, it will be leveled up to 10"
+  R(new RegExp(`\\b(?:and\\s+)?(?:have|has|gain|gains|get|gets)\\s+(${V})\\s+(?:more\\s+|extra\\s+|bonus\\s+)?(?:range|rng|exp|xp)\\b`,"gi"),(a,v,off,str)=>{ if(!/\bsummon/i.test(str)) return false; add("summon",{stats:true}); }); // "summons ... have +50% more range"
+  R(/\band\s+stamina\s+by\s+\+?\d+(?:\.\d+)?\s*(?:per\s+§[NSUC]\d+§|per\s+(?:unit|ally)\s+sacrifi\w+)?/gi,()=>{ add("stamina",{}); }); // "increase ATK ... and stamina by 5 per [Unit Sacrificed]"
+  R(/\b(?:this\s+unit\s+)?(?:can'?t|cannot|can\s+not)\s+be\s+(?:fed|fused|used\s+as\s+(?:food|fodder))\b/gi,()=>{}); // "This unit can't be fed": a feeding rule, nothing in battle
+  R(/\(\s*(?:the\s+|like\s+(?:the\s+)?|same\s+as\s+(?:the\s+)?)?[A-Z][\w']*(?:\s+[A-Z][\w']*){0,3}\s+(?:but\s+)?(?:without|minus)\s+(?:the\s+)?[A-Za-z ]{1,20}\)/g,()=>{}); // "(the Ramen Cart without the food)": a comparison, no effect
+  R(/^\s*(?:at\s+the\s+following\s+upgrades|when\s+(?:it\s+|this\s+unit\s+|§[NSC]\d+§\s+)?reach(?:es)?\s+\d+(?:\.\d+)?\s*%)\s*,?\s*(?:it\s+|this\s+unit\s+)?(?:gains?|gets?|unlocks?)\s*:?\s*$/i,()=>{}); // "At the following upgrades, gains:" / "When reaches 100%, gains:": a list's lead-in (the items follow)
+  if(ctx.gate&&/^\s*(?:gains?|gets?|unlocks?)\s*$/i.test(c)) R(/^\s*(?:gains?|gets?|unlocks?)\s*$/i,()=>{}); // "[Upgrade 7] gain ability: ..." (the gate's lead-in)
+  if(/^min(?:imum)?$/i.test(ctx.move||"")) R(/^\s*(\d+(?:\.\d+)?)\s*s?\s+spa\b\s*\)?\s*\.?\s*$/i,(a,n)=>{ delete ctx.move; const g=wriFxLog.slice().reverse().find(f=>f.t==="self"&&f.stat==="spa"); if(g) g.spaMin=+n; }); // "(MAX: +100% ATK & MIN: 0.5s SPA)": the SPA ramp's floor
+  R(/\b(?:and\s+)?increase[sd]?\s+(?:the\s+)?(\d+(?:\.\d+)?)\s*s?\s*(?:cd|cooldown)\b|\b(?:and\s+)?increase[sd]?\s+(?:the\s+)?(?:cd|cooldown)\s+by\s+(\d+(?:\.\d+)?)\s*s?\b/gi,(a,n1,n2)=>{ ctx.cdAdd=+(n1||n2); }); // "Kill enemy on target and increase 6 CD"
+  R(/\brewinds?\s+(?:a|the|one)\s+wave\s+(?=after\s+(?:the\s+)?base\b)/gi,()=>{ add("protect",{revive:1}); }); // "Rewinds a wave after the base is destroyed": a second chance for the base
+  R(/\bsummon(?:s|ing|ed)?\s+(?:an?\s+|the\s+)([a-z]+\s+(?:king|queen|lord|god|beast|dragon|knight|army|soldier|spirit|clone))\b/gi,(a,n)=>{ add("summon",{name:n}); }); // "Summons a demon king."
   const smOnly=a=>/\bsummon/i.test(a)&&!/\b(?:units?|allies|ally|teammates|towers)\b/i.test(a)?{sum:1}:{}; // v7.4.2 a buff for summons only ("increase the damage of all summons by 6%")
   // v7.4.2 the unit's summons' passives guaranteed: "summons passives are now guaranteed to hit", "summon passives always proc", "summons' passives now 100% chance"
   { const GU="g(?:u?ar[ae]?n|aru?n)t\\w*", ACT="(?:hit|proc|trigger|activate|apply|land)", SUM="(?:(?:all\\s+)?(?:of\\s+)?(?:its|their|her|his|your|the|this\\s+unit'?s?)\\s+)?summon(?:s|ed\\s+units?)?(?:'s|s'|\u2019s|')?", PASS="(?:passives?|passive\\s+effects?|status(?:es|\\s+effects?)?|on-?hit\\s+effects?)";
@@ -12316,8 +12396,8 @@ function uqParse(text,unit,picks,popt){ popt=popt||{}; const src0=String(text||"
   R(/\bboss(?:es)?\s+cannot\s+do\s+anything(?:\s+during\s+that\s+time)?|\baffected\s+enemies\s+move\s+toward\s+random\s+targets\b/gi,(a)=>{ add("cc",{k:/random/i.test(a)?"confuse":"stun"}); });
   R(/\bunlock(?:s)?\s+(?:the\s+)?(?:[A-Z][\w'-]*\s+){1,4}(?:ability|manual|move)?(?:\s+on\s+\d+\s+cards?\s+changed)?|\b(?:each\s+adaptation\s+will\s+)?provide\s+additional\s+abilities\b/gi,()=>{ add("unlock",{}); });
   R(/\+\s*total\s+damage\b/gi,()=>{ add("dmg",{of:"total",x:1}); });
-  R(/\beach\s+counter\s+gives\b|\bevery\s+\d+\s+counters\b|\btemperature\s+reset\b/gi,()=>{ add("counter",{}); });
-  R(new RegExp(`\\bwith\\s+hp\\s*=\\s*§[VN]\\d+§(?:\\s*\\+\\s*§[VN]\\d+§)?|\\b(?:will\\s+)?receive\\s+an?\\s+(${V})\\s+hp\\s+bonus\\b|\\b(?:[A-Z]\\w+\\s+){0,2}summon\\s+hp\\b|\\b(?:have|gain)\\s+(${V})\\s+more\\s+(?:range|exp)\\b|\\bgain\\s+\\d+\\s+exp\\b|\\bincrease\\s+their\\s+exp\\b|\\(max\\s+level\\s+\\d+\\)`,"gi"),()=>{ add("summon",{stats:true}); });
+  R(/\beach\s+counter\s+gives\b|\bevery\s+\d+\s+counters\b|\btemperature\s+reset(?:s)?(?:\s+to\s+\d+(?:\s*degrees?)?)?/gi,()=>{ add("counter",{}); });
+  R(new RegExp(`\\bwith\\s+hp\\s*=\\s*§[VN]\\d+§(?:\\s*\\+\\s*§[VN]\\d+§)?|\\b(?:will\\s+)?receive\\s+an?\\s+(${V})\\s+hp\\s+bonus\\b|\\b(?:[A-Z]\\w+\\s+){0,2}summon\\s+hp\\b(?:\\s+is\\s+now\\s+(?:${V})\\s+(?:of\\s+)?(?:its|their|this\\s+unit'?s?)\\s+(?:damage|atk))?|\\b(?:have|gain)\\s+(${V})\\s+more\\s+(?:range|exp)\\b|\\bgain\\s+\\d+\\s+exp\\b|\\bincrease\\s+their\\s+exp\\b|\\(max\\s+level\\s+\\d+\\)`,"gi"),()=>{ add("summon",{stats:true}); });
   R(/\bgive[s]?\s+(\d+)%\s+(?:§S\d+§|critical|crit)\b|\b([A-Z][a-z]+)\s+is\s+guaranteed\b/gi,(a,n,w)=>{ const nm=w?uqStatusName(w):"Critical"; if(!nm) return false; add("guar",{name:nm}); });
   R(new RegExp(`\\bgain[s]?\\s+(${V})\\s+§[NS]\\d+§\\s+chance\\b|\\blose[s]?\\s+§S\\d+§`,"gi"),(a,v)=>{ if(v) add("dodge",{pct:pv(v).pct,tgt:"self"}); });
   R(/\b(?:have|has)\s+inf(?:inite)?\s+range\b/gi,()=>{ add("self",{stat:"range",set:Infinity}); });
@@ -12339,7 +12419,7 @@ R(/\b(?:deal|deals)\s+damage\s+to\s+all\s+enemies\s+equal\s+to\s+§[VN]\d+§|\b(
   R(new RegExp(`(?:^|\\.|,|\\bthen\\b)\\s*(${V})\\s+(?:of\\s+)?(?:unit\\s+|self\\s+)?(atk|damage)\\b`,"gi"),(a,v)=>{ const q=pv(v), tr0=ctx.trig||bctx.trig, timed=tr0&&/^(?:every|attacks|manual|placement|wave)$/.test(tr0.t);
    if(/^\s*\+/.test(v)&&!timed&&!q.unk){ add("self",Object.assign({stat:"atk"},bv(v))); return; } // v7.10 "+10% damage per enemy in range", "+100% damage to air enemies": a "+" is a buff, not a hit
    if(/enem|range|world/i.test(c)) add("dmg",Object.assign({of:"atk"},q,{x:q.unk?1:q.x})); else add("self",Object.assign({stat:"atk"},bv(v))); });
-  R(new RegExp(`\\b(?:with\\s+)?(${V})\\s+(?:of\\s+)?(?:self|this\\s+unit'?s?)\\s+atk\\b|\\bwith\\s+(${V}|total\\s+damage)\\s+(?:atk\\s+)?(?:as\\s+)?hp\\b|\\bwith\\s+(?:\\d+(?:\\.\\d+)?\\s+spa\\s+and\\s+)?atk\\s+that\\s+scales\\s+with\\s+this\\s+unit'?s?\\s+atk\\b`,"gi"),()=>{ add("summon",{stats:true}); });
+  R(new RegExp(`\\b(?:with\\s+)?(${V})\\s+(?:of\\s+)?(?:self|this\\s+unit'?s?)\\s+atk\\b|\\bwith\\s+(${V}|total\\s+damage)\\s+(?:atk\\s+)?(?:as\\s+)?hp\\b|\\bwith\\s+(?:\\d+(?:\\.\\d+)?\\s+spa\\s+and\\s+)?atk\\s+that\\s+scales\\s+with\\s+this\\s+unit'?s?\\s+atk\\b`,"gi"),(...g)=>{ if(g[1]!=null&&!/\bwith\b/i.test(g[0])&&!/summon|clone|spawn|copy|copies|creat/i.test(g[g.length-1])) return false; add("summon",{stats:true}); }); // v9 wri: "heals base by x1 this unit's ATK stat" is no summon
   R(/\bdeals?\s+more\s+damage\b/gi,()=>{ add("self",{stat:"atk",unk:true,x:1.1,pct:10}); });
   R(new RegExp(`\\b${STAT}\\s+(?:is|are)\\s+buffed\\s+(?:by\\s+)?(${V})`,"gi"),(a,st,v)=>{ add("self",Object.assign({stat:stK(st)},bv(v))); });
   R(new RegExp(`\\b(?:lose[s]?|lost)\\s+(${V}|half)\\s+(?:of\\s+)?(?:its\\s+|their\\s+)?(total\\s+damage|${STAT})`,"gi"),(a,v,st)=>{ if(/total/i.test(st)){ add("reset",{}); return; } const q=v==="half"?{pct:50}:pv(v); add("self",{stat:stK(st),pct:-(q.pct||0),x:1-(q.pct||0)/100}); });
@@ -12362,7 +12442,7 @@ R(/\b(?:deal|deals)\s+damage\s+to\s+all\s+enemies\s+equal\s+to\s+§[VN]\d+§|\b(
   R(/\bincrease[sd]?\s+max\s+upgrades?\s+(?:to|by)\s+\d+\b|\bunlocks?\s+\d+\s+more\s+upgrades\b/gi,()=>{ add("self",{stat:"upgrades",note:1}); });
   R(/\bmark[s]?\s+(?:\d+\s+)?(?:targeted\s+)?enem(?:y|ies)\b(?:\s+with\s+§[SN]\d+§)?|\b(?:relentlessly\s+)?tracks?\s+enemies\b|\b(?:enemies|bosses|superbosses)[^.]{0,30}?(?:will\s+)?always\s+target\b|\brecords?\s+the\s+current\s+location\b/gi,()=>{ add("mark",{}); });
   R(/\b(?:erase[s]?|delete[s]?)\s+(?:every|all|the)?\s*enem(?:y|ies)(?:\s+(?:in|from)\s+(?:the\s+map|existence))*(?:\s+for\s+some\s+time)?|\binsta(?:ntly)?\s*(?:-\s*)?killed(?:\s+instead)?|\bkill\s+(?:all\s+)?enemy\s+on\s+target\b/gi,()=>{ add("execute",{all:true}); });
-  R(/\b(?:grants?|gains?|increases?|increase)\s+(?:\d+\s+)?(?:[A-Z]\w+\s+)?(?:counters?|gauge|rage|temperature|stacks?)\b(?:\s+by\s+\+?\d+(?:\.\d+)?\s*(?:%|°c)?)?|\btime\s+gauge\b|\bcounters?\s+reduced\s+by\s+\d+(?:\.\d+)?%|\bincrease[s]?\s+§N\d+§\s+by\s+\d+|\buses\s+all\s+counters\b|\bgain[s]?\s+\d+\s+§N\d+§/gi,()=>{ add("counter",{}); });
+  R(/\b(?:grants?|gains?|increases?|increase)\s+(?:\d+\s+)?(?:[A-Z]\w+\s+)?(?:counters?|gauge|rage|temperature|stacks?)\b(?:\s+by\s+\+?\d+(?:\.\d+)?\s*(?:%|°c|degrees?\b)?)?|\btime\s+gauge\b|\bcounters?\s+reduced\s+by\s+\d+(?:\.\d+)?%|\bincrease[s]?\s+§N\d+§\s+by\s+\d+|\buses\s+all\s+counters\b|\bgain[s]?\s+\d+\s+§N\d+§/gi,()=>{ add("counter",{}); });
   R(new RegExp(`\\b(?:the\\s+)?next\\s+attack\\s+will\\s+trigger\\s+(${SL})(?:\\s+effect)?|\\btrigger\\s+(${SL})`,"gi"),(a,l1,l2)=>{ slOf(l1||l2).forEach(n=>add("status",{name:n})); });
   R(/\btrigger\s+§N(\d+)§|\b(?:apply|applies|applied\s+with|inflict)\s+(?:the\s+|an?\s+)?§N(\d+)§(?:\s+(?:debuff|effect|status))?/gi,(a,i1,i2)=>{ add("status",{name:T[+(i1||i2)].raw,unknown:true}); });
   R(new RegExp(`\\bremov(?:e|es|ing)\\s+(?:the\\s+|all\\s+)?(?:stuns?|debuffs?|${SL}|negative\\s+effects?)(?:\\s+effects?)?(?:\\s+from\\s+(?:all\\s+)?(?:units|allies|summons|your\\s+units)(?:\\s+in\\s+range)?)?|\\bcleanse[sd]?\\b|\\bpurif(?:y|ies)\\s+(?:units|allies)`,"gi"),()=>{ add("cleanse",{tgt:"allies"}); });
@@ -12437,6 +12517,9 @@ R(/\b(?:deal|deals)\s+damage\s+to\s+all\s+enemies\s+equal\s+to\s+§[VN]\d+§|\b(
   R(/\b(\d+(?:\.\d+)?)\s*(seconds|s)\b(?=\s+and\b|\s*$|\s*[,.;])/gi,(a,n)=>{ if(ctx.dur==null) ctx.dur=+n; });
   // leftover Resist / Immortal tokens: the unit itself is resistant ("[Resistant]. 2x ATK as Team Leader")
   R(/§S(\d+)§/g,(a,i)=>{ const n=T[+i].names; if(n.length&&n.every(x=>/^(Resist|Immortal)$/.test(x))){ add("resist",{name:n[0],tgt:"self"}); return; } if(T[+i].none&&!n.length){ add("switch",{none:true}); return; } n.forEach(x=>add("selfstatus",{name:x,tgt:"self"})); });
+  // v9 wri literary expansion (late): parts of an effect read above
+  R(/(?:\b(?:on|at|after)\s+)?\b(\d+)\s+cards?\s+(?:changed|switched)\b/gi,(a,n)=>{ const f=fx.find(g=>g.t==="unlock"); if(!f) return false; f.when=n+" cards changed"; });
+  if(/\b(?:every|per|each)\s+(?:attack|hit)\b/i.test(p)) R(/,?\s*\breduced\s+by\s+(\d+(?:\.\d+)?)\s*%/gi,(a,n)=>{ const f=fx.find(g=>g.t==="self"); if(!f) return false; f.decay={pct:+n,per:"attack"}; });
   // --- targets
   R(/\b(?:across|in|on)\s+the\s+entire\s+map\b|\bin\s+(?:the\s+)?world\b|\bto\s+everyone(?:\s+in\s+range)?\b|\bto\s+all\s+elements\b|\b(?:all\s+)?(?:other\s+)?enemies\s+in\s+the\s+map\b/gi,()=>{ ctx.tgt=ctx.tgt||"all"; });
   R(/\bwithin\s+(?:\d+|2x\s+(?:her|his|its|their)|the)\s+(?:range|area)\b|\bin\s+an?\s+certain\s+area(?:\s+around\s+the\s+first\s+enemy)?|\bon\s+units\s+in\s+world\b|\b(?:to\s+)?enemies\s+in\s+range\b/gi,(a)=>{ ctx.tgt=ctx.tgt||(/units/i.test(a)?"allies":"range"); });
@@ -12488,7 +12571,7 @@ R(/\b(?:deal|deals)\s+damage\s+to\s+all\s+enemies\s+equal\s+to\s+§[VN]\d+§|\b(
   // statuses written in the same clause as a pulse travel with it ("deal 100% ... every 6s and apply [Despair]")
   { const g=fx.findIndex(f=>f.t==="dmg"&&f.extra&&f.x===1&&f.pct==null); if(g>=0&&fx.some((f,i)=>i!==g&&f.t==="dmg"&&f.trig===undefined&&f.x!=null)) fx.splice(g,1); }
   fx.filter(f=>f.t==="dmg").forEach(d=>{ d.apply=fx.filter(f=>f.t==="status"&&!(f.dotDesc&&d.dotOf)).map(f=>f.name); }); /* a DOT described in words ("burns enemies for 20%...") IS that status' damage: not counted twice */ if(fx.some(f=>f.t==="dmg")) fx.forEach(f=>{ if(f.t==="status") f.inPulse=1; });
-  if(fx.length) lastFx=fx.slice();
+  if(fx.length){ lastFx=fx.slice(); wriFxLog.push(...fx); }
   const ok=rest.length===0?(fx.length||hit?"full":"none"):(fx.length?"part":"none");
   return {src:p.replace(/§([SMNUCV])(\d+)§/g,(a,k,i)=>"["+T[+i].raw+"]").replace(/\s+/g," ").trim(),trig,cond:cnd,fx,rest:rest.map(x=>x.replace(/§([SMNUCV])(\d+)§/g,(a,k,i)=>"["+T[+i].raw+"]")),ok,meta:!fx.length,cm:ctx.meta,mode:base.t}; }
  const fxAll=[]; clauses.forEach(C=>C.fx.forEach(f=>fxAll.push(f)));
@@ -12847,6 +12930,200 @@ function intentChipsHTML(items){ if(!items||!items.length) return ""; const seen
  return `<div class="int-dym">${L.map(it=>`<div class="int-row" title="${esc(it.src)}"><span class="int-q">Did you mean${L.length>1?` <i>“${esc(it.src.length>38?it.src.slice(0,36)+"…":it.src)}”</i>`:""}:</span> ${it.alts.map((a,k)=>`<button type="button" class="int-chip${k===it.pick?" on":""}" data-intent="${esc(it.key)}" data-ik="${k}" aria-pressed="${k===it.pick}">${k===it.pick?"(•)":"( )"} ${esc(a.label)}</button>`).join(" ")}</div>`).join("")}</div>`; }
 function rwUniqUndHTML(u,t,rw){ try{ const M=rwUniqParse(t,u,rw,{noNote:1}); return intentChipsHTML(M.parse.intent)+uqUnderstoodHTML(M.parse,{model:M,note:M.notes.length?esc(M.notes.join("; ")):""}); }catch(e){ console.warn(e); return ""; } }
 /* ===== UQ parser end ===== */
+/* ===== v9 wri: Live ability writer (the rework draft's "Unique passive" box) =====
+ wriHTML(u,rw)        the writer: snippets bar, the textarea (#rwUniq, kept) with an inline highlight layer, a caret tip, "Needs clearer wording",
+                      and three collapsible panels: Reading (uqUnderstoodHTML, #rwUniqUnd kept), Verdict (DPS added / roles), Score if applied.
+                      Phone: stacked; desktop (>= 900px): writer left, panels right.
+ wriBind(box,u,RW)    live updates as the owner types (250ms debounce for the reading; the what-if score waits for a pause, then runs when idle).
+ wriIssues(t,P)       the clauses the parser could not read fully, mapped back to the sentence the owner wrote, with the exact unread words marked.
+ wriWhy(C,P)          why a clause was not read (plain English).
+ wriSuggest(cl,u)     clearer wordings for one clause: word swaps (synonyms / typos), dropping the unread words, and rewrites built from the parser's
+                      known shapes (every Ns ..., every N attacks ..., buffs, slows, stuns, statuses, summons, heals, [Upgrade N], [Manual] ... (Ns CD)).
+                      Each candidate is parsed; only ones read fully (and keeping the effects already read) are offered.
+ wriScore(u,rw)       live score -> draft with this text (whatIfScore + reworkMods), and the text's own share (the draft without it). */
+const WRI_SNIPS=[
+ {k:"upg",l:"[Upgrade N]",t:"[Upgrade 5] ",sel:"5"},
+ {k:"pulse",l:"Every Ns hit",t:"Every 5s deal 2x ATK to all enemies in range",sel:"5"},
+ {k:"hits",l:"Every N attacks",t:"Every 3 attacks, deal 2x damage",sel:"3"},
+ {k:"onhit",l:"On-hit status",t:"On hit, 25% chance to apply [Burn]",sel:"Burn"},
+ {k:"buff",l:"Buff allies",t:"Buff the ATK of all units in range by 20%",sel:"20"},
+ {k:"man",l:"[Manual] … (Ns CD)",t:"[Manual] Stun all enemies in range for 3s (60s CD)",sel:"Stun all enemies in range for 3s"},
+ {k:"ne",l:"New effect",t:"New effect: [Name]\nenemies with [Name] are slowed by 30% for 5s\n",sel:"Name"},
+ {k:"ns",l:"Cannot be stacked",t:"[Name] cannot be stacked with [Stun] or [Freeze]",sel:"Name"}];
+const WRI_SYN={hits:"attacks",hit:"attack",foes:"enemies",foe:"enemy",mobs:"enemies",mob:"enemy",opponents:"enemies",baddies:"enemies",targets:"enemies",
+ secs:"s",sec:"s",seconds:"s",second:"s",teammates:"units",towers:"units",boost:"increase",boosts:"increases",amplify:"increase",amplifies:"increases",
+ blast:"deal",blasts:"deals",nuke:"deal",nukes:"deals",zap:"deal",zaps:"deals",smack:"deal",smacks:"deals",hurt:"deal",hurts:"deals",inflicts:"deals",
+ around:"in range",nearby:"in range",radius:"range",area:"range",strength:"damage",power:"damage",attack:"ATK",freezes:"stuns",freezing:"stunning",
+ cooldown:"CD",cd:"CD",heals:"heals",cure:"remove stun from",cures:"removes stun from",slower:"slowed",weakens:"slows",knockback:"knock back"};
+const WRI_VOCAB=("every attack attacks deal deals damage enemies enemy range units allies ally increase increases reduce reduces buff buffs slow slows slowed stun stuns "+
+ "stunned freeze apply applies inflict inflicts summon summons heal heals base chance placement placed upgrade manual passive seconds cooldown permanently instantly "+
+ "kill kills boss bosses wave waves total spa atk cost cash money gain gains receive take takes more less extra bonus double triple stamina immune resist ignore "+
+ "within all their this unit's itself stack stacks stacked cannot when after before while until each per hit").split(" ");
+function wriLev(a,b){ a=a.toLowerCase(); b=b.toLowerCase(); if(Math.abs(a.length-b.length)>2) return 9; const d=[]; for(let i=0;i<=a.length;i++){ d[i]=[i]; for(let j=1;j<=b.length;j++) d[i][j]=i?Math.min(d[i-1][j]+1,d[i][j-1]+1,d[i-1][j-1]+(a[i-1]===b[j-1]?0:1)):j; } return d[a.length][b.length]; }
+function wriEsc(x){ return String(x).replace(/[.*+?^${}()|[\]\\]/g,"\\$&"); }
+// the sentences the owner wrote (".", ";", new lines; "0.5" and "[..]" stay whole) with their offsets
+function wriSentences(t){ const out=[]; let a=0, d=0; const push=b=>{ const raw=t.slice(a,b); if(raw.trim()){ const lead=raw.length-raw.replace(/^\s+/,"").length; out.push({a:a+lead,b:a+raw.replace(/\s+$/,"").length,text:raw.trim()}); } };
+ for(let i=0;i<t.length;i++){ const c=t[i]; if(c==="[") d++; else if(c==="]") d=Math.max(0,d-1); else if(d===0&&(c==="\n"||c===";"||(c==="."&&!/\d/.test(t[i+1]||"")&&!/\d/.test(t[i-1]||"")))){ push(c==="."?i+1:i); a=i+1; } }
+ push(t.length); return out; }
+function wriWordRe(w){ const s=wriEsc(String(w).replace(/^\[|\]$/g,"")); return new RegExp((/^\w/.test(w)?"\\b":"")+s+(/\w$/.test(w)?"\\b":""),"i"); }
+const WRI_ALIAS={damage:"dmg|damage|damge|dammage",range:"rng|range",every:"every|ever|evry|each",enemies:"enemies|enemys|enemie's",ATK:"atk|attack"};
+// the clauses not read fully, each with the sentence it came from and the unread words' spans
+function wriIssues(t,P){ const S=wriSentences(t), out=[]; if(!P) return out; let si=0;
+ P.clauses.forEach(C=>{ if(C.ok==="full"&&!C.rest.length) return; const words=(C.rest||[]).map(w=>String(w).replace(/^\[|\]$/g,"")).filter(Boolean); if(!words.length) return;
+  const score=s=>words.reduce((n,w)=>n+(wriWordRe(w).test(s.text)?1:0),0); let best=-1, bs=0;
+  for(let k=0;k<S.length;k++){ const j=(si+k)%S.length, v=score(S[j]); if(v>bs){ bs=v; best=j; } if(v===words.length) break; }
+  if(best<0) { out.push({C,words,sent:null,marks:[]}); return; } let lo=best, hi=best; // a clause the parser read across a full stop ("4 secs. makes ..."): the sentences around it that hold its other words
+  const left=()=>words.filter(w=>!wriWordRe(w).test(t.slice(S[lo].a,S[hi].b)));
+  for(let k=1;k<=2&&left().length;k++){ if(S[hi+1]&&left().some(w=>wriWordRe(w).test(S[hi+1].text))) hi++; else if(S[lo-1]&&left().some(w=>wriWordRe(w).test(S[lo-1].text))) lo--; }
+  si=hi; const s=lo===hi?S[best]:{a:S[lo].a,b:S[hi].b,text:t.slice(S[lo].a,S[hi].b)}, marks=[]; let cur=s.a;
+  words.forEach(w=>{ const al=WRI_ALIAS[w]||WRI_ALIAS[w.toLowerCase()], re=al?new RegExp("\\b(?:"+al+")\\b","i"):wriWordRe(w); const seg=t.slice(cur,s.b); let m=seg.match(re); let off=cur;
+   if(!m){ const seg2=t.slice(s.a,s.b); m=seg2.match(re); off=s.a; } if(!m) return; const a=off+m.index, b=a+m[0].length; marks.push({a,b}); if(off===cur) cur=b; });
+  marks.sort((x,y)=>x.a-y.a); const M=[]; marks.forEach(m=>{ const L=M[M.length-1]; if(L&&(m.a<=L.b||/^[\s,'’\-]*(?:(?:the|a|an|of|to|and|or|by|in|on|at|for|with|its|it|this|is|are)\s+){0,2}[\s,]*$/i.test(t.slice(L.b,m.a)))) L.b=Math.max(L.b,m.b); else M.push({a:m.a,b:m.b}); });
+  if(C.ok==="none"&&M.length) { M.length=0; M.push({a:s.a,b:s.b}); } M.forEach(m=>{ while(m.b>m.a+1&&/[\s.,;:!]/.test(t[m.b-1])) m.b--; });
+  out.push({C,words,sent:s,marks:M}); });
+ return out; }
+function wriPlain(h){ return String(h||"").replace(/<[^>]+>/g,"").replace(/&amp;/g,"&").replace(/&lt;/g,"<").replace(/&gt;/g,">").replace(/&quot;/g,'"').replace(/&#39;/g,"'"); }
+function wriWhy(C,P){ const R=(C.rest||[]).map(String), q=R.map(w=>"“"+w+"”").join(" "), tips=[];
+ R.forEach(w=>{ if(/^\d+(?:\.\d+)?$/.test(w)) tips.push(`“${w}” has no unit: write ${w}s, ${w}%, ${w}x or “${w} attacks”`);
+  else if(/^\[.*\]$/.test(w)||(P.unknown||[]).some(k=>String(k.name||"").toLowerCase()===w.replace(/^\[|\]$/g,"").toLowerCase())) tips.push(`[${w.replace(/^\[|\]$/g,"")}] isn't a known status, unit or category: check the spelling, or define it with “New effect: [${w.replace(/^\[|\]$/g,"")}]”`);
+  else if(/^[A-Z][a-z]{2,}$/.test(w)&&!WRI_VOCAB.includes(w.toLowerCase())) tips.push(`“${w}” isn't a word it knows: if it's a name, put it in [ ]`); });
+ let fxs=""; try{ fxs=C.fx.map(f=>wriPlain(uqSayOf(f))).filter(Boolean).slice(0,3).join(", "); }catch(e){}
+ const head=C.ok==="none"?"Nothing here was read as an effect":`Read ${fxs?"“"+fxs+"”":"part of it"}, but not ${q}`;
+ return {head,tips:[...new Set(tips)].slice(0,3),q}; }
+// clause features: values and words the templates can reuse
+function wriFeat(t){ const s=" "+t+" ", n=re=>{ const m=s.match(re); return m?m[1]:null; }, L=s.toLowerCase();
+ const st=[], other=[]; (t.match(/\[([^\[\]]{1,40})\]/g)||[]).forEach(b=>{ const x=b.slice(1,-1).trim(); let sn=null; try{ sn=uqStatusName(x); }catch(e){} if(sn&&sn!=="-") st.push(sn); else if(!/^(?:upgrade|upg|manual|passive|req|max|\d)/i.test(x)) other.push(x); });
+ { const words=L.match(/[a-z]+/g)||[]; words.forEach(w=>{ if(w.length<4) return; let sn=null; try{ sn=uqStatusName(w); }catch(e){} if(sn&&sn!=="-"&&!st.includes(sn)&&!/^(?:slow|stun|freeze|heal)$/i.test(sn)) st.push(sn); }); }
+ return {x:n(/(?:^|[^\w.])(\d+(?:\.\d+)?)\s*x\b/i)||n(/\bx\s*(\d+(?:\.\d+)?)\b/i)||(/\bdouble\b/.test(L)?"2":/\btriple\b/.test(L)?"3":null),
+  pct:n(/(\d+(?:\.\d+)?)\s*%/), sec:n(/(\d+(?:\.\d+)?)\s*(?:s|sec|secs|seconds?)\b/i), hits:n(/(\d+)(?:st|nd|rd|th)?\s*(?:hits?|attacks?|strikes?)\b/i)||(/\bthird\s+(?:hit|attack)/.test(L)?"3":/\bsecond\s+(?:hit|attack)/.test(L)?"2":null),
+  upg:n(/\b(?:upgrade|upg|lvl|level|lv)\s*\.?\s*(\d{1,2})\b/i), cd:n(/(\d+(?:\.\d+)?)\s*(?:s|sec|secs|seconds?)?\s*(?:cd|cooldown)\b/i)||n(/\b(?:cd|cooldown)\s*(?:of\s+)?(\d+(?:\.\d+)?)/i),
+  st, other, manual:/\bmanual\b|\bactivat/i.test(L), place:/\bplac(?:e|ed|ement)\b/.test(L),
+  ally:/\b(?:all(?:y|ies)|units?|team(?:mates)?|towers?|friends?)\b/.test(L)&&!/\bthis\s+unit\b/.test(L), enemy:/\b(?:enem|foe|mob|boss|target|opponent|everything|everyone|nearby|around)/.test(L), smn:(L.match(/\bsummon(?:s|ing)?\s+(?:an?\s+|the\s+|\d+\s+)?([a-z]{3,})/)||[])[1]||null,
+  dmg:/\b(?:dmg|damage|deal|hit|blast|nuke|strike|attack|atk|zap|hurt)/.test(L), slow:/\bslow/.test(L), stun:/\b(?:stun|freez|frozen|paraly|immobil|stop\s+moving|can'?t\s+move)/.test(L),
+  heal:/\bheal|\brestore.*(?:hp|health)|\bregen/.test(L), summon:/\bsummon|\bspawn|\bcall\s+(?:in|forth)|\bclone/.test(L), spa:/\bspa\b|\bspeed\b|\bfaster\b/.test(L), rng:/\brange\b|\brng\b/.test(L)&&!/\bin\s+(?:its\s+)?range\b|\bwithin\s+range\b/.test(L),
+  take:/\btake[s]?\b.*\bmore\b|\bvulnerab|\bweak(?:en)?/.test(L), cash:/\bcash\b|\bmoney\b|\$|\bincome\b/.test(L), all:/\ball\s+enem|\beveryone\b|\bentire\s+map\b|\bmap\b/.test(L) };
+}
+function wriTemplates(F){ const T=[], st=F.st[0], x=F.x||null, p=F.pct||null, sec=F.sec&&F.sec!==F.cd?F.sec:null, who=F.all?"all enemies":"all enemies in range";
+ const add=(t,why)=>T.push({t,why});
+ if(F.hits&&(x||p)) add(`Every ${F.hits} attacks, deal ${x?x+"x":p+"%"} damage`,"every N attacks");
+ if(sec&&(F.dmg||x)&&!F.heal&&!F.summon) add(`Every ${sec}s deal ${x||"1"}x ATK to ${who}${st?` and apply [${st}]`:""}`,"a timed hit");
+ if(sec&&(F.dmg||x)&&!F.heal&&!F.summon&&p&&!x) add(`Every ${sec}s deal ${p}% of this unit's ATK to ${who}`,"a timed hit");
+ if(st&&p&&/hit|attack|chance/i.test(F.src)) add(`On hit, ${p}% chance to apply [${st}]`,"a status on hit");
+ if(st) add(`Applies [${st}] to enemies in range`,"a status"); if(st&&F.st[1]) add(`Applies [${st}] and [${F.st[1]}] to enemies in range`,"two statuses");
+ if(p&&F.slow) add(`Slows enemies by ${p}% for ${sec||5} seconds`,"a slow");
+ if(F.stun&&(sec||F.place)) add(`${F.place?"On placement, stun":"Stun"} ${who} for ${sec||3}s`,"a stun");
+ if(p&&F.take&&!F.ally) add(`Enemies in range take ${p}% more damage`,"a debuff");
+ if((p||x)&&F.ally&&!F.take&&!F.spa&&!F.rng) add(`Buff the ATK of all units in range by ${p?p+"%":x+"x"}`,"an ally buff");
+ if(p&&F.ally&&F.spa) add(`Reduce the SPA of all units in range by ${p}%`,"an ally SPA buff");
+ if(p&&F.ally&&F.rng) add(`Increases range of allies in range by ${p}%`,"an ally range buff");
+ if((x||p)&&F.dmg&&F.enemy&&!F.ally&&!F.take&&!sec&&!F.hits) add(`Deal ${x?x+"x":p+"%"} ATK to ${who}`,"a hit on enemies");
+ if((p||x)&&F.dmg&&!F.ally&&!F.take&&!sec&&!F.hits&&!F.enemy) add(p?`Increase this unit's damage by ${p}%`:`Increase this unit's damage by ${x}x`,"its own damage");
+ if(p&&F.spa&&!F.ally) add(`Reduce SPA by ${p}%`,"its own SPA"); if(p&&F.rng&&!F.ally) add(`Increase this unit's range by ${p}%`,"its own range");
+ if(F.heal) add(`Heal the base by ${x||"1"}x ATK every ${sec||20}s`,"a base heal");
+ if(F.summon) add(`Summon [${F.other[0]||(F.smn?F.smn.charAt(0).toUpperCase()+F.smn.slice(1):"Summon")}] every ${sec||30}s`,"a summon");
+ if(F.cash&&sec) add(`Generates ${(F.src.match(/(\d[\d,]*)\s*\$|\$\s*(\d[\d,]*)/)||[]).slice(1).find(Boolean)||"300"}$ every ${sec}s`,"cash");
+ return T.map(o=>{ let t=o.t; if((F.manual||F.cd&&!/^Every\b/.test(t))&&!/^\[Manual\]/i.test(t)) t="[Manual] "+t+(F.cd?` (${F.cd}s CD)`:""); else if(F.cd&&!/CD\)/.test(t)) t+=` (${F.cd}s CD)`; if(F.upg) t=`[Upgrade ${F.upg}] `+t; return {t,why:o.why}; }); }
+const _wriSugC=new Map();
+function wriSuggest(cl,u){ cl=String(cl||"").trim(); if(!cl) return []; const key=cl+"\u0001"+(u&&u.name||""); if(_wriSugC.has(key)) return _wriSugC.get(key);
+ const unit=u||{name:"this unit"}; let P0=null; try{ P0=uqParse(cl,unit); }catch(e){ return []; }
+ const fx0=new Set((P0.fx||[]).map(f=>f.t)), nums0=(cl.match(/\d+(?:\.\d+)?/g)||[]), out=[], seen=new Set([cl.toLowerCase()]);
+ const FW="(?:a|an|the|of|to|that|which|with|and|by|for|on|in|at|it)", tidy=t=>{ t=t.replace(/\s+([,.;])/g,"$1").replace(/([,;])\1+/g,"$1").replace(/\s{2,}/g," ");
+  for(let i=0;i<3;i++) t=t.replace(new RegExp("\\b"+FW+"\\s+(?="+FW+"\\b|[,.;]|$)","gi"),"").replace(new RegExp("\\s+"+FW+"\\s*([,.;]|$)","gi"),"$1").replace(/\s{2,}/g," ");
+  return t.replace(/^[\s,;]+|[\s,;]+$/g,"").trim(); }, timeFix=t=>t.replace(/\b(every|for|after)\s+(\d+(?:\.\d+)?)(?!\s*(?:s|sec|secs|seconds?|%|x|attacks?|hits?|waves?|kills?|\.\d))\b/gi,"$1 $2s");
+ const tryT=(t,why,kind)=>{ t=tidy(t); const k=t.toLowerCase(); if(!t||seen.has(k)||out.length>=12) return; seen.add(k); let P=null; try{ P=uqParse(t,unit); }catch(e){ return; }
+  if(!(P.stats.n>0&&P.stats.full===P.stats.n&&P.fx.length&&!P.unparsed.length)) return; const fx=new Set(P.fx.map(f=>f.t)); let keep=0; fx0.forEach(x=>{ if(fx.has(x)) keep++; });
+  const nums=t.match(/\d+(?:\.\d+)?/g)||[], nk=nums0.filter(x=>nums.includes(x)).length; const sc=(kind==="swap"?30:kind==="drop"?20:10)+keep*4+nk*3-(nums.length-nk)*2-Math.abs(t.length-cl.length)/40;
+  out.push({t,why,sc,kind,P}); };
+ const rest=[...new Set(P0.clauses.reduce((a,C)=>a.concat(C.rest||[]),[]).map(w=>String(w).replace(/^\[|\]$/g,"")))];
+ // 1) word swaps: synonyms and near-misses of words the parser knows (unread words only)
+ const swaps=[]; rest.forEach(w=>{ const lw=w.toLowerCase(); let to=WRI_SYN[lw]; if(!to&&/^[a-z]{3,}$/i.test(w)){ let bd=9; WRI_VOCAB.forEach(v=>{ const d=wriLev(lw,v); if(d<bd&&d<=(lw.length>=7?2:1)&&v!==lw){ bd=d; to=v; } }); } if(to) swaps.push([w,to]); });
+ const sw=(t,[a,b])=>t.replace(new RegExp("\\b"+wriEsc(a)+"\\b","i"),b); if(swaps.length){ tryT(swaps.reduce(sw,cl),"clearer words: "+swaps.map(([a,b])=>a+" → "+b).join(", "),"swap"); swaps.forEach(s=>tryT(sw(cl,s),"clearer word: "+s[0]+" → "+s[1],"swap")); }
+ // also the number-with-no-unit fixes: "every 5 deal" -> "every 5s deal", "for 3" -> "for 3s"
+ tryT(timeFix(cl),"a unit on the time","swap");
+ // 2) drop what it can't read (only if every effect already read stays)
+ if(rest.length&&fx0.size&&!rest.some(w=>/\d/.test(w))){ let t=cl; rest.forEach(w=>{ t=t.replace(new RegExp((/^\w/.test(w)?"\\b":"")+wriEsc(w)+(/\w$/.test(w)?"\\b":""),"i")," "); }); tryT(t,"without “"+rest.join(" ")+"”","drop"); }
+ // 3) rewrites in the parser's known shapes, from the values written
+ const F=Object.assign(wriFeat(cl),{src:cl}); wriTemplates(F).forEach(o=>tryT(o.t,o.why,"tpl"));
+ // 4) a sentence with a read part and an unread part: rewrite the unread part only
+ const SP=cl.split(/(\s*[.;]\s+|\s*,\s*(?:and\s+)?|\s+and\s+(?=[a-z]))/i), parts=SP.filter((x,i)=>i%2===0), seps=SP.filter((x,i)=>i%2===1); if(parts.length>1&&parts.every(x=>x.trim())){ const full=t=>{ try{ const Q=uqParse(t,unit); return Q.stats.n>0&&Q.stats.full===Q.stats.n; }catch(e){ return false; } };
+  const join=L=>L.map((x,i)=>{ if(!i) return x; const sp=seps[i-1], dot=/[.;]/.test(sp); return (dot?sp.trim()+" ":sp)+(dot?x.replace(/^[a-z]/,c=>c.toUpperCase()):x.replace(/^\[?[A-Z](?=[a-z])/,c=>c.toLowerCase())); }).join("");
+  const alts=parts.map(pt=>{ if(full(pt)) return [pt]; const A=[]; const tf=timeFix(pt); if(tf!==pt&&full(tf)) A.push(tf); wriTemplates(Object.assign(wriFeat(pt),{src:pt})).forEach(o=>{ if(A.length<3&&full(o.t)) A.push(o.t); }); return A; });
+  if(alts.every(a=>a.length)){ tryT(join(alts.map(a=>a[0])),"each part reworded","tpl"); alts.forEach((a,i)=>a.slice(1).forEach(x=>{ const L=alts.map(z=>z[0]); L[i]=x; tryT(join(L),"each part reworded","tpl"); })); } }
+ out.sort((a,b)=>b.sc-a.sc); const R=out.slice(0,4).map(o=>({t:o.t,why:o.why})); if(_wriSugC.size>200) _wriSugC.delete(_wriSugC.keys().next().value); _wriSugC.set(key,R); return R; }
+// score: live -> the draft as written -> the share of this text (the same draft without it)
+function wriScore(u,rw){ const base=objAll()[u.id]; if(!base) return null; const R1=whatIfScore(u,reworkMods(u,rw)), R0=whatIfScore(u,reworkMods(u,Object.assign({},rw,{uniq:""})));
+ const d=m=>{ const h=m&&m.map&&m.map[u.id]; return h&&h.raw?Number(h.raw.dps)||0:0; }; return {R1,R0,dps0:Number(base.raw.dps)||0,dpsD0:d(R0),dpsD1:d(R1)}; }
+function wriScoreHTML(S){ if(!S) return `<div class="wri-empty">No score for this unit yet.</div>`; const {R1,R0}=S, T=t=>t?`<b class="wri-tier" style="--tc:${esc(t.color||"#94a3b8")}">${esc(t.label)}</b>`:"—", n=x=>Number(x)||0;
+ const dl=n(R1.score)-n(R0.score), dt=n(R1.score)-n(R1.baseScore), sg=x=>(x>0?"+":x<0?"−":"±")+Math.abs(x), cls=x=>x>0?"up":x<0?"dn":"eq";
+ const dpsP=S.dpsD0>0?(S.dpsD1/S.dpsD0-1)*100:0;
+ return `<div class="wri-sc-row"><div class="wri-sc-k">Live</div><div class="wri-sc-v"><b>${esc(R1.baseScore)}</b> ${T(R1.baseTier)}<small>#${R1.baseRank||"—"}</small></div></div>
+ <div class="wri-sc-row wri-sc-now"><div class="wri-sc-k">With this draft</div><div class="wri-sc-v"><b>${esc(R1.score)}</b> ${T(R1.tier)}<small>#${R1.rank||"—"}</small><span class="wri-d ${cls(dt)}">${sg(dt)}</span></div></div>
+ <div class="wri-sc-row"><div class="wri-sc-k">This text's share</div><div class="wri-sc-v"><span class="wri-d ${cls(dl)}">${sg(dl)} pts</span><small>draft without it: ${esc(R0.score)}${R0.tier&&R1.tier&&R0.tier.label!==R1.tier.label?" · "+esc(R0.tier.label):""}</small></div></div>
+ ${Math.abs(dpsP)>=0.05?`<div class="wri-sc-row"><div class="wri-sc-k">DPS from the text</div><div class="wri-sc-v"><span class="wri-d ${cls(dpsP)}">${dpsP>0?"+":"−"}${Math.abs(dpsP).toFixed(1)}%</span><small>${fmtNumSafe(Math.round(S.dpsD0))} → ${fmtNumSafe(Math.round(S.dpsD1))}</small></div></div>`:""}
+ ${R1.overridden?`<div class="wri-empty">Its manual score is ignored here (auto score ${esc(R1.autoScore)}).</div>`:""}`; }
+function wriVerdictHTML(M,P){ if(!M||!P||!P.clauses.length) return `<div class="wri-empty">Write the ability to see what it counts as.</div>`;
+ const dpsL=[]; if(Math.abs((M.dmgX||1)-1)>1e-6) dpsL.push(`×${+(M.dmgX).toFixed(2)} own damage`); if(Math.abs((M.spaX||1)-1)>1e-6) dpsL.push(`×${+(M.spaX).toFixed(2)} attack speed`);
+ (M.pulses||[]).forEach(p=>dpsL.push(`${p.flat?fmtNumSafe(p.flat)+" flat":(+(p.x||0).toFixed(2))+"x"} every ${p.T}s${(p.apply||[]).length?" + "+p.apply.join(", "):""}${p.w!=null&&p.w<1?` (×${Math.round(p.w*100)}% uptime)`:""}`));
+ const DPSR=/ DOT$|^nuke$|hits all enemies|% enemy HP/i, ut=(M.roles||[]).filter(r=>!DPSR.test(r)), dr=(M.roles||[]).filter(r=>DPSR.test(r));
+ const kind=dpsL.length||dr.length?(ut.length?"DPS + utility":"DPS"):ut.length?"Utility":"No effect counted";
+ return `<div class="wri-vd-k"><b>${kind}</b>${(P.newFx||[]).length?`<small>${P.newFx.length} new effect${P.newFx.length>1?"s":""}</small>`:""}</div>
+ <div class="wri-vd-g"><span>DPS added</span><div>${dpsL.length||dr.length?dpsL.concat(dr).map(x=>`<span class="wri-pill dps">${esc(x)}</span>`).join(""):`<i>none</i>`}</div></div>
+ <div class="wri-vd-g"><span>Utility</span><div>${ut.length?ut.map(x=>`<span class="wri-pill">${esc(x)}</span>`).join(""):`<i>none</i>`}</div></div>`; }
+function wriPanelOpen(k){ try{ const o=JSON.parse(localStorage.getItem("awtd_wri_p")||"{}"); return o[k]!==0; }catch(e){ return true; } }
+function wriPanelSet(k,on){ try{ const o=JSON.parse(localStorage.getItem("awtd_wri_p")||"{}"); o[k]=on?1:0; localStorage.setItem("awtd_wri_p",JSON.stringify(o)); }catch(e){} }
+function wriHTML(u,rw){ const pn=(k,l,body,extra)=>`<details class="wri-p" data-wrip="${k}"${wriPanelOpen(k)?" open":""}><summary><span>${l}</span>${extra||""}<i class="wri-chev" aria-hidden="true"></i></summary><div class="wri-pb">${body}</div></details>`;
+ return `<div class="wri" id="wriBox">
+ <div class="wri-ed">
+  <div class="wri-lab"><span>Unique passive</span><small id="wriStat"></small></div>
+  <div class="wri-snips" role="toolbar" aria-label="Insert a common shape">${WRI_SNIPS.map(s=>`<button type="button" class="wri-snip" data-wris="${s.k}" title="${esc(s.t.trim())}">${esc(s.l)}</button>`).join("")}</div>
+  <div class="wri-wrap"><div class="wri-hl" aria-hidden="true"></div><textarea id="rwUniq" rows="3" spellcheck="false" placeholder="e.g. Guaranteed [Superpower] when placed with [Uchigo [Mad]++]: write a unit's name in [ ] to link their profile">${esc(rw.uniq||"")}</textarea></div>
+  <div class="wri-tip" id="wriTip" hidden></div>
+  <div class="wri-iss" id="wriIss" hidden></div>
+  </div>
+ <div class="wri-card">
+  <div class="rw-prev rw-uqcard" id="rwUniqPrev">${rw.uniq?uqRwCardHTML(u,rw.uniq,rw.uqImg):""}</div>
+  <div class="rw-uqic"><label class="btn" title="Upload a picture for this passive's icon (cropped square, 256px)">${rw.uqImg?"Change icon":"Upload icon"}<input type="file" accept="image/*" id="rwUqImg" hidden></label><button type="button" class="btn" id="rwUqImgClr"${rw.uqImg?"":" hidden"}>Use profile picture</button><small>${rw.uqImg?"Custom icon":"Icon: their profile picture"}</small></div>
+ </div>
+ <div class="wri-side">
+  ${pn("read","Reading",`<div id="rwUniqUnd">${rw.uniq?rwUniqUndHTML(u,rw.uniq,rw):""}</div>`)}
+  ${pn("vd","Verdict",`<div class="wri-vd" id="wriVd"></div>`)}
+  ${pn("sc","Score if applied",`<div class="wri-sc" id="wriSc"><div class="wri-empty">Scores once you pause typing.</div></div>`,`<small class="wri-sum" id="wriScSum"></small>`)}
+ </div></div>`; }
+function wriHL(t,iss){ const marks=[]; iss.forEach((I,k)=>I.marks.forEach(m=>marks.push({a:m.a,b:m.b,k,cls:I.C.ok==="none"?"none":"part"}))); marks.sort((a,b)=>a.a-b.a); let o="", at=0;
+ marks.forEach(m=>{ if(m.a<at) return; o+=esc(t.slice(at,m.a))+`<mark class="wri-m wri-m-${m.cls}" data-wrii="${m.k}">${esc(t.slice(m.a,m.b))}</mark>`; at=m.b; }); return o+esc(t.slice(at))+(/\n$/.test(t)||!t?"\u200b":""); }
+function wriSugHTML(I,u,k){ const sg=I.sent?wriSuggest(I.sent.text,u):[]; return sg.length?`<div class="wri-sugs">${sg.map((s,j)=>`<button type="button" class="wri-sug" data-wriu="${k}" data-wrij="${j}" title="${esc(s.why)}"><span>${esc(s.t)}</span><small>${esc(s.why)}</small></button>`).join("")}</div>`:`<div class="wri-nosug">No rewrite found that reads fully: try a shape from the bar above.</div>`; }
+function wriIssueHTML(I,P,u,k,short){ const W=wriWhy(I.C,P); return `<div class="wri-is${I.C.ok==="none"?" none":""}">${short?"":`<div class="wri-is-h"><b>${I.C.ok==="none"?"Not read":"Partly read"}</b> <q>${esc(I.sent?I.sent.text:I.C.src)}</q></div>`}
+ <div class="wri-is-w">${esc(W.head)}.${W.tips.length?`<ul>${W.tips.map(x=>`<li>${esc(x)}</li>`).join("")}</ul>`:""}</div>${short?"":`<div class="wri-is-s">Clearer wording, tap to use:</div>`}${wriSugHTML(I,u,k)}</div>`; }
+function wriBind(box,u,RW){ const root=box.querySelector("#wriBox"); if(!root) return; const ta=root.querySelector("#rwUniq"), hl=root.querySelector(".wri-hl"), tip=root.querySelector("#wriTip"), issEl=root.querySelector("#wriIss"), vd=root.querySelector("#wriVd"), sc=root.querySelector("#wriSc"), scSum=root.querySelector("#wriScSum"), stat=root.querySelector("#wriStat");
+ let ISS=[], PP=null, t1=0, t2=0, scoreKey="";
+ const sync=()=>{ const cs=getComputedStyle(ta); ["fontFamily","fontSize","fontWeight","lineHeight","letterSpacing","paddingTop","paddingRight","paddingBottom","paddingLeft","borderTopWidth","borderRightWidth","borderBottomWidth","borderLeftWidth","textIndent","wordSpacing","tabSize","fontFeatureSettings","fontVariationSettings","fontKerning","fontVariantLigatures","textRendering","fontStretch","textTransform"].forEach(k=>{ hl.style[k]=cs[k]; });
+  ta.style.height="auto"; ta.style.height=Math.max(ta.scrollHeight+2,parseFloat(cs.minHeight)||0,84)+"px"; hl.scrollTop=ta.scrollTop; };
+ const grow=()=>{ ta.style.height="auto"; ta.style.height=Math.max(ta.scrollHeight+2,84)+"px"; hl.scrollTop=ta.scrollTop; };
+ const read=()=>{ const t=ta.value, r=RW(); let M=null; try{ M=t.trim()?rwUniqParse(t,u,r,{noNote:1}):null; }catch(e){ console.warn(e); }
+  PP=M&&M.parse; ISS=PP?wriIssues(t,PP):[]; hl.innerHTML=wriHL(t,ISS); sync();
+  const st=PP?PP.stats:{n:0,full:0}; stat.textContent=!t.trim()?"":ISS.length?`${ISS.length} part${ISS.length>1?"s":""} unclear · ${st.full}/${st.n} read`:st.n?`all ${st.n} read`:"";
+  stat.className=ISS.length?"warn":st.n?"ok":"";
+  issEl.hidden=!ISS.length; issEl.innerHTML=ISS.length?`<details class="wri-p wri-p-iss" data-wrip="iss"${wriPanelOpen("iss")?" open":""}><summary><span>Needs clearer wording</span><b class="wri-cnt">${ISS.length}</b><i class="wri-chev" aria-hidden="true"></i></summary><div class="wri-pb">${ISS.map((I,k)=>wriIssueHTML(I,PP,u,k)).join("")}</div></details>`:"";
+  vd.innerHTML=wriVerdictHTML(M,PP); caret(); schedule(); };
+ const caret=()=>{ if(document.activeElement!==ta){ tip.hidden=true; return; } const p=ta.selectionStart; const k=ISS.findIndex(I=>I.marks.some(m=>p>=m.a&&p<=m.b)); if(k<0){ tip.hidden=true; tip.dataset.k=""; return; } if(tip.dataset.k===String(k)&&!tip.hidden) return; tip.dataset.k=String(k); tip.innerHTML=`<div class="wri-is-s" style="margin-top:6px">At the cursor</div>`+wriIssueHTML(ISS[k],PP,u,k,1); tip.hidden=false; };
+ const schedule=()=>{ clearTimeout(t2); sc.classList.add("busy"); t2=setTimeout(()=>{ const go=()=>{ const r=RW(), key=JSON.stringify([r.uniq||"",r.atk,r.spa,r.note||"",r.plim||"",r.intent||{},r.summons||null,r.setup||null]); if(key===scoreKey){ sc.classList.remove("busy"); return; } scoreKey=key; let S=null; try{ S=wriScore(u,r); }catch(e){ console.warn(e); }
+    sc.innerHTML=wriScoreHTML(S); sc.classList.remove("busy"); if(S&&S.R1){ const d=(Number(S.R1.score)||0)-(Number(S.R0.score)||0); scSum.textContent=`${S.R1.score}${d?` (${d>0?"+":"−"}${Math.abs(d)})`:""}`; } };
+   if(window.requestIdleCallback) requestIdleCallback(go,{timeout:900}); else go(); },650); };
+ const put=(a,b,txt,sel)=>{ ta.focus(); ta.setSelectionRange(a,b); let ok=false; try{ ok=document.execCommand&&document.execCommand("insertText",false,txt); }catch(e){} if(!ok||ta.value.slice(a,a+txt.length)!==txt){ ta.value=ta.value.slice(0,a)+txt+ta.value.slice(b); ta.dispatchEvent(new Event("input",{bubbles:true})); }
+  if(sel){ const i=ta.value.indexOf(sel,a); if(i>=0&&i<a+txt.length) ta.setSelectionRange(i,i+sel.length); else ta.setSelectionRange(a+txt.length,a+txt.length); } else ta.setSelectionRange(a+txt.length,a+txt.length); };
+ ta.addEventListener("input",()=>{ grow(); clearTimeout(t1); t1=setTimeout(read,250); });
+ ["click","keyup","select","focus"].forEach(ev=>ta.addEventListener(ev,()=>{ if(ev==="focus") return setTimeout(caret,0); caret(); }));
+ ta.addEventListener("blur",()=>setTimeout(()=>{ if(document.activeElement!==ta&&!root.contains(document.activeElement)) tip.hidden=true; },150));
+ ta.addEventListener("scroll",()=>{ hl.scrollTop=ta.scrollTop; });
+ root.addEventListener("pointerdown",e=>{ if(e.target.closest("[data-wris],[data-wriu]")) e.preventDefault(); }); // keep the textarea's focus (phone keyboard stays up)
+ root.addEventListener("click",e=>{ const s=e.target.closest("[data-wris]"); if(s){ const S=WRI_SNIPS.find(x=>x.k===s.dataset.wris); if(!S) return; let a=ta.selectionStart, b=ta.selectionEnd; const v=ta.value; if(document.activeElement!==ta&&a===0&&b===0){ a=b=v.length; }
+   let txt=S.t; const pre=v.slice(0,a); if(S.k!=="upg"&&pre&&!/\n\s*$/.test(pre)) txt="\n"+txt; else if(S.k==="upg"&&pre&&!/[\s\n]$/.test(pre)) txt="\n"+txt; put(a,b,txt,S.sel); return; }
+  const g=e.target.closest("[data-wriu]"); if(g){ const I=ISS[+g.dataset.wriu]; if(!I||!I.sent) return; const sg=wriSuggest(I.sent.text,u)[+g.dataset.wrij]; if(!sg) return; const end=I.sent.b, keepDot=/[.]$/.test(I.sent.text)&&!/[.]$/.test(sg.t)?".":""; put(I.sent.a,end,sg.t+keepDot); tip.hidden=true; showToast("Reworded"); } });
+ root.querySelectorAll("details[data-wrip]").forEach(d=>d.addEventListener("toggle",()=>wriPanelSet(d.dataset.wrip,d.open)));
+ issEl.addEventListener("toggle",e=>{ const d=e.target; if(d&&d.dataset&&d.dataset.wrip) wriPanelSet(d.dataset.wrip,d.open); },true);
+ const onR=()=>{ if(!ta.isConnected){ window.removeEventListener("resize",onR); return; } sync(); }; window.addEventListener("resize",onR);
+ requestAnimationFrame(()=>{ sync(); read(); }); }
+/* ===== v9 wri end ===== */
 // ===== v6.12 Rework command words in the Changes note (applied automatically) =====
 //  · Placement: "Placement Limit from 3 > 2", "placement limit 3 -> 2", "placements 3>2", "placement limit to 2"  -> rw.plim (rw.plFrom keeps the old number)
 //  · Damage / SPA for every upgrade: "increase (overall) damage by 600%", "DMG increase 600%", "+600% DMG", "600% damage increase",
@@ -13322,10 +13599,7 @@ function openProfile(u,keepForm){
     <label class="field" style="margin-top:8px;">Changes (passives, synergies...)<textarea id="rwNote" rows="3" placeholder="e.g. 150% damage increase, passive change from [Strongest] -> [Unstoppable], guaranteed Superpower when placed with Uchigo [Madness]">${esc(rw.note||"")}</textarea></label>
     <div class="rw-prev" id="rwPrev">${rw.note?noteHTML(rw.note,hue):""}</div>
     <div class="rw-cmd" id="rwCmd">${rwCmdHTML(u,rw)}</div>
-    <label class="field" style="margin-top:8px;">Unique passive<textarea id="rwUniq" rows="3" placeholder="e.g. Guaranteed [Superpower] when placed with [Uchigo [Mad]++]: write a unit's name in [ ] to link their profile">${esc(rw.uniq||"")}</textarea></label>
-    <div class="rw-prev rw-uqcard" id="rwUniqPrev">${rw.uniq?uqRwCardHTML(u,rw.uniq,rw.uqImg):""}</div>
-    <div class="rw-uqic"><label class="btn" title="Upload a picture for this passive's icon (cropped square, 256px)">${rw.uqImg?"Change icon":"Upload icon"}<input type="file" accept="image/*" id="rwUqImg" hidden></label><button type="button" class="btn" id="rwUqImgClr"${rw.uqImg?"":" hidden"}>Use profile picture</button><small>${rw.uqImg?"Custom icon":"Icon: their profile picture"}</small></div>
-    <div id="rwUniqUnd">${rw.uniq?rwUniqUndHTML(u,rw.uniq,rw):""}</div>
+    ${wriHTML(u,rw)}
     <div class="rw-pas" id="rwPas"></div>
     <div class="rw-case"><span>Uneven passives (Fate, Decay, Karma, Salvation…)</span><div class="seg"><button type="button" data-rwc="avg" class="${rw.pcase==="best"?"":"on"}">Average</button><button type="button" data-rwc="best" class="${rw.pcase==="best"?"on":""}">Best case</button></div></div>
     <div class="rw-case"><span>Stats shown at</span><div class="seg"><button type="button" data-rwl="100" class="${rw.l1?"":"on"}">Level 100</button><button type="button" data-rwl="1" class="${rw.l1?"on":""}">Level 1</button></div></div>
@@ -13395,6 +13669,7 @@ function openProfile(u,keepForm){
      if(fi) fi.addEventListener("change",()=>{ const f=fi.files&&fi.files[0]; fi.value=""; if(!f) return; imgFileToDataURL(f,{size:256,square:true,q:0.85},url=>{ if(!url) return; RW().uqImg=url; uqIc(); sv(); }); });
      if(cb) cb.addEventListener("click",()=>{ delete RW().uqImg; uqIc(); sv(); }); }
     let ut=0; box.querySelector("#rwUniq").addEventListener("input",e=>{ RW().uniq=e.target.value; box.querySelector("#rwUniqPrev").innerHTML=e.target.value?uqRwCardHTML(u,e.target.value,RW().uqImg):""; clearTimeout(ut); ut=setTimeout(()=>{ const ud=box.querySelector("#rwUniqUnd"); if(ud) ud.innerHTML=RW().uniq?rwUniqUndHTML(u,RW().uniq,RW()):""; upd(); },250); sv(); });
+    wriBind(box,u,RW); // v9 wri: the live writer (reading, verdict, score, unclear wording + suggestions, snippets)
     // v7.3 "Did you mean" chips (under the Changes note and the Unique passive box): the pick is saved on the draft (rw.intent, cloud-synced with it) and re-scores at once.
     // pointerdown/mousedown are cancelled so the textarea keeps focus (and the phone keyboard stays up); the boxes around the textareas are never rebuilt.
     box._intent=(key,k)=>{ const r=RW(); r.intent=r.intent||{}; r.intent[key]=k; const ks=Object.keys(r.intent); if(ks.length>60) ks.slice(0,ks.length-60).forEach(x=>delete r.intent[x]);

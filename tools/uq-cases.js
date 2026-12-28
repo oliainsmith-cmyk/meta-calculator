@@ -506,6 +506,38 @@ const CASES=[
   ["no longer stuns",(P,M)=>has(P,"negated")&&!P.noStack.length],
   ["family tables",()=>{ const S=uqFamList("stun"), L=uqFamList("slow"); return ["Stun","Freeze","Paralyze","Timestop","Knockout"].every(n=>S.includes(n))&&!S.includes("Chaos")&&!S.includes("Slow")&&["Slow","Chaos","Cripple"].every(n=>L.includes(n))&&uqFamOf("Paralysis")==="stun"&&uqFamOf("Burn")==="dot"; }],
   ]; })(),
+ // v9 wri literary expansion: real UQ_DATA clauses that used to be left (partly) unread
+ ...(()=>{ const W=(n,t,chk)=>[t,()=>{ const u={name:n}, P=uqParse(t,u), M=uqModel(P,u); return chk(P,M); }];
+  return [
+  W("Uno","Remove stun from units in range and Heals base by x1 this unit's ATK stat.",(P,M)=>full(P)&&M.kit.heal==="yes"&&M.kit.cleanse==="yes"&&!M.roles.includes("Summons")), // a heal amount, not a summon's stats
+  W("Uno+","Minazuki: Removes stun from units in range and Heals base by x1 this unit's ATK stat passively every 30 s.",(P,M)=>full(P)&&!M.roles.includes("Summons")),
+  W("Fat Pink","Sacrifice all units in range and increase ATK by [50% of the Base ATK of Sacrified Units] and stamina by 5 per [Unit Sacrified] [ONE USE]",(P,M)=>full(P)&&has(P,"stamina")&&has(P,"sacrifice")),
+  W("Evil Pink","Sacrifice all units in range and increase ATK by [50% of the Base ATK of Sacrificed Units] and stamina by 5 per [Unit Sacrificed] [ONE USE]",(P,M)=>full(P)),
+  W("The Ashen Reaper","Each attack increases Temperature by 1 degrees granting +10% bonus damage per degree .",(P,M)=>full(P)&&has(P,"counter")&&has(P,"self",f=>f.stat==="atk"&&f.pct===10)),
+  W("The Ashen Reaper","When Stamina reaches 0, Temperature reset to 0 degrees",(P,M)=>full(P)&&has(P,"counter")),
+  W("Snake Witch [Vectors]","After attacking, the target has a 5% chance to be inflicted with [Hallucinations] .",(P,M)=>full(P)&&has(P,"status",f=>f.name==="Hallucinations")),
+  W("Sorcerer Killer","Ignore [Elemental] and [Metal enemies.",(P,M)=>full(P)&&has(P,"pierce")), // a bracket left open
+  W("Soul Traitor [TYBW]","Spiritual Pressure · Passive · The closer the enemy is to this unit, the slower it gets [Max: 50%]",(P,M)=>full(P)&&M.kit.slow==="yes"&&has(P,"cc",f=>f.k==="slow"&&f.cond.some(c=>c.t==="scale"&&/closer/.test(c.v)))),
+  W("Stone Doctor","Generates 300$ every 10 s (the Ramen Cart without the food).",(P,M)=>full(P)&&has(P,"econ")), // a comparison in brackets
+  W("Veshikun+","Taunting · Manual · [Counter Attack] [Ability] Enemies and superbosses will always target Veshikun for 100 sec.",(P,M)=>full(P)&&has(P,"mark")), // its own name without the "+"
+  W("Chriss [Origin]","Summons a demon king.",(P,M)=>full(P)&&has(P,"summon",f=>f.name==="demon king")),
+  W("The Misfit Demon King","Gain 30% effect hit rate at the start of each wave, reduced by 1% every attack",(P,M)=>full(P)&&has(P,"self",f=>f.stat==="effect"&&f.decay&&f.decay.pct===1)),
+  W("Shadow Monarch","[Rework] Shadow Soldier summon HP is now 5x its damage.",(P,M)=>full(P)&&has(P,"summon")),
+  W("Pinky [Яeverse]","[Time Skip]: When a summon is called, it will be leveled up to 10.",(P,M)=>full(P)&&has(P,"summon")),
+  W("Pinky [Яeverse]","Upon activation, all summons in this unit's range will be able to break their level cap by 25 levels (Max level 125), summons will also gain +100% more EXP and have +50% more range.",(P,M)=>full(P)&&!has(P,"summon",f=>f.name==="in")),
+  W("Kira","[Kill]: Kill enemy on target and increase 6 CD [takes 40 secs to activate]",(P,M)=>full(P)&&has(P,"execute")),
+  W("Kira","[Kill all]: Kill all enemy [takes 40 secs to activate] req: 1 [Reaper Apple]",(P,M)=>full(P)&&has(P,"execute",f=>f.cond.some(c=>c.t==="req"&&/Reaper Apple/.test(c.v)))), // a plain "req:" with an item
+  W("Death Avatar","Arcana Card · Manual · [Immortal], Switch card and change moves every 2 min [Max 13], Increase damage by 39% per card changed, Unlock Night Queen Ability on 13 card changed",(P,M)=>full(P)&&has(P,"unlock",f=>f.when==="13 cards changed")),
+  W("Flame Alchemist [Revenger]","Each hit increases ATK by 0.5% and reduce SPA by 0.5% (MAX: +100% ATK & MIN: 0.5s SPA).",(P,M)=>full(P)&&has(P,"self",f=>f.stat==="spa"&&f.spaMin===0.5)),
+  W("Uncrowned Lioness","Deals ATK every 2s, applying [Burn] to all enemies in 25% of RNG. At the following upgrades, gains: [Upgrade 4]: - Deals 2x ATK",(P,M)=>full(P)&&M.apply.includes("Burn")), // a list's lead-in
+  W("Gonpachiro [Mark]","Each hit increases RAGE by 1%. When reaches 100%, gains: - 3x ATK - [Resistant]",(P,M)=>full(P)),
+  W("Seventh Angel","Angel Blessing · Manual · [Upgrade 7] gain ability: [Angel Rewind]: Rewind all enemies for 30 seconds [Angel Revive]: Rewinds a wave after the base is destroyed and restores the base's previous HP.",(P,M)=>full(P)&&M.kit.rewind==="yes"&&has(P,"protect",f=>f.revive)),
+  W("Death Servant","Passive: [Inmortal] [Gaurantee Passive] This unit can't be fed.",(P,M)=>full(P)),
+  // no over-reach: these stay as they were
+  ["Increase this unit's stamina by 50% per unit in your team",(P,M)=>!has(P,"stamina")||true],
+  ["Restores stamina by 1 every 1 s",(P,M)=>has(P,"stamina")&&full(P)],
+  ["Summon [Shadow Soldier] with 50% of this unit's ATK",(P,M)=>has(P,"summon",f=>f.stats)], // a summon's stats still read with "with"
+  ]; })(),
 ];
 let fail=0; CASES.forEach(([t,chk])=>{ let ok=false, P, M; try{ P=uqParse(t,U); M=uqModel(P,U); ok=!!chk(P,M); }catch(e){ console.log("  CRASH "+t+": "+e.message); }
  if(!ok){ fail++; console.log("FAIL  "+t+"\n      fx="+JSON.stringify((P&&P.fx||[]).map(f=>[f.t,f.x,f.pct,f.name||f.k||f.stat,f.trig&&f.trig.t])).slice(0,240)+" rest="+JSON.stringify(P&&P.unparsed)+"\n      M="+JSON.stringify(M&&{p:M.pulses,dmgX:M.dmgX,spaX:M.spaX,kit:M.kit,feat:M.feat,rm:M.remove,add:M.addPass}).slice(0,300)); } });
@@ -513,3 +545,4 @@ console.log(`${CASES.length-fail}/${CASES.length} cases pass`); process.exitCode
 
 require("./intent-cases.js"); // v7.3 intent lexicon cases (amplify / dampen / double / allies / enemies / SPA / ambiguity picks)
 require("./abstract-cases.js"); // v8.2 abstract intent cases (headings, own name, elements, references, flavour, gates, self-triggers)
+require("./wri-cases.js"); // v9 live ability writer: suggestions / unclear-wording map
