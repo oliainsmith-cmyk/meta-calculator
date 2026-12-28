@@ -17322,8 +17322,10 @@ function tbGenerate(TB,cat){
  const lc=cat?String(cat).toLowerCase():"";
  if(lc) cfg.cat=lc;
  const pool=tbPool(excl.concat(fixed),cat);
+ if(cfg.budget&&cfg.budget.total>0){ const bt=cfg.budget.total, inP=new Set(pool), lc0=cat?String(cat).toLowerCase():""; /* v9 tb3 a total budget: cheap, decent units join the pool so the search can stay inside it */
+  Object.values(R).filter(x=>x.auto&&!inP.has(x.id)&&!excl.includes(x.id)&&!fixed.includes(x.id)&&x.score>=45&&tbCostOf(x,cfg.place)<=bt/3).sort((a,b)=>(b.score*(lc0&&b.cats.includes(lc0)?1.3:1))/Math.sqrt(tbCostOf(b,cfg.place)+5e3)-(a.score*(lc0&&a.cats.includes(lc0)?1.3:1))/Math.sqrt(tbCostOf(a,cfg.place)+5e3)).slice(0,30).forEach(x=>pool.push(x.id)); }
  let runs=[{lead:leadFix,fixed}];
- if(lc&&!leadFix){ const leads=Object.values(R).filter(x=>!excl.includes(x.id)&&(x.auto||fixed.includes(x.id))&&(x.li&&x.li.cats.some(c=>String(c).toLowerCase()===lc)||x.selfLead>1&&x.cats.includes(lc)));
+ if(lc&&!leadFix){ const leads=Object.values(R).filter(x=>!excl.includes(x.id)&&(x.auto||fixed.includes(x.id))&&!(cfg.budget&&cfg.budget.total>0&&!fixed.includes(x.id)&&tbCostOf(x,cfg.place)>cfg.budget.total*0.7)&&(x.li&&x.li.cats.some(c=>String(c).toLowerCase()===lc)||x.selfLead>1&&x.cats.includes(lc)));
   leads.sort((a,b)=>tbLeadVal(b,lc)-tbLeadVal(a,lc)); runs=leads.slice(0,2).map((x,i)=>({lead:x.id,fixed:fixed.includes(x.id)?fixed:fixed.concat(x.id),pri:i===0})); if(!runs.length) runs=[{lead:null,fixed}]; }
  const seeds=tbEconSeeds(pool,cfg);
  let cand=[];
@@ -17661,7 +17663,7 @@ function buildTeamBuilder(){
     ${tb3OptsHTML(TB,excl,nm)}</details></section>
   <section class="tb2-slots" aria-label="Team slots">${TB.ids.map((id,i)=>{ const u=id&&state.units.find(x=>x.id===id); if(!u) return `<button type="button" class="tb2-slot empty" data-tbs="${i}"><span>＋</span><small>Slot ${i+1}</small></button>`; const I=v4Info(u), r=R[id], lk=!!TB.lock[i];
    return `<div class="tb2-slot${lk?" locked":""}${TB.lead===i?" lead":""}" data-tbs="${i}" style="--tc:${I.tc}" tabindex="0" role="button" aria-label="${esc(u.name)}: change unit"><div class="tb2-ic">${unitIconInner(u,"ot-img","ot-glyph")}</div><div class="tb2-nm"><b>${esc(u.name)}</b><small>${I.tier?esc(I.tier.label)+" · ":""}${I.score}${T?` · ${v4Short((T.members.find(m=>m.u.id===id)||{}).dps||0)} DPS`:""}</small></div>
-    <div class="tb2-ro">${ovU[id]&&ovU[id].some(x=>x.kind!=="buf")?`<i class="rc tb3-ovc" title="${esc(ovU[id].filter(x=>x.kind!=="buf").map(x=>x.why).join(" "))}">overlap</i>`:""}${(r?r.roles:[]).slice(0,4).map(([t,c])=>`<i class="rc ${c}">${esc(t)}</i>`).join("")}${r&&r.roles.length>4?`<i class="rc more">+${r.roles.length-4}</i>`:""}</div>
+    <div class="tb2-ro">${(r?r.roles:[]).slice(0,4).map(([t,c])=>`<i class="rc ${c}">${esc(t)}</i>`).join("")}${r&&r.roles.length>4?`<i class="rc more">+${r.roles.length-4}</i>`:""}${ovU[id]&&ovU[id].some(x=>x.kind!=="buf")?`<i class="rc tb3-ovc" title="${esc(ovU[id].filter(x=>x.kind!=="buf").map(x=>x.why).join(" "))}">overlap</i>`:""}</div>
     <div class="tb2-ctl"><button type="button" class="${TB.lead===i?"on":""}" data-tbl="${i}" title="Make leader" aria-label="Make leader" aria-pressed="${TB.lead===i}">♛</button><button type="button" class="${lk?"on":""}" data-tbk="${i}" title="Lock this slot so Build team keeps it (lock the leader's slot to keep the leader)" aria-label="Lock slot" aria-pressed="${lk}">🔒</button><button type="button" data-tbrep="${i}" class="${T3.rp&&T3.rp.slot===i?"on3":""}" title="What instead? Top 3 replacements" aria-label="Show replacements">⇄</button><button type="button" data-tbx="${i}" title="I don't own this: remove it, never suggest it, and show what to use instead" aria-label="I don't own this unit">⊘</button><button type="button" data-tbr="${i}" title="Remove" aria-label="Remove unit">✕</button></div></div>`; }).join("")}</section>
   ${tb3BarHTML(TB,ids)}
   ${T3.rp?tb3RepHTML(T3.rp,TB,cfg,pool,excl):""}
