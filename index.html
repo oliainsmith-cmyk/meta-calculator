@@ -2144,6 +2144,42 @@ body.v4-el .pf-box{box-shadow:0 0 0 1px color-mix(in srgb,var(--elc) 45%,transpa
 .tb2-sw,.tb2-alt{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:9px 0;border-bottom:1px solid var(--t-line);flex-wrap:wrap;} .tb2-sw small{display:block;color:var(--text-dim);font-size:11.5px;margin-top:2px;} .tb2-sw span{color:var(--text-dim);}
 .tb2-alt .u{display:flex;gap:4px;} .tb2-mini{width:30px;height:30px;border-radius:var(--r-s);overflow:hidden;} .tb2-mini .ot-img{width:100%;height:100%;object-fit:cover;} .tb2-alt .s b{font-size:16px;display:block;} .tb2-alt .s small{font-size:10.5px;color:var(--text-dim);} .tb2-alt.on{box-shadow:inset 3px 0 0 var(--accent);padding-left:10px;}
 
+/* v9 tb3 */
+.tb3-opt{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-top:14px;padding-top:12px;border-top:1px solid var(--t-line);} .tb3-opt label{display:flex;flex-direction:column;gap:5px;font-size:11px;color:var(--text-dim);}
+.tb3-opt input,.tb3-own-add input,.tb3-savef input,.tb3-cmp-sel select{min-height:36px;padding:0 10px;border-radius:var(--r-m);border:1px solid var(--t-line);background:var(--bg2);color:var(--text);font:inherit;font-size:13px;min-width:0;}
+.tb3-opt input:focus,.tb3-own-add input:focus,.tb3-savef input:focus{outline:none;border-color:var(--accent);}
+.tb3-hint{grid-column:1/-1;font-size:11px;color:var(--text-dim);line-height:1.45;margin:0;}
+.tb3-own{margin-top:12px;padding-top:12px;border-top:1px solid var(--t-line);} .tb3-own-h{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;} .tb3-own-h b{font-size:12.5px;} .tb3-own-h small{font-size:11px;color:var(--text-dim);}
+.tb3-own-add{display:flex;gap:8px;margin-top:8px;} .tb3-own-add input{flex:1;} .tb3-own-add .btn{min-height:36px;}
+.tb2-chip.on{border-color:var(--accent);color:var(--text);background:var(--accent-10);} .tb2-chip.tb3-mut{color:var(--text-dim);border-style:dashed;}
+.tb3-bar{display:flex;flex-wrap:wrap;gap:8px;margin:-2px 0 12px;} .tb3-bar .btn{min-height:34px;padding:0 14px;font-size:12.5px;} @media(max-width:600px){.tb3-bar .btn{flex:1 1 auto;}} .tb3-bar .btn.on3,.tb2-ctl button.on3{border-color:var(--accent-50,var(--accent))!important;color:var(--text);background:var(--accent-10)!important;} .tb2-ctl button.on3{border:1px solid var(--accent-50,var(--accent));}
+.tb3-savef{display:flex;gap:8px;flex:1;min-width:0;} .tb3-savef input{flex:1;}
+.tb3-x{width:30px;height:30px;flex-shrink:0;border-radius:var(--r-s);border:1px solid transparent;background:transparent;color:var(--text-dim);cursor:pointer;font-size:13px;} .tb3-x:hover{background:var(--t-surface-hi);color:var(--text);} .tb3-x.arm{width:auto;padding:0 8px;color:#fca5a5;border-color:rgba(248,113,113,.4);font-size:11.5px;}
+.rc.tb3-ovc{background:rgba(251,191,36,.12);color:#fcd34d;}
+.tb3-cost{grid-column:1/-1;} .tb3-cost.none{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;font-size:12px;padding:6px 0;border-top:1px solid var(--t-line);} .tb3-cost.none span{color:var(--text-dim);font-size:11px;text-transform:uppercase;letter-spacing:.08em;} .tb3-cost.none small{color:var(--text-dim);font-size:11px;}
+.tb2-m.tb3-cost{border-top:1px solid var(--t-line);border-bottom:0;}
+.tb3-ov{grid-column:1/-1;border-top:1px solid var(--t-line);padding-top:10px;} .tb3-ov-h{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline;margin-bottom:6px;} .tb3-ov-h b{font-size:12.5px;} .tb3-ov-h small{font-size:11px;color:var(--text-dim);}
+.tb3-ov ul{list-style:none;display:flex;flex-direction:column;gap:6px;margin:0;padding:0;} .tb3-ov li{display:flex;gap:8px;align-items:baseline;font-size:12px;line-height:1.45;} .tb3-ov li .rc{flex-shrink:0;} .tb3-ov li em{font-style:normal;color:var(--text-dim);} .tb3-ov li.info{color:var(--text-dim);}
+.tb3-rep-h,.tb3-cmp-h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:6px;} .tb3-rep-h h3,.tb3-cmp-h h3{margin:0;} .tb3-rep-h>div{display:flex;gap:6px;align-items:center;}
+.tb3-rep-r{display:grid;grid-template-columns:30px minmax(0,1fr) auto auto;gap:4px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--t-line);}
+.tb3-rep-r .t{min-width:0;display:flex;flex-direction:column;gap:1px;} .tb3-rep-r .t b{font-size:13px;} .tb3-rep-r .t small{font-size:11px;color:var(--text-dim);} .tb3-rep-r .t small.w{color:var(--text);opacity:.8;line-height:1.4;}
+.tb3-rep-r .d{display:flex;flex-direction:column;align-items:flex-end;text-align:right;} .tb3-rep-r .d b{font-size:15px;font-weight:800;} .tb3-rep-r .d small{font-size:10.5px;color:var(--text-dim);white-space:nowrap;}
+.tb3-rep-r .a{display:flex;gap:4px;align-items:center;} .tb3-rep-r .a .btn{min-height:32px;padding:0 14px;}
+.tb3-rep .pos,.tb3-cmp .pos{color:var(--ok);} .tb3-rep .neg,.tb3-cmp .neg{color:#fca5a5;}
+@media(max-width:600px){.tb3-rep-r{grid-template-columns:30px minmax(0,1fr) auto;grid-template-areas:"i t d" "a a a";} .tb3-rep-r>.tb2-mini{grid-area:i;} .tb3-rep-r .t{grid-area:t;} .tb3-rep-r .d{grid-area:d;} .tb3-rep-r .a{grid-area:a;justify-content:flex-end;}}
+.tb3-cmp-sel{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:flex-end;margin-bottom:10px;} .tb3-cmp-sel label{display:flex;align-items:center;gap:6px;font-size:11px;color:var(--text-dim);font-weight:700;min-width:0;flex:1 1 150px;} .tb3-cmp-sel select{flex:1;min-width:0;}
+.tb3-cr{display:grid;grid-template-columns:96px minmax(0,1fr) minmax(0,1fr);gap:8px;align-items:start;padding:8px 0;border-bottom:1px solid var(--t-line);font-size:12.5px;}
+.tb3-cr .l{font-size:11px;color:var(--text-dim);text-transform:uppercase;letter-spacing:.07em;padding-top:5px;} .tb3-cr .v{min-width:0;padding:4px 8px;border-radius:var(--r-s);display:flex;flex-direction:column;gap:2px;border:1px solid transparent;} .tb3-cr .v b{font-weight:700;overflow-wrap:anywhere;} .tb3-cr .v small{display:block;font-size:11px;color:var(--text-dim);font-weight:400;} .tb3-cr .v em{font-style:normal;font-size:11px;font-weight:700;}
+.tb3-cr .v.win{background:var(--accent-10);border-color:var(--accent-45);} .tb3-cr.hd .v b{font-size:13px;} .tb3-cr.hd{border-bottom-color:var(--t-line-hi);}
+.tb3-uts{display:flex;flex-wrap:wrap;gap:3px;} .tb3-ut{font-style:normal;font-size:10px;font-weight:700;padding:1px 6px;border-radius:var(--r-s);color:var(--text-dim);opacity:.45;border:1px solid var(--t-line);} .tb3-ut.on{opacity:1;color:var(--text);} .tb3-ut.only{border-color:var(--accent);background:var(--accent-10);}
+.tb3-slots{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px;margin-top:12px;} .tb3-slots h4{font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--text-dim);margin:0 0 6px;}
+.tb3-sl{display:grid;grid-template-columns:30px minmax(0,1fr) auto auto 30px;gap:6px;align-items:center;padding:4px 6px;border-radius:var(--r-s);border:1px solid transparent;font-size:12px;} .tb3-sl .n{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;} .tb3-sl b{font-size:12px;} .tb3-sl small{font-size:10.5px;color:var(--text-dim);min-width:28px;text-align:right;}
+.tb3-sl.only{border-color:var(--accent-45);background:var(--accent-10);}
+.tb3-cmp-act{display:flex;justify-content:flex-end;margin-top:10px;}
+@media(max-width:600px){.tb3-cr{grid-template-columns:minmax(0,1fr) minmax(0,1fr);} .tb3-cr .l{grid-column:1/-1;padding-top:0;} .tb3-cr.hd .l{display:none;} .tb3-slots{grid-template-columns:minmax(0,1fr);} .tb3-sl{grid-template-columns:30px minmax(0,1fr) auto auto 30px;}}
+.tb3-sv{display:grid;grid-template-columns:minmax(0,1fr) auto;grid-template-areas:"t a" "u a";gap:6px 12px;align-items:center;padding:10px 0;border-bottom:1px solid var(--t-line);} .tb3-sv .t{grid-area:t;min-width:0;} .tb3-sv .t b{font-size:13px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;} .tb3-sv .t small{font-size:11px;color:var(--text-dim);}
+.tb3-sv .u{grid-area:u;display:flex;gap:4px;flex-wrap:wrap;} .tb3-sv .a{grid-area:a;display:flex;gap:6px;align-items:center;flex-wrap:wrap;justify-content:flex-end;} .tb3-sv .a .btn{min-height:32px;padding:0 12px;font-size:12px;}
+@media(max-width:600px){.tb3-sv{grid-template-columns:minmax(0,1fr);grid-template-areas:"t" "u" "a";} .tb3-sv .a{justify-content:flex-start;}}
 /* ===== Units v5.3 ===== */
 .u3-top{background:var(--t-surface);border:1px solid var(--t-line);border-radius:var(--r-l);padding:16px;margin-bottom:12px;}
 .u3-title{display:flex;justify-content:space-between;align-items:flex-end;gap:12px;margin-bottom:14px;} .u3-title h2{font-size:20px;font-weight:800;letter-spacing:-.01em;line-height:1.1;} .u3-count{font-size:12px;color:var(--text-dim);}
@@ -17126,7 +17162,7 @@ function tbRoles(){
    cats:unitCatNames(u).map(c=>c.toLowerCase()),dps1:field+(sm?sm.dps:0),pl,farm,cashX:mm,viaStruct,costCut:cr>1?Math.round((1-1/cr)*100*10)/10:0,li,bi,cb:up.cb,gbuf,ubuff,dbf:(up.dbf||[]).map(d=>d.l),dbfR:dbfK.length?dbfK[0].r/10:0,cc,hasTs,rb:Number(up.rb)||0,
    sm:!!(sm&&sm.S.s.some(y=>Number(y.base)>0||y.own)),ut,util:["heal","protect","cleanse","rewind","invuln"].filter(k=>up.flags&&up.flags[k]),bloody:isBloodyHunt(u),cls:0,roles:[],ri,fx};
   if(cr>1&&!x.costCut){ x.costCut=0; } if(!x.costCut){ const m=String((d&&d.w)||"").match(/decrease cost of units in range by[^\[]*\[max:?\s*(\d+)%\]/i); if(m) x.costCut=Number(m[1]); }
-  x.gives=tbGives(u,x); x.partners=tbPartners(u); x.fx=null; R[u.id]=x; }catch(e){ console.warn("tbRoles",u&&u.name,e); } });
+  x.gives=tbGives(u,x); x.partners=tbPartners(u); x.fx=null; x.costFull=bdRows(u).reduce((a,r)=>a+(Number(r.cost)||0),0); x.fxs=tbFxOf(u,k,d); /* v9 tb3 */ R[u.id]=x; }catch(e){ console.warn("tbRoles",u&&u.name,e); } });
  // Tier DPS, linear up to the roster's typical strong unit and on a square-root scale above it: one outlier DPS figure can't outweigh a
  // category's lead and buffs. Below it the scale stays linear: a square root there made a 1M-DPS support look like a third of a real carry
  // (King of Bunnies+ in Flower of AWTD, v8.3.0).
@@ -17194,7 +17230,8 @@ function tbEval(ids,leadId,o,skip){
  let util=1; const uts={}; Object.keys(TB_UTIL).forEach(k=>{ const v=M.filter(m=>!ex||ex!==m.id).map(m=>(m.ut[k]||0)*m.qU).filter(v=>v>0).sort((a,b)=>b-a); uts[k]=v.length; v.forEach((y,i)=>{ util+=y*(TB_UTIL[k][i]!=null?TB_UTIL[k][i]:TB_UTIL[k][1]*0.5); }); });
  const dr=M.map(m=>m.dbfR*m.qU).filter(v=>v>0).sort((a,b)=>b-a); util+=(dr[0]||0)*0.04+(dr[1]||0)*0.015;
  const W=o.w||{dmg:1}, ae=W.econ!=null?W.econ:1, au=W.util!=null?W.util:1;
- const value=total*Math.pow(econ,ae)*Math.pow(util,au);
+ const ov=tbOverlaps(M), cost=M.reduce((a,m)=>a+tbCostOf(m,o.place!==false),0); /* v9 tb3: effects that don't stack cost a little value; cost to max for the budget */
+ const value=total*Math.pow(econ,ae)*Math.pow(util,au)*(1-ov.lost);
  const leadHit=L?M.filter(m=>Lc.some(c=>m.cats.includes(c))).length:0;
  const bufHit=[]; M.forEach(s=>s.gives.forEach(g=>{ const hit=M.filter(m=>m.id!==s.id&&_tbIn(g,m)).length; bufHit.push({s,g,n:hit,b:{mult:g.k==="x"?+g.v.toFixed(2):1+g.v/100,tag:g.cats?catAlias(g.cats[0]):"every unit"}}); }));
  const f=M.map(m=>m.farm).filter(v=>v>0);
@@ -17217,7 +17254,8 @@ function tbEval(ids,leadId,o,skip){
  Object.keys(req).forEach(k=>{ const need=req[k]||0; if(need>cnt[k]){ def+=need-cnt[k]; unmet.push([k,need,cnt[k]]); } });
  const minD=o.minDps>0&&n>=o.size&&comp.dmg<o.minDps/100; if(minD) unmet.push(["minDps",o.minDps,Math.round(comp.dmg*100)]);
  if(def>left||minD) score-=1.5*(Math.max(0,def-left)+(minD?1:0));
- return {total,value,econ,util,mem,L,Lm,comp,cnt,pen,score,unmet,leadHit,bufHit,farmN:f.length,dset:[...dset],ccn:[...ccn],uts,cut,pct:Math.max(0,Math.min(1,Math.exp(Math.min(0,score)))),n};
+ const bud=o.budget&&o.budget.total>0?o.budget.total:0, over=bud&&cost>bud; if(over){ score-=4+4*(cost/bud-1); unmet.push(["budget",bud,cost]); }
+ return {ov,cost,over,total,value,econ,util,mem,L,Lm,comp,cnt,pen,score,unmet,leadHit,bufHit,farmN:f.length,dset:[...dset],ccn:[...ccn],uts,cut,pct:Math.max(0,Math.min(1,Math.exp(Math.min(0,score)))),n};
 }
 // Best leader for a given set of ids under one scoring config.
 function tbBestLead(ids,o,fixedLead){
@@ -17250,13 +17288,14 @@ function tbSearch(o){
 // Objectives: w.econ / w.util are exponents on the economy and utility multipliers (1 = taken at face value).
 function tbCfg(TB){
  const ob=TB_OBJ.find(x=>x.k===TB.obj)||TB_OBJ[1], req={}; TB_REQ.forEach(([k])=>{ const v=Math.max(Number((TB.req||{})[k])||0,(ob.req||{})[k]||0); if(v) req[k]=v; });
- return {w:ob.w,req,minDps:Number(TB.minDps)||0,place:!!TB.place,size:6,obj:ob}; }
+ const B=TB.budget||{}, budget=(Number(B.total)>0||Number(B.per)>0)?{total:Number(B.total)||0,per:Number(B.per)||0}:null;
+ return {w:ob.w,req,minDps:Number(TB.minDps)||0,place:!!TB.place,size:6,obj:ob,budget}; }
 function tbRef(cfg,excl,fixed){
  const key=[cfg.place,cfg.obj&&cfg.obj.k,excl.join(","),fixed.join(",")].join("|"); if(_tb.refKey===key&&_tb.ref) return _tb.ref;
- const pool=tbPool(excl), od=Object.assign({},cfg,{ref:0,refV:0,req:{},minDps:0,w:{econ:0,util:0}});
+ const pool=tbPool(excl), od=Object.assign({},cfg,{ref:0,refV:0,req:{},minDps:0,w:{econ:0,util:0},budget:null});
  const r=tbSearch({size:6,fixed,pool,width:16,score:ids=>{ const e=tbBestLead(ids,od,null).ev; return e?e.total:0; }});
  const dm=r.length?tbBestLead(r[0].ids,od,null).ev.total:1;
- const ov=Object.assign({},cfg,{ref:dm,refV:0,req:{},minDps:0});
+ const ov=Object.assign({},cfg,{ref:dm,refV:0,req:{},minDps:0,budget:null});
  const r2=tbSearch({size:6,fixed,pool,width:16,score:ids=>{ const e=tbBestLead(ids,ov,null).ev; return e?e.value:0; }});
  const vv=r2.length?tbBestLead(r2[0].ids,ov,null).ev.value:1;
  _tb.refKey=key; _tb.ref={dmg:dm||1,val:vv||1}; return _tb.ref; }
@@ -17276,8 +17315,9 @@ function tbEconSeeds(pool,cfg){ const R=tbRoles(), E=pool.map(id=>R[id]).filter(
 // Build teams. Locked slots stay. With a category, every unit that leads it is tried as leader and the team is built around it.
 function tbGenerate(TB,cat){
  const cfg=tbCfg(TB), excl=(TB.excl||[]).slice(), R=tbRoles();
+ if(cfg.budget&&cfg.budget.per>0) Object.values(R).forEach(x=>{ if(x.costFull>cfg.budget.per&&!excl.includes(x.id)&&!TB.ids.some((id,i)=>id===x.id&&TB.lock&&TB.lock[i])) excl.push(x.id); }); /* v9 tb3 per-unit cost cap */
  const fixed=TB.ids.map((id,i)=>TB.lock&&TB.lock[i]&&id&&R[id]?id:null).filter(Boolean);
- const leadFix=TB.lead!=null&&TB.lock&&TB.lock[TB.lead]&&TB.ids[TB.lead]&&R[TB.ids[TB.lead]]&&R[TB.ids[TB.lead]].li?TB.ids[TB.lead]:null;
+ const leadFix=TB.lead!=null&&TB.lock&&TB.lock[TB.lead]&&TB.ids[TB.lead]&&R[TB.ids[TB.lead]]&&(R[TB.ids[TB.lead]].li||R[TB.ids[TB.lead]].selfLead>1)?TB.ids[TB.lead]:null;
  const rf=tbRef(cfg,excl,fixed); cfg.ref=rf.dmg; cfg.refV=rf.val;
  const lc=cat?String(cat).toLowerCase():"";
  if(lc) cfg.cat=lc;
@@ -17351,22 +17391,243 @@ function tbSwaps(ids,lead,cfg,pool,locked){
   if(best&&best.ev.score-base.score>0.01) res.push({out:id,in:best.c,dScore:best.ev.score-base.score,dDps:(best.ev.total-base.total)/Math.max(1,base.total),ev:best.ev}); });
  return res.sort((a,b)=>b.dScore-a.dScore).slice(0,3); }
 
+/* ===== Team Builder 3 (v9 tb3): overlaps, cost budget, replacements, compare, saved teams, roster you don't own ===== */
+// The effects a unit puts on enemies, grouped the way the game stacks them. fam: stun (Stun / Freeze / Paralyze / a new effect that stops
+// enemies), slow, tstop (timestops); eff: named effects (Vulnerable, Bleed, ...) that don't stack from two units unless the game says
+// [Stackable]; nsk: the unique's own "doesn't stack" clauses (P.noStack from the parser).
+const TB3_SELF_PASS=/^(?:music|strongest|random|resist|counter|critical|overpower|might|mass|massive|decay|karma|salvation|suffering|hope|fate|ambush|assault|bloodlust|void|shatter|shock|destruction)$/i;
+function tbFxOf(u,kit,d){
+ const F={fam:{stun:[],slow:[],tstop:[]},eff:[],nsk:[],stk:{}}, add=(a,n)=>{ if(n&&!a.includes(n)) a.push(n); };
+ const famAdd=n=>{ const f=n==="Timestop"?"tstop":uqFamOf(n); if(f==="stun"||f==="slow") add(F.fam[f],n); else if(f==="tstop") add(F.fam.tstop,n); };
+ let ps=[]; try{ ps=unitPassives(u); }catch(e){}
+ ps.forEach(n=>{ if(!n||TB3_SELF_PASS.test(n)) return; const q=PASSIVE_DEFAULTS[n]||null, fam=uqFamOf(n);
+  if(fam==="stun"||fam==="slow") famAdd(n);
+  if(q&&(q.model==="dot"||q.model==="vuln"||(q.model==="util"&&n!=="Control"))||UQ_CC_STATUS[n]){ add(F.eff,n); if(q&&/\[stackable\]/i.test(q.desc||"")&&!/unstackable/i.test(q.desc||"")) F.stk[n]=1; } });
+ const on=x=>!!(kit&&kit[x]&&kit[x].on);
+ if(on("stun")&&!F.fam.stun.length) add(F.fam.stun,"Stun");
+ if(on("slow")&&!F.fam.slow.length) add(F.fam.slow,"Slow");
+ if(on("tstop")) add(F.fam.tstop,"Timestop");
+ const w=d&&d.w?String(d.w):"";
+ if(w&&/stun|slow|freez|paraly|time\s*-?stop|stack|new (?:status |)effect|mark|suspend|immobil/i.test(w)){ let P=null; try{ P=uqParse(w,u); }catch(e){}
+  if(P){ (P.fx||[]).forEach(f=>{ if(f.t!=="status"||!f.name||f.neg===false) return; const nm=String(f.name); if(/^random/i.test(nm)) return; famAdd(nm); if(UQ_CC_STATUS[nm]||PASSIVE_DEFAULTS[nm]) add(F.eff,nm); });
+   (P.newFx||[]).forEach(ne=>{ const fam=ne.vd&&ne.vd.fam; if(fam==="stun"||fam==="slow") add(F.fam[fam],ne.name); add(F.eff,ne.name); });
+   (P.noStack||[]).forEach(ns=>{ const x=ns.x||ns.pre||((P.newFx||[]).length===1?P.newFx[0].name:null); F.nsk.push({x,fam:(ns.fam||[]).slice(),with:(ns.with||[]).slice(),ex:(ns.ex||[]).slice(),self:!!ns.self}); }); } }
+ return F; }
+const TB3_OV_W={stun:.004,slow:.003,tstop:.003,eff:.003,nsk:.008,cap:.03};
+const TB3_FAM_L={stun:"stun",slow:"slow",tstop:"timestop"};
+// Overlaps in a team: effects that don't stack on one enemy. lost = the share of team value the model takes off (small; already explained
+// per row). x buffers that overlap are listed too, but cost nothing extra here: the damage model already counts only the best x per unit.
+function tbOverlaps(team,o){
+ const R=tbRoles(), M=(team||[]).map(t=>typeof t==="string"?R[t]:t&&t.id?R[t.id]||t:null).filter(m=>m&&m.fxs), list=[], nm=m=>m.name;
+ const q=m=>m.qU!=null?m.qU:1, push=(it)=>{ const key=it.kind+"|"+it.fam+"|"+it.units.slice().sort().join(","); const e=list.find(z=>z.key===key); if(e){ if(it.lost>e.lost) Object.assign(e,it,{key}); return; } it.key=key; list.push(it); };
+ // a unit's own "doesn't stack" clause: the strongest case, the effect won't land at all on an enemy already under the other one
+ const nskPair=new Set();
+ M.forEach(a=>a.fxs.nsk.forEach(ns=>{ const X=ns.x?"["+ns.x+"]":"its effect";
+  M.forEach(b=>{ if(b.id===a.id) return; const hits=[];
+   ns.fam.forEach(f=>{ const ff=f==="cc"?["stun","slow"]:[f]; ff.forEach(g=>(b.fxs.fam[g]||[]).forEach(n=>hits.push(n))); if(f==="stun") (b.fxs.fam.tstop||[]).forEach(n=>hits.push(n)); });
+   ns.with.concat(ns.ex).forEach(y=>{ if(b.fxs.eff.some(n=>n.toLowerCase()===String(y).toLowerCase())||Object.values(b.fxs.fam).some(l=>l.some(n=>n.toLowerCase()===String(y).toLowerCase()))) hits.push(y); });
+   if(ns.self&&ns.x&&b.fxs.eff.includes(ns.x)) hits.push(ns.x);
+   const hs=[...new Set(hits)]; if(!hs.length) return; nskPair.add([a.id,b.id].sort().join(","));
+   push({kind:"nsk",fam:ns.fam[0]||"",units:[a.id,b.id],label:`${X} vs ${b.name}`,why:`${a.name}'s ${X} cannot stack with ${hs.map(n=>"["+n+"]").join(", ")} from ${b.name} (its own text says so): on an enemy already under one, the other doesn't land.`,lost:TB3_OV_W.nsk*Math.min(q(a),q(b))}); }); }));
+ ["stun","slow","tstop"].forEach(f=>{ const C=M.filter(m=>m.fxs.fam[f].length); if(C.length<2) return; const s=C.slice().sort((a,b)=>q(b)-q(a));
+  const pairsDone=C.every((a,i)=>C.slice(i+1).every(b=>nskPair.has([a.id,b.id].sort().join(","))));
+  if(pairsDone) return;
+  const det=C.map(m=>`${m.name} (${m.fxs.fam[f].join("/")})`).join(", ")+(C.length===2?" both":" all");
+  const why=f==="stun"?`${det} stop enemies: an enemy that is already stopped can't be stopped again, so part of the extra stun time is wasted. Spread them over different parts of the path.`
+   :f==="slow"?`${det} slow enemies: slows don't add up on one enemy (the strongest applies), so the extra slow mostly overlaps.`
+   :`${det} stop time: used together the timestops overlap; stagger them so one starts as the other ends.`;
+  push({kind:"fam",fam:f,units:C.map(m=>m.id),label:`${C.length} ${TB3_FAM_L[f]}s`,why,lost:TB3_OV_W[f]*s.slice(1).reduce((a,m)=>a+q(m),0)}); });
+ const famNames=new Set(); M.forEach(m=>Object.values(m.fxs.fam).forEach(l=>l.forEach(n=>famNames.add(n))));
+ const byEff={}; M.forEach(m=>m.fxs.eff.forEach(n=>{ if(famNames.has(n)||m.fxs.stk[n]) return; (byEff[n]=byEff[n]||[]).push(m); }));
+ Object.entries(byEff).forEach(([n,C])=>{ if(C.length<2) return; const s=C.slice().sort((a,b)=>q(b)-q(a)), un=/unstackable|not stackable/i.test((PASSIVE_DEFAULTS[n]||{}).desc||"");
+  push({kind:"eff",fam:n,units:C.map(m=>m.id),label:`[${n}] ×${C.length}`,why:`${C.map(nm).join(" and ")} both apply [${n}]: the same effect from two units doesn't stack on one enemy${un?" ([Unstackable] in the game data)":""}; the second only refreshes it.`,lost:TB3_OV_W.eff*s.slice(1).reduce((a,m)=>a+q(m),0)}); });
+ // x buffers that reach the same units (counted in damage already: only the biggest x applies)
+ const xb=M.filter(m=>m.gives.some(g=>g.k==="x"));
+ if(xb.length>=2){ for(let i=0;i<xb.length;i++) for(let j=i+1;j<xb.length;j++){ const a=xb[i], b=xb[j]; const both=M.filter(t=>a.gives.some(g=>g.k==="x"&&_tbIn(g,t))&&b.gives.some(g=>g.k==="x"&&_tbIn(g,t))&&t.id!==a.id&&t.id!==b.id);
+  if(both.length) push({kind:"buf",fam:"x",units:[a.id,b.id],label:"two x buffers",why:`${a.name} and ${b.name} are both x buffers on ${both.length} unit${both.length===1?"":"s"} (${both.map(nm).join(", ")}): x buffers don't stack, only the bigger one counts there (already in the team DPS).`,lost:0}); } }
+ let lost=list.reduce((a,x)=>a+x.lost,0); lost=Math.min(TB3_OV_W.cap,lost);
+ return {list,lost}; }
+// Merge in another module's team conflicts (fxlTeamConflicts, if present) for the page. Not used in the search.
+function tbOverlapsAll(ids){ const O=tbOverlaps(ids), R=tbRoles();
+ if(typeof fxlTeamConflicts==="function"){ try{ const us=ids.map(id=>state.units.find(u=>u.id===id)).filter(Boolean); let r=fxlTeamConflicts(us); if(r&&!Array.isArray(r)) r=r.list||r.conflicts||r.items||[];
+  (r||[]).forEach(c=>{ if(!c) return; const uu=(c.units||c.ids||[c.a,c.b]).filter(Boolean).map(x=>typeof x==="string"?(R[x]?x:(state.units.find(u=>u.name===x)||{}).id):x&&x.id).filter(Boolean);
+   const label=String(c.label||c.title||c.effect||c.name||"conflict"), why=String(c.why||c.text||c.msg||c.detail||c.desc||label);
+   if(uu.length&&O.list.some(z=>uu.every(id=>z.units.includes(id))&&(z.fam&&new RegExp(uqReEsc(z.fam),"i").test(label+" "+why)))) return;
+   O.list.push({kind:"fxl",fam:"",units:uu,label,why,lost:0}); }); }catch(e){ console.warn("fxlTeamConflicts",e); } }
+ return O; }
+// Cost: full cost to max (placement + every upgrade), times placements when counted. Before cost cuts.
+function tbCostOf(m,place){ return m?(m.costFull||0)*(place&&m.pl>1?m.pl:1):0; }
+function tbTeamCost(ids,place){ const R=tbRoles(); return ids.reduce((a,id)=>a+tbCostOf(R[id],place),0); }
+function tbParseNum(s){ s=String(s==null?"":s).trim().toLowerCase().replace(/[, _]/g,""); if(!s) return 0; const m=s.match(/^(\d+(?:\.\d+)?)([kmb])?$/); if(!m) return NaN; return Math.round(Number(m[1])*({k:1e3,m:1e6,b:1e9}[m[2]]||1)); }
+// Local per-user stores: units you don't own and saved teams. Never synced.
+function tbUserKey(){ const S=sbSession(); const e=S&&((S.user&&S.user.email)||S.email); return e?String(e).toLowerCase():"local"; }
+function tbStore(k){ try{ const all=JSON.parse(localStorage.getItem(k)||"{}")||{}; return all; }catch(e){ return {}; } }
+function tbNotOwned(){ const a=tbStore("awtd_tb_notown_v1")[tbUserKey()]; return Array.isArray(a)?a.filter(id=>state.units.some(u=>u.id===id)):[]; }
+function tbSetNotOwned(list){ try{ const all=tbStore("awtd_tb_notown_v1"); all[tbUserKey()]=[...new Set(list)]; localStorage.setItem("awtd_tb_notown_v1",JSON.stringify(all)); }catch(e){} }
+function tbToggleOwned(id,own){ const L=tbNotOwned(), has=L.includes(id); if(own==null) own=has; tbSetNotOwned(own?L.filter(x=>x!==id):L.concat(id)); return !own; }
+function tbSaved(){ const a=tbStore("awtd_tb_saved_v1")[tbUserKey()]; return Array.isArray(a)?a.filter(t=>t&&Array.isArray(t.ids)):[]; }
+function tbSetSaved(list){ try{ const all=tbStore("awtd_tb_saved_v1"); all[tbUserKey()]=list.slice(0,40); localStorage.setItem("awtd_tb_saved_v1",JSON.stringify(all)); }catch(e){} }
+// "I don't own this: what instead?" Top replacements for one slot, with how much is lost and why.
+function tbReplace(ids,lead,cfg,pool,outId,n,excl){
+ const R=tbRoles(), E0=tbBestLead(ids,cfg,lead&&ids.includes(lead)?lead:null), E=E0.ev; if(!E) return [];
+ const rest=ids.filter(x=>x!==outId), keepLead=E0.lead&&E0.lead!==outId?E0.lead:null, ex=new Set((excl||[]).concat(ids));
+ const per=cfg.budget&&cfg.budget.per>0?cfg.budget.per:0;
+ const cand=[...new Set(pool.concat(Object.values(R).filter(x=>x.auto&&x.score>=55).map(x=>x.id)))].filter(c=>!ex.has(c)&&R[c]&&(R[c].auto)&&(!per||R[c].costFull<=per));
+ const res=cand.map(c=>{ const b=tbBestLead(rest.concat(c),cfg,keepLead&&!R[c].li?keepLead:null); return b.ev?{id:c,lead:b.lead,ev:b.ev}:null; }).filter(Boolean).sort((a,b)=>b.ev.score-a.ev.score).slice(0,n||3);
+ res.forEach(r=>{ r.loss=1-Math.exp(Math.min(0,r.ev.score-E.score)); r.gain=Math.exp(Math.max(0,r.ev.score-E.score))-1; r.dDps=(r.ev.total-E.total)/Math.max(1,E.total); r.why=tbDiffWhy(E,E0.lead,r.ev,r.lead,outId,r.id); });
+ return res; }
+// Why a swap changes the team, in a few short reasons, all read off the two evaluations.
+function tbDiffWhy(A,aLead,B,bLead,outId,inId){
+ const R=tbRoles(), o=R[outId], i=R[inId], why=[], pc=x=>Math.round(x*100);
+ if(aLead===outId&&o.li){ why.push(B.L?`lead changes to ${R[bLead].name} (+${B.L.atk}% on ${B.leadHit}/${B.n}, was +${A.L.atk}% on ${A.leadHit}/${A.n})`:`loses ${o.name}'s lead (+${A.L.atk}% ATK on ${A.leadHit} units)`); }
+ else if(bLead===inId&&i.li&&aLead!==inId) why.push(`${i.name} takes the lead (+${i.li.atk}% on ${B.leadHit}/${B.n})`);
+ else if(A.L&&B.L&&B.leadHit!==A.leadHit) why.push(`lead reaches ${B.leadHit} units instead of ${A.leadHit}`);
+ const gl=(m,E)=>m.gives.filter(g=>(g.k!=="mul"||g.v>=20)&&E.mem.some(x=>x.m.id!==m.id&&_tbIn(g,x.m))).map(g=>{ const cs=g.cats?g.cats.filter(c=>E.mem.some(x=>x.m.id!==m.id&&x.m.cats.includes(c))):null; return {k:g.k==="x"?"x"+g.v:"p"+g.v,l:g.k==="x"?`x${+g.v.toFixed(2)}`:`+${g.v}%`,cs:cs?cs.map(tbCatName):null}; }).reduce((a,g)=>{ const e=a.find(z=>z.k===g.k&&!!z.cs===!!g.cs); if(e&&g.cs) g.cs.forEach(c=>{ if(!e.cs.includes(c)) e.cs.push(c); }); else if(!e) a.push(g); return a; },[]).map(g=>`${g.l} ${g.cs?g.cs.join("/"):g.k[0]==="x"?"team":"ATK"}`);
+ const go=gl(o,A), gi=gl(i,B);
+ if(go.length) why.push(`loses its buff (${go.slice(0,2).join(", ")})`);
+ if(gi.length) why.push(`brings ${gi.slice(0,2).join(", ")}`);
+ const de=(B.econ-A.econ)/A.econ; if(Math.abs(de)>=0.02) why.push(`economy ${de>0?"+":"−"}${pc(Math.abs(de))}%${o.farm>0&&!(i.farm>0)?" (no longer farms)":o.cashX>1&&!(i.cashX>1)?" (cash boost lost)":o.costCut>0&&!(i.costCut>0)?" (cost cut lost)":""}`);
+ const du=(B.util-A.util)/A.util; if(Math.abs(du)>=0.01) why.push(`utility ${du>0?"+":"−"}${pc(Math.abs(du))}%`);
+ const dd=(B.total-A.total)/Math.max(1,A.total); if(Math.abs(dd)>=0.02) why.push(`damage ${dd>0?"+":"−"}${pc(Math.abs(dd))}%`);
+ const ol=(B.ov?B.ov.list.filter(x=>x.lost>0).length:0)-(A.ov?A.ov.list.filter(x=>x.lost>0).length:0); if(ol) why.push(ol>0?`adds ${ol} overlap${ol>1?"s":""}`:`removes ${-ol} overlap${ol<-1?"s":""}`);
+ if(i.score&&o.score&&Math.abs(score75(i.score)-score75(o.score))>=3) why.push(`rated ${score75(i.score)} vs ${score75(o.score)}`);
+ if(!why.length) why.push("about the same job in this team");
+ return why; }
+// Share a team as plain text.
+function tbTeamText(ids,lead,name,place){ const R=tbRoles(), us=ids.map(id=>state.units.find(u=>u.id===id)).filter(Boolean); if(!us.length) return "";
+ let T=null; try{ T=h2hSide(ids,{lead:lead&&ids.includes(lead)?ids.indexOf(lead):null,side:"tb",bm:"std",place:!!place}); }catch(e){}
+ const O=tbOverlapsAll(ids), lines=[`AWTD team${name?": "+name:""}`];
+ us.forEach((u,i)=>{ const m=R[u.id], t=T&&T.members.find(x=>x.u.id===u.id); lines.push(`${i+1}. ${u.id===lead?"♛ ":""}${u.name}${m?" ("+score75(m.score)+")":""}${t?" · "+v4Short(t.dps)+" DPS":""}`); });
+ if(T) lines.push(`Team DPS ${v4Short(T.dps)} · cost to max ${v4Short(tbTeamCost(ids,place))}`);
+ const ov=O.list.filter(x=>x.kind!=="buf"); if(ov.length) lines.push("Overlaps: "+ov.map(x=>x.label).join("; "));
+ lines.push("Made with the AWTD Meta Calculator"); return lines.join("\n"); }
+async function tbShareText(txt,title){ if(!txt){ showToast("Add some units first"); return; }
+ if(navigator.share&&/Android|iPhone|iPad|Mobile/i.test(navigator.userAgent||"")){ try{ await navigator.share({text:txt,title:title||"AWTD team"}); return; }catch(e){ if(e&&e.name==="AbortError") return; } }
+ try{ await navigator.clipboard.writeText(txt); showToast("Team copied as text"); }catch(e){ uiDialog({title:"Team as text",icon:"⇪",fields:[{k:"v",label:"Select all and copy",area:true,value:txt}],ok:"Done",cancel:false}); } }
+
+// ---- Team Builder 3 page parts (v9 tb3) ----
+function tb3Icon(id){ const u=state.units.find(x=>x.id===id); return u?`<span class="tb2-mini" title="${esc(u.name)}">${unitIconInner(u,"ot-img","ot-glyph")}</span>`:""; }
+function tb3OptsHTML(TB,excl,nm){ const B=TB.budget||{}, who=tbUserKey()==="local"?"this device":"you on this device";
+ const names=state.units.filter(u=>!u.archived&&!excl.includes(u.id)).map(u=>u.name).sort((a,b)=>a.localeCompare(b));
+ return `<div class="tb3-opt"><label><span>Max total cost</span><input id="tb3Bt" type="text" inputmode="decimal" autocomplete="off" placeholder="No limit (e.g. 2.5M)" value="${B.total?esc(v4Short(B.total)):""}"></label>
+  <label><span>Max per unit</span><input id="tb3Bp" type="text" inputmode="decimal" autocomplete="off" placeholder="No limit (e.g. 400K)" value="${B.per?esc(v4Short(B.per)):""}"></label>
+  <p class="tb3-hint">Cost to max every unit (placement + all upgrades${TB.place?", times its placements":""}), before cost cuts. Build team stays inside it.</p></div>
+ <div class="tb3-own"><div class="tb3-own-h"><b>Units you don't own</b><small>${excl.length} · saved for ${who}, never suggested</small></div>
+  <div class="tb3-own-add"><input id="tb3OwnQ" type="text" list="tb3OwnDL" autocomplete="off" placeholder="Add a unit you don't own…" aria-label="Unit you don't own"><datalist id="tb3OwnDL">${names.map(n=>`<option value="${esc(n)}"></option>`).join("")}</datalist><button class="btn" type="button" id="tb3OwnAdd">Add</button></div>
+  ${excl.length?`<div class="tb2-ex">${excl.map(id=>`<button type="button" class="tb2-chip" data-unex="${id}" title="I own this now">${esc(nm(id))} <span aria-hidden="true">✕</span></button>`).join("")}<button type="button" class="tb2-chip tb3-mut" data-tb3="ownclr">Clear all</button></div>`:""}</div>`; }
+function tb3BarHTML(TB,ids){ const T3=state._tb3, n=tbSaved().length;
+ return `<div class="tb3-bar">${T3.save?`<form class="tb3-savef" data-tb3f="save"><input id="tb3SaveN" type="text" maxlength="40" autocomplete="off" placeholder="Team name" aria-label="Team name" value="${esc(T3.saveN||"")}"><button class="btn btn-accent" type="submit">Save</button><button class="btn" type="button" data-tb3="savex">Cancel</button></form>`
+  :`<button class="btn" type="button" data-tb3="save"${ids.length?"":" disabled"}>Save team</button><button class="btn" type="button" data-tb3="text"${ids.length?"":" disabled"}>Share as text</button><button class="btn${T3.cmp?" on3":""}" type="button" data-tb3="cmp" aria-pressed="${!!T3.cmp}">Compare</button>${n?`<button class="btn" type="button" data-tb3="saved">Saved (${n})</button>`:""}`}</div>`; }
+function tb3CostHTML(cost,bud,per,ids,place){ if(!ids.length) return ""; const R=tbRoles(), overU=per?ids.filter(id=>R[id]&&R[id].costFull>per):[];
+ if(!bud) return `<div class="tb3-cost none"><span>Cost to max</span><b>${v4Short(cost)}</b><small>${per?"per-unit cap "+v4Short(per)+(overU.length?" · over it: "+overU.map(id=>esc(R[id].name)).join(", "):""):"No budget set (Role minimums and options)"}</small></div>`;
+ const r=cost/bud, c=r<=0.85?"ok":r<=1?"warn":"bad";
+ return `<div class="tb2-m tb3-cost ${c}" title="Cost to max every unit against your budget"><span class="l">Budget</span><div class="bar" role="meter" aria-valuemin="0" aria-valuemax="${bud}" aria-valuenow="${Math.round(cost)}" aria-label="Team cost against budget"><i style="width:${Math.round(Math.min(1,r)*100)}%"></i></div><b>${Math.round(r*100)}%</b><small>${v4Short(cost)} of ${v4Short(bud)}${r>1?` · ${v4Short(cost-bud)} over`:` · ${v4Short(bud-cost)} left`}${per?` · per unit ≤ ${v4Short(per)}`:""}${overU.length?" · over the per-unit cap: "+overU.map(id=>esc(R[id].name)).join(", "):""}</small></div>`; }
+function tb3OvHTML(O,nm){ if(!O||!O.list.length) return "";
+ const real=O.list.filter(x=>x.kind!=="buf"), info=O.list.filter(x=>x.kind==="buf");
+ return `<div class="tb3-ov"><div class="tb3-ov-h"><b>${real.length?`${real.length} effect overlap${real.length===1?"":"s"}`:"No effect overlaps"}</b>${O.lost>0?`<small>−${(O.lost*100).toFixed(1)}% team value in the composition score</small>`:""}</div>
+  <ul>${real.concat(info).map(x=>`<li class="${x.kind==="buf"?"info":""}"><i class="rc ${x.kind==="buf"?"":"tb3-ovc"}">${esc(x.label)}</i><span>${esc(x.why)}${x.lost>0?` <em>(−${(x.lost*100).toFixed(1)}%)</em>`:""}</span></li>`).join("")}</ul></div>`; }
+function tb3RepHTML(rp,TB,cfg,pool,excl){ const R=tbRoles(), cur=TB.ids.filter(Boolean); if(!R[rp.out]) return "";
+ rp.ids=(cur.includes(rp.out)?cur:cur.concat(rp.out)).slice(0,6); const lead=TB.lead!=null&&TB.ids[TB.lead]?TB.ids[TB.lead]:rp.lead;
+ let res=[]; try{ res=tbReplace(rp.ids,lead,cfg,pool,rp.out,3,excl); }catch(e){ console.warn(e); }
+ const no=excl.includes(rp.out), o=R[rp.out];
+ return `<section class="tb2-col wide tb3-rep" aria-label="Replacements"><div class="tb3-rep-h"><h3>Instead of ${esc(o.name)}</h3><div><button type="button" class="tb2-chip${no?" on":""}" data-ownt="${rp.out}" aria-pressed="${no}">${no?"Marked as not owned ✓":"I don't own it"}</button><button type="button" class="tb3-x" data-rpx="1" aria-label="Close replacements">✕</button></div></div>
+  ${res.length?res.map(r=>{ const u=r.id, m=R[u], I=v4Info(m.u), v=r.gain>0.0005?`+${(r.gain*100).toFixed(1)}%`:r.loss<0.0005?"±0%":`−${(r.loss*100).toFixed(1)}%`;
+   return `<div class="tb3-rep-r">${tb3Icon(u)}<div class="t"><b>${esc(m.name)}</b><small>${I.tier?esc(I.tier.label)+" · ":""}${I.score} · ${v4Short(m.costFull)} to max</small><small class="w">${esc(r.why.join(" · "))}</small></div>
+    <div class="d"><b class="${r.gain>0.0005?"pos":r.loss>=0.02?"neg":""}">${v}</b><small>team value</small><small>DPS ${r.dDps>=0?"+":"−"}${Math.abs(Math.round(r.dDps*100))}%</small></div>
+    <div class="a"><button class="btn btn-accent" type="button" data-rpuse="${u}">Use</button><button type="button" class="tb3-x" data-own="${u}" title="I don't own ${esc(m.name)} either" aria-label="I don't own ${esc(m.name)}">⊘</button></div></div>`; }).join("")
+  :`<div class="tb2-none">No replacement found with your roster and budget.</div>`}
+  <div class="tb2-note">Ranked on the same composition score as Build team, with ${esc(o.name)} out. Team value includes damage, economy, utility, overlaps and each unit's rating.</div></section>`; }
+function tb3Src(k,TB,G){ if(!k) return null; if(k==="cur"){ const ids=TB.ids.filter(Boolean); return ids.length?{k,name:"Your team",ids,lead:TB.lead!=null?TB.ids[TB.lead]:null}:null; }
+ if(k[0]==="g"){ const o=G&&G.out[+k.slice(1)]; return o?{k,name:"Suggested "+(+k.slice(1)+1),ids:o.ids.slice(),lead:o.lead}:null; }
+ if(k[0]==="s"){ const t=tbSaved()[+k.slice(1)]; return t?{k,name:t.name,ids:t.ids.filter(Boolean),lead:t.lead}:null; } return null; }
+function tb3Side(X,cfg,place){ const R=tbRoles(); let T=null; try{ T=h2hSide(X.ids,{lead:X.lead&&X.ids.includes(X.lead)?X.ids.indexOf(X.lead):null,side:"tb",bm:"std",place}); }catch(e){}
+ const E=tbEval(X.ids,X.lead&&X.ids.includes(X.lead)?X.lead:null,cfg), O=tbOverlapsAll(X.ids);
+ const ut=[]; if(E){ if(E.uts.nuke) ut.push("Nuke"); if(E.uts.tstop) ut.push("Timestop"); if(E.uts.rewind) ut.push("Rewind"); if(E.ccn.length) ut.push("CC"); if(E.dset.length) ut.push("Debuffs"); if(E.cnt.farm) ut.push("Farm"); if(E.uts.heal||E.uts.protect) ut.push("Base"); }
+ const bf=E?E.bufHit.filter(x=>x.n>=1):[];
+ return {X,T,E,O,ut,bf,cost:tbTeamCost(X.ids,place),ovn:O.list.filter(x=>x.kind!=="buf").length,R}; }
+function tb3CmpHTML(cmp,TB,cfg,G){ const R=tbRoles(), sv=tbSaved(), place=!!TB.place;
+ const opts=[["cur","Your team"]].concat(G?G.out.map((o,i)=>["g"+i,"Suggested "+(i+1)]):[]).concat(sv.map((t,i)=>["s"+i,"Saved: "+t.name]));
+ const sel=w=>`<select data-cmps="${w}" aria-label="Team ${w.toUpperCase()}">${opts.map(([k,l])=>`<option value="${k}"${cmp[w]===k?" selected":""}>${esc(l)}</option>`).join("")}${!opts.some(o=>o[0]===cmp[w])?`<option value="" selected>Pick a team…</option>`:""}</select>`;
+ const A=tb3Src(cmp.a,TB,G), B=tb3Src(cmp.b,TB,G);
+ const head=`<div class="tb3-cmp-h"><h3>Compare teams</h3><button type="button" class="tb3-x" data-tb3="cmp" aria-label="Close compare">✕</button></div><div class="tb3-cmp-sel"><label><span>A</span>${sel("a")}</label><label><span>B</span>${sel("b")}</label>${G?"":`<button class="btn" type="button" data-cmpgen="1">Get a suggested team</button>`}</div>`;
+ if(!A||!B) return `<section class="tb2-col wide tb3-cmp">${head}<div class="tb2-none">${!A?"Team A is empty.":"Pick team B: press Get a suggested team, or save a team first."}</div></section>`;
+ const a=tb3Side(A,cfg,place), b=tb3Side(B,cfg,place);
+ const pct=(x,y)=>y>0?((x/y-1)*100):0, dl=(x,y,inv)=>{ if(!(y>0)) return ""; const p=pct(x,y); if(Math.abs(p)<0.5) return ""; const good=inv?p<0:p>0; return `<em class="${good?"pos":"neg"}">${p>0?"+":""}${p.toFixed(0)}%</em>`; };
+ const row=(l,va,vb,na,nb,lo,sa,sb,tol)=>{ const w=na==null||nb==null||Math.abs(na-nb)<=Math.max(Math.abs(na),Math.abs(nb))*(tol||0.005)?0:(lo?(na<nb?1:2):(na>nb?1:2));
+  return `<div class="tb3-cr"><span class="l">${l}</span><div class="v${w===1?" win":""}"><b>${va}</b>${sa||""}</div><div class="v${w===2?" win":""}"><b>${vb}</b>${sb!=null?sb:(na!=null&&nb!=null?dl(nb,na,lo):"")}</div></div>`; };
+ const lead=s=>s.E&&s.E.L?`${esc(s.E.Lm.name)}<small>+${s.E.L.atk}% on ${s.E.leadHit}/${s.E.n}</small>`:"No lead";
+ const bufs=s=>s.bf.length?s.bf.slice(0,3).map(x=>`<small>${esc(x.s.name)}: ${x.g.k==="x"?"×"+x.b.mult:"+"+x.g.v+"%"} on ${x.n}</small>`).join(""):"<small>none</small>";
+ const ut=(s,o)=>["Farm","Nuke","Timestop","Rewind","CC","Debuffs","Base"].map(k=>`<i class="tb3-ut${s.ut.includes(k)?" on":""}${s.ut.includes(k)&&!o.ut.includes(k)?" only":""}">${k}</i>`).join("");
+ const ovs=s=>s.ovn?s.O.list.filter(x=>x.kind!=="buf").map(x=>`<small>${esc(x.label)}</small>`).join(""):"<small>none</small>";
+ const slots=(s,o)=>{ const tot=s.T?Math.max(1,s.T.dps):1; return (s.T?s.T.members.slice().sort((x,y)=>y.dps-x.dps):[]).map(m=>{ const only=!o.X.ids.includes(m.u.id);
+  return `<div class="tb3-sl${only?" only":""}">${tb3Icon(m.u.id)}<span class="n">${m.lead?"♛ ":""}${esc(m.u.name)}</span><b>${v4Short(m.dps)}</b><small>${Math.round(m.dps/tot*100)}%</small><button type="button" class="tb3-x" data-own="${m.u.id}" title="I don't own ${esc(m.u.name)}" aria-label="I don't own ${esc(m.u.name)}">⊘</button></div>`; }).join(""); };
+ const same=A.ids.filter(id=>B.ids.includes(id)).length;
+ return `<section class="tb2-col wide tb3-cmp">${head}
+  <div class="tb3-cr hd"><span class="l"></span><div class="v"><b>${esc(A.name)}</b></div><div class="v"><b>${esc(B.name)}</b></div></div>
+  ${row("Team DPS",a.T?v4Short(a.T.dps):"–",b.T?v4Short(b.T.dps):"–",a.T&&a.T.dps,b.T&&b.T.dps)}
+  ${(()=>{ const dv=a.E&&b.E?Math.exp(b.E.score-a.E.score)-1:0, w=Math.abs(dv)>=0.01; return row("Team value",a.E?Math.round(a.E.pct*100)+"<small>composition</small>":"–",b.E?Math.round(b.E.pct*100)+"<small>composition</small>":"–",w?0:null,w?dv:null,false,"",w?`<em class="${dv>0?"pos":"neg"}">${dv>0?"+":""}${(dv*100).toFixed(1)}% team value</em>`:""); })()}
+  ${row("Cost to max",v4Short(a.cost),v4Short(b.cost),a.cost,b.cost,true)}
+  ${row("Leader",lead(a),lead(b),a.E&&a.E.L?a.E.leadHit*(1+a.E.L.atk/100):0,b.E&&b.E.L?b.E.leadHit*(1+b.E.L.atk/100):0,false,"","")}
+  ${row("Buffs",bufs(a),bufs(b),a.bf.reduce((t,x)=>t+x.n*(x.b.mult-1),0),b.bf.reduce((t,x)=>t+x.n*(x.b.mult-1),0),false,"","",0.02)}
+  ${row("Economy",a.E?"×"+a.E.econ.toFixed(2):"–",b.E?"×"+b.E.econ.toFixed(2):"–",a.E&&a.E.econ,b.E&&b.E.econ,false,"","",0.01)}
+  ${row("Utility",`<span class="tb3-uts">${ut(a,b)}</span>`,`<span class="tb3-uts">${ut(b,a)}</span>`,a.E&&a.E.util,b.E&&b.E.util,false,"","",0.01)}
+  ${row("Overlaps",a.ovn,b.ovn,a.ovn,b.ovn,true,ovs(a),ovs(b))}
+  <div class="tb3-slots"><div><h4>${esc(A.name)}</h4>${slots(a,b)}</div><div><h4>${esc(B.name)}</h4>${slots(b,a)}</div></div>
+  <div class="tb2-note">${same} unit${same===1?"":"s"} in both. Highlighted: the better side of each row, and units only one team has. DPS is the Head to Head calculation; composition, buffs, economy and utility come from the team model.</div>
+  ${B.k!=="cur"?`<div class="tb3-cmp-act"><button class="btn" type="button" data-cmpuse="b">Use team B</button></div>`:""}</section>`; }
+function tb3SavedHTML(TB){ const sv=tbSaved(), T3=state._tb3; if(!sv.length||!T3.showSaved) return "";
+ return `<section class="tb2-col wide tb3-saved" id="tb3Saved"><div class="tb3-cmp-h"><h3>Saved teams</h3><button type="button" class="tb3-x" data-tb3="saved" aria-label="Hide saved teams">✕</button></div>${sv.map((t,i)=>`<div class="tb3-sv"><div class="t"><b>${esc(t.name)}</b><small>${t.ids.length} units${t.lead&&state.units.find(u=>u.id===t.lead)?" · ♛ "+esc(state.units.find(u=>u.id===t.lead).name):""}${t.at?" · "+esc(new Date(t.at).toLocaleDateString("en-GB",{day:"numeric",month:"short"})):""}</small></div><div class="u">${t.ids.map(tb3Icon).join("")}</div>
+  <div class="a"><button class="btn" type="button" data-svl="${i}">Load</button><button class="btn" type="button" data-svc="${i}">Compare</button><button class="btn" type="button" data-svt="${i}">Text</button><button type="button" class="tb3-x" data-svd="${i}" aria-label="Delete ${esc(t.name)}" title="Delete">✕</button></div></div>`).join("")}</section>`; }
+function tb3Bind(wrap,TB,T3,c){ const q=s=>wrap.querySelector(s), R=tbRoles(), all=(s,f)=>wrap.querySelectorAll(s).forEach(f);
+ const bud=(el,k)=>el&&el.addEventListener("change",()=>{ const v=tbParseNum(el.value); if(isNaN(v)){ showToast("Type a number like 2.5M or 400K"); el.value=TB.budget[k]?v4Short(TB.budget[k]):""; return; } TB.budget[k]=v; TB.advOpen=true; c.setG(null); c.save(); });
+ bud(q("#tb3Bt"),"total"); bud(q("#tb3Bp"),"per");
+ const addOwn=()=>{ const el=q("#tb3OwnQ"), v=String(el.value||"").trim().toLowerCase(); if(!v) return; const u=state.units.find(x=>x.name.toLowerCase()===v)||state.units.filter(x=>x.name.toLowerCase().includes(v)).sort((a,b)=>a.name.length-b.name.length)[0];
+  if(!u){ showToast("No unit called "+el.value); return; } tbToggleOwned(u.id,false); TB.advOpen=true; c.setG(null); showToast(u.name+" marked as not owned"); c.save(); };
+ const oa=q("#tb3OwnAdd"); if(oa) oa.addEventListener("click",addOwn); const oq=q("#tb3OwnQ"); if(oq) oq.addEventListener("keydown",e=>{ if(e.key==="Enter"){ e.preventDefault(); addOwn(); } });
+ all("[data-own]",b=>b.addEventListener("click",e=>{ e.stopPropagation(); const id=b.dataset.own, no=tbToggleOwned(id); c.setG(null); showToast(c.nm(id)+(no?" marked as not owned":" owned again")); c.save(); }));
+ all("[data-ownt]",b=>b.addEventListener("click",()=>{ const id=b.dataset.ownt, no=tbToggleOwned(id); c.setG(null); showToast(c.nm(id)+(no?" marked as not owned":" owned again")); c.save(); }));
+ all("[data-tbrep]",b=>b.addEventListener("click",e=>{ e.stopPropagation(); const i=+b.dataset.tbrep, id=TB.ids[i]; T3.rp=T3.rp&&T3.rp.out===id?null:{slot:i,out:id,ids:TB.ids.filter(Boolean),lead:TB.lead!=null?TB.ids[TB.lead]:null}; c.draw(); const p=wrap.querySelector(".tb3-rep"); if(p&&p.scrollIntoView) p.scrollIntoView({block:"nearest",behavior:animOn("ui")?"smooth":"auto"}); }));
+ all("[data-rpx]",b=>b.addEventListener("click",()=>{ T3.rp=null; c.draw(); }));
+ all("[data-rpuse]",b=>b.addEventListener("click",()=>{ const rp=T3.rp; if(!rp) return; const id=b.dataset.rpuse; let i=TB.ids.indexOf(rp.out); if(i<0) i=TB.ids[rp.slot]?TB.ids.indexOf(null):rp.slot; if(i<0) return;
+  const wasLead=rp.lead===rp.out||TB.lead===i; TB.ids[i]=id; delete TB.lock[i]; if(wasLead) TB.lead=R[id]&&(R[id].li||R[id].selfLead>1)?i:null; T3.rp=null; c.setG(null); showToast(c.nm(id)+" in"); c.save(); }));
+ all("[data-tb3]",b=>b.addEventListener("click",()=>{ const a=b.dataset.tb3, ids=TB.ids.filter(Boolean), lead=TB.lead!=null?TB.ids[TB.lead]:null;
+  if(a==="save"){ const L=lead&&R[lead]; T3.save=true; T3.saveN=(TB.cat?TB.cat:L?L.name.replace(/\s*\[.*$/,"")+" team":"Team")+" "+(tbSaved().length+1); c.draw(); const el=wrap.querySelector("#tb3SaveN"); if(el){ el.focus(); el.select(); } }
+  else if(a==="savex"){ T3.save=false; c.draw(); }
+  else if(a==="text") tbShareText(tbTeamText(ids,lead,null,!!TB.place));
+  else if(a==="cmp"){ T3.cmp=T3.cmp?null:{a:"cur",b:c.getG()?"g0":tbSaved().length?"s0":""}; c.draw(); const p=wrap.querySelector(".tb3-cmp"); if(p&&p.scrollIntoView) p.scrollIntoView({block:"start",behavior:animOn("ui")?"smooth":"auto"}); }
+  else if(a==="saved"){ T3.showSaved=!T3.showSaved; c.draw(); const p=wrap.querySelector("#tb3Saved"); if(p&&p.scrollIntoView) p.scrollIntoView({block:"start",behavior:animOn("ui")?"smooth":"auto"}); }
+  else if(a==="ownclr"){ tbSetNotOwned([]); c.setG(null); TB.advOpen=true; showToast("Every unit counts as owned again"); c.save(); } }));
+ const sf=wrap.querySelector("[data-tb3f=save]"); if(sf) sf.addEventListener("submit",e=>{ e.preventDefault(); const ids=TB.ids.filter(Boolean); if(!ids.length) return; const name=String(q("#tb3SaveN").value||"").trim()||"Team";
+  const sv=tbSaved(), i=sv.findIndex(t=>t.name.toLowerCase()===name.toLowerCase()), t={name,ids,lead:TB.lead!=null?TB.ids[TB.lead]:null,cat:TB.cat||null,obj:TB.obj,at:Date.now()};
+  if(i>=0) sv[i]=t; else sv.unshift(t); tbSetSaved(sv); T3.save=false; T3.showSaved=true; showToast(i>=0?"Updated "+name:"Saved "+name); c.draw(); });
+ all("[data-svl]",b=>b.addEventListener("click",()=>{ const t=tbSaved()[+b.dataset.svl]; if(!t) return; const ni=t.ids.filter(id=>state.units.some(u=>u.id===id)).slice(0,6); while(ni.length<6) ni.push(null); TB.ids=ni; TB.lead=t.lead&&ni.includes(t.lead)?ni.indexOf(t.lead):null; TB.lock={}; TB.cat=t.cat||null; c.setG(null); T3.rp=null; showToast("Loaded "+t.name); c.save(); }));
+ all("[data-svc]",b=>b.addEventListener("click",()=>{ T3.cmp={a:"cur",b:"s"+b.dataset.svc}; c.draw(); const p=wrap.querySelector(".tb3-cmp"); if(p&&p.scrollIntoView) p.scrollIntoView({block:"start",behavior:animOn("ui")?"smooth":"auto"}); }));
+ all("[data-svt]",b=>b.addEventListener("click",()=>{ const t=tbSaved()[+b.dataset.svt]; if(t) tbShareText(tbTeamText(t.ids,t.lead,t.name,!!TB.place),t.name); }));
+ all("[data-svd]",b=>b.addEventListener("click",()=>{ const sv=tbSaved(), i=+b.dataset.svd, t=sv[i]; if(!t) return; if(b.dataset.armed!=="1"){ b.dataset.armed="1"; b.textContent="Delete?"; b.classList.add("arm"); setTimeout(()=>{ if(b.isConnected){ b.dataset.armed=""; b.textContent="✕"; b.classList.remove("arm"); } },2500); return; }
+  sv.splice(i,1); tbSetSaved(sv); if(T3.cmp&&/^s/.test(T3.cmp.b||"")) T3.cmp.b=""; showToast("Deleted "+t.name); c.draw(); }));
+ all("[data-cmps]",s=>s.addEventListener("change",()=>{ T3.cmp[s.dataset.cmps]=s.value; c.draw(); }));
+ all("[data-cmpgen]",b=>b.addEventListener("click",()=>{ b.disabled=true; b.textContent="Building…"; setTimeout(()=>{ try{ const g=tbGenerate(TB,TB.cat||undefined); c.setG(g); T3.cmp.b=g.out.length?"g0":""; }catch(e){ console.warn(e); showToast("Could not build a team"); } c.draw(); },30); }));
+ all("[data-cmpuse]",b=>b.addEventListener("click",()=>{ const X=tb3Src(T3.cmp.b,TB,c.getG()); if(!X) return; c.applyComp({ids:X.ids,lead:X.lead}); T3.cmp=null; c.setG(null); showToast("Team B is now your team"); c.save(); }));
+}
+
 function buildTeamBuilder(){
  const wrap=document.createElement("div"); state.h2h=state.h2h||{};
  const TB=state.tb=Object.assign({ids:[null,null,null,null,null,null],lead:null,place:true},state.tb||{});
  TB.lock=TB.lock||{}; TB.excl=TB.excl||[]; TB.req=TB.req||{}; TB.obj=TB.obj||"bal"; if(TB.minDps==null) TB.minDps=0;
- let G=null, open={};
+ let G=null, open={}; const T3=state._tb3=state._tb3||{rp:null,cmp:null,save:false,roster:false}; /* v9 tb3 page state (not persisted) */
+ try{ if(TB.excl.length&&localStorage.getItem("awtd_tb_notown_v1")==null) tbSetNotOwned(TB.excl); }catch(e){}
+ TB.budget=TB.budget||{total:0,per:0};
  const nm=id=>{ const u=state.units.find(x=>x.id===id); return u?u.name:"?"; };
  const meter=(l,v,det,tip)=>{ const c=v>=0.6?"ok":v>=0.3?"warn":"bad"; return `<div class="tb2-m ${c}" title="${esc(tip||"")}"><span class="l">${l}</span><div class="bar"><i style="width:${Math.round(Math.min(1,v)*100)}%"></i></div><b>${Math.round(Math.min(1,v)*100)}%</b><small>${det}</small></div>`; };
  const draw=()=>{
   const ids=TB.ids.filter(Boolean); state.h2h.tb=TB.ids.slice(); const R=tbRoles();
-  const cfg=tbCfg(TB), excl=TB.excl, ob=cfg.obj;
+  TB.excl=tbNotOwned(); const cfg=tbCfg(TB), excl=TB.excl, ob=cfg.obj;
   const leadId=TB.lead!=null?TB.ids[TB.lead]:null;
   let T=null; try{ if(ids.length){ const li=leadId&&ids.includes(leadId)?ids.indexOf(leadId):null; T=h2hSide(ids,{lead:li,side:"tb",bm:"std",place:!!TB.place}); } }catch(e){ console.warn(e); }
   if(ids.length){ const rf=tbRef(cfg,excl,[]); cfg.ref=rf.dmg; cfg.refV=rf.val; } else cfg.ref=1;
   if(TB.cat) cfg.cat=String(TB.cat).toLowerCase(); // built around a category: keep that focus when explaining and suggesting swaps
   const E=ids.length?tbEval(ids,leadId,cfg):null, lockedIds=TB.ids.filter((id,i)=>id&&TB.lock[i]);
-  const pool=ids.length?tbPool(excl,TB.cat||null):[]; let EX=[],SW=[]; if(E&&ids.length>=2){ try{ EX=tbExplain(ids,leadId,cfg,pool,lockedIds); SW=ids.length>=3?tbSwaps(ids,leadId,cfg,pool,lockedIds):[]; }catch(e){ console.warn(e); } }
+  const per=cfg.budget&&cfg.budget.per>0?cfg.budget.per:0, pool=ids.length?tbPool(excl,TB.cat||null).filter(id=>!per||(R[id]&&R[id].costFull<=per)):[]; let EX=[],SW=[]; if(E&&ids.length>=2){ try{ EX=tbExplain(ids,leadId,cfg,pool,lockedIds); SW=ids.length>=3?tbSwaps(ids,leadId,cfg,pool,lockedIds):[]; }catch(e){ console.warn(e); } }
   const maxD=T?Math.max(1,...T.members.map(m=>m.dps)):1, totD=T?Math.max(1,T.dps):1;
   // weaknesses, redundancy, synergies: all from the evaluation above
   const weak=[], good=[], miss=[];
@@ -17378,13 +17639,16 @@ function buildTeamBuilder(){
    if(!E.ccn.length&&!E.uts.nuke&&!E.uts.tstop&&!E.uts.rewind){ miss.push("Control"); weak.push("No nuke, timestop, rewind or crowd control on the team."); }
    if(dm>=5&&!E.cnt.farm&&!ids.some(id=>R[id]&&R[id].supports)) weak.unshift(`${dm} damage dealers and no farming or support. This is a raw DPS stack, not an optimised composition.`);
    E.pen.forEach(p=>weak.push(p[1]+"."));
-   E.unmet.forEach(([k,need,have])=>weak.push(k==="minDps"?`Damage is ${have}% of the best possible damage team; you asked for at least ${need}%.`:`Requirement not met: ${need} × ${(TB_REQ.find(x=>x[0]===k)||[0,k])[1].toLowerCase()}, found ${have}.`));
+   E.unmet.forEach(([k,need,have])=>weak.push(k==="budget"?`Over your cost budget: ${v4Short(have)} to max against ${v4Short(need)}.`:k==="minDps"?`Damage is ${have}% of the best possible damage team; you asked for at least ${need}%.`:`Requirement not met: ${need} × ${(TB_REQ.find(x=>x[0]===k)||[0,k])[1].toLowerCase()}, found ${have}.`));
    if(n<6) weak.push(`${6-n} empty slot${n===5?"":"s"} left.`);
    if(E.L&&E.leadHit>=Math.ceil(n*0.7)) good.push(`${nm(leadId)} leads ${E.leadHit} of ${n} units for +${E.L.atk}% ATK${Number(E.L.spa)?` and ${E.L.spa}% SPA`:""}.`);
    E.bufHit.filter(x=>x.n>=2).forEach(x=>good.push(`${x.s.name}: ${x.g.why} reaches ${x.n} of ${n} units.`));
    { const fm=ids.map(id=>R[id]).filter(m=>m&&m.farm>0&&!m.viaStruct), bo=ids.map(id=>R[id]).find(m=>m&&m.cashX>1); if(fm.length&&bo) good.push(`${bo.name} multiplies the cash generation of ${fm.map(m=>m.name).join(", ")}.`); }
    if(ids.some(id=>R[id]&&/purify/i.test(unitPassives(R[id].u).join(" ")))&&n>1) good.push("A [Purify] unit keeps the enemy [Purified] for the rest of the team (counted in the DPS).");
    if(E.cnt.farm&&E.comp.dmg>=0.6) good.push("Farming and damage are both covered: the economy can pay for the upgrades."); }
+  const OV=ids.length>=2?tbOverlapsAll(ids):{list:[],lost:0}, ovU={}; OV.list.forEach(x=>x.units.forEach(id=>{ (ovU[id]=ovU[id]||[]).push(x); }));
+  const ovN=OV.list.filter(x=>x.kind!=="buf").length; if(ovN) weak.push(`${ovN} effect overlap${ovN===1?'':'s'}: see the team card.`);
+  const tcost=tbTeamCost(ids,!!TB.place), bud=cfg.budget&&cfg.budget.total>0?cfg.budget.total:0;
   const done=E&&!weak.length;
   wrap.innerHTML=`
   <section class="tb2-top"><div class="tb2-hd"><div><h2 class="tb2-t">Team Builder</h2><p class="tb2-s">Build a composition, not a damage stack. Roles are read from each unit's real kit: lead, buffers, farm placement, debuffs, crowd control and summons.</p></div>
@@ -17394,14 +17658,17 @@ function buildTeamBuilder(){
      <label><span>Min damage</span><select id="tbMin"><option value="0">Any</option>${[40,60,80,90].map(v=>`<option value="${v}"${TB.minDps===v?" selected":""}>${v}% of best</option>`).join("")}</select></label>
      <label class="tb2-pl"><span>Placements</span><button type="button" class="v4-chip${TB.place?" on":""}" id="tbPl" title="Multiply each unit's DPS by how many copies you can place">${TB.place?"✓ ":""}Count placements</button></label>
      <label><span>Quick fill</span><select id="tbBest"><option value="">Build around a category…</option>${[...state.categories].filter(c=>!c.archived).sort((a,b)=>a.name.localeCompare(b.name)).map(c=>`<option value="${esc(c.name)}">${esc(c.name)}</option>`).join("")}</select></label></div>
-    ${excl.length?`<div class="tb2-ex"><span>Excluded</span>${excl.map(id=>`<button type="button" class="tb2-chip" data-unex="${id}" title="Allow again">${esc(nm(id))} ✕</button>`).join("")}</div>`:""}</details></section>
+    ${tb3OptsHTML(TB,excl,nm)}</details></section>
   <section class="tb2-slots" aria-label="Team slots">${TB.ids.map((id,i)=>{ const u=id&&state.units.find(x=>x.id===id); if(!u) return `<button type="button" class="tb2-slot empty" data-tbs="${i}"><span>＋</span><small>Slot ${i+1}</small></button>`; const I=v4Info(u), r=R[id], lk=!!TB.lock[i];
    return `<div class="tb2-slot${lk?" locked":""}${TB.lead===i?" lead":""}" data-tbs="${i}" style="--tc:${I.tc}" tabindex="0" role="button" aria-label="${esc(u.name)}: change unit"><div class="tb2-ic">${unitIconInner(u,"ot-img","ot-glyph")}</div><div class="tb2-nm"><b>${esc(u.name)}</b><small>${I.tier?esc(I.tier.label)+" · ":""}${I.score}${T?` · ${v4Short((T.members.find(m=>m.u.id===id)||{}).dps||0)} DPS`:""}</small></div>
-    <div class="tb2-ro">${(r?r.roles:[]).slice(0,4).map(([t,c])=>`<i class="rc ${c}">${esc(t)}</i>`).join("")}${r&&r.roles.length>4?`<i class="rc more">+${r.roles.length-4}</i>`:""}</div>
-    <div class="tb2-ctl"><button type="button" class="${TB.lead===i?"on":""}" data-tbl="${i}" title="Make leader" aria-label="Make leader" aria-pressed="${TB.lead===i}">♛</button><button type="button" class="${lk?"on":""}" data-tbk="${i}" title="Lock this slot so Build team keeps it" aria-label="Lock slot" aria-pressed="${lk}">🔒</button><button type="button" data-tbx="${i}" title="Exclude from recommendations" aria-label="Exclude unit">⊘</button><button type="button" data-tbr="${i}" title="Remove" aria-label="Remove unit">✕</button></div></div>`; }).join("")}</section>
+    <div class="tb2-ro">${ovU[id]&&ovU[id].some(x=>x.kind!=="buf")?`<i class="rc tb3-ovc" title="${esc(ovU[id].filter(x=>x.kind!=="buf").map(x=>x.why).join(" "))}">overlap</i>`:""}${(r?r.roles:[]).slice(0,4).map(([t,c])=>`<i class="rc ${c}">${esc(t)}</i>`).join("")}${r&&r.roles.length>4?`<i class="rc more">+${r.roles.length-4}</i>`:""}</div>
+    <div class="tb2-ctl"><button type="button" class="${TB.lead===i?"on":""}" data-tbl="${i}" title="Make leader" aria-label="Make leader" aria-pressed="${TB.lead===i}">♛</button><button type="button" class="${lk?"on":""}" data-tbk="${i}" title="Lock this slot so Build team keeps it (lock the leader's slot to keep the leader)" aria-label="Lock slot" aria-pressed="${lk}">🔒</button><button type="button" data-tbrep="${i}" class="${T3.rp&&T3.rp.slot===i?"on3":""}" title="What instead? Top 3 replacements" aria-label="Show replacements">⇄</button><button type="button" data-tbx="${i}" title="I don't own this: remove it, never suggest it, and show what to use instead" aria-label="I don't own this unit">⊘</button><button type="button" data-tbr="${i}" title="Remove" aria-label="Remove unit">✕</button></div></div>`; }).join("")}</section>
+  ${tb3BarHTML(TB,ids)}
+  ${T3.rp?tb3RepHTML(T3.rp,TB,cfg,pool,excl):""}
   ${!ids.length?`<div class="tb2-empty"><b>Pick up to 6 units, or press Build team.</b><span>Choose an objective above. Lock the units you want to keep, then build around them.</span></div>`:`
   <section class="tb2-sum"><div class="tb2-ring" style="--p:${E?Math.round(E.pct*100):0}"><b>${E?Math.round(E.pct*100):0}</b><small>composition</small></div>
    <div class="tb2-kpis"><div><small>Team DPS</small><b>${T?v4Short(T.dps):"–"}</b>${T&&T.sdps>0?`<em>${v4Short(T.sdps)} summons</em>`:""}</div><div><small>Total cost</small><b>${T?v4Short(T.cost):"–"}</b></div><div><small>Max range</small><b>${T?Math.round(T.maxRng):"–"}</b></div><div><small>vs best damage team</small><b>${E?Math.round(E.comp.dmg*100)+"%":"–"}</b></div></div>
+   ${tb3CostHTML(tcost,bud,per,ids,!!TB.place)}${tb3OvHTML(OV,nm)}
    <div class="tb2-verdict ${done?"ok":"warn"}">${done?"Clean composition for this objective: requirements met and no gaps flagged.":`${weak.length} issue${weak.length===1?"":"s"} flagged${miss.length?": missing "+miss.join(", ").toLowerCase():""}.`}</div></section>
   <section class="tb2-cols"><div class="tb2-col"><h3>Composition analysis</h3>
     ${E?meter("Damage",E.comp.dmg,`${v4Short(E.total)} DPS (estimate) · ${Math.round(E.comp.dmg*100)}% of the best damage-only team`,"Team DPS against the best pure-damage team from your available units"):""}
@@ -17418,6 +17685,7 @@ function buildTeamBuilder(){
   ${EX.length?`<section class="tb2-col wide"><h3>Why these units</h3>${EX.map(x=>`<details class="tb2-why"${open[x.id]?" open":""} data-wid="${x.id}"><summary><span>${esc(nm(x.id))}</span><small>${x.why[0].length>92?esc(x.why[0].slice(0,90))+"…":esc(x.why[0])}</small></summary><ul>${x.why.map(w=>`<li>${esc(w)}</li>`).join("")}</ul></details>`).join("")}</section>`:""}
   ${SW.length?`<section class="tb2-col wide"><h3>Suggested substitutions</h3>${SW.map((s,i)=>`<div class="tb2-sw"><div><b>${esc(nm(s.out))}</b> <span>→</span> <b>${esc(nm(s.in))}</b><small>${s.dDps>=0?"+":""}${(s.dDps*100).toFixed(0)}% DPS · composition ${s.dScore>=0?"+":""}${(s.dScore*100).toFixed(1)}${s.ev.cnt.farm&&!(E.cnt.farm)?" · adds farming":""}${s.ev.cnt.lead&&!E.cnt.lead?" · adds a lead":""}</small></div><button class="btn" type="button" data-swap="${i}">Apply</button></div>`).join("")}</section>`:""}`}
   ${G&&G.out.length>1?`<section class="tb2-col wide"><h3>Alternative compositions</h3>${G.out.map((a,i)=>{ let td=null; try{ td=h2hSide(a.ids,{lead:a.lead?a.ids.indexOf(a.lead):null,side:"tb",bm:"std",place:!!TB.place}); }catch(e){} return `<div class="tb2-alt${a.same?" on":""}"><div class="u">${a.ids.map(id=>{ const u=state.units.find(x=>x.id===id); return u?`<span class="tb2-mini" title="${esc(u.name)}">${unitIconInner(u,"ot-img","ot-glyph")}</span>`:""; }).join("")}</div><div class="s"><b>${Math.round(a.ev.pct*100)}</b><small>composition</small></div><div class="s"><b>${td?v4Short(td.dps):"–"}</b><small>DPS</small></div><div class="s"><small>${a.ev.cnt.farm?a.ev.cnt.farm+" farm":"no farm"} · ${a.ev.cnt.lead?"lead":"no lead"}</small></div><button class="btn" type="button" data-alt="${i}">Use</button></div>`; }).join("")}<div class="tb2-note">Compositions are ranked on the same score; DPS is the full calculation.</div></section>`:""}`;
+  wrap.insertAdjacentHTML("beforeend",(T3.cmp?tb3CmpHTML(T3.cmp,TB,cfg,G):"")+tb3SavedHTML(TB));
   bind(E,cfg,SW);
  };
  const save=()=>{ persistSoon(); draw(); };
@@ -17430,9 +17698,11 @@ function buildTeamBuilder(){
    el.addEventListener("click",go); el.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){ e.preventDefault(); go(e); } }); });
   wrap.querySelectorAll("[data-tbl]").forEach(b=>b.addEventListener("click",()=>{ const i=+b.dataset.tbl; TB.lead=TB.lead===i?null:i; save(); }));
   wrap.querySelectorAll("[data-tbk]").forEach(b=>b.addEventListener("click",()=>{ const i=+b.dataset.tbk; if(TB.lock[i]) delete TB.lock[i]; else TB.lock[i]=true; save(); }));
-  wrap.querySelectorAll("[data-tbx]").forEach(b=>b.addEventListener("click",()=>{ const i=+b.dataset.tbx, id=TB.ids[i]; if(id&&!TB.excl.includes(id)) TB.excl.push(id); TB.ids[i]=null; delete TB.lock[i]; if(TB.lead===i) TB.lead=null; G=null; showToast("Excluded from recommendations"); save(); }));
+  wrap.querySelectorAll("[data-tbx]").forEach(b=>b.addEventListener("click",()=>{ const i=+b.dataset.tbx, id=TB.ids[i]; if(!id) return; T3.rp={slot:i,out:id,ids:TB.ids.filter(Boolean),lead:TB.lead!=null?TB.ids[TB.lead]:null};
+   if(!tbNotOwned().includes(id)) tbToggleOwned(id,false); TB.ids[i]=null; delete TB.lock[i]; if(TB.lead===i) TB.lead=null; G=null; showToast(nm(id)+" marked as not owned"); save(); }));
+  tb3Bind(wrap,TB,T3,{save,nm,draw,getG:()=>G,setG:g=>{ G=g; },applyComp,cfg});
   wrap.querySelectorAll("[data-tbr]").forEach(b=>b.addEventListener("click",()=>{ const i=+b.dataset.tbr; TB.ids[i]=null; delete TB.lock[i]; if(TB.lead===i) TB.lead=null; G=null; save(); }));
-  wrap.querySelectorAll("[data-unex]").forEach(b=>b.addEventListener("click",()=>{ TB.excl=TB.excl.filter(x=>x!==b.dataset.unex); save(); }));
+  wrap.querySelectorAll("[data-unex]").forEach(b=>b.addEventListener("click",()=>{ tbToggleOwned(b.dataset.unex,true); TB.advOpen=true; G=null; save(); }));
   wrap.querySelectorAll("[data-obj]").forEach(b=>b.addEventListener("click",()=>{ TB.obj=b.dataset.obj; G=null; save(); }));
   wrap.querySelectorAll("[data-rq]").forEach(b=>b.addEventListener("click",()=>{ const k=b.dataset.rq, base=((cfg.obj.req||{})[k])||0, cur=Math.max(Number(TB.req[k])||0,base); TB.req[k]=Math.max(0,Math.min(k==="lead"?1:4,cur+Number(b.dataset.d))); if(TB.req[k]<base) TB.req[k]=base; TB.advOpen=true; save(); }));
   const adv=q(".tb2-adv"); if(adv) adv.addEventListener("toggle",()=>{ TB.advOpen=adv.open; });
