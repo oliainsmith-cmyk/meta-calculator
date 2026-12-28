@@ -346,6 +346,17 @@ const CASES=[
  [X,"stun enemies for 4s and they take 50% damage for each second they are stunned",(P,M)=>pul(M,0.5,1)&&M.pulses[0].D===4&&has(P,"cc",f=>f.k==="stun"&&f.dur===4)&&clean(P)],
  [X,"Slows enemies by 20%. [Infinity] can't stack with [Slow]",(P,M,o)=>!/stack/i.test(uqAbstract(o.t,o.U).text)&&note(P,"nostack")&&slow(M)&&clean(P)],
  [X,"Burn and [Bleed] don't stack",(P,M)=>P.noStack[0]&&P.noStack[0].with.join()==="Bleed"&&!M.remove.length],
+ // v9 fxl literary: holders / appliers written in more ways (fxlLex / fxlDefRw / fxlDefLine), both ways
+ [X,"enemies bearing the [Burn] sigil take 2x damage",(P,M,o)=>/enemies with \[Burn\] take/.test(uqAbstract(o.t,o.U).text)&&clean(P)],
+ [X,"enemies under the influence of [Fear] take 20% more damage",(P,M,o)=>/enemies with \[Fear\]/.test(uqAbstract(o.t,o.U).text)&&M.kit.vulnerable==="yes"&&clean(P)],
+ [X,"casts the [Fear] curse upon all enemies in range",(P,M,o)=>/applies \[Fear\] to all enemies in range/.test(uqAbstract(o.t,o.U).text)&&M.kit.fear==="yes"&&clean(P)],
+ [X,"plunges enemies into [Fear]",(P,M)=>M.kit.fear==="yes"&&clean(P)],
+ [X,"New effect: [Seal]\n- enemies are slowed by 20%\n- lasts 4s",(P,M,o)=>/slowed by 20% for 4s/.test(uqAbstract(o.t,o.U).text)&&has(P,"cc",f=>f.dur===4)&&clean(P)],
+ [X,"New effect: [Seal]\nDescription: enemies are slowed by 20%\nCategory: slow",(P,M,o)=>!/Description|Category/i.test(uqAbstract(o.t,o.U).text)&&slow(M)&&clean(P)],
+ [X,"New effect: [Hex]\nanyone who bears the hex mark takes 2x damage every 5s",(P,M)=>pul(M,2,5)&&P.newFx[0].vd.v==="counts as DPS"&&clean(P)],
+ [X,"the bearer of the crown gains 20% damage",(P,M)=>!(P.newFx||[]).length], // not an effect: nothing invented
+ [X,"enemies bearing gifts take 10% more damage",(P,M,o)=>/bearing gifts/.test(uqAbstract(o.t,o.U).text)], // no bracketed effect: left as written
+ [X,"marks enemies with [Burn]",(P,M,o)=>/marks enemies with \[Burn\]/.test(uqAbstract(o.t,o.U).text)], // a game status as a mark: unchanged
 ];
 let fail=0; const V=process.argv.includes("-v"); CASES.forEach(([n,t,chk])=>{ let ok=false, P, M; const U={name:n}; try{ P=uqParse(t,U); M=uqModel(P,U); ok=!!chk(P,M,{U,t}); }catch(e){ console.log("  CRASH "+t+": "+e.message); }
  if(!ok||V){ if(!ok) fail++; console.log((ok?"ok    ":"FAIL  ")+n+" :: "+JSON.stringify(t)+"\n      fx="+JSON.stringify((P&&P.fx||[]).map(f=>[f.t,f.stat||f.k||f.name,f.pct!=null?f.pct:f.x,(f.els||f.cats||[]).join("/"),f.trig&&f.trig.t+(f.trig.v?":"+f.trig.v:""),f.gate&&f.gate.n,f.area])).slice(0,300)+"\n      rest="+JSON.stringify(P&&P.unparsed)+" notes="+JSON.stringify(P&&P.notes)+" dmgX="+(M&&M.dmgX)+" rngX="+(M&&M.rngX)+" apply="+JSON.stringify(M&&M.apply)+" kit="+JSON.stringify(M&&M.kit)); } });

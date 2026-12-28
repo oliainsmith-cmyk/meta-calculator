@@ -506,6 +506,57 @@ const CASES=[
   ["no longer stuns",(P,M)=>has(P,"negated")&&!P.noStack.length],
   ["family tables",()=>{ const S=uqFamList("stun"), L=uqFamList("slow"); return ["Stun","Freeze","Paralyze","Timestop","Knockout"].every(n=>S.includes(n))&&!S.includes("Chaos")&&!S.includes("Slow")&&["Slow","Chaos","Cripple"].every(n=>L.includes(n))&&uqFamOf("Paralysis")==="stun"&&uqFamOf("Burn")==="dot"; }],
   ]; })(),
+ // v9 fxl) the Effect library: a text that names a library effect is read with its definition; redefinitions are flagged; families can be overridden
+ ...(()=>{ const HD="deal 100% of damage to all enemies in range and mark them with a [heavenly sigil] this mark then forces them to stop moving for 5s and take 40% of this units damage for each second in suspended motion\n[heavenly decree] cannot be stacked with another form of stun, including but not limited too [chaos], [freeze], [paralyse] or another assailant capable of applying [heavenly decree]";
+  const LIB={"heavenly decree":{name:"Heavenly Decree",def:HD,by:"Sung Jin-Woo"},"infinity":{name:"Infinity",def:"enemies in range are slowed by 30%",by:"Unlimited [Final]"},"doom":{name:"Doom",def:"enemies with doom take 2x damage every 4s",by:""},"gone":{name:"Gone",def:"stun enemies for 9s",by:"",del:1}};
+  const W=(fn,lib,fam)=>{ state.fxLib=lib||LIB; if(fam) state.fxFam=fam; _fxlV++; try{ return fn(); } finally{ delete state.fxLib; delete state.fxFam; _fxlV++; } };
+  const R=(t,un)=>{ const u={name:un||"Test unit"}, P=uqParse(t,u); return {P,M:uqModel(P,u)}; };
+  const lib=(P,n)=>(P.newFx||[]).some(e=>e.name===n&&e.lib);
+  return [
+  ["LIB applies [Heavenly Decree] every 10s",()=>W(()=>{ const {P,M}=R("applies [Heavenly Decree] every 10s"); return lib(P,"Heavenly Decree")&&P.newFx[0].vd.v==="counts as utility (stun) + DPS"&&M.kit.stun==="yes"&&M.pulses.some(p=>near(p.x,0.4)&&p.D===5)&&P.notes.some(n=>n.k==="libfx")&&!P.notes.some(n=>n.k==="neweff")&&P.unparsed.length===0; })],
+  ["LIB afflicts enemies with infinity (plain, lowercase)",()=>W(()=>{ const {P,M}=R("afflicts enemies with infinity"); return lib(P,"Infinity")&&M.kit.slow==="yes"; })],
+  ["LIB enemies marked by [Doom] take 20% more damage",()=>W(()=>{ const {P,M}=R("enemies marked by [Doom] take 20% more damage"); return lib(P,"Doom")&&M.kit.vulnerable==="yes"&&M.pulses.some(p=>p.x===2&&p.T===4); })],
+  ["LIB inflicted with dooms (plural)",()=>W(()=>{ const {P}=R("on hit, enemies are inflicted with dooms"); return lib(P,"Doom"); })],
+  ["LIB [Infinity]'s slow (possessive)",()=>W(()=>{ const {P}=R("applies [Infinity]'s slow to enemies"); return lib(P,"Infinity"); })],
+  ["LIB brands enemies with the [Doom] sigil",()=>W(()=>{ const {P,M}=R("brands enemies with the [Doom] sigil"); return lib(P,"Doom")&&M.pulses.length===1&&P.unparsed.length===0; })],
+  ["LIB marks enemies with [Heavenly Decree] (an application, not a mark's name)",()=>W(()=>{ const {P,M}=R("marks all enemies in range with [Heavenly Decree]"); return lib(P,"Heavenly Decree")&&M.kit.stun==="yes"&&!P.notes.some(n=>n.k==="mark"&&n.v==="Heavenly Decree"); })],
+  ["LIB nested: a library definition naming another library effect",()=>W(()=>{ const L=Object.assign({},LIB,{"ruin":{name:"Ruin",def:"applies [Doom] to enemies in range",by:""}}); const {P}=R("applies [Ruin]"); return lib(P,"Ruin")&&lib(P,"Doom"); },Object.assign({},LIB,{"ruin":{name:"Ruin",def:"applies [Doom] to enemies in range",by:""}}))],
+  // negatives: not uses
+  ["LIB NO: named only in a doesn't-stack sentence",()=>W(()=>{ const {P,M}=R("Slows enemies by 20%. [Frost] cannot stack with [Heavenly Decree]"); return !(P.newFx||[]).length&&!M.kit.stun&&P.noStack.length===1&&P.noStack[0].with.join()==="Heavenly Decree"; })],
+  ["LIB NO: Doomsday is not [Doom]",()=>W(()=>{ const {P}=R("deals 2x damage on doomsday waves"); return !(P.newFx||[]).length; })],
+  ["LIB NO: a deleted effect is not read",()=>W(()=>{ const {P,M}=R("applies [Gone]"); return !(P.newFx||[]).length&&!M.kit.stun; })],
+  ["LIB NO: wiki text (game data) is never changed",()=>W(()=>{ const {P}=R("Doom Bringer · Passive · applies [Doom] on hit"); return !(P.newFx||[]).length; })],
+  ["LIB NO: empty library = the same reading as before",()=>{ const a=JSON.stringify(R("applies [Heavenly Decree] every 10s").P.fx); return W(()=>true)&&a===JSON.stringify(R("applies [Heavenly Decree] every 10s").P.fx)&&!R("applies [Heavenly Decree] every 10s").P.newFx.length; }],
+  // the unit that wrote it / same text: no flag; a different text: "redefines"; keepLib: the library's definition is read instead
+  ["LIB same definition by its writer: not a redefinition",()=>W(()=>{ const {P}=R("New effect: Heavenly decree\n"+HD,"Sung Jin-Woo"); return P.newFx[0]&&!P.newFx[0].redef&&!P.newFx[0].lib&&P.notes.some(n=>n.k==="neweff"); })],
+  ["LIB redefinition flagged",()=>W(()=>{ const {P,M}=R("New effect: [Heavenly Decree]\nstun enemies for 2s","Other"); return P.newFx[0].redef&&!P.newFx[0].redef.kept&&P.notes.some(n=>n.k==="redef")&&!M.pulses.length&&/Redefines/.test(uqUnderstoodHTML(P,{model:M})); })],
+  ["LIB redefinition: the library wins for this unit",()=>W(()=>{ const {P,M}=R("New effect: [Heavenly Decree]\nstun enemies for 2s","Other"); return P.newFx[0].redef.kept&&M.pulses.some(p=>near(p.x,0.4)&&p.D===5); },Object.assign({},LIB,{"heavenly decree":Object.assign({},LIB["heavenly decree"],{keepLib:["Other"]})}))],
+  // families: an admin's override (Chaos counted as a stun); default = the game data
+  ["FAM Chaos as stun (override)",()=>W(()=>uqFamOf("Chaos")==="stun"&&uqFamList("stun").includes("Chaos")&&!uqFamList("slow").includes("Chaos"),{}, {Chaos:"stun"})],
+  ["FAM default unchanged",()=>uqFamOf("Chaos")!=="stun"&&!uqFamList("stun").includes("Chaos")&&uqFamList("slow").includes("Chaos")],
+  ["FAM a library effect's family (stored / overridden)",()=>W(()=>uqFamOf("Infinity")==="slow"&&uqFamOf("Doom")==="dot",{"infinity":{name:"Infinity",def:"x",vd:{fam:"slow"}},"doom":{name:"Doom",def:"x",fam:"dot",vd:{fam:"debuff"}}})],
+  // v9 literary: definitions written as bullet lists, labelled lines, holders named in more ways
+  ["New effect: [Seal]\n• slows enemies by 20%\n• lasts 5s",(P,M)=>P.newFx[0].vd.like==="Slow"&&has(P,"cc",f=>f.k==="slow"&&f.dur===5)&&full(P)],
+  ["New effect: [Seal]\n- Effect: slows enemies by 20%\n- Duration: 5s\n- Type: Slow\n- Stackable: No",(P,M)=>has(P,"cc",f=>f.k==="slow"&&f.dur===5)&&P.noStack.length===1&&P.noStack[0].x==="Seal"&&P.noStack[0].self&&full(P)],
+  ["New effect: [Seal]\n1. enemies are slowed by 20%\n2. enemies with seal take 2x damage every 4s",(P,M)=>P.newFx[0].vd.v==="counts as utility (slow) + DPS"&&M.pulses.length===1&&full(P)],
+  ["New effect: [Doom]\nenemies bearing the doom sigil take 2x damage every 3s",(P,M)=>P.newFx[0].vd.v==="counts as DPS"&&M.pulses[0].T===3&&full(P)],
+  ["New effect: [Seal]\nenemies suffering from seals are slowed by 20%",(P,M)=>P.newFx[0].vd.like==="Slow"&&full(P)],
+  ["New effect: [Seal]\nenemies under the effect of seal are slowed by 20%",(P,M)=>P.newFx[0].vd.like==="Slow"&&!has(P,"cc",f=>(f.cond||[]).length)&&full(P)],
+  ["New effect: [Seal]\n[Seal]'s victims are slowed by 20%",(P,M)=>P.newFx[0].vd.like==="Slow"&&!has(P,"selfstatus")&&full(P)],
+  ["New effect: [Seal]\nholders of the seal mark are slowed by 20%",(P,M)=>P.newFx[0].vd.like==="Slow"&&full(P)],
+  ["New effect: [Seal]\nwhile under [Seal], enemies are slowed by 20%",(P,M)=>P.newFx[0].vd.like==="Slow"&&full(P)],
+  ["- New effect: [Seal]\n  - enemies are slowed by 20%\n  - enemies with seal take 1x damage every 2s",(P,M)=>P.newFx[0]&&P.newFx[0].vd.v==="counts as utility (slow) + DPS"&&full(P)],
+  // and on game effects (applications / holders)
+  ["enemies bearing the [Burn] mark take 2x damage",(P,M)=>has(P,"vuln",f=>f.cond.some(c=>c.t==="status"&&c.name==="Burn"))&&full(P)],
+  ["enemies stricken by [Bleed] take 20% more damage",(P,M)=>has(P,"vuln",f=>f.cond.some(c=>c.t==="status"&&c.name==="Bleed"))&&full(P)],
+  ["brands enemies with [Burn]",(P,M)=>M.apply.includes("Burn")&&full(P)],
+  ["places the [Burn] sigil on enemies in range",(P,M)=>M.apply.includes("Burn")&&full(P)],
+  ["puts enemies under [Fear]",(P,M)=>M.kit.fear==="yes"&&full(P)],
+  ["leaves enemies suffering from [Bleed]",(P,M)=>M.apply.includes("Bleed")&&full(P)],
+  // negatives: the old readings stay
+  ["marks enemies with [Burn]",(P,M)=>has(P,"mark")&&!M.apply.includes("Burn")], // a mark condition, as before
+  ["New effect: +20% damage",(P,M)=>!(P.newFx||[]).length&&near(M.dmgX,1.2)],
+  ]; })(),
 ];
 let fail=0; CASES.forEach(([t,chk])=>{ let ok=false, P, M; try{ P=uqParse(t,U); M=uqModel(P,U); ok=!!chk(P,M); }catch(e){ console.log("  CRASH "+t+": "+e.message); }
  if(!ok){ fail++; console.log("FAIL  "+t+"\n      fx="+JSON.stringify((P&&P.fx||[]).map(f=>[f.t,f.x,f.pct,f.name||f.k||f.stat,f.trig&&f.trig.t])).slice(0,240)+" rest="+JSON.stringify(P&&P.unparsed)+"\n      M="+JSON.stringify(M&&{p:M.pulses,dmgX:M.dmgX,spaX:M.spaX,kit:M.kit,feat:M.feat,rm:M.remove,add:M.addPass}).slice(0,300)); } });
