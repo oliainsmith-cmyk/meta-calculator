@@ -470,6 +470,42 @@ const CASES=[
   ["Ability · Passive · Every 1 second deal 2x damage to enemies in range. Manual: Buff ATK by 3x for 60 seconds [200s CD]",(P,M)=>has(P,"dmg",f=>f.trig.t==="every"&&f.cd==null)&&has(P,"self",f=>f.trig.t==="manual"&&f.cd===200)],
   ["Ability · Passive · Four forms. At upgrades 5 and 10 it evolves to the next form (I: after 120s; II: needs 1B damage dealt). Second form: deal 2x damage",(P,M)=>has(P,"form",f=>f.step==="stage"&&f.i===1&&f.fg.k==="time"&&f.fg.T===120)&&has(P,"form",f=>f.step==="stage"&&f.i===2&&f.fg.k==="dmg"&&f.fg.v==="1B")&&has(P,"form",f=>f.step==="gate"&&f.upg.join()==="5,10")],
   ]; })(),
+ // v8.6 A) "New effect: [X]" + its definition beneath: a new status (not a title / unknown word), a verdict (utility / DPS / both), the closest game effect
+ ...(()=>{ const NE1="[LR++]\nGojo Rework\nNew Effect: [Infinity]\nWhen within unlimiteds range enemies are afflicted with [Infinity]\nenemies afflicted with infinity slow down the closer they are to the units original position\n[Infinity] cannot be stacked with [slowness]";
+  const NE2="[Heavenly Decree]\nNew effect: Heavenly decree\ndeal 100% of damage to all enemies in range and mark them with a [heavenly sigil] this mark then forces them to stop moving for 5s and take 40% of this units damage for each second in suspended motion\n[heavenly decree] cannot be stacked with another form of stun, including but not limited too [chaos], [freeze], [paralyse] or another assailant capable of applying [heavenly decree]";
+  const GJ={name:"Unlimited [Final]"}, G=t=>{ const P=uqParse(t,GJ), M=uqModel(P,GJ); return {P,M,h:uqUnderstoodHTML(P,{model:M}).replace(/<[^>]+>/g,"")}; };
+  const noLoss=(P,M)=>!P.fx.some(f=>f.t==="losepass"||f.t==="negated")&&!M.remove.length&&!M.roles.some(r=>/^(?:Loses|No longer)/.test(r));
+  const ne=(P,n,v)=>(P.newFx||[]).some(e=>e.name===n&&(!v||e.vd.v===v));
+  return [
+  [NE1,()=>{ const {P,M,h}=G(NE1); return ne(P,"Infinity","counts as utility (slow)")&&P.newFx[0].vd.like==="Slow"&&P.unparsed.length===0&&M.kit.slow==="yes"&&noLoss(P,M)&&!M.apply.includes("Infinity")&&/New effect \[Infinity\]: counts as utility \(slow\) — works like \[Slow\]/.test(h)&&/on enemies in range/.test(h)&&P.notes.some(n=>n.k==="self"&&/unlimiteds/.test(n.v))&&P.notes.some(n=>n.k==="scale"&&/closer/.test(n.v))&&!P.notes.some(n=>n.k==="title"&&n.v==="Infinity"); }], // the unit's name used possessively = its range; a proximity-scaled slow
+  [NE1,()=>{ const {P,h}=G(NE1); const n=P.noStack[0]; return P.noStack.length===1&&n.x==="Infinity"&&n.with.join()==="Slow"&&/Doesn't stack \[Infinity\] is slow-type like \[Slow\], so it can't overlap \[Slow\]/.test(h)&&/Nothing is removed from this unit/.test(h); }],
+  [NE2,(P,M)=>ne(P,"Heavenly Decree","counts as utility (stun) + DPS")&&P.newFx[0].vd.dpsReal&&P.newFx[0].vd.like==="Stun"&&(P.newFx[0].marks||[]).includes("Heavenly Sigil")&&P.unparsed.length===0&&M.kit.stun==="yes"&&noLoss(P,M)],
+  [NE2,(P,M)=>M.pulses.length===1&&near(M.pulses[0].x,0.4)&&M.pulses[0].T===1&&M.pulses[0].D===5&&!M.pulses.some(p=>p.x===1)&&has(P,"dmg",f=>f.x===1&&f.tgt==="range")&&has(P,"cc",f=>f.k==="stun"&&f.dur===5)], // the 100% hit is a hit (not a 1x DOT); 0.4x per second while stopped (5s)
+  [NE2,(P,M)=>{ const n=P.noStack[0]; const h=uqUnderstoodHTML(P,{model:M}).replace(/<[^>]+>/g,""); return P.noStack.length===1&&n.x==="Heavenly Decree"&&n.fam.join()==="stun"&&n.ex.join()==="Chaos,Freeze,Paralyze"&&n.self&&/won't land on an enemy already under any stun-type effect/.test(h)&&/\[Stun\]/.test(h)&&/\[Timestop\]/.test(h)&&/two units' \[Heavenly Decree\] don't stack/.test(h)&&/DPS: 0\.4x ATK every 1s for 5s \(2x total/.test(h); }],
+  ["new effect: heavenly decree\nforces enemies to stop moving for 3s",(P,M)=>ne(P,"Heavenly Decree","counts as utility (stun)")&&M.kit.stun==="yes"&&full(P)], // lowercase, no brackets
+  ["New effect — Frostmark: enemies are slowed by 30% for 5s",(P,M)=>ne(P,"Frostmark","counts as utility (slow)")&&M.kit.slow==="yes"&&full(P)],
+  ["introduces a new status Frostmark which slows enemies by 30%",(P,M)=>ne(P,"Frostmark","counts as utility (slow)")&&M.kit.slow==="yes"&&full(P)],
+  ["Introduces [Doom]. Enemies with [Doom] take 3x damage every 5s",(P,M)=>ne(P,"Doom","counts as DPS")&&P.newFx[0].vd.dpsReal&&M.pulses.length===1&&full(P)],
+  ["New status: [Seal]\nenemies afflicted with seal cannot move for 3s\n[Seal] won't stack with itself from other units",(P,M)=>ne(P,"Seal","counts as utility (stun)")&&M.kit.stun==="yes"&&P.noStack.length===1&&P.noStack[0].self&&noLoss(P,M)&&full(P)],
+  ["New effects:\n[Infinity]:\nenemies are slowed by 20%",(P,M)=>ne(P,"Infinity","counts as utility (slow)")&&full(P)], // the name on the next line
+  ["New effect: [Infinity]\nenemies with infinity are slowed by 25%\n\nEvery 5s deal 2x damage to all enemies in range",(P,M)=>ne(P,"Infinity","counts as utility (slow)")&&M.pulses.length===1&&M.pulses[0].x===2], // a blank line ends the definition
+  ["New effect: +20% damage",(P,M)=>!(P.newFx||[]).length&&near(M.dmgX,1.2)], // not a name: a plain effect after a heading
+  ["New Effect: Stun enemies for 3s",(P,M)=>!(P.newFx||[]).length&&M.kit.stun==="yes"],
+  // v8.6 B) non-stacking: a limit on the target (no overlap / no double application), never a loss
+  ["slows enemies by 30%, does not stack with other slows",(P,M)=>P.noStack.length===1&&P.noStack[0].fam.join()==="slow"&&M.kit.slow==="yes"&&noLoss(P,M)&&full(P)],
+  ["Stun all enemies for 3s. Doesn't stack with other stuns",(P,M)=>P.noStack.length===1&&P.noStack[0].fam.join()==="stun"&&M.kit.stun==="yes"&&noLoss(P,M)&&full(P)],
+  ["[Infinity] cannot be stacked with [Chaos]",(P,M)=>P.noStack.length===1&&P.noStack[0].with.join()==="Chaos"&&noLoss(P,M)&&!M.apply.includes("Chaos")],
+  ["[Burn] can't stack with [Bleed]",(P,M)=>P.noStack[0]&&P.noStack[0].x==="Burn"&&P.noStack[0].with.join()==="Bleed"&&noLoss(P,M)&&!M.apply.length],
+  ["it doesn't stack with another form of stun, including but not limited to [Freeze]",(P,M)=>P.noStack[0]&&P.noStack[0].fam.join()==="stun"&&P.noStack[0].ex.join()==="Freeze"&&noLoss(P,M)&&!M.kit.stun],
+  ["Burn is unstackable",(P,M)=>P.noStack[0]&&P.noStack[0].x==="Burn"&&P.noStack[0].bare&&noLoss(P,M)],
+  ["applies [Burn], does not stack with itself",(P,M)=>P.noStack[0]&&P.noStack[0].x==="Burn"&&M.addPass.includes("Burn")&&noLoss(P,M)&&full(P)],
+  ["Applies [Slow] [Not Stackable]",(P,M)=>!P.noStack.length&&M.kit.slow==="yes"], // the wiki's meta tag stays as it was
+  ["slows enemies by 20%, stacks with [Slow]",(P,M)=>!P.noStack.length&&P.notes.some(n=>n.k==="stack")],
+  // negatives: a real loss still reads as a loss
+  ["loses [Chaos]",(P,M)=>has(P,"losepass",f=>f.name==="Chaos")&&M.remove.includes("Chaos")&&!P.noStack.length],
+  ["no longer stuns",(P,M)=>has(P,"negated")&&!P.noStack.length],
+  ["family tables",()=>{ const S=uqFamList("stun"), L=uqFamList("slow"); return ["Stun","Freeze","Paralyze","Timestop","Knockout"].every(n=>S.includes(n))&&!S.includes("Chaos")&&!S.includes("Slow")&&["Slow","Chaos","Cripple"].every(n=>L.includes(n))&&uqFamOf("Paralysis")==="stun"&&uqFamOf("Burn")==="dot"; }],
+  ]; })(),
 ];
 let fail=0; CASES.forEach(([t,chk])=>{ let ok=false, P, M; try{ P=uqParse(t,U); M=uqModel(P,U); ok=!!chk(P,M); }catch(e){ console.log("  CRASH "+t+": "+e.message); }
  if(!ok){ fail++; console.log("FAIL  "+t+"\n      fx="+JSON.stringify((P&&P.fx||[]).map(f=>[f.t,f.x,f.pct,f.name||f.k||f.stat,f.trig&&f.trig.t])).slice(0,240)+" rest="+JSON.stringify(P&&P.unparsed)+"\n      M="+JSON.stringify(M&&{p:M.pulses,dmgX:M.dmgX,spaX:M.spaX,kit:M.kit,feat:M.feat,rm:M.remove,add:M.addPass}).slice(0,300)); } });

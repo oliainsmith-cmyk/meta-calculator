@@ -11673,7 +11673,104 @@ function uqSelfAliases(unit){ const nm=unit&&unit.name||""; if(!nm) return null;
  base.split(/\s+/).forEach(w=>{ const k=key(w); if(k.length>=3) baseW.add(k); });
  const multi=/\s/.test(base)&&!UQ_NAME_STOP.has(key(base));
  const o={full,strict,words,base,baseKey:key(base),multi,baseW}; _uqSelfA.set(nm,o); return o; }
-function uqAbstract(text,unit){ const notes=[], note=(k,v)=>{ v=String(v||"").replace(/\s+/g," ").trim(); if(v&&!notes.some(n=>n.k===k&&n.v===v)) notes.push({k,v}); };
+/* ===== v8.6 NEW EFFECTS + NON-STACKING (uqNewFxScan / uqNoStackScan / uqFamOf) =====
+ "New effect: [Infinity]" (also "New status: X", "New effect — X: ...", "Introduces [X] which ...", any case, brackets or not): X is a status this ability invents;
+ the lines beneath (until a blank line or the next head) are its definition. Mentions of X anywhere are written "[X]" (so they read as that effect, not as the unit or
+ an existing passive); inside the definition "enemies afflicted with X ..." / "[X]: ..." / "[X] slows ..." describe what X does to whoever holds it.
+ uqParse reads the definition again on its own (P.newFx[i].sub) for the verdict: utility (slow / stun / ...), DPS (a hit, a DOT) or both, and the closest game effect.
+ "[X] cannot be stacked with [Y]" / "doesn't stack with another form of stun, including but not limited to [A], [B] or another assailant capable of applying [X]" /
+ "won't stack with itself from other units" / "does not stack with other slows": a restriction on the TARGET (X does not land / overlap on an enemy already under Y,
+ and two units' X do not double up). Nothing is removed from the unit. Read into P.noStack (a "Doesn't stack" row); the sentence is taken out of the text. */
+const UQ_FAM_L={stun:"stun",slow:"slow",displace:"displacement",dot:"damage-over-time",debuff:"debuff",cc:"crowd-control"};
+function uqFamOf(n){ if(!n) return null; const c=UQ_CC_STATUS[n]; if(c==="stun"||c==="freeze"||c==="timestop") return "stun"; if(c==="slow") return "slow"; if(c==="knockback") return "displace";
+ if(/^(?:timestop|sleep|knockout)$/i.test(n)) return "stun"; let q=null; try{ q=peRule(peCanon(n)||n)||PASSIVE_DEFAULTS[n]||null; }catch(e){} if(!q) return null; const d=String(q.desc||"");
+ if(/\bstops?\s+enem/i.test(d)) return "stun"; if(/decreases?\s+enemy\s+spd|\[?slowness\]?/i.test(d)) return "slow"; if(/\b(?:pulls?|knocks?|reverses?)\s+enemy\b/i.test(d)) return "displace";
+ if(q.model==="dot") return "dot"; if(q.model==="vuln") return "debuff"; return null; }
+function uqFamList(fam){ const S=new Set(); let N=[]; try{ N=Object.keys(Object.assign({},PASSIVE_DEFAULTS,(typeof state!=="undefined"&&state.passRules)||{})); }catch(e){}
+ N.concat(Object.keys(UQ_CC_STATUS),["Timestop"]).forEach(n=>{ const f=uqFamOf(n); if(f===fam||(fam==="cc"&&/^(?:stun|slow|displace)$/.test(f||""))) S.add(n); });
+ if(fam==="slow") N.forEach(n=>{ const q=PASSIVE_DEFAULTS[n]; if(q&&/decreases?\s+enemy\s+spd|\[slowness\]/i.test(q.desc||"")) S.add(n); }); // Freeze / Chaos / Drown also slow
+ return [...S]; }
+function uqFamWord(w){ w=String(w||"").toLowerCase(); return /^(?:stun|stuns|stunning|stopp?|stops|stopping|freez|freeze|freezes|freezing|immobili|paraly|timestop|time\s*stop)/.test(w)?"stun":/^slow/.test(w)?"slow":/^(?:cc|crowd)/.test(w)?"cc":/^(?:knock|push|pull|displac)/.test(w)?"displace":/^(?:dot|burn|bleed|poison|damage\s+over)/.test(w)?"dot":/^(?:debuff|vuln)/.test(w)?"debuff":null; }
+function uqReEsc(x){ return String(x).replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/\s+/g,"\\s+"); }
+function uqTitleCase(x){ x=String(x||"").replace(/\s+/g," ").trim(); return /[A-Z]/.test(x.slice(1))?x.charAt(0).toUpperCase()+x.slice(1):x.split(" ").map(w=>/^(?:of|the|and|in|on|a|an)$/i.test(w)?w.toLowerCase():w.charAt(0).toUpperCase()+w.slice(1)).join(" ").replace(/^./,c=>c.toUpperCase()); }
+const UQ_NE_HEAD=/^\s*(?:[-*•▪►➤→>]+\s*)?(?:(?:an?\s+)?new\s+(?:status\s+effects?|status(?:es)?|effects?|debuffs?|marks?|conditions?|ailments?|mechanics?)|introduc(?:es|ing|e)(?:\s+(?:an?\s+|the\s+)?(?:new\s+)?(?:status\s+effect|status|effect|debuff|mark|condition|ailment|mechanic))?)(?:\s+(?:called|named))?\s*(?:[:\-–—]+\s*|\s+|$)(.*)$/i;
+const UQ_NE_BAD=/^(?:deal|deals|apply|applies|gain|gains|get|gets|increase|increases|reduce|reduces|buff|buffs|on|when|every|all|enemies|enemy|units?|allies|this|it|the|for|to|and|or|if|with|upgrade|upg|lvl|level|manual|passive|ability|unique|summon|summons|heal|stun|slow|now|also|\+|-)$/i;
+function uqNeName(rest,lines,li){ let m, name="", def="";
+ if((m=rest.match(/^\[([^\[\]]{1,40})\]\s*(?:[:\-–—]+\s*|,?\s*(?:which|that|where|whereby)\s+|[,.]\s*|\s+|$)([\s\S]*)$/i))){ name=m[1]; def=m[2]; }
+ else if((m=rest.match(/^([A-Za-z][A-Za-z'’ ]{0,38}?)\s*(?:[:\-–—.]+\s*([\s\S]*)|,?\s+(?:which|that|where|whereby)\s+([\s\S]*)|$)/))){ name=m[1]; def=m[2]||m[3]||""; }
+ else if(!rest.trim()){ let j=li+1; while(j<lines.length&&!lines[j].trim()) j++; const nx=(lines[j]||"").trim(); const m2=nx.match(/^\[([^\[\]]{1,40})\]\s*:?\s*$/)||nx.match(/^([A-Za-z][A-Za-z'’ ]{0,30}?)\s*:\s*$/); if(m2) return {name:m2[1].trim(),def:"",eat:j}; return null; }
+ name=String(name||"").trim(); if(!name||/\d|%/.test(name)) return null; const W=name.split(/\s+/); if(W.length>4||UQ_NE_BAD.test(W[0])) return null; return {name,def:def.trim()}; }
+function uqNewFxScan(s,opt){ opt=opt||{}; const lines=s.split("\n"), ne=[], notes=[]; let cur=null, gap=false;
+ const isHead=L=>/^\s*(?:changes?|buffs?|nerfs?|manual|passive|ability|abilities|upgrades?|lvl\s*\d|level\s*\d|upg\s*\d|stats?)\b[^.]{0,30}:?\s*$/i.test(L)||/^\s*\[[^\[\]]{1,50}\]\s*:?\s*$/.test(L);
+ for(let i=0;i<lines.length;i++){ const L=lines[i]; let m=!opt.sub&&L.match(UQ_NE_HEAD), h=m&&uqNeName(m[1],lines,i);
+  if(h){ const name=uqTitleCase(h.name); cur={name,def:[],li:[]}; ne.push(cur); gap=false; lines[i]=h.def; if(h.def){ cur.def.push(h.def); cur.li.push(i); } if(h.eat){ for(let k=i+1;k<=h.eat;k++) lines[k]=""; i=h.eat; } continue; }
+  if(!cur) continue; if(!L.trim()){ if(cur.def.length) gap=true; continue; } if(gap||isHead(L)){ cur=null; continue; } cur.def.push(L); cur.li.push(i); }
+ if(opt.sub&&opt.ne) opt.ne.forEach(n=>ne.push({name:n,def:lines.slice(),li:lines.map((x,i)=>i),sub:1}));
+ return {lines,ne}; }
+// the sentence-level "doesn't stack" reader: returns {x,fam,ex,with,self,src} or null
+const UQ_NS_V="(?:cannot|can\\s*not|can['’]?t|cant|doesn['’]?t|does\\s+not|doesnt|won['’]?t|will\\s+not|wont|do\\s+not|don['’]?t|dont|is\\s+not\\s+able\\s+to|are\\s+not\\s+able\\s+to|may\\s+not|must\\s+not|never)\\s+(?:be\\s+)?(?:stack(?:ed)?|overlap(?:ped)?|combined?)|is\\s*(?:not|n['’]?t|un)\\s*stackable|(?:not|non)\\s*-?\\s*stackable|unstackable";
+function uqNoStackRead(subj,rest,names){ const ns={x:null,fam:[],ex:[],with:[],self:false,src:(subj+" … "+rest).trim()}; let r=" "+String(rest||"")+" ";
+ const nmOf=t=>{ const k=uqUnwrap(String(t||"")).trim(); if(!k) return null; const n=(names||[]).find(n=>n.toLowerCase()===k.toLowerCase()); if(n) return {n,neu:1}; const st=uqStatusNameF(k)||uqStatusNameF(k.replace(/s$/,"")); return st?{n:st}:null; };
+ { const sb=String(subj||"").trim().replace(/^(?:and|but|also|however,?|note:?)\s+/i,""), q=nmOf(sb.replace(/^(?:the\s+)?/i,"").replace(/\s+(?:effect|status|debuff|mark)$/i,"")); if(q) ns.x=q.n; }
+ // a second unit applying the same effect: "another assailant capable of applying [X]", "itself from other units", "other units' [X]"
+ r=r.replace(/,?\s*(?:or|and|nor)?\s*(?:with\s+)?(?:an?\s+|any\s+)?(?:another|other|a\s+second|second|multiple|several|different)\s+(?:assailants?|units?|towers?|allies|ally|casters?|attackers?|sources?|users?|copies|instances?)(?:['’]s?)?\s*(?:(?:that\s+(?:is\s+|are\s+)?|who\s+(?:is\s+|are\s+)?|which\s+(?:is\s+|are\s+)?)?(?:capable\s+of|able\s+to|can)?\s*(?:appl(?:ying|ies|y)|inflict(?:ing|s)?|giv(?:ing|e))\s*)?(?:(?:the\s+)?(?:same\s+)?(?:\[[^\[\]]+\]|effect|status|mark|debuff|it))?/gi,a=>{ ns.self=true; return " "; });
+ r=r.replace(/^\s*itself\s*$/i,()=>{ ns.self=true; ns.bare=1; return " "; });
+ r=r.replace(/\b(?:it|itself)\s*(?:from|applied\s+by|by)\s+(?:other|another|multiple|different)\s+(?:units?|towers?|sources?|allies)\b|\bitself\b|\bcopies\s+of\s+(?:itself|it)\b|\bthe\s+same\s+(?:effect|status|mark|debuff)\b/gi,()=>{ ns.self=true; return " "; });
+ // a family: "another form of stun", "other slows", "any stun-type effect", "other forms of crowd control"
+ const famW="(stun|stuns|freeze|freezes|slow|slows|slowness|crowd\\s+control|cc|knockback|displacement|dot|dots|debuff|debuffs|stop|immobili[sz]e)";
+ r=r.replace(new RegExp(`\\b(?:an?\\s+|any\\s+|all\\s+)?(?:other|another|any|all|different)\\s+(?:forms?|types?|kinds?|sorts?|sources?)\\s+of\\s+${famW}\\b|\\b(?:other|any|all|another)\\s+${famW}(?:[\\s-]+(?:type|like|based))?(?:\\s+(?:effects?|statuses|status|debuffs?|passives?))?\\b|\\b${famW}[\\s-]+(?:type|like|based)\\s+(?:effects?|statuses|debuffs?|passives?)\\b`,"gi"),(a,f1,f2,f3)=>{ const f=uqFamWord(f1||f2||f3); if(f&&!ns.fam.includes(f)) ns.fam.push(f); return " "; });
+ // examples of that family: "including but not limited to(o) [A], [B]", "such as", "e.g.", "like"
+ let exS=""; r=r.replace(/,?\s*\b(?:including(?:\s*,?\s*but\s+not\s+limited\s+t(?:o|oo))?|incl\.?|such\s+as|e\.?\s?g\.?,?|for\s+example|for\s+instance|like|i\.?e\.?,?)\s*:?\s*((?:\s*(?:,|\/|&|\band\b|\bor\b)?\s*(?:\[[^\[\]]+\]|[A-Za-z]+(?:\s+II)?))+)/gi,(a,x)=>{ exS+=" "+x; return " "; });
+ const pick=(str,into)=>{ const B=uqBrackets(str); B.forEach(g=>{ const q=nmOf(g.inner); if(q&&!into.includes(q.n)) into.push(q.n); }); str.replace(/\[[^\[\]]*\]/g," ").split(/\s*(?:,|\/|&|\band\b|\bor\b|\s)\s*/).forEach(w=>{ if(w.length<4) return; const q=nmOf(w); if(q&&!into.includes(q.n)) into.push(q.n); }); };
+ pick(exS,ns.ex); pick(r,ns.with); ns.with=ns.with.filter(n=>!ns.ex.includes(n)&&n!==ns.x);
+ if(ns.x&&(ns.with.includes(ns.x)||ns.ex.includes(ns.x))){ ns.with=ns.with.filter(n=>n!==ns.x); ns.ex=ns.ex.filter(n=>n!==ns.x); ns.self=true; }
+ const left=r.replace(/\[[^\[\]]*\]/g," ").replace(/\b(?:with|alongside|on\s+top\s+of|together|each\s+other|one\s+another|on\s+(?:the\s+)?same\s+(?:enemy|target)|an?|the|any|other|effects?|status(?:es)?|or|and|nor|of|either|enemies|enemy|targets?|already|affected|by|under|that|has|have|it|them|is|are|at\s+once|at\s+the\s+same\s+time|simultaneously)\b/gi," ").replace(/[,.;:!()\-–—'’]/g," ").trim();
+ if(!ns.fam.length&&!ns.ex.length&&!ns.with.length&&!ns.self) return null;
+ ns.left=left.split(/\s+/).filter(w=>w&&!nmOf(w)).filter(w=>!/^(?:limited|too|to|but|not|including|form|forms|type|kind|capable|applying|another|assailant)$/i.test(w));
+ return ns; }
+function uqNoStackScan(s,names){ const out=[]; const V=new RegExp(`(^|[.;!\\n]\\s*|,\\s*(?:but\\s+|and\\s+|though\\s+)?|\\s-\\s|\\(\\s*)([^.;!\\n,(]{0,60}?)\\s*\\b(${UQ_NS_V})\\b\\s*(?:with|alongside|on\\s+top\\s+of|together\\s+with|onto|over)?([^.;!\\n)]*)\\)?`,"gi");
+ s=s.replace(V,(a,pre,subj,v,rest,off,all)=>{ if(/\[\s*$/.test(subj)||/^\s*\[\s*(?:not\s+stackable|unstackable|non-?stackable)\s*\]/i.test(a)) return a; // the wiki's "[Not Stackable]" meta stays
+  let sb=subj, m2=sb.match(/^(.*?)\s+and\s+(\[[^\[\]]+\]|[A-Za-z][\w ]{0,20})\s*$/i), extra=""; if(m2){ sb=m2[1]; extra=m2[2]; }
+  const back=()=>{ const B=String(all).slice(Math.max(0,off-120),off+pre.length), G=uqBrackets(B); for(let i=G.length-1;i>=0;i--){ const k=uqUnwrap(G[i].inner).trim(), n=(names||[]).find(x=>x.toLowerCase()===k.toLowerCase())||uqStatusNameF(k); if(n) return n; }
+   const W=B.replace(/\[[^\[\]]*\]/g," ").split(/[^A-Za-z]+/).reverse(); for(const w of W){ if(w.length<4) continue; const n=uqStatusNameF(w); if(n&&n!=="-") return n; } return null; };
+  const bare=!extra&&!/\S/.test(rest.replace(/^\s*(?:at\s+all|anymore|either)\b/i,"")); let ns;
+  if(bare){ if(!/^(?:unstackable|not\s*-?\s*stackable|non\s*-?\s*stackable|is\s*(?:not|n['’]?t|un)\s*stackable)$/i.test(v.trim())&&!/stack/i.test(v)) return a; ns={x:null,fam:[],ex:[],with:[],self:true,bare:1,src:a.trim()}; const q=uqUnwrap(sb.trim().replace(/^(?:the|and|but|also)\s+/i,"").replace(/\s+(?:effect|status|debuff|mark|itself)$/i,"")); ns.x=(names||[]).find(x=>x.toLowerCase()===q.toLowerCase())||uqStatusNameF(q)||null; if(!ns.x&&/^(?:it|this(?:\s+effect)?|which|that)?$/i.test(q)) ns.x=back(); if(!ns.x) return a; }
+  else { ns=uqNoStackRead(sb,(extra?extra+" ":"")+rest,names); if(!ns) return a; if(!ns.x&&/\S/.test(sb)&&!/^(?:it|this|this\s+(?:effect|status|mark|debuff|slow|stun)|they|which|that|the\s+effect)$/i.test(sb.trim())) ns.pre=uqUnwrap(sb.trim().replace(/^(?:the|and|but|also)\s+/i,"")); if(!ns.x&&!ns.pre&&(ns.self||ns.with.length)&&!ns.fam.length) ns.x=back(); }
+  out.push(ns); return pre&&/\n/.test(pre)?"\n":pre&&/[.;!]/.test(pre)?pre:pre&&/^,/.test(pre)?". ":" "; });
+ return {s,ns:out}; }
+// the verdict for one new effect, from the parse of its definition on its own (sub) and its model (SM)
+function uqNewFxVerdict(ne,sub,SM,P){ const fx=(sub&&sub.fx)||[], ut=[], dps=[], what=[];
+ fx.forEach(f=>{ const k=f.t==="cc"?({stun:"stun",freeze:"stun",timestop:"stun",block:"stun",slow:"slow",knockback:"displace",pull:"displace",displace:"displace",rewind:"displace"})[f.k]||"cc":f.t==="vuln"||f.t==="weaken"?"debuff":f.t==="status"&&(ne.names||[ne.name]).indexOf(f.name)<0?uqFamOf(f.name)||"debuff":null;
+  if(k==="dot") return; if(k&&!ut.includes(k)) ut.push(k); });
+ (SM&&SM.pulses||[]).forEach(p=>{ if(p.x>0) dps.push(+p.x.toFixed(2)+"x ATK every "+p.T+"s"+(p.D>0?" for "+p.D+"s ("+(+(p.x*p.D/p.T).toFixed(2))+"x total per application, a DOT: added to DPS)":" (added to DPS)")); });
+ fx.forEach(f=>{ if(f.t!=="dmg"||(SM&&SM.pulses||[]).some(p=>Math.abs(p.x-(f.x||0))<1e-9&&p.T===(f.trig||{}).T)) return; const tg=f.tgt==="range"||f.tgt==="all"||f.tgt==="aoe"?" to all enemies in range":""; if(f.of==="atk"||f.of==null) dps.push("a "+(+(f.x||1).toFixed(2))+"x ATK hit"+tg+" when it lands (no timer of its own: read as the hit that applies it, not extra DPS)"); else dps.push(uqFxLabel(f)+tg); });
+ if(SM&&SM.dmgX&&Math.abs(SM.dmgX-1)>1e-9) dps.push("×"+(+SM.dmgX.toFixed(2))+" damage");
+ const dpsReal=dps.some(x=>/added to DPS|×/.test(x)), U=ut.map(k=>UQ_FAM_L[k]||k), like={stun:"Stun",slow:"Slow",displace:"Knockback",debuff:"Vulnerable"}[ut[0]]||null;
+ const v=ut.length&&dps.length?"counts as utility ("+U.join(", ")+") + DPS":ut.length?"counts as utility ("+U.join(", ")+")":dps.length?"counts as DPS":"no effect read from its definition";
+ return {v,ut,dps,dpsReal,like,fam:ut[0]||(dps.length?"dot":null)}; }
+// inside a new effect's definition: "[X]: ...", "[X] slows ...", "enemies afflicted with [X] ..." describe what X does to its holders (the name is the subject, not a new application)
+function uqNeDefRw(L,names){ (names||[]).forEach(nm=>{ const X="\\[\\s*"+uqReEsc(nm)+"\\s*\\]";
+  L=L.replace(new RegExp(`(^|[.;!]\\s*)(?:the\\s+)?${X}(?:\\s+(?:effect|status|debuff|mark))?\\s*(?::\\s*|[-–—]\\s+|\\s+(?=(?:slows?|stuns?|freezes?|deals?|makes?|forces?|causes?|reduces?|increases?|prevents?|stops?|pulls?|pushes?|marks?|appl(?:y|ies)|inflicts?|lasts?|halts?|immobili[sz]es?|damages?|burns?|drains?|lowers?|decreases?|weakens?|will|does)\\b))`,"gi"),(a,p)=>p);
+  L=L.replace(new RegExp(`\\b(enem(?:y|ies)|targets?|foes?|they|those)\\s+(?:that\\s+(?:are|is|have\\s+been)\\s+|who\\s+(?:are|is)\\s+|which\\s+(?:are|is)\\s+)?(?:afflicted|inflicted|affected|marked|hit|tagged|cursed|branded)\\s+(?:with|by)\\s+(?:an?\\s+|the\\s+)?${X}(?:\\s+(?:effect|status|mark|debuff))?`,"gi"),"$1");
+  L=L.replace(new RegExp(`\\b(enem(?:y|ies)|targets?|foes?)\\s+(?:with|under|holding|carrying|having|that\\s+have|who\\s+have)\\s+(?:an?\\s+|the\\s+)?${X}(?:\\s+(?:effect|status|mark|debuff))?(?:\\s+on\\s+them)?`,"gi"),"$1"); });
+ return L; }
+// plain wording for what such definitions say: a mark with its own name, "forces them to stop moving" (= stun), "each second in suspended motion" (while stunned), "slow down", proximity scaling
+function uqNeLex(s,note,marks){
+ s=s.replace(/(?:,\s*)?\s*\b(?:and\s+)?(?:then\s+)?(?:also\s+)?mark(?:s|ing)?\s+(them|enemies|it|the\s+targets?|those\s+enemies|all\s+of\s+them)\s+with\s+(?:an?\s+|the\s+)?\[([^\[\]]{1,30})\](?:\s+(?:mark|sigil|seal|brand))?\s*,?\s*(?:(?:which|that|and\s+(?=(?:this|the|that|it)\s))\s*|(?=(?:this|the|that|said)\s+(?:mark|sigil|seal|brand)\b))/gi,(a,who,y)=>{ if(uqStatusNameF(y)||uqUnitName(y)) return a; const Y=uqTitleCase(y); if(marks&&!marks.includes(Y)) marks.push(Y); note("mark",Y); return ". "; });
+ s=s.replace(/(^|[.;!]\s*)(?:this|the|that|said|each|its)\s+(?:mark|sigil|seal|brand)\s+(?:then\s+|also\s+|will\s+)?/gi,"$1");
+ const WHO="(them|enemies|the\\s+enem(?:y|ies)|it|the\\s+targets?|targets?|all\\s+enemies(?:\\s+in\\s+range)?|enemies\\s+in\\s+range)";
+ s=s.replace(new RegExp(`\\b(?:forces?|forcing|makes?|making|causes?|causing)\\s+${WHO}\\s+to\\s+(?:stop\\s+(?:moving|in\\s+place)|stand\\s+still|halt|freeze\\s+in\\s+place|be\\s+unable\\s+to\\s+move|not\\s+move|stay\\s+still)\\b`,"gi"),(a,w)=>"stun "+w);
+ s=s.replace(/(^|[.;!]\s*)(?:forces?|makes?|causes?)\s+(?:them\s+)?to\s+(?:stop\s+moving|stand\s+still|halt)\b/gi,"$1stun enemies");
+ s=s.replace(/\b(enem(?:y|ies)|they|targets?|foes?)\s+(?:will\s+)?(?:stop\s+moving|can(?:not|['’]t|\s+not)\s+move|are\s+unable\s+to\s+move|(?:are|get|become)\s+(?:frozen\s+in\s+place|immobili[sz]ed|suspended(?:\s+in\s+(?:motion|time|place|the\s+air))?|held\s+in\s+place|rooted))\b/gi,"$1 are stunned");
+ // "stun them for 5s and take 40% of this units damage for each second in suspended motion" -> a stun + a DOT for the stun's length
+ const PS="(?:for\\s+)?(?:each|every|per)\\s+second\\s+(?:(?:they\\s+are\\s+|they['’]re\\s+|spent\\s+|of\\s+being\\s+|being\\s+|that\\s+they\\s+are\\s+|while\\s+)?(?:in\\s+)?(?:suspended(?:\\s+motion)?|stunned|stopped|frozen|immobili[sz]ed|held|stasis|suspension)|(?:they\\s+are\\s+|while\\s+)?(?:unable\\s+to\\s+move|not\\s+moving))";
+ s=s.replace(new RegExp(`\\b(stun|stuns)\\s+${WHO}\\s+for\\s+(\\d+(?:\\.\\d+)?)\\s*(?:s|secs?|seconds?)\\b\\s*,?\\s*(?:and\\s+)?(?:they\\s+|also\\s+|then\\s+)?(?:take|takes|receive|receives|suffer|suffers)\\s+([^.;!\\n]{1,60}?)\\s*${PS}`,"gi"),(a,v,w,n,dmg)=>`${v} ${w} for ${n}s. stunned enemies take ${dmg.replace(/\bthis\s+units\b/gi,"this unit's").replace(/\bunits\s+(?=damage|dmg|atk)/gi,"unit's ")} every 1s for ${n}s`);
+ s=s.replace(new RegExp(`\\s*${PS}`,"gi")," every 1s while stunned");
+ s=s.replace(/(\b(?:all\s+)?enemies\s+in\s+(?:its\s+|this\s+unit's\s+)?range\b[^.;!\n]*[.;]\s+)(stun|slow|freeze)\s+them\b/gi,"$1$2 all enemies in range").replace(/(\bstun\s+all\s+enemies\s+in\s+range\s+for\s+\d+(?:\.\d+)?s\.\s+)stunned\s+enemies\s+take\b/gi,"$1stunned enemies in range take");
+ s=s.replace(/\b(enem(?:y|ies)|they|targets?|foes?)\s+(?:will\s+)?slow\s+down\b/gi,"$1 are slowed");
+ s=s.replace(/,?\s*\b(?:the\s+)?(closer|nearer|further|farther)\s+(?:they|enemies|the\s+enem(?:y|ies)|it|targets?)\s+(?:are|is|get|gets|come|comes|move|moves|go|goes)\s+(?:to|from|towards?)\s+(?:the\s+|this\s+)?(?:units?['’]?s?\s+|unit['’]s\s+|tower['’]?s?\s+|its\s+)?(?:original\s+|own\s+|placed\s+|starting\s+|initial\s+|current\s+)?(?:position|location|spot|placement|place|body|cent(?:er|re))?/gi,(a,w)=>{ note("scale",(/closer|nearer/i.test(w)?"stronger the closer":"stronger the further")+" they are to this unit's position (proximity-scaled)"); return " "; });
+ return s; }
+function uqAbstract(text,unit,opt){ opt=opt||{}; const notes=[], note=(k,v)=>{ v=String(v||"").replace(/\s+/g," ").trim(); if(v&&!notes.some(n=>n.k===k&&n.v===v)) notes.push({k,v}); };
  let s=String(text||"").replace(/\r/g,"");
  if(!s.trim()) return {text:s,notes};
  // wiki texts ("Title · Kind · body") are already plain: only the light rules run on them
@@ -11682,6 +11779,15 @@ function uqAbstract(text,unit){ const notes=[], note=(k,v)=>{ v=String(v||"").re
  s=s.replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\u{2B00}-\u{2BFF}\u{FE0F}\u{200D}]/gu," ").replace(/(^|\s)(?::\)|:\(|:d|xd|:p|;\)|<3)(?=\s|$)/gi,"$1");
  s=s.replace(/\b(?:lol|lmao|lmfao|ngl|tbh|imo|imho|btw|fyi|pls|plz|idk|fr|smh|bro|bruh)\b[,.!]*/gi," ").replace(/(?<!\(\s*)\b(?:ok(?:ay)?\s+so|so\s+basically|basically,?|like\s+basically)\s+/gi," ");
  s=s.replace(/\*\*|__|~~/g,"").replace(/^[ \t]*#{1,6}[ \t]+/gm,""); // v8.2 Discord markdown: **bold**, __underline__, ~~strike~~, "## Heading"
+ let NEW=[], NSK=[], NEN=[], MARKS=[];
+ if(!wiki){ // ---- v8.6 new effects ("New effect: [X]" + its definition beneath) and non-stacking clauses (uqNewFxScan / uqNoStackScan)
+  const R=uqNewFxScan(s,opt); NEW=R.ne; NEN=NEW.map(n=>n.name); let L=R.lines; NEW.forEach(n=>{ if(!n.sub) note("neweff",n.name); n.defRaw=n.def.join("\n"); });
+  if(NEN.length) L=L.map(line=>{ NEN.forEach(nm=>{ const re=uqReEsc(nm); line=line.replace(new RegExp("\\[\\s*"+re+"\\s*\\]","gi"),"["+nm+"]").replace(new RegExp("(?<![\\w\\[])"+re+"(?![\\w\\]])","gi"),"["+nm+"]"); }); return line; });
+  L=L.map(line=>{ const q=uqNoStackScan(line,NEN); q.ns.forEach(x=>{ NSK.push(x); note("nostack",x.src); }); return q.s; });
+  const inDef=new Set(); NEW.forEach(n=>n.li.forEach(i=>inDef.add(i)));
+  L=L.map((line,i)=>inDef.has(i)?uqNeDefRw(line,NEN):line); s=L.join("\n");
+  s=uqNeLex(s,note,MARKS); }
+ else { const q=uqNoStackScan(s,[]); s=q.s; q.ns.forEach(x=>{ NSK.push(x); note("nostack",x.src); }); }
  if(!wiki){ // ---- line structure: headings, labels, titles, bullets
   const SA=unit?uqSelfAliases(unit):null, isSelfW=w=>{ const k=String(w||"").toLowerCase().replace(/[^a-z0-9]/g,"").replace(/s$/,""); return !!SA&&(SA.strict.has(k)||SA.words.has(k)||SA.baseKey===k||SA.strict.has(k+"s")); };
   const HEAD="(?:new\\s+)?(?:effects?|changes?|change\\s*log|buffs?|nerfs?|reworks?|reworked|rework\\s+notes|updates?|patch(?:\\s+notes)?|notes?|summary|tl;?\\s*dr|overview|kit|details?|revamp|remake|adjustments?|tweaks?|stats?\\s+changes?|ideas?|concept|suggestion)";
@@ -11712,7 +11818,7 @@ function uqAbstract(text,unit){ const notes=[], note=(k,v)=>{ v=String(v||"").re
    if(W.length){ const re=new RegExp(`\\b(${W.join("|")})('s|’s|s'|s)?(?![\\w\\]])(?!\\s+(?:element|categor))`,"gi"); s=outB(s,re,m=>{ note("self",m[0]); return m[2]?"this unit's":"this unit"; }); }
    if(SA.base&&SA.base.length>=3){ const bre=SA.base.replace(/[.*+?^${}()|[\]\\]/g,"\\$&").replace(/\s+/g,"\\s+");
     const re=new RegExp(`(?<![\\w\\[])(${bre})(?:\\s*\\[[^\\[\\]]{1,30}\\])?\\+?('s|’s|s'|s)?(?![\\w\\]])`,"gi"); // v8.2 any case ("meli is stunned"); a common word only as written
-    s=outB(s,re,m=>{ if(!SA.multi&&m[1]!==SA.base&&UQ_NAME_STOP.has(SA.baseKey)) return m[0]; const own=m[2]||SA.multi||/^(?:\s+(?:is|gets|gains|gain|becomes|was|has|will|can|takes|deals|attacks|kills|applies|inflicts|slows|stuns|buffs|hits|now|also|does|uses|summons|heals|receives|counters?|passive|ability|unique|kit|move|skill)\b)/i.test(s.slice(m.index+m[0].length,m.index+m[0].length+12))||/\b(?:when|if|while|whenever|once|after|within|in)\s+$/i.test(s.slice(Math.max(0,m.index-12),m.index)); if(!own) return m[0]; if(normUnitName(m[0].replace(/('s|’s|s'|s)$/,""))===normUnitName(unit.name)&&!m[2]) return m[0]; note("self",m[0]); return m[2]?"this unit's":"this unit"; }); }
+    s=outB(s,re,m=>{ if(!SA.multi&&m[1]!==SA.base&&UQ_NAME_STOP.has(SA.baseKey)&&!(m[2]&&/^\s*(?:own\s+)?(?:range|rng|domain|zone|aura|field|original\s+position|position|location|attacks?|hits?)\b/i.test(s.slice(m.index+m[0].length,m.index+m[0].length+20)))) return m[0]; /* v8.6 "unlimiteds range" = this unit's range */ const own=m[2]||SA.multi||/^(?:\s+(?:is|gets|gains|gain|becomes|was|has|will|can|takes|deals|attacks|kills|applies|inflicts|slows|stuns|buffs|hits|now|also|does|uses|summons|heals|receives|counters?|passive|ability|unique|kit|move|skill)\b)/i.test(s.slice(m.index+m[0].length,m.index+m[0].length+12))||/\b(?:when|if|while|whenever|once|after|within|in)\s+$/i.test(s.slice(Math.max(0,m.index-12),m.index)); if(!own) return m[0]; if(normUnitName(m[0].replace(/('s|’s|s'|s)$/,""))===normUnitName(unit.name)&&!m[2]) return m[0]; note("self",m[0]); return m[2]?"this unit's":"this unit"; }); }
    s=s.replace(/\bthis unit's'?s\b/g,"this unit's");
    { const G2=uqBrackets(s); for(let i=G2.length-1;i>=0;i--){ const g=G2[i]; if(normUnitName(uqUnwrap(g.inner))!==normUnitName(unit.name)) continue; if(!/^\s+(?:is|gets|becomes|was|got|has\s+been)\s+(?:stunned|frozen|timestopped|time\s*-?\s*stopped|paralyzed|paralysed|attacked|hit|damaged|targeted|sold|knocked\s+back)\b/i.test(s.slice(g.b,g.b+40))) continue; s=s.slice(0,g.a)+"this unit"+s.slice(g.b); } } } // v8.2
   // ---- another unit named as a comparison: "(Like [Uncrowned Lioness])", "similar to [X]", "same as [X]'s"
@@ -11761,11 +11867,11 @@ function uqAbstract(text,unit){ const notes=[], note=(k,v)=>{ v=String(v||"").re
   s=s.replace(new RegExp(`(^|[.;,\\n]\\s*|\\b(?:when\\s+placed|on\\s+placement|then)\\s*,?\\s*)${GRP}\\s*:?\\s+(?=[+\\-]\\s?\\d)`,"gi"),(a,p,g)=>p+g+" gain ");
   s=s.replace(new RegExp(`${GRP}\\s+(?:get|gets|take|takes|have|has|receive|receives)\\s+(\\d+(?:\\.\\d+)?)\\s*%\\s+(?:less|lower|reduced)\\s+(spa|cooldown|cd)\\b`,"gi"),(a,g,n,st)=>"reduce the "+st.toUpperCase()+" of "+g+" by "+n+"%");
  }
- return {text:s,notes}; }
+ return {text:s,notes,newFx:NEW.filter(n=>!n.sub),neNames:NEN,noStack:NSK,marks:MARKS}; }
 /* ===== v8.2 ABSTRACT INTENT end ===== */
-function uqParse(text,unit,picks){ const src0=String(text||""); if(!src0.trim()) return {title:"",kind:"",clauses:[],fx:[],unparsed:[],unknown:[],stats:{n:0,full:0,part:0,none:0},intent:[],notes:[]};
- const ck=src0+"\u0001"+(unit&&unit.name||"")+"\u0001"+((state.units||[]).length)+"\u0001"+(picks?JSON.stringify(picks):""); if(_uqCache.has(ck)) return _uqCache.get(ck);
- const AB=uqAbstract(src0,unit), srcA=AB.text; // v8.2 headings / own name / elements / references / flavour notes (uqAbstract)
+function uqParse(text,unit,picks,popt){ popt=popt||{}; const src0=String(text||""); if(!src0.trim()) return {title:"",kind:"",clauses:[],fx:[],unparsed:[],unknown:[],stats:{n:0,full:0,part:0,none:0},intent:[],notes:[]};
+ const ck=src0+"\u0001"+(unit&&unit.name||"")+"\u0001"+((state.units||[]).length)+"\u0001"+(picks?JSON.stringify(picks):"")+(popt.sub?"\u0001sub:"+(popt.ne||[]).join("|"):""); if(_uqCache.has(ck)) return _uqCache.get(ck);
+ const AB=uqAbstract(src0,unit,popt.sub?{sub:1,ne:popt.ne}:null), srcA=AB.text; // v8.2 headings / own name / elements / references / flavour notes (uqAbstract)
  const IR=intentRewrite(uqUpgNorm(srcA),{mode:"uq",picks:picks||{}}); // v7.3: the owner's wording (amplify, dampen, double, "a 30% boost"...) -> the plain wording read below
  const self=unit&&unit.name?normUnitName(unit.name):null;
  let s=IR.text.replace(/\r/g,"").replace(/\(https?:\/\/[^)\s]*\)/g," ").replace(/\]\]\(\/[^)\s]*\)/g,"]]").replace(/\]\(\/[^)\s]*\)/g,"]").replace(/[`´]+([^`´\[\]]{2,30})[`´]+/g,"[$1]").replace(/\[deal\s+(?:dmg|damage)\]\s*statistic/gi,"total damage").replace(/\[deal\s+(?:dmg|damage)\]/gi,"deal");
@@ -11799,6 +11905,7 @@ function uqParse(text,unit,picks){ const src0=String(text||""); if(!src0.trim())
    else if(meta&&meta.k==="vals"){ tk={k:"V",raw:t,vals:meta.v}; }
    else if(meta){ tk={k:"M",raw:t,m:meta}; }
    else if(/^(?:this\s+unit|units?'?s?\s+name|unit\s+name|name\s+of\s+(?:the\s+)?unit|unit)$/i.test(t)) tk={k:"U",raw:t,name:unit&&unit.name||"this unit",self:true,ph:true};
+   else if((AB.neNames||[]).some(n=>n.toLowerCase()===t.trim().toLowerCase())) tk={k:"S",raw:t,names:[(AB.neNames||[]).find(n=>n.toLowerCase()===t.trim().toLowerCase())],neu:1}; // v8.6 a new effect this ability invents
    else if(/^(?:status(?:\s+effect)?|effect|debuff|status\s+name|x|passive|passive\s+name|g(?:u?ar[ae]?n|aru?n)t\w*\s+passive)$/i.test(t)){ tk={k:"S",raw:t,names:[t],unk:true}; unknown.push({t:"status",name:t}); }
    else if((tk=(()=>{ if(!uqElemName(t)) return null; const elW=/^\s*\]?\s*-?\s*(?:element(?:al)?|type)\b/i.test(after); // v8.2 an element group: "[Aqua] element units", "[Light] allies"
      const E=uqElemName(t), tg=[...uqTagSet()].find(x=>x.toLowerCase()===t.trim().toLowerCase()), plainW=!!tg&&/^\s*\]?\s*(?:category|categories)\b/i.test(after)&&new RegExp("(?<![\\w])\\[?"+t.trim()+"\\]?\\s+(?:units?|allies|ally|teammates|towers|members)\\b","i").test(src0); // v8.2 "of water units" (the intent layer wrote "with the [Water] category")
@@ -12355,7 +12462,10 @@ R(/\b(?:deal|deals)\s+damage\s+to\s+all\s+enemies\s+equal\s+to\s+§[VN]\d+§|\b(
  const unparsed=clauses.filter(C=>C.ok!=="full"||C.rest.length).map(C=>C.ok==="none"?C.src:C.rest.join(" ")).filter(Boolean);
  (IR.flags||[]).forEach(f=>unknown.push(f)); // "might", a slow with no number...: flagged as unknown
  { const fc=fxAll.find(f=>f.t==="form"&&f.step==="count"); if(fc) fxAll.forEach(f=>{ if(f.t==="form"&&f.step==="stage"&&f.i+1===fc.n) f.toFinal=1; }); } // v8.4 the last stage leads to the final form
- const out={title,kind,clauses,fx:fxAll,unparsed,unknown,stats,intent:IR.items,notes:AB.notes}; // v8.2 notes: titles, labels, own-name mentions, references, scaling / flavour notes
+ const out={title,kind,clauses,fx:fxAll,unparsed,unknown,stats,intent:IR.items,notes:AB.notes,neNames:AB.neNames||[],noStack:AB.noStack||[],newFx:[]};
+ if((AB.neNames||[]).length) fxAll.forEach(f=>{ if(f.t==="status"&&AB.neNames.includes(f.name)) f.neu=1; });
+ if(!popt.sub) (AB.newFx||[]).forEach(n=>{ let sub=null, SM=null; try{ sub=uqParse(n.defRaw,unit,picks,{sub:1,ne:AB.neNames}); SM=uqModel(sub,unit); }catch(e){} const ne={name:n.name,names:AB.neNames,marks:AB.marks||[],def:n.defRaw,sub}; ne.vd=uqNewFxVerdict(ne,sub,SM,out);
+  ne.on=fxAll.find(f=>f.t==="status"&&f.name===n.name&&f.tgt!=="allies")||null; out.newFx.push(ne); }); // v8.6 // v8.2 notes: titles, labels, own-name mentions, references, scaling / flavour notes
  if(_uqCache.size>400) _uqCache.delete(_uqCache.keys().next().value); _uqCache.set(ck,out); return out; }
 /* ===== uqEffects -> scoring inputs =====
  uqModel(P,u) turns a parse into what the what-if engine and the rework DPS grid use. Mapping (into the SAME inputs real units are scored from):
@@ -12420,7 +12530,7 @@ function uqPerUpg(f,u,inf){ const per=f.pct!=null?f.pct:f.x!=null?(f.x-1)*100:10
  const avg=ns.length?ns.reduce((a,n)=>a+at(n),0)/ns.length:(cap<Infinity?(()=>{ let t=0; for(let n=0;n<=mx;n++) t+=at(n); return t/(mx+1); })():per*avgN); // "[Max: 70%]" caps it
  return {per,max:mx,known,cap:cap<Infinity?cap:null,maxPct:+at(mx).toFixed(2),avgPct:+avg.toFixed(2),eff:+(inf?at(mx):avg).toFixed(2)}; }
 function uqCatRoleL(f){ if((f.els||[]).length&&f.els.length===(f.cats||[]).length&&!(f.catEx||[]).length&&!f.catSame) return f.els.join(" / ")+" element"; const L=(f.cats||[]).map(c=>"["+c+"]"); if(f.catSame) L.push("its own categories"); let s=L.join(" / "); if((f.catEx||[]).length) s=(s?s+", ":"all ")+"but "+f.catEx.map(c=>"["+c+"]").join(" / "); return s||"a category"; }
-function uqModel(P,u,mo){ mo=mo||{}; const out={guarPass:[],gates:[],pulses:[],dmgX:1,spaX:1,rngX:1,rngAdd:0,costX:1,apply:[],kit:{},dkit:{},feat:{},slowPct:0,nukeG:null,roles:[],notes:[],unk:P.unknown.length,remove:[],addPass:[],tags:[],pulseCap:UQ_X_CAP-1};
+function uqModel(P,u,mo){ mo=mo||{}; const out={guarPass:[],gates:[],pulses:[],dmgX:1,spaX:1,rngX:1,rngAdd:0,costX:1,apply:[],kit:{},dkit:{},feat:{},slowPct:0,nukeG:null,roles:[],notes:[],unk:P.unknown.length,remove:[],addPass:[],tags:[],pulseCap:UQ_X_CAP-1,neNames:(P.neNames||[]).slice(),neLike:{}}; (P.newFx||[]).forEach(e=>{ out.neLike[e.name]=e.vd&&e.vd.like||null; }); // v8.6 new effects
  if(!P||!P.fx.length) return out;
  const w0=(u&&wikiInfoFor(u))||{}, ownSt=new Set(); P.fx.forEach(f=>{ if(f.t==="status"&&f.tgt!=="allies") ownSt.add(f.name); if(f.t==="cc"){ const n=Object.keys(UQ_CC_STATUS).find(k=>UQ_CC_STATUS[k]===f.k); if(n) ownSt.add(n); } });
  String(w0.p||"").split(/[,/&+]|\band\b/).map(x=>notePassiveName(x)).filter(Boolean).forEach(n=>ownSt.add(n));
@@ -12467,6 +12577,7 @@ function uqModel(P,u,mo){ mo=mo||{}; const out={guarPass:[],gates:[],pulses:[],d
    else if(f.of==="flat"){ if(!out.nukeG){ out.kit.nuke="yes"; out.nukeG="c4"; role("nuke","nuke (flat damage)"); } }
    (f.apply||[]).forEach(apply);
    if(all&&(tr.t==="every"||tr.t==="attacks")){ out.dkit.aoe="yes"; role("aoe","hits all enemies in range"); } }
+  else if(f.t==="status"&&(P.neNames||[]).includes(f.name)){ keyN++; } // v8.6 a new effect: its definition's own clauses are counted (no unknown passive applied)
   else if(f.t==="status"){ if(f.tgt==="allies") return; keyN++; if(f.one) keyOne.push(f); apply(f.name);
    const q=peRule(peCanon(f.name)||f.name); if(!f.inPulse&&q&&(q.model==="dot"||q.model==="hit")){ // a DOT / hit status the unique applies: a timed one ticks per pulse, otherwise the unit gains it as a passive
     if(tr.t==="every"&&tr.T>0) out.pulses.push({x:0,T:tr.T,all,apply:[f.name],w,upg:ug}); else if(tr.t==="wave"){ out.pulses.push({x:0,T:UQ_WAVE_T*(tr.n||1),all,apply:[f.name],w,upg:ug,wave:tr.n||1}); acc(f,"its ticks are added to DPS once "+(tr.n>1?"every "+tr.n+" waves":"a wave")+" (≈ every "+UQ_WAVE_T*(tr.n||1)+"s)"); } else if(!out.addPass.includes(f.name)) out.addPass.push(f.name); } }
@@ -12628,7 +12739,7 @@ function uqSayOf(f){ const n=uqNum(f), pc=p=>(p>0?"+":p<0?"−":"")+Math.abs(+(+
    return (f.neg?"−"+String(n||"?").replace(/^\+/,""):(n||"+?"))+" "+nm+pu+(good?(cat?"":f.sum?" (summon buff)":" (support)"):" (no support value)")+(f.cap?" (up to "+esc(f.cap)+")":""); }
   case "protect": return f.ally?"take "+(f.pct?"−"+f.pct+"%":"less")+" damage (support)":"protected";
   case "stboost": { const x=f.x||1; return x>=1?(f.unk?"stronger (no number: ?)":(+x.toFixed(2))+"x stronger"):(f.unk?"weaker (no number: ?)":(+x.toFixed(2))+"x (weaker)"); }
-  case "status": return "get "+st(f.name)+(f.tgt==="allies"?"":" (debuff)"); case "guar": return f.sum?"passives guaranteed":st(f.name)+" guaranteed"; case "selfstatus": return (f.gain?"gains ":"has ")+st(f.name);
+  case "status": return "get "+st(f.name)+(f.tgt==="allies"?"":f.neu?" (new effect)":" (debuff)"); case "guar": return f.sum?"passives guaranteed":st(f.name)+" guaranteed"; case "selfstatus": return (f.gain?"gains ":"has ")+st(f.name);
   case "selfvuln": return "takes "+(n||"more")+" more damage (drawback)"; case "selfprot": return "takes "+(f.pct?"−"+f.pct+"%":"less")+" damage (tankier)"; case "enbuff": return "enemies deal "+(f.pct?"+"+f.pct+"%":"more")+" damage (drawback)";
   case "stdur": return "duration "+(f.unk?(f.dir>0?"+?":"−?"):f.sec!=null?(f.sec>0?"+":"−")+Math.abs(f.sec)+"s":(f.pct>0?"+":"−")+Math.abs(f.pct)+"%")+(f.dir>0?" (stronger)":" (weaker)");
   case "form": { const RN=["","I","II","III","IV","V","VI","VII"], g=f.fg||{};
@@ -12641,6 +12752,7 @@ function uqSayOf(f){ const n=uqNum(f), pc=p=>(p>0?"+":p<0?"−":"")+Math.abs(+(+
 // v7.10 how one understood effect was counted, in plain English (uqModel's accounting, else by its kind)
 function uqAccL(f,M){ const a=M&&M.acc&&M.acc.get(f); if(a) return a; const t=f.t, nm=f.name||"";
  if(t==="buff") return f.neg&&!(f.stat==="spa"||f.stat==="cost")?"a drawback for allies (no support value)":f.sum?"support: a summon buff (not this unit's own DPS)":"support: counts for the team (not added to this unit's DPS)";
+ if(t==="status"&&M&&(M.neNames||[]).includes(nm)){ const lk=(M.neLike||{})[nm]; return "the new effect ["+nm+"]"+(lk?" (works like "+lk+")":"")+": counted by its definition (see above)"; }
  if(t==="status"){ if(f.tgt==="allies") return "support role"; const q=peRule(peCanon(nm)||nm); if(f.inPulse) return q&&q.model==="dot"?"its DOT ticks with the hit (counted)":"applied with the hit"; if(M&&M.addPass.includes(nm)){ const cc=(f.cond||[]).find(c=>c.t==="crit"||c.t==="chance"), tg=f.trig||{}; return "gains ["+nm+"] as a passive (counted in DPS"+(cc?"; written "+(cc.t==="crit"?"on crits":cc.p+"% chance")+", counted with ["+nm+"]'s own chance":tg.t==="attacks"?"; written every "+tg.n+" attacks, counted with ["+nm+"]'s own chance":"")+")"; } return "counts as a debuff role (utility, not DPS)"; }
  if(t==="selfstatus"||t==="resist") return M&&M.addPass.includes(nm)?"gains ["+nm+"] as a passive (counted in DPS)":t==="resist"?"counts as a role":"listed (not counted: "+(f.gate?"unlocks too late in a run":"not a scored passive")+")";
  if(t==="guar") return f.sum?"its summons' passives always proc":M&&M.guarPass.includes(nm)?"["+nm+"] procs on every hit (counted in DPS)":"listed (not counted: unlocks too late in a run)";
@@ -12659,7 +12771,24 @@ function uqNotesL(P){ const N=(P&&P.notes)||[]; if(!N.length) return ""; const g
  const sf=g("self"); if(sf.length) out.push([...new Set(sf.map(v=>v.toLowerCase()))].map(q).join(", ")+" = this unit"); const rf=g("ref"); if(rf.length) out.push("like "+rf.map(v=>"["+esc(v.replace(/^\[|\]$/g,""))+"]").join(", ")+" (a reference, not a target)");
  g("zone").forEach(v=>out.push(esc(v))); g("stack").forEach(v=>out.push(esc(v)+" (stacks: counted on top)")); g("scale").forEach(v=>out.push("scaling note: "+q(v)+" (not counted: no number)")); g("note").forEach(v=>out.push("note: "+q(v)));
  return out.join(" · "); }
-function uqUnderstoodHTML(P,o){ o=o||{}; if(!P||(!P.clauses.length&&!P.unparsed.length&&!(P.notes||[]).length)) return ""; const rows=[];
+// v8.6 the "New effect" verdict rows and the "Doesn't stack" rows (uqUnderstoodHTML)
+function uqNewFxRows(P){ const rows=[], NE=(P&&P.newFx)||[], NS=(P&&P.noStack)||[], st=x=>`<b class="uq-st">[${esc(x)}]</b>`, nm=n=>NE.find(e=>e.name===n);
+ NE.forEach(ne=>{ const vd=ne.vd||{}, sub=ne.sub||{}, what=[];
+  (sub.clauses||[]).forEach(C=>C.fx.forEach(f=>{ if(f.t==="status"&&(ne.names||[]).includes(f.name)) return; let w=uqSayOf(f); if(f.t==="dmg"&&f.tgt&&f.tgt!=="self") w+=" to "+uqTgtL(f.tgt); if(f.dur&&isFinite(f.dur)&&f.t!=="dmg") w+=" for "+f.dur+"s"; what.push(w); }));
+  ((sub.notes||[]).filter(n=>n.k==="scale")).forEach(n=>what.push(esc(n.v)));
+  const on=ne.on?uqWhoOf(ne.on).toLowerCase():(sub.fx||[]).some(f=>f.t==="dmg"&&/^(?:range|all|aoe)$/.test(f.tgt||""))?"all enemies in range":"the enemies it hits";
+  const fam=vd.fam&&UQ_FAM_L[vd.fam], dpsL=(vd.dps||[]).length?" · DPS: "+esc(vd.dps.join(" + ")):"";
+  rows.push(`<li class="uq-ne"><b class="uq-kd uq-kd-n" style="color:#fda4af" title="A status effect this ability invents: its definition is read on its own">New effect</b> ${st(ne.name)}: <b>${esc(vd.v||"")}</b>${vd.like?` — works like ${st(vd.like)}${fam?" ("+esc(fam)+"-type)":""}`:""} <span class="uq-tr">— on ${esc(on)}</span>${what.length?`<br><small>what it does: ${what.join(", ")}${(ne.marks||[]).length?" (via the mark "+ne.marks.map(st).join(", ")+")":""}</small>`:""}${dpsL?`<br><small>${dpsL.slice(3)}</small>`:""}</li>`); });
+ NS.forEach(ns=>{ const xN=ns.x||ns.pre||(NE.length===1?NE[0].name:null), xE=xN&&nm(xN), selfFam=ns.fam.length&&!xN?ns.fam[0]:null;
+  const xF=xE?xE.vd&&xE.vd.fam:xN?uqFamOf(xN):selfFam, X=xN?st(xN):selfFam?"this "+esc(UQ_FAM_L[selfFam]):"this effect", parts=[];
+  ns.with.forEach(y=>{ const yF=uqFamOf(y); parts.push(yF&&xF&&yF===xF?`${X} is ${esc(UQ_FAM_L[xF])}-type like ${st(y)}, so it can't overlap ${st(y)} on the same enemy`:`${X} won't overlap ${st(y)} on the same enemy`); });
+  ns.fam.forEach(f=>{ const L=uqFamList(f), odd=ns.ex.filter(e=>uqFamOf(e)!==f&&!L.includes(e)); parts.push(`${X}${xN&&(xF===f||xF==null)?" is a"+(/^[aeiou]/.test(UQ_FAM_L[f])?"n ":" ")+esc(UQ_FAM_L[f])+", so it":""} won't land on an enemy already under any ${esc(UQ_FAM_L[f])}-type effect (in the game: ${L.map(st).join(", ")})${ns.ex.length?"; named: "+ns.ex.map(st).join(", ")+(odd.length?" ("+odd.map(e=>esc(e)+" is "+(uqFamOf(e)?esc(UQ_FAM_L[uqFamOf(e)])+"-type":"not a "+esc(UQ_FAM_L[f]))+" in the game data").join(", ")+": read as the writer's example)":""):""}`); });
+  if(!ns.fam.length&&ns.ex.length) parts.push(`${X} won't overlap ${ns.ex.map(st).join(", ")} on the same enemy`);
+  if(ns.self) parts.push(ns.bare?`${X} doesn't stack with itself (one ${X} per enemy: a second application, from this unit or another, refreshes it instead of adding)`:`two units' ${X} don't stack (no double application from another unit)`);
+  const upF=xF&&/^(?:stun|slow|displace|cc)$/.test(xF)?UQ_FAM_L[xF]:null;
+  rows.push(`<li class="uq-ns"><b class="uq-kd uq-kd-s" style="color:#fdba74" title="A limit on the target, not something the unit loses">Doesn't stack</b> ${parts.join("; ")}. <small>Nothing is removed from this unit. Scoring: ${upF?"its "+esc(upF)+" uptime is lower when a teammate already applies a "+esc(upF)+"-type effect":"overlap with a teammate's same effect is lost"} (noted; scores unchanged).</small></li>`); });
+ return rows; }
+function uqUnderstoodHTML(P,o){ o=o||{}; if(!P||(!P.clauses.length&&!P.unparsed.length&&!(P.notes||[]).length)) return ""; const rows=uqNewFxRows(P);
  const CLS=[]; P.clauses.forEach(C=>{ if(C.fx.filter(f=>f.t==="form").length>1) C.fx.forEach(f=>CLS.push(Object.assign({},C,{fx:[f]}))); else CLS.push(C); }); // v8.4 each form step on its own row
  CLS.forEach(C=>{ if(!C.fx.length) return; const f0=C.fx[0], tr=f0.trig||{}, tl=(UQ_TRIG_L[tr.t]||(()=>""))(tr), cd=f0.cd!=null?" ("+f0.cd+"s CD)":f0.cdTxt?" (cooldown)":"", one=f0.one?" (one use)":"";
   // v8.4 Manual (needs activating; its cooldown / one use are its own) vs Passive (runs on its own) vs Passive while active (inside a manual, on its own timer / trigger once activated) + Form-gated

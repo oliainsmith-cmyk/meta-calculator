@@ -641,6 +641,10 @@ const CASES=[
  CASES.push(["LEXIS2 'all allies in range' stays in range (not the map)",()=>{ const r=UU("buffs all allies in range by 20%"); return r.M.roles.includes("Ally buff")&&!r.M.kit.ubuff; }]);
  CASES.push(["LEXIS2 note: negated plain command is removed, not applied",()=>{ const n=rwCmdParse("no longer reduces SPA by 10%"); return !n.spa&&n.removed.length===1; }]);
  CASES.push(["LEXIS2 note: a triggered self change is not a command",()=>{ const n=rwCmdParse("+5% damage per kill up to 50%"); return !n.atk&&n.supportRaw.length===1; }]);
+ // v8.6 a non-stacking clause is never a removal (note box or unique box)
+ CASES.push(["NOSTACK note: 'cannot be stacked with [Chaos]' removes nothing",()=>{ const n=rwCmdParse("[Heavenly Decree] cannot be stacked with another form of stun, including but not limited too [chaos], [freeze]"); return !n.removed.length&&!n.atk&&!n.spa; }]);
+ CASES.push(["NOSTACK unique: 'doesn't stack with [Freeze]' is no loss",()=>{ const r=U("applies [Slow] on hit. doesn't stack with [Freeze]"); return !r.has("losepass")&&!r.has("negated")&&r.P.noStack.length===1&&r.M.kit.slow==="yes"; }]);
+ CASES.push(["NOSTACK unique: 'loses [Freeze]' still a loss",()=>{ const r=U("loses [Freeze]"); return r.has("losepass",f=>f.name==="Freeze")&&!r.P.noStack.length; }]);
 }
 let fail=0; CASES.forEach(([l,chk])=>{ let ok=false; try{ ok=!!chk(); }catch(e){ console.log("  CRASH "+l+": "+e.message); } if(!ok){ fail++; console.log("FAIL  intent: "+l); } });
 console.log(`${CASES.length-fail}/${CASES.length} intent cases pass`); if(fail) process.exitCode=1;

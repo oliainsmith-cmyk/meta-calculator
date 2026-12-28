@@ -22,7 +22,7 @@ const CASES=[
  // ===== A) the owner's examples =====
  [SC,"[Disaster tides]\nWhen placed all [aqua] element units increase their damage by 75%",(P,M)=>elB(P,"Aqua",75,{area:"map"})&&trig(P,"placement")&&note(P,"title",/Disaster tides/)&&clean(P)&&noSelfBuff(M)&&M.kit.cbuff==="yes"],
  [SC,"increase damage of the aqua element by 75%",(P,M)=>elB(P,"Aqua",75)&&clean(P)&&noSelfBuff(M)],
- [GJ,"Gojo Rework\nNew Effect: [Infinity]\nwhen within gojos range enemies are afflicted with the [Slowness] effect then when within gojos domain (Like [Uncrowned Lioness])enemies are slowed by an extra 20% (emphasis on getting slower the closer they're together)",(P,M)=>slow(M)&&M.apply.includes("Slow")&&has(P,"cc",f=>f.k==="slow"&&f.pct===20&&f.extra)&&note(P,"title",/Infinity/)&&note(P,"ref",/Uncrowned Lioness/)&&note(P,"scale",/closer/)&&note(P,"label",/Gojo Rework/)&&clean(P)],
+ [GJ,"Gojo Rework\nNew Effect: [Infinity]\nwhen within gojos range enemies are afflicted with the [Slowness] effect then when within gojos domain (Like [Uncrowned Lioness])enemies are slowed by an extra 20% (emphasis on getting slower the closer they're together)",(P,M)=>slow(M)&&M.apply.includes("Slow")&&has(P,"cc",f=>f.k==="slow"&&f.pct===20&&f.extra)&&note(P,"neweff",/Infinity/)&&P.newFx[0].vd.like==="Slow"&&note(P,"ref",/Uncrowned Lioness/)&&note(P,"scale",/closer/)&&note(P,"label",/Gojo Rework/)&&clean(P)],
  [ML,"UPG1\n[Full counter]\nif [Meli assault] is stunned deal 250% of their damage to all enemies in range\nUPG 12\n[Revenge Counter]\nEvery 10s deal 3x their damage to all enemies in range",(P,M)=>trig(P,"stunned")&&gate(P,1,"dmg")&&gate(P,12,"dmg")&&pul(M,3,10)&&M.pulses.length===1&&note(P,"title",/Full counter/)&&note(P,"title",/Revenge Counter/)&&clean(P)],
  // ===== elements: bracketed, plain, aliases, positions (map-wide with "all", in range otherwise) =====
  [SC,"all [aqua] element units gain 75% damage",(P,M)=>elB(P,"Aqua",75)&&clean(P)&&noSelfBuff(M)],
@@ -177,7 +177,7 @@ const CASES=[
  [X,"Changes:\n- +30% damage\n- +10% range",(P,M)=>dmg(M,1.3)&&near(M.rngX,1.1)&&clean(P)],
  [X,"Buff: +30% damage",(P,M)=>dmg(M,1.3)&&clean(P)],
  [X,"Nerf: -10% range",(P,M)=>near(M.rngX,0.9)&&clean(P)],
- [X,"New Effect: [Infinity]\nenemies in range are slowed by 20%",(P,M)=>slow(M)&&note(P,"title",/Infinity/)&&clean(P)],
+ [X,"New Effect: [Infinity]\nenemies in range are slowed by 20%",(P,M)=>slow(M)&&note(P,"neweff",/Infinity/)&&P.newFx[0].vd.v==="counts as utility (slow)"&&clean(P)],
  [X,"New Effect:\nenemies in range are slowed by 20%",(P,M)=>slow(M)&&clean(P)],
  [X,"New effect: enemies in range are slowed by 20%",(P,M)=>slow(M)&&clean(P)],
  [X,"Effect: [Infinity] - enemies in range are slowed by 20%",(P,M)=>slow(M)&&note(P,"title",/Infinity/)],
@@ -337,6 +337,15 @@ const CASES=[
  [X,"deals 3x damage to all elements",(P,M)=>has(P,"self",f=>f.stat==="atk"&&f.x===3&&f.allEl)&&!M.pulses.length&&near(M.dmgX,3)],
  [X,"second form: deals 2x damage against every element and 40% ATK every 4s in 50% of range",(P,M)=>has(P,"self",f=>f.x===2&&f.allEl)&&pul(M,0.4,4)&&has(P,"dmg",f=>f.rngPct===50)&&clean(P)],
  [X,"Ability · Manual · Secondary passive: every 5s deal 50% ATK to all enemies in range. Big Slash (third form): deal 10x ATK to all enemies, 300s cooldown.",(P,M)=>has(P,"dmg",f=>f.trig.t==="every"&&f.cd==null)&&has(P,"dmg",f=>f.trig.t==="manual"&&f.cd===300&&(f.cond||[]).some(c=>c.t==="form"&&/third/.test(c.v)))],
+ // v8.6 new effects and non-stacking (uqAbstract: uqNewFxScan / uqNoStackScan / uqNeDefRw / uqNeLex)
+ [GJ,"New Effect: [Infinity]\nWhen within unlimiteds range enemies are afflicted with [Infinity]",(P,M,o)=>/within this unit's range/.test(uqAbstract(o.t,o.U).text)&&note(P,"neweff",/^Infinity$/)&&note(P,"self",/unlimiteds/)&&clean(P)], // the unit's name used possessively (no apostrophe)
+ [X,"New effect: [Infinity]\n[Infinity]: enemies in range are slowed by 30%",(P,M,o)=>!/\[Infinity\]:/.test(uqAbstract(o.t,o.U).text)&&P.newFx[0].vd.like==="Slow"&&slow(M)&&clean(P)], // "[X]: ..." is its definition, not an application
+ [X,"New effect: Doom\nenemies marked with doom take 2x damage every 4s",(P,M)=>P.newFx[0].name==="Doom"&&pul(M,2,4)&&clean(P)],
+ [X,"enemies are frozen in place for 4s",(P,M)=>has(P,"cc",f=>f.k==="stun"&&f.dur===4)&&clean(P)],
+ [X,"forces enemies in range to stop moving for 2s",(P,M)=>has(P,"cc",f=>f.k==="stun"&&f.dur===2)&&clean(P)],
+ [X,"stun enemies for 4s and they take 50% damage for each second they are stunned",(P,M)=>pul(M,0.5,1)&&M.pulses[0].D===4&&has(P,"cc",f=>f.k==="stun"&&f.dur===4)&&clean(P)],
+ [X,"Slows enemies by 20%. [Infinity] can't stack with [Slow]",(P,M,o)=>!/stack/i.test(uqAbstract(o.t,o.U).text)&&note(P,"nostack")&&slow(M)&&clean(P)],
+ [X,"Burn and [Bleed] don't stack",(P,M)=>P.noStack[0]&&P.noStack[0].with.join()==="Bleed"&&!M.remove.length],
 ];
 let fail=0; const V=process.argv.includes("-v"); CASES.forEach(([n,t,chk])=>{ let ok=false, P, M; const U={name:n}; try{ P=uqParse(t,U); M=uqModel(P,U); ok=!!chk(P,M,{U,t}); }catch(e){ console.log("  CRASH "+t+": "+e.message); }
  if(!ok||V){ if(!ok) fail++; console.log((ok?"ok    ":"FAIL  ")+n+" :: "+JSON.stringify(t)+"\n      fx="+JSON.stringify((P&&P.fx||[]).map(f=>[f.t,f.stat||f.k||f.name,f.pct!=null?f.pct:f.x,(f.els||f.cats||[]).join("/"),f.trig&&f.trig.t+(f.trig.v?":"+f.trig.v:""),f.gate&&f.gate.n,f.area])).slice(0,300)+"\n      rest="+JSON.stringify(P&&P.unparsed)+" notes="+JSON.stringify(P&&P.notes)+" dmgX="+(M&&M.dmgX)+" rngX="+(M&&M.rngX)+" apply="+JSON.stringify(M&&M.apply)+" kit="+JSON.stringify(M&&M.kit)); } });
