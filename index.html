@@ -2413,7 +2413,7 @@ table.pf5-tbl{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-
 .fxl-lab{font-size:11px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:var(--text-dim);margin-top:4px}
 .fxl-ta,.fxl-in{width:100%;box-sizing:border-box;border-radius:var(--r-m);border:1px solid var(--t-line);background:rgba(0,0,0,.3);color:var(--text);font:13px/1.5 inherit;padding:9px 11px}
 .fxl-ta{resize:vertical;min-height:88px}.fxl-ta:focus,.fxl-in:focus{outline:none;border-color:var(--accent)}
-.fxl-und{border:1px solid var(--t-line);border-radius:var(--r-m);padding:8px 10px;background:rgba(0,0,0,.18);font-size:12.5px;min-width:0;overflow-wrap:anywhere}
+.fxl-und{font-size:12.5px;min-width:0;overflow-wrap:anywhere}.fxl-ov .fxl-lk{display:none}
 .fxl-und .uq-und{margin:0}
 .fxl-row{display:flex;flex-wrap:wrap;align-items:center;gap:8px}
 .fxl-sel{height:34px;border-radius:var(--r-s);border:1px solid var(--t-line);background:rgba(0,0,0,.3);color:var(--text);padding:0 8px;font-size:12.5px;max-width:100%}
@@ -2421,7 +2421,7 @@ table.pf5-tbl{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-
 .fxl-uses{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .fxl-uses li{font-size:13px;padding:7px 10px;border:1px solid var(--t-line);border-radius:var(--r-m)}
 .fxl-rd{margin-top:6px;display:flex;flex-direction:column;gap:6px}.fxl-rd small{color:var(--text-dim);overflow-wrap:anywhere}
-.fxl-btns{display:flex;flex-wrap:wrap;gap:8px}
+.fxl-btns{display:flex;flex-wrap:wrap;gap:8px}.fxl-btns .btn:disabled{opacity:.45;cursor:default;box-shadow:none}
 .fxl-empty{padding:22px 14px;text-align:center;border:1px dashed var(--t-line);border-radius:var(--r-l);color:var(--text-dim);font-size:13px}
 .fxl-game{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:8px}
 .fxl-g{border:1px solid var(--t-line);border-radius:var(--r-m);padding:10px 12px;background:var(--t-surface);display:flex;flex-direction:column;gap:6px;min-width:0}
@@ -2432,7 +2432,7 @@ table.pf5-tbl{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-
 .fxl-src{color:var(--text-dim)}
 .fxl-rdrow{margin-top:4px;padding:6px 8px;border-left:2px solid rgba(251,191,36,.6);background:rgba(251,191,36,.05);border-radius:0 8px 8px 0;display:flex;flex-direction:column;gap:6px}
 .fxl-rdrow .btn{padding:4px 10px;font-size:12px}
-@media(max-width:520px){.fxl-bar>.btn{flex:1 1 100%}.fxl-seg{flex:1 1 auto}.fxl-seg button{flex:1}.fxl-game{grid-template-columns:1fr}}
+@media(max-width:520px){.fxl-bar>.btn{margin-left:auto}.fxl-seg{flex:1 1 auto}.fxl-seg button{flex:1}.fxl-game{grid-template-columns:1fr}}
 .ap-inline{width:100%;margin:8px 0;box-shadow:0 14px 34px -18px #000,0 0 30px -16px var(--ac);}
 .rw-uqcard{padding:0;background:none;border:0;}
 @media(max-width:440px){.ap-inline .ap-body{gap:12px;padding:12px}.ap-inline .ap-ic{width:78px;height:78px}.ap-inline .ap-head b{font-size:17px}}
@@ -13060,7 +13060,8 @@ function fxlAllRw(){ return Object.assign({},(typeof ADMIN_SHARED!=="undefined"&
 function fxlAnalyse(name,def,by){ const u={name:by||"Effect library"}; let P=null, M=null; try{ P=uqParse("New effect: ["+name+"]\n"+fxlCleanDef(def),u); M=uqModel(P,u); }catch(e){}
  const ne=P&&(P.newFx||[]).find(e=>fxlKey(e.name)===fxlKey(name))||null; return {P,M,ne,vd:ne&&ne.vd||null,ns:P?P.noStack.filter(n=>!n.x||fxlKey(n.x)===fxlKey(name)):[]}; }
 function fxlSnap(e){ const A=fxlAnalyse(e.name,e.def,e.by); const v=A.vd||{}; e.vd={v:v.v||"",fam:v.fam||null,like:v.like||null,dps:!!v.dpsReal};
- e.ns=A.ns.map(n=>({fam:n.fam,with:n.with,ex:n.ex,self:!!n.self})); return A; }
+ e.ns=A.ns.map(n=>({fam:n.fam,with:n.with,ex:n.ex,self:!!n.self}));
+ e.fx=((A.ne&&A.ne.sub&&A.ne.sub.fx)||[]).filter(f=>!(f.t==="status"&&fxlKey(f.name)===fxlKey(e.name))).map(f=>{ try{ return String(uqSayOf(f)).replace(/<[^>]+>/g,""); }catch(x){ return f.t; } }).slice(0,8); return A; }
 let _fxlSyncT=0; function fxlSyncSoon(){ clearTimeout(_fxlSyncT); _fxlSyncT=setTimeout(()=>{ try{ fxlSync(); }catch(e){ console.warn(e); } },900); }
 function fxlSync(){ if(typeof isAdmin!=="function"||!isAdmin()) return 0; fxlLib(); state.fxLib=state.fxLib||{}; let n=0; const me=adminUser();
  Object.entries(fxlAllRw()).forEach(([un,rw])=>{ if(!rw||typeof rw!=="object") return; fxlDefsIn(rw.uniq).forEach(d=>{ const k=fxlKey(d.name); let e=state.fxLib[k];
@@ -13129,7 +13130,7 @@ function fxlOpen(focus){ document.querySelectorAll(".fxl-ov").forEach(x=>x.remov
  let q="", flt="all", open=focus?fxlKey(focus):null, adding=false, draft={name:"",def:""}, showDel=false; const edits={};
  const st=x=>`<b class="uq-st">[${esc(x)}]</b>`, famL=f=>f?esc(UQ_FAM_L[f]||f):"—", when=t=>t?new Date(t).toLocaleDateString("en-GB",{day:"numeric",month:"short",year:"numeric"}):"";
  const und=(name,def,by)=>{ if(!String(def||"").trim()) return `<div class="fxl-mut">Write what it does: the reading appears here as you type.</div>`; const A=fxlAnalyse(name||"New effect",def,by); return A.P?uqUnderstoodHTML(A.P,{model:A.M}):`<div class="fxl-mut">Couldn't read this definition.</div>`; };
- const famSel=(id,cur)=>`<select class="fxl-sel" data-fam="${esc(id)}">${FXL_FAMS.map(([v,l])=>`<option value="${v}"${(cur||"")===v?" selected":""}>${esc(l)}</option>`).join("")}</select>`;
+ const famSel=(id,cur)=>`<select class="fxl-sel" data-fam="${esc(id)}" aria-label="Family">${FXL_FAMS.map(([v,l])=>`<option value="${v}"${(cur||"")===v?" selected":""}>${esc(v?l:id.startsWith("g:")?"as in the game data":l)}</option>`).join("")}</select>`;
  const card=e=>{ const k=fxlKey(e.name), U=fxlUses(e.name), vd=e.vd||{}, fam=e.fam||vd.fam, isO=open===k, ed=edits[k]!=null?edits[k]:e.def, rd=U.filter(x=>/^redefines/.test(x.how));
   const users=U.filter(x=>x.src==="rework"), defBy=e.by?`defined by <b>${esc(e.by)}</b>`:"added directly";
   return `<div class="fxl-card${isO?" on":""}${e.del?" del":""}" data-k="${esc(k)}"><button type="button" class="fxl-hd" data-tog="${esc(k)}" aria-expanded="${isO}"><span class="fxl-nm">${st(e.name)}${e.del?` <i class="fxl-chip fxl-chip-d">deleted</i>`:""}</span><span class="fxl-chips">${fam?`<i class="fxl-chip">${famL(fam)}${e.fam?" ✎":""}</i>`:""}${vd.like?`<i class="fxl-chip">like [${esc(vd.like)}]</i>`:""}${rd.length?`<i class="fxl-chip fxl-chip-w">${rd.length} redefinition${rd.length>1?"s":""}</i>`:""}</span><small>${esc(vd.v||"not read yet")} · ${defBy} · ${users.length} unit${users.length===1?"":"s"}${e.author?" · by "+esc(e.author):""}${e.ts?" · "+when(e.ts):""}</small></button>
@@ -13144,7 +13145,7 @@ function fxlOpen(focus){ document.querySelectorAll(".fxl-ov").forEach(x=>x.remov
   const LC=L.filter(mt).sort((a,b)=>a.name.localeCompare(b.name)), GC=G.filter(n=>!ql||n.toLowerCase().includes(ql)||String((PASSIVE_DEFAULTS[n]||{}).desc||"").toLowerCase().includes(ql)), nDel=Object.values(state.fxLib||{}).filter(e=>e&&e.del).length;
   ov.innerHTML=`<div class="fxl-top"><b>Effect library</b><span class="fxl-pill">Admin</span><span class="sp"></span><button type="button" class="btn" data-x="close" aria-label="Close">✕</button></div>
   <div class="fxl-body"><p class="fxl-intro">New effects written in unique and rework texts (“New effect: [X]” and what it does) are saved here. Any unit whose text names one (“applies [X]”, “enemies marked by [X]”) is read with this definition, so its score includes it.</p>
-  <div class="fxl-bar"><input class="fxl-q" type="search" placeholder="Search effects, definitions or units" value="${esc(q)}" aria-label="Search the library"><div class="fxl-seg" role="tablist">${[["all","All"],["custom","New ("+L.length+")"],["game","Game ("+G.length+")"]].map(([v,l])=>`<button type="button" data-f="${v}" class="${flt===v?"on":""}" aria-pressed="${flt===v}">${l}</button>`).join("")}</div><button type="button" class="btn btn-accent" data-x="add">+ Add effect</button></div>
+  <div class="fxl-bar"><input class="fxl-q" type="search" placeholder="Search effects, definitions or units" value="${esc(q)}" aria-label="Search the library"><div class="fxl-seg" role="tablist">${[["all","All"],["custom","New ("+L.length+")"],["game","Game ("+G.length+")"]].map(([v,l])=>`<button type="button" data-f="${v}" class="${flt===v?"on":""}" aria-pressed="${flt===v}">${l}</button>`).join("")}</div>${adding?"":`<button type="button" class="btn btn-accent" data-x="add">+ Add effect</button>`}</div>
   ${adding?`<div class="fxl-card on fxl-add"><div class="fxl-det"><label class="fxl-lab">Name</label><input class="fxl-in" data-new="name" placeholder="e.g. Heavenly Decree" value="${esc(draft.name)}"><label class="fxl-lab">Definition</label><textarea class="fxl-ta" data-new="def" rows="4" spellcheck="false" placeholder="deal 100% of damage to all enemies in range and stop them for 5s…">${esc(draft.def)}</textarea><div class="fxl-und" data-und="__new">${und(draft.name,draft.def,"")}</div><div class="fxl-btns"><button type="button" class="btn btn-accent" data-x="create">Add to library</button><button type="button" class="btn" data-x="cancel">Cancel</button></div></div></div>`:""}
   ${flt!=="game"?`<div class="fxl-h"><span>New effects</span>${nDel?`<label class="fxl-mut fxl-tg"><input type="checkbox" data-x="showdel"${showDel?" checked":""}> show deleted (${nDel})</label>`:""}</div>${LC.length?LC.map(card).join(""):`<div class="fxl-empty">${L.length?"Nothing matches.":"No new effects yet. They're added when a unique or rework text says “New effect: [Name]” followed by what it does, or with + Add effect."}</div>`}`:""}
   ${flt!=="custom"?`<div class="fxl-h"><span>Game effects</span><small class="fxl-mut">built in · ${isAdmin()?"admins can change a family":"read-only"}</small></div><div class="fxl-game">${GC.map(n=>{ const q2=PASSIVE_DEFAULTS[n]||{}, f=uqFamOf(n), d0=fxlFamDefault(n), ov2=(state.fxFam||{})[n];
