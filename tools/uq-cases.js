@@ -506,6 +506,12 @@ const CASES=[
   ["no longer stuns",(P,M)=>has(P,"negated")&&!P.noStack.length],
   ["family tables",()=>{ const S=uqFamList("stun"), L=uqFamList("slow"); return ["Stun","Freeze","Paralyze","Timestop","Knockout"].every(n=>S.includes(n))&&!S.includes("Chaos")&&!S.includes("Slow")&&["Slow","Chaos","Cripple"].every(n=>L.includes(n))&&uqFamOf("Paralysis")==="stun"&&uqFamOf("Burn")==="dot"; }],
   ]; })(),
+ // v9.1 the 2026-12-22 patch wording
+ ["Deal Total DMG to every enemies. [Requires wave 15+]",(P,M)=>full(P)&&M.kit.nuke==="yes"&&P.fx.some(f=>(f.cond||[]).some(c=>c.t==="waves"||/wave/.test(JSON.stringify(c))))],
+ ["Expand base HP by Total DMG.",(P,M)=>full(P)&&M.roles.includes("Heal")],
+ ["Star Rage · Manual · [Maximun Black Hole]: Deal 26800x ATK to every enemies in RNG. [Required wave 15+]",(P,M)=>full(P)&&M.kit.nuke==="yes"&&M.nukeG==="c2"],
+ ["Malevolent Kitchen · Manual · [Malevolent Kitchen]: Deal ATK every seconds for 30s. Then deal 10x ATK.",(P,M)=>full(P)&&!M.pulses.length&&M.kit.nuke==="yes"], // a burst while the manual runs (no cooldown) is a nuke, not DPS
+ ["Domain · Manual · Every 5s deal 2x ATK to all enemies in range for 30s [120s CD]",(P,M)=>M.pulses.length===1&&Math.abs(M.pulses[0].w-0.25)<0.01], // with a cooldown it still counts while active
  // v9 wri literary expansion: real UQ_DATA clauses that used to be left (partly) unread
  ...(()=>{ const W=(n,t,chk)=>[t,()=>{ const u={name:n}, P=uqParse(t,u), M=uqModel(P,u); return chk(P,M); }];
   return [
