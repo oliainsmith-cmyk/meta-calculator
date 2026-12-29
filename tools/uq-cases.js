@@ -7,6 +7,10 @@ const pulses=M=>M.pulses.length; const near=(a,b,e)=>Math.abs(a-b)<(e||1e-6);
 const CASES=[
  // the owner's examples and the first 30 phrasings: understood, and the key effect present
  ["When in [Units name] RNG, enemies inflicted with [Status effect] take ?x Their damage ever 3s",(P,M)=>pulses(M)===1&&M.pulses[0].T===3&&P.unknown.length>0&&has(P,"dmg",f=>f.cond.some(c=>c.t==="inRange"&&c.unit==="self")&&f.cond.some(c=>c.t==="status"&&c.unk))],
+ // v9.6.2 escalating proc chance (Black Star's [Black flash])
+ ["[Sparks of black] New effect: [Black flash] 10% chance to deal 10x his damage to enemies in his AOE every time [Black flash] hits increase the next chance of it hitting by 5% (max 60%)",(P,M)=>!P.unparsed.length&&Math.abs(M.dmgX-5.05)<0.01],
+ ["20% chance to deal 3x damage. Its chance rises by 5% each time it procs [Max: 50%]",(P,M)=>!P.unparsed.length&&has(P,"dmg",f=>f.cond.some(c=>c.t==="chance"&&c.p===20&&c.pMax===50&&c.step===5))],
+ ["15% chance to stun enemies for 2s, +5% chance per proc (max 40%)",(P,M)=>!P.unparsed.length&&has(P,"cc",f=>f.cond.some(c=>c.t==="chance"&&c.pMax===40))],
  // v8.3 the five passives Nathan asked about, written as uniques
  ["[Mass]\nDoubles current DMG every 8 hits [MAX: 64x DMG].",(P,M)=>M.dmgX>20],
  ["[On Placement] Creates a black hole on her body, pulling enemies within 2x her range and deals 50k, 1M, 100M DMG with [Gravity] based on the current wave: [less than 10, less than 100 and 100 or more] respectively [One use per enemy]",(P,M)=>full(P)&&!M.roles.includes("Summons")&&M.kit.oneuse!=="yes"&&M.apply.includes("Gravity")],
