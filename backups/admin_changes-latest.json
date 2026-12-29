@@ -67,23 +67,32 @@
   "data": {
    "by": "Glyph",
    "l1": false,
-   "ts": 1796776896098,
+   "ts": 1798467499775,
    "atk": {},
    "spa": {},
-   "note": "When [Big bang violet] Is used, change passives from [strongest] -> [void + overpower]\n and gain\nGuaranteed [Overpower]",
-   "uniq": "[LR++] Gojo Rework\nNew Effect: [Infinity] \nwhen within gojos range enemies are afflicted with the [Slowness] effect then when within gojos domain (Like [Uncrowned Lioness] )enemies are slowed by an extra 20%    (emphasis on getting slower the closer they're together)\n",
+   "note": "When [Big bang violet] Is used, change passives from [strongest] -> [pressure + void]\n",
+   "uniq": "[LR++] Gojo Rework\nNew Effect: [Infinity] \nWhen within unlimiteds range enemies are afflicted with [infinity] \nenemies afflicted with infinity slow down the closer they are to the units original position\n[infinity] cannot be stacked with [slowness]",
    "pcase": "avg",
+   "rwMan": {
+    "atk": {},
+    "spa": {}
+   },
    "setup": {
     "buf": 2,
     "cat": 1.54,
     "lead": 130,
     "trait": "honored_one"
    },
-   "title": "LR++ Gojo rework"
+   "title": "LR++ Gojo rework",
+   "cmdAuto": {
+    "atk": {},
+    "spa": {}
+   },
+   "cmdLast": {}
   },
   "author": "Glyph",
   "created_at": "2026-12-09T00:12:27.784109+00:00",
-  "updated_at": "2026-12-11T05:44:52.839+00:00"
+  "updated_at": "2026-12-28T14:18:19.826+00:00"
  },
  {
   "id": "b205e3a5-a352-4ac0-8a22-0aadadf57f9f",
@@ -148,14 +157,54 @@
   "kind": "rework",
   "data": {
    "by": "Glyph",
-   "ts": 1796782415180,
-   "atk": {},
+   "ts": 1798467052544,
+   "atk": {
+    "0": 250,
+    "2": 250,
+    "3": 250,
+    "4": 250,
+    "5": 250,
+    "6": 250,
+    "7": 250,
+    "8": 250,
+    "9": 250
+   },
    "spa": {},
-   "title": "Aizen LR+ Rework"
+   "note": "Increase DMG by 250% \nChange passive - [massive + overpower] -> [pressure + overpower]",
+   "uniq": "[absolute hypnosis]\nUPG9\n[absolute hypnosis]\nevery 10s deal 5x his damage to all enemies in range and apply [chaos] and [confusion] ",
+   "pcase": "avg",
+   "rwMan": {
+    "atk": {},
+    "spa": {}
+   },
+   "setup": {
+    "buf": 2,
+    "cat": 1.54,
+    "lead": 130,
+    "trait": "honored_one"
+   },
+   "title": "[LR+] Aizen rework",
+   "cmdAuto": {
+    "atk": {
+     "0": 250,
+     "2": 250,
+     "3": 250,
+     "4": 250,
+     "5": 250,
+     "6": 250,
+     "7": 250,
+     "8": 250,
+     "9": 250
+    },
+    "spa": {}
+   },
+   "cmdLast": {
+    "atk": 250
+   }
   },
   "author": "Glyph",
   "created_at": "2026-12-09T02:12:28.422964+00:00",
-  "updated_at": "2026-12-11T05:44:53.26+00:00"
+  "updated_at": "2026-12-28T14:10:52.598+00:00"
  },
  {
   "id": "d2806173-6755-40f0-a067-1457d34dc03b",
@@ -278,11 +327,11 @@
   "kind": "override",
   "data": {
    "note": "",
-   "score": 55
+   "score": 29
   },
   "author": "Glyph",
   "created_at": "2026-12-16T08:19:54.789641+00:00",
-  "updated_at": "2026-12-16T08:19:54.789641+00:00"
+  "updated_at": "2026-12-28T20:52:54.134+00:00"
  },
  {
   "id": "89213e33-662a-4556-950b-7204f060dd84",
@@ -734,11 +783,11 @@
   "kind": "override",
   "data": {
    "note": "",
-   "score": 66
+   "score": 54
   },
   "author": "Glyph",
   "created_at": "2026-12-22T07:17:22.799025+00:00",
-  "updated_at": "2026-12-22T07:17:22.799025+00:00"
+  "updated_at": "2026-12-28T20:52:37.455+00:00"
  },
  {
   "id": "102402d1-d1ed-4143-a05f-77216c418182",
@@ -818,11 +867,11 @@
   "kind": "override",
   "data": {
    "note": "",
-   "score": 49
+   "score": 37
   },
   "author": "Glyph",
   "created_at": "2026-12-22T07:25:48.477362+00:00",
-  "updated_at": "2026-12-22T07:25:48.477362+00:00"
+  "updated_at": "2026-12-28T20:56:02.078+00:00"
  },
  {
   "id": "cab1c091-2330-4bc0-8e44-eaf5be0ba319",
@@ -1304,9 +1353,10 @@
   "kind": "rework",
   "data": {
    "by": "Glyph",
-   "ts": 1798115477980,
+   "ts": 1798537504446,
    "atk": {},
    "spa": {},
+   "uniq": "[Limitless imagination]\nevery 15s deal 10x his attack damage to all enemies in range and apply [chaos]\n\nBuff all [determined dreamer] units by 25%\n",
    "rwMan": {
     "atk": {},
     "spa": {}
@@ -1402,7 +1452,7 @@
   },
   "author": "Glyph",
   "created_at": "2026-12-24T12:27:27.364446+00:00",
-  "updated_at": "2026-12-24T12:31:18.077+00:00"
+  "updated_at": "2026-12-29T09:45:04.507+00:00"
  },
  {
   "id": "498bdbab-7480-4240-a5c5-a35b77a52fb6",
@@ -1578,11 +1628,11 @@
   "kind": "override",
   "data": {
    "note": "",
-   "score": 52
+   "score": 43
   },
   "author": "Glyph",
   "created_at": "2026-12-25T18:26:45.711576+00:00",
-  "updated_at": "2026-12-25T18:26:45.711576+00:00"
+  "updated_at": "2026-12-28T20:57:37.29+00:00"
  },
  {
   "id": "cb6271fd-604d-46ef-b187-b6a5cf2ed595",
@@ -1746,11 +1796,11 @@
   "kind": "override",
   "data": {
    "note": "",
-   "score": 53
+   "score": 29
   },
   "author": "Glyph",
   "created_at": "2026-12-25T18:28:48.281973+00:00",
-  "updated_at": "2026-12-25T18:28:48.281973+00:00"
+  "updated_at": "2026-12-28T20:55:35.651+00:00"
  },
  {
   "id": "2f0e2e84-7150-4613-8193-a926db9ee953",
@@ -1806,11 +1856,11 @@
   "kind": "override",
   "data": {
    "note": "",
-   "score": 55
+   "score": 23
   },
   "author": "Glyph",
   "created_at": "2026-12-25T18:29:34.058134+00:00",
-  "updated_at": "2026-12-25T18:29:34.058134+00:00"
+  "updated_at": "2026-12-28T20:52:48.194+00:00"
  },
  {
   "id": "3e5a9017-14ec-4ef1-a085-451e683438c0",
@@ -1986,11 +2036,11 @@
   "kind": "override",
   "data": {
    "note": "",
-   "score": 46
+   "score": 36
   },
   "author": "Glyph",
   "created_at": "2026-12-25T18:31:53.990862+00:00",
-  "updated_at": "2026-12-25T18:31:53.990862+00:00"
+  "updated_at": "2026-12-28T20:56:11.59+00:00"
  },
  {
   "id": "143e5478-6676-48ec-b44f-b1780da7f56e",
@@ -2202,11 +2252,11 @@
   "kind": "override",
   "data": {
    "note": "",
-   "score": 53
+   "score": 58
   },
   "author": "Glyph",
   "created_at": "2026-12-25T18:36:36.005005+00:00",
-  "updated_at": "2026-12-25T18:36:36.005005+00:00"
+  "updated_at": "2026-12-28T20:55:46.745+00:00"
  },
  {
   "id": "081f86ee-3335-4327-925d-6bc972ce8c91",
@@ -2621,5 +2671,152 @@
   "author": "Glyph",
   "created_at": "2026-12-27T12:38:48.32326+00:00",
   "updated_at": "2026-12-27T17:24:25.141+00:00"
+ },
+ {
+  "id": "91fd5885-6b5d-491a-922d-57af8a6367b2",
+  "unit": "Spiral Driller",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 57
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-28T20:57:31.702294+00:00",
+  "updated_at": "2026-12-28T20:57:31.702294+00:00"
+ },
+ {
+  "id": "50e03b0a-1568-48b0-bd6a-b1e7645eda0f",
+  "unit": "effect:Infinity",
+  "kind": "effect",
+  "data": {
+   "by": "Unlimited [Final]",
+   "fx": [
+    "slow"
+   ],
+   "ns": [
+    {
+     "ex": [],
+     "fam": [],
+     "self": false,
+     "with": [
+      "Slow"
+     ]
+    }
+   ],
+   "ts": 1798493521754,
+   "vd": {
+    "v": "counts as utility (slow)",
+    "dps": false,
+    "fam": "slow",
+    "like": "Slow"
+   },
+   "def": "When within unlimiteds range enemies are afflicted with [infinity] \nenemies afflicted with infinity slow down the closer they are to the units original position\n[infinity] cannot be stacked with [slowness]",
+   "src": "unit",
+   "name": "Infinity",
+   "author": "Glyph"
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-28T21:32:02.153543+00:00",
+  "updated_at": "2026-12-28T21:32:02.153543+00:00"
+ },
+ {
+  "id": "4cbf61c1-34c0-46e3-a530-65378323e5f9",
+  "unit": "effect:Name",
+  "kind": "effect",
+  "data": {
+   "by": "Visionary [Imagine]",
+   "fx": [
+    "slow 30%"
+   ],
+   "ns": [],
+   "ts": 1798537294897,
+   "vd": {
+    "v": "counts as utility (slow)",
+    "dps": false,
+    "fam": "slow",
+    "like": "Slow"
+   },
+   "def": "enemies with [Name] are slowed by 30% for 5s",
+   "src": "unit",
+   "name": "Name",
+   "author": "Glyph"
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-29T09:41:35.100873+00:00",
+  "updated_at": "2026-12-29T09:41:35.100873+00:00"
+ },
+ {
+  "id": "83ef4622-cb15-48ef-8922-041952ee7cbf",
+  "unit": "Dragon Slayer[Red]++",
+  "kind": "rework",
+  "data": {
+   "by": "Glyph",
+   "ts": 1798540377803,
+   "atk": {
+    "0": 550,
+    "2": 550,
+    "3": 550,
+    "4": 550,
+    "5": 550,
+    "6": 550,
+    "7": 550,
+    "8": 550,
+    "9": 550
+   },
+   "evo": {
+    "v": {
+     "Gold": 3000000,
+     "Red Orb": 40000,
+     "DealDamage": 75000000000,
+     "Ancient Orb": 25,
+     "Dark Spirit": 15,
+     "Calamity Orb": 25,
+     "Demonic Heart": 25,
+     "Secret Crystal": 35000,
+     "Crimson Cloud Medal": 10
+    },
+    "add": {
+     "Flame Fruit": 5
+    },
+    "del": []
+   },
+   "spa": {},
+   "note": "Increase atk by 550%\nChange passives [Burn + paralyze] -> [Incinerate+ discharge]\nPlacement limit 3-> 1\n",
+   "plim": 1,
+   "uniq": "[Flame devourer]\nIncrease this units damage by 35% for every [Bright Burning Warrior] unit in his range\n\nThis unit deals 1x his damage to all enemies in range inflicted with [burn] every 1s",
+   "pcase": "avg",
+   "rwMan": {
+    "atk": {},
+    "spa": {}
+   },
+   "setup": {
+    "buf": 2,
+    "cat": 1.54,
+    "lead": 130,
+    "trait": "fallen_one"
+   },
+   "title": "[R++] Natsu rework",
+   "plFrom": 3,
+   "cmdAuto": {
+    "atk": {
+     "0": 550,
+     "2": 550,
+     "3": 550,
+     "4": 550,
+     "5": 550,
+     "6": 550,
+     "7": 550,
+     "8": 550,
+     "9": 550
+    },
+    "spa": {}
+   },
+   "cmdLast": {
+    "atk": 550
+   }
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-29T09:47:38.677247+00:00",
+  "updated_at": "2026-12-29T10:32:57.935+00:00"
  }
 ]
