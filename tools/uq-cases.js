@@ -11,6 +11,10 @@ const CASES=[
  ["[Sparks of black] New effect: [Black flash] 10% chance to deal 10x his damage to enemies in his AOE every time [Black flash] hits increase the next chance of it hitting by 5% (max 60%)",(P,M)=>!P.unparsed.length&&Math.abs(M.dmgX-5.05)<0.01],
  ["20% chance to deal 3x damage. Its chance rises by 5% each time it procs [Max: 50%]",(P,M)=>!P.unparsed.length&&has(P,"dmg",f=>f.cond.some(c=>c.t==="chance"&&c.p===20&&c.pMax===50&&c.step===5))],
  ["15% chance to stun enemies for 2s, +5% chance per proc (max 40%)",(P,M)=>!P.unparsed.length&&has(P,"cc",f=>f.cond.some(c=>c.t==="chance"&&c.pMax===40))],
+ // v9.6.3 Black Star's [Black flash] in Nathan's words: own AOE (not range), "every black flash landed", an ally that makes it 100%, "keeps overpower at 50%"
+ ["[Sparks of black] New effect: [Black flash] a 10% chance to deal 20x his damage to enemies in his aoe. every black flash landed increases the chance to his another by 5% (max = 60%). with besto friendo placed itd be 100%. he also keeps overpower at 50%",(P,M)=>!P.unparsed.length&&has(P,"dmg",f=>f.tgt==="aoe"&&f.ownAoe&&f.cond.some(c=>c.t==="chance"&&c.pMax===60&&c.ally==="Besto Friendo++"&&c.allyP===100))&&M.dmgX>17&&M.addPass.includes("Overpower")],
+ ["deal 3x damage to enemies in its AOE",(P,M)=>has(P,"dmg",f=>f.tgt==="aoe"&&f.ownAoe)],
+ ["deal 3x damage to enemies in range",(P,M)=>has(P,"dmg",f=>f.tgt==="range"&&!f.ownAoe)],
  // v8.3 the five passives Nathan asked about, written as uniques
  ["[Mass]\nDoubles current DMG every 8 hits [MAX: 64x DMG].",(P,M)=>M.dmgX>20],
  ["[On Placement] Creates a black hole on her body, pulling enemies within 2x her range and deals 50k, 1M, 100M DMG with [Gravity] based on the current wave: [less than 10, less than 100 and 100 or more] respectively [One use per enemy]",(P,M)=>full(P)&&!M.roles.includes("Summons")&&M.kit.oneuse!=="yes"&&M.apply.includes("Gravity")],
