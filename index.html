@@ -765,7 +765,7 @@ img.elico{display:inline-block;vertical-align:middle;object-fit:contain;flex-shr
 .obs-btn.tick.on{border-color:#34d399;background:rgba(52,211,153,.15);color:#34d399;box-shadow:0 0 8px rgba(52,211,153,.3);}
 .obs-btn.cross:hover{border-color:rgba(248,113,113,.4);color:#f87171;}
 .obs-btn.cross.on{border-color:#f87171;background:rgba(248,113,113,.15);color:#f87171;box-shadow:0 0 8px rgba(248,113,113,.3);}
-.toast{position:absolute;bottom:18px;left:50%;transform:translateX(-50%) translateY(6px) scale(.97);
+.toast{position:fixed;z-index:800;bottom:18px;left:50%;transform:translateX(-50%) translateY(6px) scale(.97);
   background:rgba(18,22,28,.85);border:1px solid var(--panel-brd-hi);border-left:3px solid var(--accent);
   backdrop-filter:blur(var(--blur));-webkit-backdrop-filter:blur(var(--blur));
   padding:10px 18px;border-radius:12px;font-size:calc(12.5px*var(--fs));z-index:80;opacity:0;pointer-events:none;
@@ -2511,6 +2511,32 @@ table.pf5-tbl{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-
 .rw-ver{display:grid;grid-template-columns:1fr auto auto auto;align-items:center;gap:6px;margin-top:10px;padding:8px 10px;border-radius:12px;background:rgba(255,255,255,.03);border:1px solid rgba(255,255,255,.06);} .rw-ver>span{font-size:12.5px;font-weight:700;flex:1;min-width:90px;} .rw-ver>span small{opacity:.6;font-weight:500;margin-left:4px;}
 @media(max-width:480px){.rw-ver{grid-template-columns:repeat(3,1fr);} .rw-ver>span{grid-column:1/-1;} .pch-ov{padding:0;align-items:flex-end;} .pch-ovc{border-radius:18px 18px 0 0;max-height:92vh;max-height:92dvh;} .pch-ovb{padding-bottom:calc(16px + env(safe-area-inset-bottom));}}
 /* v9 dvl */
+/* v9.5 ttk */
+.ttk-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin:10px 0}
+.ttk-tg{display:flex;flex-wrap:wrap;gap:6px 16px;margin:6px 0 10px;font-size:14px}.ttk-tg label{display:inline-flex;gap:6px;align-items:center;cursor:pointer}
+.ttk-add{display:flex;gap:8px;flex-wrap:wrap}.ttk-add input{flex:1 1 200px;min-width:0;padding:9px 11px;border-radius:10px}
+.ttk-team{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:8px;margin-top:10px}
+.ttk-u{display:grid;grid-template-columns:40px minmax(0,1fr) 28px;gap:8px;align-items:center;padding:6px 8px;border-radius:12px;border:1px solid var(--line,rgba(255,255,255,.08));background:color-mix(in srgb,var(--panel,#111) 70%,transparent)}
+.ttk-u.none{opacity:.6}.ttk-un{min-width:0;display:flex;flex-direction:column}.ttk-un b{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.ttk-un small{color:var(--muted);font-size:12px}
+.ttk-ic,.ttk-card{width:40px;height:40px;border-radius:10px;overflow:hidden;display:flex;align-items:center;justify-content:center;background:rgba(255,255,255,.05)}
+.ttk-img{width:100%;height:100%;object-fit:cover}.ttk-gl{font-weight:800}
+.ttk-x{width:28px;height:28px;border-radius:8px;border:1px solid var(--line,rgba(255,255,255,.1));background:transparent;color:var(--muted);cursor:pointer}
+.ttk-cust{margin-top:10px}.ttk-cust .field{display:inline-flex;flex-direction:column;margin:6px 8px 0 0;max-width:180px}
+.ttk-boss{position:relative;padding:14px;border-radius:14px;background:radial-gradient(circle at 50% 0%,color-mix(in srgb,#ef4444 18%,transparent),transparent 70%);min-height:120px}
+.ttk-bh{display:flex;justify-content:space-between;font-variant-numeric:tabular-nums}.ttk-bh b{font-size:18px}
+.ttk-bar{height:14px;border-radius:8px;background:rgba(255,255,255,.08);overflow:hidden;margin-top:8px}.ttk-bar i{display:block;height:100%;background:linear-gradient(90deg,#ef4444,#f97316);transition:width .12s linear}
+.ttk-fx{position:absolute;inset:34px 0 0 0;pointer-events:none;overflow:hidden}
+.ttk-n small{display:block;font-size:9px;font-weight:700;opacity:.85;text-align:center}
+.ttk-n{position:absolute;bottom:6px;font-weight:800;font-size:13px;line-height:1.05;text-shadow:0 1px 3px #000;animation:ttkUp .9s ease-out forwards;white-space:nowrap;font-variant-numeric:tabular-nums}
+@keyframes ttkUp{from{transform:translateY(0);opacity:1}to{transform:translateY(-70px);opacity:0}}
+.ttk-row{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin:12px 0}.ttk-card{width:54px;height:54px;border-radius:14px;border:2px solid var(--line,rgba(255,255,255,.12))}
+.ttk-card.hit{animation:ttkHit .25s ease-out}@keyframes ttkHit{0%{transform:translateY(0)}40%{transform:translateY(-8px) scale(1.06);border-color:var(--accent)}100%{transform:translateY(0)}}
+.ttk-ctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}.ttk-clock{margin-left:auto;font-variant-numeric:tabular-nums;font-weight:800;font-size:18px}
+.ttk-leg,.ttk-sl{display:flex;flex-wrap:wrap;gap:4px 12px;font-size:12px;margin:10px 0}.ttk-leg i,.ttk-sl i{display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:5px;vertical-align:-1px}
+.ttk-big{display:flex;flex-direction:column;gap:2px;margin:6px 0 12px}.ttk-big small{color:var(--muted);text-transform:uppercase;letter-spacing:.06em;font-size:11px}.ttk-big b{font-size:30px}.ttk-big span{color:var(--muted);font-size:13px}
+.ttk-ur{padding:10px 0;border-top:1px solid var(--line,rgba(255,255,255,.08))}.ttk-urh{display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px}.ttk-urh span{color:var(--muted);font-size:13px}.ttk-urh em{color:#fde047;font-style:normal}
+.ttk-sb{display:flex;height:10px;border-radius:6px;overflow:hidden;margin:8px 0 4px;gap:1px}.ttk-sb i{display:block;min-width:2px}
+@media (prefers-reduced-motion:reduce){.ttk-n,.ttk-card.hit{animation:none}}
 /* v9.4 export one / image */
 .axp-u h2{display:flex;flex-wrap:wrap;align-items:baseline;gap:8px}.axp-uact{margin-left:auto;display:inline-flex;gap:6px}.axp-pick select{max-width:46vw}
 .axp-shot-h{display:flex;flex-direction:column;gap:2px;margin-bottom:14px}.axp-shot-h b{font-size:20px}.axp-shot-h span{font-size:12px;opacity:.7}
@@ -2753,10 +2779,11 @@ table.pf5-tbl{width:100%;border-collapse:collapse;font-size:12.5px;font-variant-
 // LZString (compressToBase64 / decompressFromBase64) — public domain. Used only to read
 // export codes generated by the earlier Meta Calculator, for the legacy import feature.
 var LZString=function(){function o(o,r){if(!t[o]){t[o]={};for(var n=0;n<o.length;n++)t[o][o.charAt(n)]=n}return t[o][r]}var r=String.fromCharCode,n="ABCDEFGHIJKLMNOPQRSTUVWXYZabcdefghijklmnopqrstuvwxyz0123456789+/=",t={},i={compressToBase64:function(o){if(null==o)return"";var r=i._compress(o,6,function(o){return n.charAt(o)});switch(r.length%4){default:case 0:return r;case 1:return r+"===";case 2:return r+"==";case 3:return r+"="}},decompressFromBase64:function(r){return null==r?"":""==r?null:i._decompress(r.length,32,function(e){return o(n,r.charAt(e))})},_compress:function(o,r,n){if(null==o)return"";var e,t,i,s={},p={},u="",c="",a="",l=2,f=3,h=2,d=[],m=0,v=0;for(i=0;i<o.length;i+=1)if(u=o.charAt(i),Object.prototype.hasOwnProperty.call(s,u)||(s[u]=f++,p[u]=!0),c=a+u,Object.prototype.hasOwnProperty.call(s,c))a=c;else{if(Object.prototype.hasOwnProperty.call(p,a)){if(a.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==r-1?(v=0,d.push(n(m)),m=0):v++;for(t=a.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=a.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}l--,0==l&&(l=Math.pow(2,h),h++),delete p[a]}else for(t=s[a],e=0;e<h;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;l--,0==l&&(l=Math.pow(2,h),h++),s[c]=f++,a=String(u)}if(""!==a){if(Object.prototype.hasOwnProperty.call(p,a)){if(a.charCodeAt(0)<256){for(e=0;e<h;e++)m<<=1,v==r-1?(v=0,d.push(n(m)),m=0):v++;for(t=a.charCodeAt(0),e=0;e<8;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}else{for(t=1,e=0;e<h;e++)m=m<<1|t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t=0;for(t=a.charCodeAt(0),e=0;e<16;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1}l--,0==l&&(l=Math.pow(2,h),h++),delete p[a]}else for(t=s[a],e=0;e<h;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;l--,0==l&&(l=Math.pow(2,h),h++)}for(t=2,e=0;e<h;e++)m=m<<1|1&t,v==r-1?(v=0,d.push(n(m)),m=0):v++,t>>=1;for(;;){if(m<<=1,v==r-1){d.push(n(m));break}v++}return d.join("")},_decompress:function(o,n,e){var t,i,s,p,u,c,a,l=[],f=4,h=4,d=3,m="",v=[],g={val:e(0),position:n,index:1};for(t=0;t<3;t+=1)l[t]=t;for(s=0,u=Math.pow(2,2),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;switch(s){case 0:for(s=0,u=Math.pow(2,8),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;a=r(s);break;case 1:for(s=0,u=Math.pow(2,16),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;a=r(s);break;case 2:return""}for(l[3]=a,i=a,v.push(a);;){if(g.index>o)return"";for(s=0,u=Math.pow(2,d),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;switch(a=s){case 0:for(s=0,u=Math.pow(2,8),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;l[h++]=r(s),a=h-1,f--;break;case 1:for(s=0,u=Math.pow(2,16),c=1;c!=u;)p=g.val&g.position,g.position>>=1,0==g.position&&(g.position=n,g.val=e(g.index++)),s|=(p>0?1:0)*c,c<<=1;l[h++]=r(s),a=h-1,f--;break;case 2:return v.join("")}if(0==f&&(f=Math.pow(2,d),d++),l[a])m=l[a];else{if(a!==h)return null;m=i+i.charAt(0)}v.push(m),l[h++]=i+m.charAt(0),f--,i=m,0==f&&(f=Math.pow(2,d),d++)}}};return i}();
-const APP_VERSION="9.4.2";
+const APP_VERSION="9.5.0";
 const STORE_KEY="awtd_meta_calc_v1";
 
 const CHANGELOG=[
+{"v": "9.5.0", "title": "TTK Zone", "date": "2026-12-29", "notes": ["TTK Zone (Balance menu) replaces the Wave Simulator: set the boss HP (standard 5B) and the speed (standard 3x), add one unit or a team of up to six, and watch the unit cards attack the boss. Every damage number shows its source (hits, each passive, ability DOT, unique ability, summons), colour-coded with a legend, and the result breaks each unit's damage down by source.", "Standard buffs: +130% lead; a 2x buffer, 3x for Flower of AWTD and Nature's Fury (Ninja Warrior as an option); Leader [Mastermind] ×1.54 for Youth / Fighter / Genius / Flower of AWTD units; Bloody Hunt units take Blood Queen+ ×1.3 instead; any unit outside those can be given its own category buff.", "Summoners start at summon level 10 (set 1–75) with a Tamer mark applier. Stacking and takedown abilities (The Owl's EXP, ramps) count maxed or at a level you set. Abilities that need a partner on the field (Goku with Vegeta) count as always on. 'Manuals and nukes one-shot the boss' ends the fight with the first manual. Pause, resume, change the speed mid-fight, or skip to the result; turning off the 'TTK Zone fight' animation in Settings shows the result straight away.", "Parser: The Owl [Monster]'s '[500 EXP = 1% Base DMG], [MAX: +300% Base DMG]' reads as +1% damage per kill up to +300%.", "Pop-up messages now show above full-screen panels (the export, the evolution editor), so 'Making the image…' and any error are visible.", "No scores change."]},
 {"v": "9.4.2", "title": "Downloads work everywhere", "date": "2026-12-29", "notes": ["Every download in the app (export image and JSON, rework/patch cards, tier list, team and score-card images, Data Health text, backups) now goes through one saver.", "On phones and the installed app, pictures open straight away in a save viewer: Share / Save (to Photos, Files or Drive), press and hold to save, or open in a new tab, because phones often ignore a plain download. Other files download and offer 'Nothing downloaded? Tap to open'. The Android app uses its own save bridge; computers download normally.", "The export image keeps under phones' canvas size limit (very long exports are drawn at a lower scale instead of failing), and the download link stays valid longer for slow phones."]},
 {"v": "9.4.1", "title": "Score if applied updates on every edit", "date": "2026-12-29", "notes": ["The rework writer's 'Score if applied' panel now re-scores when you change anything in the draft (the changes text with passive swaps and synergy, ATK / SPA %, the setup, summons, placements, chips), not only when the unique passive box is edited. It waits about a third of a second after the last edit, and the header shows … while it works."]},
 {"v": "9.4.0", "title": "Export one rework, and as an image", "date": "2026-12-29", "notes": ["Rework draft: a new 'Export this rework' button opens the export with only that unit. 'Export all changes' still shows every draft.", "The export has a 'Show' picker (all changes or any one unit) and each unit has 'Only this' and '⬇ Image' buttons.", "'⬇ Image' saves what's shown as a PNG (one unit or everything), with the stats, unique card, summons and evolution changes, dated and signed. The image tool is bundled with the app, so it works offline."]},
@@ -6842,7 +6869,7 @@ const NV_IC={
  patch:'<path d="M4 7h16M4 12h10M4 17h7"/><path d="M17 14l3 3-3 3"/>',
  patchsim:'<path d="M4 6h9M4 11h6M4 16h5"/><rect x="13" y="10" width="8" height="10" rx="2"/><path d="M15 14h4M15 17h4"/>',
  creep:'<path d="M4 20h16"/><path d="M5 16l4-4 3 2 6-7"/><path d="M15 7h3v3"/>',
- wavesim:'<path d="M3 17c2.5 0 2.5-4 5-4s2.5 4 5 4 2.5-8 5-8 2 2 3 2"/><path d="M3 21h18"/>',
+ ttk:'<circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2"/><path d="M9 2h6"/>',
  why:'<circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6V14M12 17.2v.3"/>',
  compare:'<rect x="3" y="5" width="7" height="14" rx="2"/><rect x="14" y="5" width="7" height="14" rx="2"/><path d="M12 9v6"/>',
  timeline:'<path d="M12 3v18"/><circle cx="12" cy="7" r="2"/><circle cx="12" cy="17" r="2"/><path d="M14 7h6M4 17h6"/>',
@@ -6871,7 +6898,7 @@ const NAV=[
  {id:"devlog",label:"Dev-log Import",g:"Balance",adm:1},
  {id:"depmap",label:"Dependency Map",g:"Balance",adm:1},
  {id:"creep",label:"Power Creep",g:"Balance"},
- {id:"wavesim",label:"Wave Simulator",g:"Balance"},
+ {id:"ttk",label:"TTK Zone",g:"Balance"},
  {id:"datahealth",label:"Data Health",g:"Balance",adm:1},
  {id:"updates",label:"Content Updates",g:"App"},
  {id:"timeline",label:"Patch Timeline",g:"App"},
@@ -6929,7 +6956,7 @@ function renderContent(resetScroll){
  c.innerHTML="";
  const map={
   home:buildHome, calculator:buildCalculator, units:buildUnits, roles:buildOfficialTiers, categories:buildCategories,
-  passives:buildPassives, abyss:buildAbyss, stats:buildStats, tierlist:buildTierList, h2h:buildH2H, updates:buildContentUpdates, wikiunit:buildWikiUnit, datahealth:buildDataHealth, updatelog:buildUpdateLogView, settings:buildSettings, profiles:buildProfiles, traits:buildTraits, teambuilder:buildTeamBuilder, timeline:buildTimeline, compare:buildCompare, balance:buildBalance, why:buildWhy, patch:buildPatch, patchsim:buildPatchSim, devlog:buildDevlog, depmap:buildDepMap, creep:buildPowerCreep, wavesim:buildWaveSim
+  passives:buildPassives, abyss:buildAbyss, stats:buildStats, tierlist:buildTierList, h2h:buildH2H, updates:buildContentUpdates, wikiunit:buildWikiUnit, datahealth:buildDataHealth, updatelog:buildUpdateLogView, settings:buildSettings, profiles:buildProfiles, traits:buildTraits, teambuilder:buildTeamBuilder, timeline:buildTimeline, compare:buildCompare, balance:buildBalance, why:buildWhy, patch:buildPatch, patchsim:buildPatchSim, devlog:buildDevlog, depmap:buildDepMap, creep:buildPowerCreep, ttk:buildTTK
  };
  const fn=map[state.tab]||buildHome;
  c.appendChild(fn());
@@ -11511,6 +11538,8 @@ function intentLexPre2(s){ const N="(\\d+(?:\\.\\d+)?)", ST="(damage|dmg|atk|ran
  return s; }
 function intentLexPre(s){
  s=s.replace(/\s+(?:on|at|around)\s+(?:her|his|its|their|this\s+unit'?s)\s+(?:own\s+)?(?:body|position|location|self|feet)\b/gi,"").replace(/\[\s*one\s+use\s+per\s+enemy\s*\]|\bonce\s+per\s+enemy\b|\bone\s+use\s+per\s+enemy\b/gi,"to every enemy, once each"); // v8.3 "on her body" is filler; [One use per enemy] = each enemy is hit once
+ /* v9.5 EXP-stack wording (The Owl [Monster]): "gains a certain amount of EXP - [500 EXP= 1% Base DMG], [MAX: +300% Base DMG]" = gains 1% damage per kill, up to +300% */
+ s=s.replace(/\bgains?\s+(?:a\s+certain\s+amount\s+of\s+|some\s+)?exp\b[\s\-–:]*\[\s*[\d.,]+\s*exp\s*=\s*([\d.]+)\s*%\s*(?:base\s+)?(?:dmg|damage|atk)\s*\]\s*,?\s*\[\s*max\s*:?\s*\+?([\d.]+)\s*%\s*(?:base\s+)?(?:dmg|damage|atk)\s*\]/gi,"gains $1% damage, up to +$2%");
  /* v9.3.1 "all [Bloody Hunt] units" = all units with the [Bloody Hunt] category (team-wide); "on the map" / "on the field" after it adds nothing */
  s=s.replace(/\ball\s+(?:of\s+the\s+)?(\[[^\]]+\])\s+units?\b(?:\s+(?:on|in)\s+(?:the\s+)?(?:map|field))?/gi,"all units with the $1 category");
  /* v9.3 "[Need 500M Total Damage]" = req: 500M Total DMG; "Summon HP = …" / "Ghoul HP = …" is the summon's health (survival only, no damage) */
@@ -12836,7 +12865,7 @@ R(/\b(?:deal|deals)\s+damage\s+to\s+all\s+enemies\s+equal\s+to\s+§[VN]\d+§|\b(
 */
 // o.dps: an upgrade gate on a DPS part is per row (rows >= N; fully on when no row is given, i.e. at max upgrade)
 function uqUptime(f,ownSt,inf,o){ let w=f&&f.gate?(o&&o.dps&&f.gate.g==="upg"?(o.row!=null?(o.row>=f.gate.n&&!(f.gate._endN&&o.row>=f.gate._endN)?1:0):(f.gate._endN?0:1)):f.gate._w!=null?(inf?f.gate._wi:f.gate._w):uqGateW(f.gate,inf)):1; (f.cond||[]).forEach(c=>{ if(c.t==="chance") w*=Math.max(0,Math.min(100,c.p))/100; else if(c.t==="status") w*=ownSt.has(c.name)?1:0.5; else if(c.t==="inRange") w*=(!c.unit||c.unit==="self")?1:0.6;
-  else if(c.t==="ally") w*=0.8; else if(c.t==="leader") w*=1; /* v8.3: max potential assumes it is the team leader (Nathan: White Mustache only used as leader) */ else if(c.t==="boss") w*=0.3; else if(c.t==="base") w*=0.1; else if(c.t==="req") w*=c.refill?1:0.9;
+  else if(c.t==="ally") w*=(globalThis._uqAllyAll?1:0.8); else if(c.t==="leader") w*=1; /* v8.3: max potential assumes it is the team leader (Nathan: White Mustache only used as leader) */ else if(c.t==="boss") w*=0.3; else if(c.t==="base") w*=0.1; else if(c.t==="req") w*=c.refill?1:0.9;
   else w*=uqCondW(c,inf); }); const OR=(f.cond||[]).filter(c=>c.t==="status"&&c.or); if(OR.length>1){ let a=1,b=1; OR.forEach(c=>{ const x=ownSt.has(c.name)?1:0.5; a*=x; b*=1-x; }); w=w/Math.max(1e-9,a)*(1-b); } return w; } // v8.1 "[Burn] or [Bleed]": either one
 // v7.10 uptime of the newer conditions (see the SEMANTICS rules in uqClause); 1 for anything not listed
 function uqCondW(c,inf){ switch(c.t){
@@ -12853,7 +12882,7 @@ function uqCondW(c,inf){ switch(c.t){
 // per category unit x2, per upgrade = the upgrade average (uqPerUpg), per kill / second / hit with no cap = one stack (flagged).
 function uqRamp(f,u,inf){ const tr=f.trig||{}, C=f.cond||[], sc=C.filter(c=>c.t==="scale").map(c=>String(c.v||"")).join(" ").replace(/\bfor\s+(?:each|every)\b/gi,"per"), stk=C.some(c=>c.t==="stack");
  const neg=(f.pct!=null?f.pct:((f.x||1)-1)*100)<0, per=+(f.pct!=null?Math.abs(f.pct):Math.abs(((f.x||1)-1)*100)).toFixed(2); const sg=neg?-1:1, mm=p=>1+sg*p/100;
- if(!(per>0)){ const cp0=f.cap&&String(f.cap).match(/(\d+(?:\.\d+)?)\s*(%|x)?/); if(!cp0) return null; const cP=cp0[2]==="x"?(Number(cp0[1])-1)*100:Number(cp0[1]); const fr=f.rampT>0?Math.max(0.5,Math.min(0.97,1-f.rampT/(2*(inf?1500:300)))):0.7; // v8.1 "ramps up to 2x over 20s": full after 20s, so most of a run
+ if(!(per>0)){ const cp0=f.cap&&String(f.cap).match(/(\d+(?:\.\d+)?)\s*(%|x)?/); if(!cp0) return null; const cP=cp0[2]==="x"?(Number(cp0[1])-1)*100:Number(cp0[1]); const fr=globalThis._uqRampFull?1:f.rampT>0?Math.max(0.5,Math.min(0.97,1-f.rampT/(2*(inf?1500:300)))):0.7; /* v9.5 _uqRampFull: TTK Zone "stacks maxed" */ // v8.1 "ramps up to 2x over 20s": full after 20s, so most of a run
   return cP>0?{m:1+fr*cP/100,on:true,capStated:1+cP/100,txt:"up to +"+(+cP.toFixed(2))+"%"+(f.rampT>0?" over "+f.rampT+"s: ramps up, counted "+Math.round(fr*100)+"% of the way (full after "+f.rampT+"s of a "+(inf?1500:300)+"s run)":": ramps up, counted 70% of the way")}:null; } // "up to 50% more damage"
  if(f.perUpg&&!/per\s+(?:\[[^\]]*\]\s*)?(?:units?|ally|allies|enem|kill|takedown|stack|wave|second)/i.test(sc.replace(/per\s+upgrade/gi,""))){ const pu=uqPerUpg(Object.assign({},f,{pct:per}),u,inf); return {m:mm(pu.eff),on:true,txt:"+"+per+"% per upgrade: counted +"+pu.eff+"% (the "+(inf?"max":"average over its upgrades")+")"}; }
  const timed=(f.dur!=null&&isFinite(f.dur)||f.durTxt||C.some(c=>c.t==="crit"||c.t==="chance"))&&!sc&&!stk&&!(f.stackN>0)&&!f.cap; // a timed / proc buff, not a stack // "on kill gain +10% for 5s" is a timed buff, not a stack
@@ -12861,7 +12890,7 @@ function uqRamp(f,u,inf){ const tr=f.trig||{}, C=f.cond||[], sc=C.filter(c=>c.t=
  let capP=null; const cp=f.cap&&String(f.cap).match(/(\d+(?:\.\d+)?)\s*(%|x)?/);
  if(cp){ const n=Number(cp[1]); capP=cp[2]==="x"?(n-1)*100:cp[2]==="%"?n:(n*per<=600?n*per:n); } else if(f.stackN>0) capP=f.stackN*per;
  if(neg&&capP!=null&&capP<per&&cp&&cp[2]==="%") capP=100-capP; // v8.1 "loses 10% ATK every wave until reaching 1% ATK": a floor, i.e. down to −99%
- if(capP!=null&&capP>per){ const p=per+0.7*(capP-per); return {m:mm(p),on:true,txt:"ramps "+(neg?"−":"+")+per+"% at a time up to "+(neg?"−":"+")+(+capP.toFixed(2))+"%: counted 70% of the way ("+(neg?"−":"+")+(+p.toFixed(2))+"%)"}; }
+ if(capP!=null&&capP>per){ const p=per+(globalThis._uqRampFull?1:0.7)*(capP-per); return {m:mm(p),on:true,txt:"ramps "+(neg?"−":"+")+per+"% at a time up to "+(neg?"−":"+")+(+capP.toFixed(2))+"%: counted 70% of the way ("+(neg?"−":"+")+(+p.toFixed(2))+"%)"}; }
  if(capP!=null) return {m:mm(capP),on:true,txt:"capped at "+(+capP.toFixed(2))+"%"};
  let n=1, why="";
  if(/per\s+enem(?:y|ies)(?!\s+(?:killed|defeated|slain))/i.test(sc)) { n=3; why="per enemy in range: counted 3 enemies"; }
@@ -13868,7 +13897,7 @@ function pfReveal(ov){ const old=_pfOld; _pfOld=null; if(!old) return; const sc=
  const imgs=[...ov.querySelectorAll("img")].slice(0,4);
  Promise.race([Promise.all(imgs.map(i=>i.decode?i.decode().catch(()=>{}):0)),new Promise(r=>setTimeout(r,350))]).then(()=>{ ov.scrollTop=sc; ov.style.transition="opacity .28s ease"; requestAnimationFrame(()=>{ ov.style.opacity="1"; }); setTimeout(()=>{ old.remove(); ov.style.transition=""; },320); }); }
 // ===== Special animations: every one has an on/off switch (Settings > Special animations, and a button where it plays). Add new ones to ANIMS.
-const ANIMS=[{k:"dock",n:"Quick dock",d:"The side dock: the panel sliding in, colour fades and the screen blur"},{k:"maho",n:"Mahoraga awakening",d:"Tamer Fuko's Mahoraga and The Fallen's Divine Treasure (Agito & Mahoraga)"},{k:"knight",n:"Griffith forms",d:"Eclipse / Darkness / Holy Knight switch on the profile"},{k:"rwghost",n:"Rework preview ghost",d:"The pulsing dashed outline (and smooth scroll) on a rework preview in the Tier List"}];
+const ANIMS=[{k:"ttk",n:"TTK Zone fight",d:"Unit cards attacking the boss with damage numbers (off: shows the result straight away)"},{k:"dock",n:"Quick dock",d:"The side dock: the panel sliding in, colour fades and the screen blur"},{k:"maho",n:"Mahoraga awakening",d:"Tamer Fuko's Mahoraga and The Fallen's Divine Treasure (Agito & Mahoraga)"},{k:"knight",n:"Griffith forms",d:"Eclipse / Darkness / Holy Knight switch on the profile"},{k:"rwghost",n:"Rework preview ghost",d:"The pulsing dashed outline (and smooth scroll) on a rework preview in the Tier List"}];
 function animReduced(){ try{ return !!(window.matchMedia&&matchMedia("(prefers-reduced-motion: reduce)").matches); }catch(e){ return false; } }
 function animOn(k){ return !(state.animOff&&state.animOff[k])&&!animReduced(); }
 function animSet(k,on){ state.animOff=state.animOff||{}; state.animOff[k]=!on; persist(); }
@@ -14805,7 +14834,6 @@ function dpsStatsHTML(u){
    <div class="dst-bar">${segs.map(z=>`<i style="flex:${Math.max(z[1]/tot,0.004)};background:${z[2]}" title="${esc(z[0])}: ${B(z[1])}"></i>`).join("")}</div>
    <div class="dst-leg">${segs.map(z=>`<span><i style="background:${z[2]}"></i>${esc(z[0])} <b>${Math.round(z[1]/tot*100)}%</b></span>`).join("")}</div>
    ${D.src!==D.u?`<div class="wk-note">Rated on its best form: <b>${esc(D.src.name)}</b>.</div>`:""}${pcLineHTML(D.u)}</div>
-  ${wsCardHTML(D.u)}
   <div class="card"><h3>1 · Attack</h3><table class="dst-t">
    ${row("Stored ATK",N(D.atk0),"upgrade "+D.row.n+" (max), as shown in game at level 100")}${D.lf!==1?row("Level "+D.L,x(D.lf),""):""}
    ${D.pool.map(p=>row(p[0],pc(p[1]),p[2])).join("")}${row("% pool total",x(D.poolX),"all +% ATK adds together first","dst-sub")}
@@ -15712,6 +15740,95 @@ function wsFillCard(det){ const body=det.querySelector(".ws-body"); if(!body||bo
  if(rwWritten(u)){ const Q=wsProfile(u,true); if(Q&&Q.draft){ const S2=wsSim([Q],c); h+=`<div class="bal-sh">${RW_TAG_IC} With the rework draft</div>`+wsTableHTML(S2,[Q],c)+wsChartHTML(S2,c,Q.steps)+(Q.steps.length>1?`<div class="wk-note">Unlocks: ${Q.steps.slice(1).map(x=>`${esc(x.l)} ≈ wave ${x.w} (DPS ${pcX(x.m)} the tier figure)`).join(" · ")}. Before them: ${pcX(Q.steps[0].m)}.</div>`:""); } }
  body.innerHTML=h+`<div class="wk-note" style="margin-top:6px;">${wsAssumptions(c)} Change the model on Balance › Wave Simulator.</div>`; }
 document.addEventListener("toggle",e=>{ const d=e.target; if(d&&d.matches&&d.matches("details.ws-x")&&d.open){ try{ wsFillCard(d); }catch(err){ console.error(err); } } },true);
+/* ===== v9.5 TTK Zone: time-to-kill one boss with a unit or a whole team (replaces the Wave Simulator) =====
+   Standard buffs: +130% lead; a 2x buffer (3x for [Flower of AWTD] / [Nature's Fury], [Ninja Warrior] optional);
+   Leader [Mastermind] x1.54 for units with [Youth] / [Fighter] / [Genius] / [Flower of AWTD]; [Bloody Hunt] units take Blood Queen+ x1.3 instead;
+   any other unit can be given its own category buff. Summons at level 10 (adjustable to 75) with a Tamer mark applier.
+   Stacking / takedown abilities are counted maxed or at a chosen level; abilities that need another unit on the field count as always on;
+   a manual or nuke can one-shot the boss. Every damage tick shows where it came from, coloured by source. */
+const TTK_MM=["Youth","Fighter","Genius","Flower of AWTD"], TTK_3X=["Flower of AWTD","Nature's Fury"];
+const TTK_COL={hit:"#93c5fd",summon:"#e5e7eb",unique:"#f472b6",dot:"#fb7185",nuke:"#fde047"};
+const TTK_PCOL={bleed:"#ef4444",hemorrhage:"#b91c1c",burn:"#f97316",incinerate:"#ea580c",poison:"#22c55e",freeze:"#67e8f9","freeze ii":"#22d3ee",drown:"#3b82f6",overpower:"#facc15",critical:"#fde68a",void:"#a855f7",discharge:"#eab308",shock:"#fef08a",bloodlust:"#dc2626",massive:"#c084fc",gravity:"#818cf8",curse:"#7c3aed",decay:"#84cc16",vulnerable:"#fb923c"};
+function ttkPCol(n,i){ const k=String(n||"").toLowerCase().replace(/^passive:\s*/,"").trim(); for(const p in TTK_PCOL) if(k.indexOf(p)===0) return TTK_PCOL[p]; return ["#f59e0b","#14b8a6","#a3e635","#e879f9","#38bdf8","#f87171"][(i||0)%6]; }
+function ttkCfg(){ state.ttk=Object.assign({hp:5e9,speed:3,team:[],ninja:false,cust:{},smLv:10,stack:"max",stackPct:50,oneShot:false,allPl:true},state.ttk||{}); return state.ttk; }
+function ttkNum(v){ const m=String(v==null?"":v).trim().replace(/,/g,"").match(/^(\d+(?:\.\d+)?)\s*([kmbtq])?$/i); return m?Number(m[1])*({k:1e3,m:1e6,b:1e9,t:1e12,q:1e15}[(m[2]||"").toLowerCase()]||1):NaN; }
+function ttkSm(u,lv){ const S=smFor(u); if(!S) return 0; const c={mark:true,lvl:{},ext:{},spa:{},adapt:S.adapt?S.adapt.def:0,lvAll:lv}; S.ext.forEach(e=>{ if(e[4]) c.ext[e[0]]=true; }); let a=0,b=0; S.s.forEach(x=>{ const r=smCalc(S,x,c,u); if(x.solo){ if(S.soloAll) b+=r.dps||0; else b=Math.max(b,r.dps||0); } else a+=r.dps||0; }); if(S.adapt&&c.adapt<4) b=0; return Math.max(a,b); }
+function ttkUq(u,cfg){ const d=uqFor(u); if(!d||!d.w) return {r:1,note:""}; let r=1, note=""; try{ const P=uqParse(d.w,u); const M0=uqModel(P,u,{}); globalThis._uqAllyAll=true; let Mx, Ms; try{ Ms=uqModel(P,u,{}); globalThis._uqRampFull=true; Mx=uqModel(P,u,{inf:true}); } finally{ globalThis._uqAllyAll=false; globalThis._uqRampFull=false; }
+  const lo=Ms.dmgX||1, hi=Mx.dmgX||1, eff=cfg.stack==="max"?hi:lo+(hi-lo)*Math.max(0,Math.min(100,cfg.stackPct))/100; r=(M0.dmgX||1)>0?eff/(M0.dmgX||1):1;
+  if(Math.abs(hi-lo)>0.01) note=cfg.stack==="max"?"stacks maxed (×"+(+hi.toFixed(2))+")":"stacks at "+cfg.stackPct+"% (×"+(+eff.toFixed(2))+")"; if(Math.abs((Ms.dmgX||1)-(M0.dmgX||1))>0.01) note=(note?note+" · ":"")+"partner always on"; }catch(e){ r=1; } return {r,note}; }
+function ttkNuke(u){ const K=(()=>{ try{ return kitFor(u,(objAll()[u.id]||{}).raw); }catch(e){ return null; } })(); const d=uqFor(u), w=String(d&&d.w||""); const man=/·\s*manual\s*·|manual\s*:/i.test(w), nk=!!(K&&K.items&&K.items.nuke&&K.items.nuke.p>0)||/\bnuke\b|total dmg|\d{2,}x\s*atk|kill all/i.test(w); return man&&nk?{label:(w.split(" · ")[0]||"Manual")}:nk?{label:"Nuke"}:null; }
+function ttkUnit(u,cfg){ let D=null; try{ D=dpsStatsData(u); }catch(e){ D=null; }
+ if((!D||!(D.unitDps>0||D.sm>0))&&smFor(u)){ const sm=ttkSm(u,cfg.smLv)*(TTK_3X.some(c=>unitCatNames(u).includes(c))?3:2); if(sm>0){ const P=1; return {u,D:null,src:[{k:"sum",name:"Summons (Lv "+cfg.smLv+")",col:TTK_COL.summon,dps:sm,T:2}],tot:sm,P,buf1:TTK_3X.some(c=>unitCatNames(u).includes(c))?3:2,cat1:1,catL:"summons only (no unit stats on file)",pool1:1,f:1,uqNote:"",nuke:ttkNuke(u),spa:2}; } }
+ if(!D||!(D.unitDps>0||D.sm>0)) return {u,none:true,why:(typeof nodmgFor==="function"&&nodmgFor(u))||"No damage stats on file"};
+ const b=D.b||{}, cats=unitCatNames(u), has=c=>cats.includes(c);
+ const stdLead=b.lOn?Number(b.lAtk)||0:0, stdBuf=b.cOn?Number(b.cMult)||1:1, stdCat=b.sOn?Number(b.sMult)||1:1, stdBq=b.bqOn?1.3:1;
+ const pool1=Math.max(0.01,D.poolX-stdLead/100+1.3), buf1=TTK_3X.some(has)||(cfg.ninja&&has("Ninja Warrior"))?3:2;
+ let cat1=1, catL=""; if(has("Bloody Hunt")){ cat1=1.3; catL="Blood Queen+ ×1.3"; } else if(TTK_MM.some(has)){ cat1=1.54; catL="Mastermind ×1.54"; } else if(Number(cfg.cust[u.name])>0){ cat1=1+Number(cfg.cust[u.name])/100; catL="own category buff +"+cfg.cust[u.name]+"%"; }
+ const f=(pool1/D.poolX)*(buf1/stdBuf)*(cat1/(stdCat*stdBq)), Q=ttkUq(u,cfg), F=f*Q.r, P=cfg.allPl?(D.P||1):1, spa=Math.max(0.2,Number(D.r&&D.r.spa)||Number(D.spa0)||5);
+ const src=[]; const add=(k,name,col,dps,T)=>{ if(dps>0) src.push({k,name,col,dps,T}); };
+ add("hit","Hits",TTK_COL.hit,D.hit*F*P,spa); (D.parts||[]).forEach((p,i)=>add("pas",p.n,ttkPCol(p.n,i),p.dps*F*P,1)); add("dot","Ability DOT",TTK_COL.dot,(D.extraDot||0)*F*P,1);
+ const sm=ttkSm(u,cfg.smLv)*(buf1/stdBuf)*(cat1/(stdCat*stdBq))*P; add("sum","Summons (Lv "+cfg.smLv+")",TTK_COL.summon,sm,2);
+ const base=src.reduce((a,x)=>a+x.dps,0); if(D.uqX>1) add("uq","Unique ability",TTK_COL.unique,base*(D.uqX-1),3);
+ const tot=src.reduce((a,x)=>a+x.dps,0); return {u,D,src,tot,P,buf1,cat1,catL,pool1,f,uqNote:Q.note,nuke:ttkNuke(u),spa}; }
+function ttkRun(cfg){ const T=cfg.team.map(id=>state.units.find(x=>x.id===id)).filter(Boolean).map(u=>ttkUnit(u,cfg)); const ok=T.filter(x=>!x.none), dps=ok.reduce((a,x)=>a+x.tot,0), hp=Math.max(1,Number(cfg.hp)||5e9);
+ const shot=cfg.oneShot?ok.find(x=>x.nuke):null; const ttk=shot?1:dps>0?hp/dps:Infinity; return {T,ok,dps,hp,ttk,shot}; }
+function ttkTime(s){ if(!isFinite(s)) return "never"; if(s<60) return (+s.toFixed(s<10?2:1))+"s"; const m=Math.floor(s/60), r=Math.round(s%60); if(m<60) return m+"m "+r+"s"; return Math.floor(m/60)+"h "+(m%60)+"m"; }
+let _ttkAnim=null;
+function buildTTK(){ const cfg=ttkCfg(), wrap=document.createElement("div"); wrap.className="ttk";
+ const pool=state.units.filter(u=>!u.archived).sort((a,b)=>a.name.localeCompare(b.name));
+ const R=ttkRun(cfg);
+ const chip=x=>{ const u=x.u; return `<div class="ttk-u${x.none?" none":""}" data-ttku="${u.id}"><div class="ttk-ic">${unitIconInner(u,"ttk-img","ttk-gl")}</div><div class="ttk-un"><b>${esc(u.name)}</b><small>${x.none?esc(x.why):v4Short(x.tot)+" DPS"+(x.P>1?" · "+x.P+" placed":"")}</small></div><button type="button" class="ttk-x" data-ttkrm="${u.id}" aria-label="Remove ${esc(u.name)}">×</button></div>`; };
+ const legend=[["Hits",TTK_COL.hit],["Summons",TTK_COL.summon],["Unique ability",TTK_COL.unique],["Ability DOT",TTK_COL.dot]].concat([...new Set(R.ok.flatMap(x=>x.src.filter(s=>s.k==="pas").map(s=>s.name+"|"+s.col)))].map(z=>z.split("|")));
+ wrap.innerHTML=`<div class="card ttk-cfg"><h2>TTK Zone</h2><p class="wk-note">How long a unit or a whole team takes to kill one boss. Standard buffs: +130% lead, a 2x buffer (3x for Flower of AWTD and Nature's Fury), Leader [Mastermind] ×1.54 where it applies, Blood Queen+ ×1.3 for Bloody Hunt units, summons with a Tamer mark.</p>
+  <div class="ttk-grid"><label class="field">Boss HP<input id="ttkHp" inputmode="decimal" value="${esc(v4Short(cfg.hp))}" placeholder="5B"></label>
+  <label class="field">Speed<select id="ttkSp">${[1,2,3,5,10,25,100].map(s=>`<option value="${s}"${Number(cfg.speed)===s?" selected":""}>${s}x</option>`).join("")}</select></label>
+  <label class="field">Summon level<input id="ttkSm" type="number" min="1" max="75" step="1" value="${cfg.smLv}"></label>
+  <label class="field">Stacks / takedowns<select id="ttkSt"><option value="max"${cfg.stack==="max"?" selected":""}>Maxed</option><option value="lvl"${cfg.stack!=="max"?" selected":""}>At a level</option></select></label>
+  ${cfg.stack!=="max"?`<label class="field">Stack level %<input id="ttkStP" type="number" min="0" max="100" step="5" value="${cfg.stackPct}"></label>`:""}</div>
+  <div class="ttk-tg"><label><input type="checkbox" id="ttkOne"${cfg.oneShot?" checked":""}> Manuals and nukes one-shot the boss</label><label><input type="checkbox" id="ttkNin"${cfg.ninja?" checked":""}> Ninja Warrior gets the 3x buffer</label><label><input type="checkbox" id="ttkPl"${cfg.allPl?" checked":""}> Count every placement</label></div>
+  <div class="ttk-add"><input id="ttkAdd" list="ttkL" placeholder="Add a unit (up to 6)…" aria-label="Add a unit"${cfg.team.length>=6?" disabled":""}><datalist id="ttkL">${pool.map(u=>`<option value="${esc(u.name)}">`).join("")}</datalist>${cfg.team.length?`<button type="button" class="btn pch-sm" id="ttkClr">Clear team</button>`:""}</div>
+  <div class="ttk-team">${R.T.map(chip).join("")||`<div class="wk-note">Add one unit to test it alone, or up to six for a team.</div>`}</div>
+  ${R.T.filter(x=>!x.none&&!x.cat1||(!x.none&&x.cat1===1)).length?`<details class="ttk-cust"><summary>Own category buff for units Mastermind / Blood Queen can't reach</summary>${R.T.filter(x=>!x.none&&x.cat1===1||(!x.none&&cfg.cust[x.u.name])).map(x=>`<label class="field">${esc(x.u.name)} +%<input type="number" min="0" step="5" data-ttkcust="${esc(x.u.name)}" value="${cfg.cust[x.u.name]||""}" placeholder="0"></label>`).join("")}</details>`:""}</div>
+ <div class="card ttk-arena" id="ttkArena"><div class="ttk-boss"><div class="ttk-bh"><b>Boss</b><span id="ttkHpT">${v4Short(R.hp)} HP</span></div><div class="ttk-bar"><i id="ttkBar" style="width:100%"></i></div><div class="ttk-fx" id="ttkFx" aria-hidden="true"></div></div>
+  <div class="ttk-row">${R.ok.map(x=>`<div class="ttk-card" data-ttkc="${x.u.id}">${unitIconInner(x.u,"ttk-img","ttk-gl")}</div>`).join("")}</div>
+  <div class="ttk-ctl"><button type="button" class="btn btn-accent" id="ttkGo"${R.ok.length?"":" disabled"}>▶ Start</button><button type="button" class="btn" id="ttkSkip"${R.ok.length?"":" disabled"}>Skip to result</button><span class="ttk-clock" id="ttkClk">0s</span></div>
+  <div class="ttk-leg">${legend.map(z=>`<span><i style="background:${z[1]}"></i>${esc(z[0])}</span>`).join("")}</div>
+  <div class="ttk-res" id="ttkRes">${R.ok.length?ttkResHTML(R,cfg):""}</div></div>`;
+ ttkBind(wrap,cfg); return wrap; }
+function ttkResHTML(R,cfg){ const pct=v=>R.dps>0?Math.round(v/R.dps*100)+"%":"—";
+ return `<div class="ttk-big"><small>Time to kill</small><b>${R.shot?"1 manual":ttkTime(R.ttk)}</b><span>${R.shot?esc(R.shot.u.name)+"'s "+esc(R.shot.nuke.label)+" one-shots it":v4Short(R.dps)+" team DPS vs "+v4Short(R.hp)+" HP"}</span></div>
+ ${R.ok.map(x=>`<div class="ttk-ur"><div class="ttk-urh"><b>${esc(x.u.name)}</b><span>${v4Short(x.tot)} DPS · ${pct(x.tot)} of the team${x.nuke?` · <em>has a ${esc(x.nuke.label)}</em>`:""}</span></div>
+  <div class="ttk-sb">${x.src.map(s=>`<i style="flex:${Math.max(s.dps/x.tot,0.01)};background:${s.col}" title="${esc(s.name)}: ${v4Short(s.dps)}"></i>`).join("")}</div>
+  <div class="ttk-sl">${x.src.map(s=>`<span><i style="background:${s.col}"></i>${esc(s.name)} <b>${v4Short(s.dps)}</b></span>`).join("")}</div>
+  <div class="wk-note">Lead +130% · buffer ×${x.buf1}${x.catL?" · "+esc(x.catL):""}${x.uqNote?" · "+esc(x.uqNote):""}</div></div>`).join("")}
+ ${R.T.filter(x=>x.none).map(x=>`<div class="wk-note">${esc(x.u.name)}: ${esc(x.why)}, so it isn't counted.</div>`).join("")}`; }
+function ttkBind(w,cfg){ const sv=()=>{ persistSoon(); if(_ttkAnim){ cancelAnimationFrame(_ttkAnim.raf); _ttkAnim=null; } renderContent(false); };
+ const q=s=>w.querySelector(s);
+ q("#ttkHp").addEventListener("change",e=>{ const v=ttkNum(e.target.value); if(v>0){ cfg.hp=v; sv(); } else e.target.value=v4Short(cfg.hp); });
+ q("#ttkSp").addEventListener("change",e=>{ cfg.speed=Number(e.target.value)||3; persistSoon(); if(_ttkAnim) _ttkAnim.speed=cfg.speed; });
+ q("#ttkSm").addEventListener("change",e=>{ cfg.smLv=Math.max(1,Math.min(75,parseInt(e.target.value)||10)); sv(); });
+ q("#ttkSt").addEventListener("change",e=>{ cfg.stack=e.target.value; sv(); }); { const p=q("#ttkStP"); if(p) p.addEventListener("change",e=>{ cfg.stackPct=Math.max(0,Math.min(100,Number(e.target.value)||0)); sv(); }); }
+ q("#ttkOne").addEventListener("change",e=>{ cfg.oneShot=e.target.checked; sv(); }); q("#ttkNin").addEventListener("change",e=>{ cfg.ninja=e.target.checked; sv(); }); q("#ttkPl").addEventListener("change",e=>{ cfg.allPl=e.target.checked; sv(); });
+ const ad=q("#ttkAdd"); ad.addEventListener("change",()=>{ const u=state.units.find(x=>!x.archived&&x.name.toLowerCase()===ad.value.trim().toLowerCase()); if(u&&!cfg.team.includes(u.id)&&cfg.team.length<6){ cfg.team.push(u.id); sv(); } });
+ { const c=q("#ttkClr"); if(c) c.addEventListener("click",()=>{ cfg.team=[]; sv(); }); }
+ w.querySelectorAll("[data-ttkrm]").forEach(b=>b.addEventListener("click",()=>{ cfg.team=cfg.team.filter(id=>String(id)!==b.dataset.ttkrm); sv(); }));
+ w.querySelectorAll("[data-ttkcust]").forEach(i=>i.addEventListener("change",()=>{ const v=Number(i.value); if(v>0) cfg.cust[i.dataset.ttkcust]=v; else delete cfg.cust[i.dataset.ttkcust]; sv(); }));
+ q("#ttkGo").addEventListener("click",()=>{ if(_ttkAnim&&_ttkAnim.w===w){ _ttkAnim.paused=!_ttkAnim.paused; q("#ttkGo").textContent=_ttkAnim.paused?"▶ Resume":"⏸ Pause"; return; } ttkPlay(w,cfg,false); }); q("#ttkSkip").addEventListener("click",()=>ttkPlay(w,cfg,true)); }
+function ttkPlay(w,cfg,skip){ const R=ttkRun(cfg); if(!R.ok.length) return; if(_ttkAnim){ cancelAnimationFrame(_ttkAnim.raf); _ttkAnim=null; }
+ const bar=w.querySelector("#ttkBar"), hpT=w.querySelector("#ttkHpT"), clk=w.querySelector("#ttkClk"), fx=w.querySelector("#ttkFx"), go=w.querySelector("#ttkGo");
+ const done=()=>{ bar.style.width="0%"; hpT.textContent="0 HP"; clk.textContent=R.shot?"one-shot":ttkTime(R.ttk); go.textContent="↻ Again"; };
+ if(skip||!animOn("ttk")||!isFinite(R.ttk)){ if(isFinite(R.ttk)) done(); else clk.textContent="never dies"; return; }
+ /* ticks: every source fires at its own interval; one-shot fires the manual once at 1s */
+ const ticks=[]; R.ok.forEach(x=>x.src.forEach(s=>ticks.push({x,s,T:s.T,next:Math.random()*Math.min(s.T,1)})));
+ let hp=R.hp, t=0, last=performance.now(); const A=_ttkAnim={raf:0,speed:Number(cfg.speed)||3,w,paused:false}; go.textContent="⏸ Pause"; let live=0;
+ const pop=(x,s,dmg)=>{ const card=w.querySelector(`[data-ttkc="${x.u.id}"]`); if(card){ card.classList.remove("hit"); void card.offsetWidth; card.classList.add("hit"); } if(live>36) return; live++; const n=document.createElement("span"); n.className="ttk-n"; n.style.color=s.col; n.style.left=(10+Math.random()*80)+"%"; n.innerHTML=`${v4Short(dmg)}<small>${esc(String(s.name).replace(/\s*\(.*\)$/,""))}</small>`; n.title=x.u.name+" · "+s.name; fx.appendChild(n); setTimeout(()=>{ n.remove(); live--; },900); };
+ const step=now=>{ if(_ttkAnim!==A) return; if(A.paused){ last=now; A.raf=requestAnimationFrame(step); return; } const dt=Math.min(0.25,(now-last)/1000)*A.speed; last=now; t+=dt;
+  if(R.shot&&t>=1){ pop(R.shot,{col:TTK_COL.nuke,name:R.shot.nuke.label},hp); hp=0; }
+  else ticks.forEach(k=>{ while(t>=k.next&&hp>0){ const dmg=k.s.dps*k.T; hp-=dmg; k.next+=k.T; if(Math.random()<Math.min(1,6/ticks.length+0.15)) pop(k.x,k.s,dmg); } });
+  const p=Math.max(0,hp/R.hp); bar.style.width=(p*100)+"%"; hpT.textContent=v4Short(Math.max(0,hp))+" HP"; clk.textContent=ttkTime(Math.min(t,R.ttk));
+  if(hp<=0){ _ttkAnim=null; done(); return; } A.raf=requestAnimationFrame(step); };
+ A.raf=requestAnimationFrame(step); }
+
 function buildWaveSim(){
  const wrap=document.createElement("div"); wrap.className="bal-wrap"; const c=wsCfg(); let rost=null;
  const units=()=>{ const m=objAll(); return state.units.filter(u=>!u.archived&&m[u.id]&&m[u.id].raw&&!m[u.id].raw.nodmg&&m[u.id].raw.field>0).sort((a,b)=>a.name.localeCompare(b.name)); };
