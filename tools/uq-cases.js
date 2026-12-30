@@ -33,6 +33,10 @@ const CASES=[
  ["bleed deals double damage",(P,M)=>!P.unparsed.length&&has(P,"stboost",f=>f.name==="Bleed"&&f.x===2)],
  ["when the unit kills an enemy, attack again",(P,M)=>!P.unparsed.length&&has(P,"mech",f=>f.k==="again")&&!has(P,"execute",f=>true)],
  ["- 66% [Timestop] for 8s.",(P,M)=>!P.unparsed.length&&has(P,"cc",f=>true)],
+ // v9.9 home-made marks
+ ["All enemies hit by arthur become marked. Marked enemies lose all resistances and take 2.5x his damage every 5s the mark remains. the mark remains for 15s",(P,M)=>!P.unparsed.length&&has(P,"mech",f=>f.k==="mark")&&has(P,"mech",f=>f.k==="shred")&&has(P,"dmg",f=>f.x===2.5)],
+ ["arthur curses all enemies he hits. cursed enemies take 50% more damage while the curse lasts. the curse lasts for 10s",(P,M)=>!P.unparsed.length&&has(P,"mech",f=>f.k==="mark")&&has(P,"vuln",f=>true)],
+ ["every enemy it hits is branded for 8 seconds, branded enemies take 3x its damage every 2s",(P,M)=>!P.unparsed.length&&has(P,"mech",f=>f.k==="mark")&&has(P,"dmg",f=>f.x===3)],
  // v8.3 the five passives Nathan asked about, written as uniques
  ["[Mass]\nDoubles current DMG every 8 hits [MAX: 64x DMG].",(P,M)=>M.dmgX>20],
  ["[On Placement] Creates a black hole on her body, pulling enemies within 2x her range and deals 50k, 1M, 100M DMG with [Gravity] based on the current wave: [less than 10, less than 100 and 100 or more] respectively [One use per enemy]",(P,M)=>full(P)&&!M.roles.includes("Summons")&&M.kit.oneuse!=="yes"&&M.apply.includes("Gravity")],
