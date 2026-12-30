@@ -2751,17 +2751,17 @@
   "kind": "rework",
   "data": {
    "by": "Glyph",
-   "ts": 1798540377803,
+   "ts": 1798546234718,
    "atk": {
-    "0": 550,
-    "2": 550,
-    "3": 550,
-    "4": 550,
-    "5": 550,
-    "6": 550,
-    "7": 550,
-    "8": 550,
-    "9": 550
+    "0": 450,
+    "2": 450,
+    "3": 450,
+    "4": 450,
+    "5": 450,
+    "6": 450,
+    "7": 450,
+    "8": 450,
+    "9": 450
    },
    "evo": {
     "v": {
@@ -2781,9 +2781,9 @@
     "del": []
    },
    "spa": {},
-   "note": "Increase atk by 550%\nChange passives [Burn + paralyze] -> [Incinerate+ discharge]\nPlacement limit 3-> 1\n",
+   "note": "Increase DMG by 450%\nChange passives [Burn + paralyze] -> [Incinerate+ discharge]\nPlacement limit 3-> 1\n",
    "plim": 1,
-   "uniq": "[Flame devourer]\nIncrease this units damage by 35% for every [Bright Burning Warrior] unit in his range\n\nThis unit deals 1x his damage to all enemies in range inflicted with [burn] every 1s",
+   "uniq": "[Flame devourer]\nIncrease this units damage by 35% for every [Bright Burning Warrior] unit in his range\n\nThis unit deals 50% of his damage to all enemies in range inflicted with [burn] every 5s",
    "pcase": "avg",
    "rwMan": {
     "atk": {},
@@ -2799,24 +2799,116 @@
    "plFrom": 3,
    "cmdAuto": {
     "atk": {
-     "0": 550,
-     "2": 550,
-     "3": 550,
-     "4": 550,
-     "5": 550,
-     "6": 550,
-     "7": 550,
-     "8": 550,
-     "9": 550
+     "0": 450,
+     "2": 450,
+     "3": 450,
+     "4": 450,
+     "5": 450,
+     "6": 450,
+     "7": 450,
+     "8": 450,
+     "9": 450
     },
     "spa": {}
    },
    "cmdLast": {
-    "atk": 550
+    "atk": 450
    }
   },
   "author": "Glyph",
   "created_at": "2026-12-29T09:47:38.677247+00:00",
-  "updated_at": "2026-12-29T10:32:57.935+00:00"
+  "updated_at": "2026-12-29T12:10:34.796+00:00"
+ },
+ {
+  "id": "2e7af158-7bc3-4f10-95a2-42d1a5db5714",
+  "unit": "Cursed Katana",
+  "kind": "note",
+  "data": {
+   "t": "Checked in game: upg 10 Lv100, The Fallen One (TFO), lead +135%, category ×1.6, buffer ×3. ATK game 26.85M vs app 12.42M (+116.12%): Lead ATK +443% would match (you entered +135%), or another +308% ATK in the pool; SPA game 6.3 vs app 7 (−10.00%): A missing −10% SPA (Streamliner, Arcanist, Dark Summoner traits)."
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-29T14:05:20.188812+00:00",
+  "updated_at": "2026-12-29T14:05:20.188812+00:00"
+ },
+ {
+  "id": "893c0aa8-1af7-430d-8c51-81377a267f0b",
+  "unit": "Koji [Serious]++",
+  "kind": "rework",
+  "data": {
+   "by": "Glyph",
+   "ts": 1798583472563,
+   "atk": {
+    "0": 100,
+    "2": 100,
+    "3": 100,
+    "4": 100,
+    "5": 100,
+    "6": 100,
+    "7": 100,
+    "8": 100,
+    "9": 100
+   },
+   "spa": {},
+   "note": "+100% cost\n+100% dmg",
+   "uniq": "[Sparks of black]\nNew effect: [Black flash] \n10% chance to deal 10x his damage to enemies in his AOE \nevery time [Black flash] hits increase the next chance of it hitting by 5% (max 60%)",
+   "rwMan": {
+    "atk": {},
+    "spa": {}
+   },
+   "setup": {
+    "buf": 2,
+    "cat": 1.54,
+    "lead": 130,
+    "trait": "honored_one"
+   },
+   "title": "[UR++] Yuji rework",
+   "cmdAuto": {
+    "atk": {
+     "0": 100,
+     "2": 100,
+     "3": 100,
+     "4": 100,
+     "5": 100,
+     "6": 100,
+     "7": 100,
+     "8": 100,
+     "9": 100
+    },
+    "spa": {}
+   },
+   "cmdLast": {
+    "atk": 100
+   }
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-29T15:44:29.46845+00:00",
+  "updated_at": "2026-12-29T22:31:12.62+00:00"
+ },
+ {
+  "id": "72bcf924-6d4c-47b3-b667-6028b41c8376",
+  "unit": "effect:Black Flash",
+  "kind": "effect",
+  "data": {
+   "by": "Koji [Serious]++",
+   "fx": [
+    "deal 10x unit damage",
+    "has Black Flash"
+   ],
+   "ns": [],
+   "ts": 1798565266897,
+   "vd": {
+    "v": "counts as DPS",
+    "dps": true,
+    "fam": "dot",
+    "like": null
+   },
+   "def": "10% chance to deal 10x his damage to enemies in his AOE \nevery time [Black flash] hits increase the next chance of it hitting by 5% (max 60%)",
+   "src": "unit",
+   "name": "Black Flash",
+   "author": "Glyph"
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-29T17:26:49.454197+00:00",
+  "updated_at": "2026-12-29T17:27:46.994+00:00"
  }
 ]
