@@ -1,0 +1,3023 @@
+[
+ {
+  "id": "ad2ab054-7081-49b1-8870-7d7eeda09fec",
+  "unit": "Moon Princess",
+  "kind": "rework",
+  "data": {
+   "by": "Glyph",
+   "l1": true,
+   "ts": 1797994221527,
+   "atk": {
+    "0": 650,
+    "2": 650,
+    "3": 650,
+    "4": 650,
+    "5": 650,
+    "6": 650,
+    "7": 650,
+    "8": 650,
+    "9": 650,
+    "10": 650,
+    "11": 650,
+    "12": 650,
+    "13": 650
+   },
+   "spa": {},
+   "note": " - +650% damage increase\n- 30% cost increase for upgrade 13\n- Passive change: Vulnerable -> [Fate]",
+   "uniq": "[Earths blessing] \nDeal 150% of her damage every 6s and apply [Vulnerable]  to all enemies \n",
+   "pcase": "avg",
+   "rwMan": {
+    "atk": {},
+    "spa": {}
+   },
+   "setup": {
+    "buf": 1
+   },
+   "title": "Moon Princess Rework",
+   "cmdAuto": {
+    "atk": {
+     "0": 650,
+     "2": 650,
+     "3": 650,
+     "4": 650,
+     "5": 650,
+     "6": 650,
+     "7": 650,
+     "8": 650,
+     "9": 650,
+     "10": 650,
+     "11": 650,
+     "12": 650,
+     "13": 650
+    },
+    "spa": {}
+   },
+   "cmdLast": {
+    "atk": 650
+   }
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-08T21:36:43.650561+00:00",
+  "updated_at": "2026-12-23T02:50:21.625+00:00"
+ },
+ {
+  "id": "c9c88ee3-438d-4e59-8835-0ed9c5a342b9",
+  "unit": "Unlimited [Final]",
+  "kind": "rework",
+  "data": {
+   "by": "Glyph",
+   "l1": false,
+   "ts": 1798467499775,
+   "atk": {},
+   "spa": {},
+   "note": "When [Big bang violet] Is used, change passives from [strongest] -> [pressure + void]\n",
+   "uniq": "[LR++] Gojo Rework\nNew Effect: [Infinity] \nWhen within unlimiteds range enemies are afflicted with [infinity] \nenemies afflicted with infinity slow down the closer they are to the units original position\n[infinity] cannot be stacked with [slowness]",
+   "pcase": "avg",
+   "rwMan": {
+    "atk": {},
+    "spa": {}
+   },
+   "setup": {
+    "buf": 2,
+    "cat": 1.54,
+    "lead": 130,
+    "trait": "honored_one"
+   },
+   "title": "LR++ Gojo rework",
+   "cmdAuto": {
+    "atk": {},
+    "spa": {}
+   },
+   "cmdLast": {}
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-09T00:12:27.784109+00:00",
+  "updated_at": "2026-12-28T14:18:19.826+00:00"
+ },
+ {
+  "id": "b205e3a5-a352-4ac0-8a22-0aadadf57f9f",
+  "unit": "Barust+",
+  "kind": "rework",
+  "data": {
+   "by": "Glyph",
+   "ts": 1797961753117,
+   "atk": {
+    "0": 400,
+    "2": 400,
+    "3": 400,
+    "4": 400,
+    "5": 400,
+    "6": 400,
+    "7": 400,
+    "8": 400,
+    "9": 400,
+    "10": 400
+   },
+   "spa": {},
+   "note": "Increase damage by 400%\npassive change: [Overpower] -> [Void]\nincrease cost by 25% on Upgrades  [8,9 and 10]\n",
+   "uniq": "[Cosmic frenzy]\ndeal 100% of his attack and apply [Cosmic] every 6s to all enemies in range",
+   "pcase": "avg",
+   "rwMan": {
+    "atk": {},
+    "spa": {}
+   },
+   "setup": {
+    "buf": 2,
+    "cat": 1.54,
+    "lead": 130,
+    "trait": "honored_one"
+   },
+   "title": "LR+ Boros rework ",
+   "cmdAuto": {
+    "atk": {
+     "0": 400,
+     "2": 400,
+     "3": 400,
+     "4": 400,
+     "5": 400,
+     "6": 400,
+     "7": 400,
+     "8": 400,
+     "9": 400,
+     "10": 400
+    },
+    "spa": {}
+   },
+   "cmdLast": {
+    "atk": 400
+   }
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-09T02:02:26.782825+00:00",
+  "updated_at": "2026-12-22T17:49:13.234+00:00"
+ },
+ {
+  "id": "93812659-d164-4d1e-9995-99b5b3c9cbd9",
+  "unit": "Soul Traitor [TYBW]",
+  "kind": "rework",
+  "data": {
+   "by": "Glyph",
+   "ts": 1798467052544,
+   "atk": {
+    "0": 250,
+    "2": 250,
+    "3": 250,
+    "4": 250,
+    "5": 250,
+    "6": 250,
+    "7": 250,
+    "8": 250,
+    "9": 250
+   },
+   "spa": {},
+   "note": "Increase DMG by 250% \nChange passive - [massive + overpower] -> [pressure + overpower]",
+   "uniq": "[absolute hypnosis]\nUPG9\n[absolute hypnosis]\nevery 10s deal 5x his damage to all enemies in range and apply [chaos] and [confusion] ",
+   "pcase": "avg",
+   "rwMan": {
+    "atk": {},
+    "spa": {}
+   },
+   "setup": {
+    "buf": 2,
+    "cat": 1.54,
+    "lead": 130,
+    "trait": "honored_one"
+   },
+   "title": "[LR+] Aizen rework",
+   "cmdAuto": {
+    "atk": {
+     "0": 250,
+     "2": 250,
+     "3": 250,
+     "4": 250,
+     "5": 250,
+     "6": 250,
+     "7": 250,
+     "8": 250,
+     "9": 250
+    },
+    "spa": {}
+   },
+   "cmdLast": {
+    "atk": 250
+   }
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-09T02:12:28.422964+00:00",
+  "updated_at": "2026-12-28T14:10:52.598+00:00"
+ },
+ {
+  "id": "d2806173-6755-40f0-a067-1457d34dc03b",
+  "unit": "Useless Goddess [Purifier]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 84
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-13T06:29:05.872677+00:00",
+  "updated_at": "2026-12-27T13:05:22.107+00:00"
+ },
+ {
+  "id": "d72e328e-9494-4293-8ebc-d9cf5089843b",
+  "unit": "Death Servant",
+  "kind": "rework",
+  "data": {
+   "by": "Glyph",
+   "ts": 1798012658816,
+   "atk": {},
+   "spa": {},
+   "note": "[painful + ",
+   "pcase": "best",
+   "rwMan": {
+    "atk": {},
+    "spa": {}
+   },
+   "setup": {
+    "buf": 3,
+    "cat": 1.54,
+    "lead": 130,
+    "trait": "honored_one"
+   },
+   "cmdAuto": {
+    "atk": {},
+    "spa": {}
+   },
+   "cmdLast": {}
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-14T11:37:59.958316+00:00",
+  "updated_at": "2026-12-23T07:57:38.879+00:00"
+ },
+ {
+  "id": "e117a07c-cf78-4ebe-a1af-0d267ee60174",
+  "unit": "Stone Doctor",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 82
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-16T08:14:56.306193+00:00",
+  "updated_at": "2026-12-25T18:24:06.158+00:00"
+ },
+ {
+  "id": "449dfe51-a068-4bff-afc7-bc2e0f52312c",
+  "unit": "Leader[Mastermind]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 84
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-16T08:15:16.540247+00:00",
+  "updated_at": "2026-12-16T08:15:16.540247+00:00"
+ },
+ {
+  "id": "65662fdf-1da1-41b4-a449-96bd9c175da9",
+  "unit": "White Uchigo+",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 44
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-16T08:15:39.650763+00:00",
+  "updated_at": "2026-12-16T08:15:39.650763+00:00"
+ },
+ {
+  "id": "be65cde4-1c02-44ae-8576-4c035301cf50",
+  "unit": "Sanjiro++",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 39
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-16T08:17:54.357417+00:00",
+  "updated_at": "2026-12-25T18:33:50.377+00:00"
+ },
+ {
+  "id": "fa73de1c-d83e-435c-a463-ba38ffcff69b",
+  "unit": "Silver Soul",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 41
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-16T08:18:12.711006+00:00",
+  "updated_at": "2026-12-16T08:18:12.711006+00:00"
+ },
+ {
+  "id": "1a8d6bd6-6029-486f-b253-314a8e56b64a",
+  "unit": "Master Rei [Smile]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 42
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-16T08:18:20.309537+00:00",
+  "updated_at": "2026-12-16T08:18:20.309537+00:00"
+ },
+ {
+  "id": "22d4726d-a534-4f34-b956-b7b67b679e7e",
+  "unit": "Snake Witch [Vectors]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 29
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-16T08:19:54.789641+00:00",
+  "updated_at": "2026-12-28T20:52:54.134+00:00"
+ },
+ {
+  "id": "89213e33-662a-4556-950b-7204f060dd84",
+  "unit": "Sword Controller++",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 45
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-16T08:20:06.962456+00:00",
+  "updated_at": "2026-12-16T08:20:06.962456+00:00"
+ },
+ {
+  "id": "f3133347-c7ea-4fa5-9904-a3c24387e49b",
+  "unit": "Manala [Perfect Susanoo]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 65
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-19T08:47:57.858144+00:00",
+  "updated_at": "2026-12-19T08:47:57.858144+00:00"
+ },
+ {
+  "id": "81debc2c-5f75-4075-a7f4-7c8c9f630daa",
+  "unit": "Star Sorceress",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 74
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-19T08:48:13.882136+00:00",
+  "updated_at": "2026-12-21T15:24:05.243+00:00"
+ },
+ {
+  "id": "d4faccbd-9597-48f8-acc0-6fb6f0b5d441",
+  "unit": "Cursed Katana",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 72
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-19T08:48:34.15476+00:00",
+  "updated_at": "2026-12-19T08:48:34.15476+00:00"
+ },
+ {
+  "id": "9f080e68-7656-48c1-a798-ef8fbb2f6dcc",
+  "unit": "Uncrowned Lioness",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 62
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-19T09:29:20.702938+00:00",
+  "updated_at": "2026-12-19T09:29:20.702938+00:00"
+ },
+ {
+  "id": "d53e4ef7-5b9e-4846-bdbd-c523e9bdbebf",
+  "unit": "Casual Hero [Serious]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 60
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-19T09:29:33.3018+00:00",
+  "updated_at": "2026-12-19T09:29:33.3018+00:00"
+ },
+ {
+  "id": "08b12d54-6911-4c65-a260-f0868d2e056e",
+  "unit": "Goldfish Swordsman+",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 41
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-19T09:29:52.123545+00:00",
+  "updated_at": "2026-12-19T09:29:52.123545+00:00"
+ },
+ {
+  "id": "2c943c68-cade-460d-a9c5-c83baa51a6c2",
+  "unit": "Explosive Artist+",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 32
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-19T09:29:55.5134+00:00",
+  "updated_at": "2026-12-19T09:30:15.708+00:00"
+ },
+ {
+  "id": "3e67f7f9-16dc-4269-af80-ab2d939c8de7",
+  "unit": "Dragon Emperor",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 69
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-20T19:08:38.084455+00:00",
+  "updated_at": "2026-12-20T19:08:38.084455+00:00"
+ },
+ {
+  "id": "9297bcdf-041e-47ef-ba02-e128adf532bb",
+  "unit": "Pinky [Яeverse]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 59
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-20T19:09:07.833168+00:00",
+  "updated_at": "2026-12-20T19:09:07.833168+00:00"
+ },
+ {
+  "id": "f1422e54-6fd6-4a2d-92d3-bf0a5804bec9",
+  "unit": "Uchigo [Mad]++",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 59
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-20T19:09:15.40678+00:00",
+  "updated_at": "2026-12-20T19:09:15.40678+00:00"
+ },
+ {
+  "id": "b4b9fd0d-78dd-4295-959e-ff788de6408f",
+  "unit": "Moss King",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 70
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-21T15:20:56.333276+00:00",
+  "updated_at": "2026-12-21T15:20:56.333276+00:00"
+ },
+ {
+  "id": "bb1eb321-e2b8-4194-bd68-d1b7c286779d",
+  "unit": "Moss King [Abyss]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 69
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-21T15:21:08.825441+00:00",
+  "updated_at": "2026-12-21T15:21:08.825441+00:00"
+ },
+ {
+  "id": "fee90f3e-ba6e-4243-a2c2-25d00546ff3d",
+  "unit": "Chriss [Origin]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 70
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-21T15:21:28.404188+00:00",
+  "updated_at": "2026-12-21T15:21:28.404188+00:00"
+ },
+ {
+  "id": "1812a936-693a-4e4c-847c-40cedf91d95f",
+  "unit": "White Mustache",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 71
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-21T15:21:42.179246+00:00",
+  "updated_at": "2026-12-21T15:21:42.179246+00:00"
+ },
+ {
+  "id": "3b32fb0b-3467-4fa0-bce5-bf7858534ee4",
+  "unit": "Soul God",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 72
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-21T15:23:01.034687+00:00",
+  "updated_at": "2026-12-26T23:14:36.394+00:00"
+ },
+ {
+  "id": "be7de8b3-e9af-440e-b35d-3b096b530226",
+  "unit": "The Fool++",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 92
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-21T15:23:31.696501+00:00",
+  "updated_at": "2026-12-25T18:24:41.249+00:00"
+ },
+ {
+  "id": "f65850ce-a082-494d-849e-c0be0b084f46",
+  "unit": "Vuno[Spirit]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 33
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T00:40:47.970146+00:00",
+  "updated_at": "2026-12-22T00:40:47.970146+00:00"
+ },
+ {
+  "id": "da1e8f7b-7a93-4a2f-bac4-2fe1f142f4ee",
+  "unit": "Insect Ninja+",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 27
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T00:41:15.149933+00:00",
+  "updated_at": "2026-12-22T00:41:15.149933+00:00"
+ },
+ {
+  "id": "57fea5bf-a37b-40f9-b283-95bf2b4976ed",
+  "unit": "Ice Shinigami++",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 40
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T00:41:20.307154+00:00",
+  "updated_at": "2026-12-22T00:41:20.307154+00:00"
+ },
+ {
+  "id": "d0eda19a-47b1-4539-b58d-7be526edb060",
+  "unit": "Lobos [Res]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 30
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T00:41:25.001092+00:00",
+  "updated_at": "2026-12-22T00:41:25.001092+00:00"
+ },
+ {
+  "id": "9c5a269a-a1b9-40d0-a911-953344a7f765",
+  "unit": "Ghost Speech+",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 27
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T00:41:27.821653+00:00",
+  "updated_at": "2026-12-22T00:41:27.821653+00:00"
+ },
+ {
+  "id": "1648281a-f1ae-43ff-8701-abdb1968137a",
+  "unit": "Magnetic Mage",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 29
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T00:41:30.649482+00:00",
+  "updated_at": "2026-12-22T00:41:30.649482+00:00"
+ },
+ {
+  "id": "8ab8847c-8b28-4059-9e7f-c96b2bf52ce9",
+  "unit": "Doctor Droid [Brain]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 26
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T00:41:33.331626+00:00",
+  "updated_at": "2026-12-22T00:41:33.331626+00:00"
+ },
+ {
+  "id": "d44cab18-2ce2-4f56-946f-3dcd25889aee",
+  "unit": "Desert Pirate+",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 27
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T00:41:38.139629+00:00",
+  "updated_at": "2026-12-25T18:27:23.695+00:00"
+ },
+ {
+  "id": "2ae879d6-3667-4143-a364-946a6112531d",
+  "unit": "Eighteen [Infinity]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 28
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T00:41:42.417678+00:00",
+  "updated_at": "2026-12-22T00:41:42.417678+00:00"
+ },
+ {
+  "id": "bd75a2a8-c48d-4308-8770-f509d4da3511",
+  "unit": "Elder Leader, Saru",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 28
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T00:41:45.291686+00:00",
+  "updated_at": "2026-12-22T00:41:45.291686+00:00"
+ },
+ {
+  "id": "66f6fbce-c8f9-4772-a09a-c2048b4dfd91",
+  "unit": "Colo [Fused]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 29
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T00:41:49.729791+00:00",
+  "updated_at": "2026-12-22T00:41:49.729791+00:00"
+ },
+ {
+  "id": "dfc562e6-b9e2-4438-997e-7cf786b4abb4",
+  "unit": "Shadow Collector",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 30
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T00:41:52.577061+00:00",
+  "updated_at": "2026-12-25T18:27:20.603+00:00"
+ },
+ {
+  "id": "ae0342b1-f538-4972-a2cd-29a89de23994",
+  "unit": "Metal Alchemist+",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 30
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T00:41:56.422093+00:00",
+  "updated_at": "2026-12-25T18:27:28.575+00:00"
+ },
+ {
+  "id": "57210441-40ff-4e6a-8bf4-83be1e6220cc",
+  "unit": "Blood Sorcerer+",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 31
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T00:42:00.114715+00:00",
+  "updated_at": "2026-12-22T00:42:00.114715+00:00"
+ },
+ {
+  "id": "65ad002f-fdb9-4669-93e1-266e6bdeb88b",
+  "unit": "Wukong+",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 35
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T00:42:07.90591+00:00",
+  "updated_at": "2026-12-25T18:27:50.695+00:00"
+ },
+ {
+  "id": "1e70692b-f51a-4e9d-abb7-a74840aabfee",
+  "unit": "The Ashen Reaper",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 41
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T00:42:17.366414+00:00",
+  "updated_at": "2026-12-22T00:42:17.366414+00:00"
+ },
+ {
+  "id": "9b9fdbdf-187f-4883-9999-1c62cb011cfd",
+  "unit": "Sword Controller [Feel]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 42
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T00:43:53.037071+00:00",
+  "updated_at": "2026-12-22T00:43:53.037071+00:00"
+ },
+ {
+  "id": "5a4c2ebc-3be0-4b41-92ad-74d77532a1b2",
+  "unit": "Arter [Half Demon]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 33
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T00:43:56.884668+00:00",
+  "updated_at": "2026-12-22T00:44:08.209+00:00"
+ },
+ {
+  "id": "9855095a-8f2e-4874-8f72-e3c54589bab4",
+  "unit": "Copycat Assassin [Techniques]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 71
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T07:17:00.828205+00:00",
+  "updated_at": "2026-12-22T07:17:00.828205+00:00"
+ },
+ {
+  "id": "22ddebd4-2f8e-424b-bd7e-445cf2b69d62",
+  "unit": "Shark Renegade [Prison]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 81
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T07:17:12.659452+00:00",
+  "updated_at": "2026-12-27T13:05:54.114+00:00"
+ },
+ {
+  "id": "8dfb4db1-3c2b-4e48-bb84-040e6f7c3b99",
+  "unit": "Esper Rival [Final]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 54
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T07:17:22.799025+00:00",
+  "updated_at": "2026-12-28T20:52:37.455+00:00"
+ },
+ {
+  "id": "102402d1-d1ed-4143-a05f-77216c418182",
+  "unit": "Umu [Bride]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 67
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T07:17:27.513538+00:00",
+  "updated_at": "2026-12-22T07:17:27.513538+00:00"
+ },
+ {
+  "id": "4d83fc6c-8dda-4348-bc93-690a9e1cee53",
+  "unit": "Undead Conqueror [Memories]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 72
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T07:17:34.069902+00:00",
+  "updated_at": "2026-12-22T07:17:34.069902+00:00"
+ },
+ {
+  "id": "4f730a0c-f1fb-49da-9786-95fd02225135",
+  "unit": "Witch of Rain",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 60
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T07:18:01.369749+00:00",
+  "updated_at": "2026-12-22T07:18:01.369749+00:00"
+ },
+ {
+  "id": "37f4a583-ad8e-46da-aa67-afca6573fedc",
+  "unit": "Wonder of Calamity",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 79
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T07:24:18.675931+00:00",
+  "updated_at": "2026-12-22T07:24:18.675931+00:00"
+ },
+ {
+  "id": "2398eba0-36e3-49f3-a3fe-152f25b976eb",
+  "unit": "Sorcerer Killer [Revived]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 58
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T07:25:14.028922+00:00",
+  "updated_at": "2026-12-27T13:06:20.639+00:00"
+ },
+ {
+  "id": "8d1d74cc-b4de-4ce6-ba6e-d75cbd7875c0",
+  "unit": "Chaser Dracula [Zero]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 67
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T07:25:29.207149+00:00",
+  "updated_at": "2026-12-22T07:25:29.207149+00:00"
+ },
+ {
+  "id": "39de8df5-7602-4d72-a69a-59fa5f2529ee",
+  "unit": "Butterfly Guard+",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 37
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T07:25:48.477362+00:00",
+  "updated_at": "2026-12-28T20:56:02.078+00:00"
+ },
+ {
+  "id": "cab1c091-2330-4bc0-8e44-eaf5be0ba319",
+  "unit": "Ado [Dream Knight]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 60
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T07:25:52.417224+00:00",
+  "updated_at": "2026-12-25T18:34:30.461+00:00"
+ },
+ {
+  "id": "d4412d15-9c4f-4d44-9817-bb55a9728035",
+  "unit": "The Fear [Tatarforas]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 60
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T07:25:55.998465+00:00",
+  "updated_at": "2026-12-22T07:25:55.998465+00:00"
+ },
+ {
+  "id": "06557ea2-be6e-4fc2-afc8-24b8af4a5b3f",
+  "unit": "Fairy Tristan+",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 54
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T07:26:07.701538+00:00",
+  "updated_at": "2026-12-22T07:26:07.701538+00:00"
+ },
+ {
+  "id": "10d21076-839f-4bcd-9d6b-5e467b9f02be",
+  "unit": "Vending Machine",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 58
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T07:26:15.50475+00:00",
+  "updated_at": "2026-12-22T07:26:15.50475+00:00"
+ },
+ {
+  "id": "ae5dbe82-8454-42f3-992c-a754d9b69b34",
+  "unit": "Spear Magica",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 33
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T07:26:39.459507+00:00",
+  "updated_at": "2026-12-22T07:26:39.459507+00:00"
+ },
+ {
+  "id": "3bf7ad91-6df4-4435-8938-a20ad4a5ac28",
+  "unit": "Ice Fairy+",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 30
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T07:26:45.828263+00:00",
+  "updated_at": "2026-12-22T07:26:45.828263+00:00"
+ },
+ {
+  "id": "f8496f93-cf59-4d20-9ada-1766109f625e",
+  "unit": "Truck-Kun+",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 41
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T07:26:56.632305+00:00",
+  "updated_at": "2026-12-22T07:26:56.632305+00:00"
+ },
+ {
+  "id": "e6e63389-3a84-41cc-a21f-57f9f8a9d8da",
+  "unit": "Ratio Sorcerer+",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 27
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T07:27:04.46443+00:00",
+  "updated_at": "2026-12-22T07:27:04.46443+00:00"
+ },
+ {
+  "id": "b9688d1e-c22b-4f1c-83b6-e91f801c325d",
+  "unit": "Eclipse Knight",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 44
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T07:27:26.730482+00:00",
+  "updated_at": "2026-12-25T18:26:24.192+00:00"
+ },
+ {
+  "id": "cfff0242-7318-442c-88e8-082e6ccbc21c",
+  "unit": "Killer [Sister]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 39
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T07:27:37.381452+00:00",
+  "updated_at": "2026-12-22T07:27:37.381452+00:00"
+ },
+ {
+  "id": "a02d78bc-c077-4ea8-8ec1-2cca48dfe39e",
+  "unit": "Visionary [Imagine]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 32
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T07:28:01.58301+00:00",
+  "updated_at": "2026-12-22T07:28:01.58301+00:00"
+ },
+ {
+  "id": "1b6179af-1690-4bee-be2c-458806f51224",
+  "unit": "Gambling Sorcerer+",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 50
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T07:28:07.426397+00:00",
+  "updated_at": "2026-12-22T07:28:07.426397+00:00"
+ },
+ {
+  "id": "32b2e535-b744-4c48-b7a4-59f46f7acf29",
+  "unit": "Killer Queen",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 40
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T07:28:11.996855+00:00",
+  "updated_at": "2026-12-22T07:28:11.996855+00:00"
+ },
+ {
+  "id": "f0e42cc9-1d17-4306-8d4c-81e670b9880b",
+  "unit": "Halloween",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 49
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T07:28:19.930072+00:00",
+  "updated_at": "2026-12-22T07:28:19.930072+00:00"
+ },
+ {
+  "id": "94b80c24-ae07-4af1-a1e9-1a5c50e4533c",
+  "unit": "__meta_tiers__",
+  "kind": "profile",
+  "data": {
+   "at": "2026-12-22T13:08:49.583Z",
+   "by": "Glyph",
+   "mins": {},
+   "labels": {
+    "unusable": "Unviable"
+   }
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T13:08:50.399524+00:00",
+  "updated_at": "2026-12-22T13:08:50.399524+00:00"
+ },
+ {
+  "id": "94350f3e-f27c-4d74-a747-47972314f83d",
+  "unit": "Ice Shinigami++",
+  "kind": "rework",
+  "data": {
+   "by": "Glyph",
+   "l1": false,
+   "ts": 1798326091930,
+   "atk": {
+    "0": 750,
+    "2": 750,
+    "3": 750,
+    "4": 750,
+    "5": 750,
+    "6": 750,
+    "7": 750,
+    "8": 750
+   },
+   "spa": {},
+   "note": "Increase DMG by 750% Across upgrades.\nChange passive from [Freeze] -> [Shatter]",
+   "uniq": "[Absolute Zero] \nEnemies inflicted with [Freeze] in Ice shinigamis RNG\nTake 2x her DMG every 2s.",
+   "pcase": "avg",
+   "rwMan": {
+    "atk": {},
+    "spa": {}
+   },
+   "setup": {
+    "buf": 1
+   },
+   "title": "Ice Shinigami1++ Rework",
+   "cmdAuto": {
+    "atk": {
+     "0": 750,
+     "2": 750,
+     "3": 750,
+     "4": 750,
+     "5": 750,
+     "6": 750,
+     "7": 750,
+     "8": 750
+    },
+    "spa": {}
+   },
+   "cmdLast": {
+    "atk": 750
+   }
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T13:31:08.02495+00:00",
+  "updated_at": "2026-12-26T23:01:32.116+00:00"
+ },
+ {
+  "id": "d3e84318-c697-4557-854c-8cf128f28736",
+  "unit": "Moon Princess",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 37
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T14:56:26.204599+00:00",
+  "updated_at": "2026-12-22T14:56:26.204599+00:00"
+ },
+ {
+  "id": "82cdf018-e4f4-4c2a-b3b6-3af5bd29c711",
+  "unit": "Royal Girl[Water Armor]",
+  "kind": "rework",
+  "data": {
+   "by": "Glyph",
+   "l1": true,
+   "ts": 1797960672807,
+   "atk": {
+    "0": 1500,
+    "2": 1500,
+    "3": 1500,
+    "4": 1500,
+    "5": 1500,
+    "6": 1500,
+    "7": 1500,
+    "8": 1500,
+    "9": 1500,
+    "10": 1500,
+    "11": 1500
+   },
+   "spa": {},
+   "note": "Change Placement Limit 4 > 3\nIncrease damage by 1500%\nincrease overall cost by 35%\nchange passive [drown] -> [pressure]",
+   "plim": 3,
+   "uniq": "[World Of tears]\nDeal 200% of damage to all enemies in range every 5s and apply [Drown]\nincrease slow by +20% for all enemies inflicted with [drowning]",
+   "pcase": "avg",
+   "rwMan": {
+    "atk": {},
+    "spa": {}
+   },
+   "setup": {
+    "buf": 1
+   },
+   "title": "[SR++] Noelle rework",
+   "plFrom": 4,
+   "cmdAuto": {
+    "atk": {
+     "0": 1500,
+     "2": 1500,
+     "3": 1500,
+     "4": 1500,
+     "5": 1500,
+     "6": 1500,
+     "7": 1500,
+     "8": 1500,
+     "9": 1500,
+     "10": 1500,
+     "11": 1500
+    },
+    "spa": {}
+   },
+   "cmdLast": {
+    "atk": 1500
+   }
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T16:15:52.375139+00:00",
+  "updated_at": "2026-12-22T17:31:12.981+00:00"
+ },
+ {
+  "id": "813b6638-c2ff-4047-81d7-3816b3691b28",
+  "unit": "Kroly [LSSJ]",
+  "kind": "rework",
+  "data": {
+   "by": "Glyph",
+   "ts": 1797961226086,
+   "atk": {},
+   "spa": {},
+   "uniq": "[Legendary Saiyan]\nThis unit can attack even without stamina.\n\nEvery 5 stamina used from max stamina, increases damage by 15%. Whenever this unit gets stunned, remove stun and guarantee superpower for 12 seconds [Not Stackable]\n\nThis unit doesn't restore stamina",
+   "rwMan": {
+    "atk": {},
+    "spa": {}
+   },
+   "cmdAuto": {
+    "atk": {},
+    "spa": {}
+   },
+   "cmdLast": {}
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T17:38:04.901599+00:00",
+  "updated_at": "2026-12-22T17:40:26.205+00:00"
+ },
+ {
+  "id": "ee71b4e9-39f3-4a04-92b1-f22d26b69506",
+  "unit": "White Reaper [Abyssal Limb]",
+  "kind": "rework",
+  "data": {
+   "by": "Glyph",
+   "ts": 1797961654777,
+   "atk": {
+    "0": 60,
+    "2": 60,
+    "3": 60,
+    "4": 60,
+    "5": 60,
+    "6": 60,
+    "7": 60,
+    "8": 60,
+    "9": 60
+   },
+   "spa": {},
+   "note": "Increase ATK by 60% \nIncrease cost by 35% \n",
+   "uniq": "[Black reaper]\nDeal 150% of this units damage to all enemies in range every 6s and inflict [Fear] and [despair] to all enemies.",
+   "pcase": "best",
+   "rwMan": {
+    "atk": {},
+    "spa": {}
+   },
+   "setup": {
+    "buf": 2,
+    "cat": 1.54,
+    "lead": 130,
+    "trait": "honored_one"
+   },
+   "title": "[LR+] Arima rework",
+   "cmdAuto": {
+    "atk": {
+     "0": 60,
+     "2": 60,
+     "3": 60,
+     "4": 60,
+     "5": 60,
+     "6": 60,
+     "7": 60,
+     "8": 60,
+     "9": 60
+    },
+    "spa": {}
+   },
+   "cmdLast": {
+    "atk": 60
+   }
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-22T17:41:38.044137+00:00",
+  "updated_at": "2026-12-22T17:47:34.867+00:00"
+ },
+ {
+  "id": "272fda0e-7a88-4c2a-922e-fb5aafb48e88",
+  "unit": "Spiral Driller",
+  "kind": "rework",
+  "data": {
+   "by": "Glyph",
+   "ts": 1797996178978,
+   "atk": {},
+   "spa": {},
+   "uniq": "",
+   "rwMan": {
+    "atk": {},
+    "spa": {}
+   },
+   "cmdAuto": {
+    "atk": {},
+    "spa": {}
+   },
+   "cmdLast": {}
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-23T02:54:01.254861+00:00",
+  "updated_at": "2026-12-23T03:22:59.095+00:00"
+ },
+ {
+  "id": "b29feee0-25fc-4f2d-9cc7-5acda21b0e0a",
+  "unit": "Fairy Queen",
+  "kind": "rework",
+  "data": {
+   "by": "Glyph",
+   "ts": 1797997774492,
+   "atk": {},
+   "spa": {},
+   "uniq": "[Thoughtform]\nIncrease the damage of all summons by 6% within her range. \n\n[UPG 16]\nsummons passives are now guarnteed to hit."
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-23T03:42:31.306397+00:00",
+  "updated_at": "2026-12-23T03:49:34.569+00:00"
+ },
+ {
+  "id": "a9500d46-4915-4d17-80a2-c493a2d4cb99",
+  "unit": "True Saint",
+  "kind": "rework",
+  "data": {
+   "by": "Glyph",
+   "l1": true,
+   "ts": 1798368490348,
+   "atk": {},
+   "spa": {},
+   "uniq": "",
+   "rwMan": {
+    "atk": {},
+    "spa": {}
+   },
+   "title": "",
+   "cmdAuto": {
+    "atk": {},
+    "spa": {}
+   },
+   "cmdLast": {}
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-23T07:43:06.471464+00:00",
+  "updated_at": "2026-12-27T10:48:10.414+00:00"
+ },
+ {
+  "id": "a6d9521c-fc0c-4f85-98cc-e6a4127f9532",
+  "unit": "Shadow Monarch",
+  "kind": "rework",
+  "data": {
+   "by": "Glyph",
+   "ts": 1798047147453,
+   "atk": {},
+   "spa": {},
+   "uniq": "[Aura man]\nIncrease Units in range damage by 8% per upgrade that belong to the [Fury incarnate] category.",
+   "rwMan": {
+    "atk": {},
+    "spa": {}
+   },
+   "cmdAuto": {
+    "atk": {},
+    "spa": {}
+   },
+   "cmdLast": {}
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-23T17:30:00.88657+00:00",
+  "updated_at": "2026-12-23T17:32:27.539+00:00"
+ },
+ {
+  "id": "1ced2506-e9cb-43fc-b307-34343fdfc5ee",
+  "unit": "Visionary [Imagine]",
+  "kind": "rework",
+  "data": {
+   "by": "Glyph",
+   "ts": 1798537504446,
+   "atk": {},
+   "spa": {},
+   "uniq": "[Limitless imagination]\nevery 15s deal 10x his attack damage to all enemies in range and apply [chaos]\n\nBuff all [determined dreamer] units by 25%\n",
+   "rwMan": {
+    "atk": {},
+    "spa": {}
+   },
+   "title": "[SCR+] Gremmy rework",
+   "cmdAuto": {
+    "atk": {},
+    "spa": {}
+   },
+   "cmdLast": {},
+   "summons": {
+    "s": {
+     "crit": {
+      "pm": {
+       "ch": 100,
+       "lbl": "Critical 100%",
+       "mult": 2.5
+      },
+      "col": "#facc15",
+      "img": "portraits/p066.webp",
+      "key": "crit",
+      "pas": [
+       "Critical"
+      ],
+      "rng": 100,
+      "spa": 7,
+      "upg": "Upgrade 10",
+      "base": 650000,
+      "name": "Visionary Clone (Critical)",
+      "short": "Clone · Critical"
+     },
+     "tamer": {
+      "pm": null,
+      "col": "#f472b6",
+      "img": "portraits/p066.webp",
+      "key": "tamer",
+      "pas": [
+       "Tamer"
+      ],
+      "rng": 100,
+      "spa": 7,
+      "upg": "Upgrade 10",
+      "base": 700000,
+      "name": "Visionary Clone (Tamer)",
+      "short": "Clone · Tamer"
+     },
+     "cosmic": {
+      "pm": null,
+      "col": "#a78bfa",
+      "img": "portraits/p066.webp",
+      "key": "cosmic",
+      "pas": [
+       "Cosmic"
+      ],
+      "rng": 100,
+      "spa": 7,
+      "upg": "Upgrade 9",
+      "base": 405000,
+      "name": "Visionary Clone (Cosmic)",
+      "note": "Cosmic slow and vulnerability not modelled",
+      "short": "Clone · Cosmic"
+     }
+    },
+    "del": [],
+    "set": {
+     "dt": 1.5,
+     "dtL": "divine treasure +50%",
+     "ext": [
+      [
+       "geto",
+       "Geto",
+       1.39,
+       "+39% summon ATK",
+       false,
+       "portraits/geto-tamamo.webp"
+      ],
+      [
+       "ds",
+       "Death Servant",
+       1.3,
+       "+30% Summon & DOT ATK"
+      ],
+      [
+       "dom",
+       "Fuko Shadow Domain",
+       1.3,
+       "+30% Summon ATK, Tamer Fuko needs 150M total DMG",
+       false
+      ]
+     ]
+    }
+   }
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-24T12:27:27.364446+00:00",
+  "updated_at": "2026-12-29T09:45:04.507+00:00"
+ },
+ {
+  "id": "498bdbab-7480-4240-a5c5-a35b77a52fb6",
+  "unit": "Xeno+",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 63
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:23:38.972573+00:00",
+  "updated_at": "2026-12-25T18:23:38.972573+00:00"
+ },
+ {
+  "id": "18b71429-a2de-4473-8131-adc9e8c69051",
+  "unit": "The Owl [Monster]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 59
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:23:49.11179+00:00",
+  "updated_at": "2026-12-25T18:23:49.11179+00:00"
+ },
+ {
+  "id": "35d34db4-883e-4a09-a876-18204385f8e8",
+  "unit": "Frozen Night Queen",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 72
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:24:13.043678+00:00",
+  "updated_at": "2026-12-25T18:24:13.043678+00:00"
+ },
+ {
+  "id": "392ad581-7f64-4f08-b92e-37c9122f59e4",
+  "unit": "King of Heroes [Treasures]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 71
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:24:24.424407+00:00",
+  "updated_at": "2026-12-25T18:24:24.424407+00:00"
+ },
+ {
+  "id": "976597a4-0268-43f5-b10c-0d767391cd74",
+  "unit": "Dragon Eyes [Dual]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 86
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:24:45.924547+00:00",
+  "updated_at": "2026-12-27T13:05:47.722+00:00"
+ },
+ {
+  "id": "8f5a33b6-9bb8-4041-a940-859b588ff2fb",
+  "unit": "The Pirate King",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 85
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:24:51.083818+00:00",
+  "updated_at": "2026-12-27T13:05:42.918+00:00"
+ },
+ {
+  "id": "a5353986-fa04-4d98-a418-5142d6096647",
+  "unit": "Fear Symbol [Awaken]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 61
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:25:12.799034+00:00",
+  "updated_at": "2026-12-25T18:25:12.799034+00:00"
+ },
+ {
+  "id": "7d27d997-c093-4da2-b9ba-c060edc4a941",
+  "unit": "Tamer Fuko [Divine]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 63
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:25:27.256698+00:00",
+  "updated_at": "2026-12-25T18:25:27.256698+00:00"
+ },
+ {
+  "id": "dea3c4a6-2074-4f9c-9bb9-564906685c89",
+  "unit": "Blue Flames [Truth]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 53
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:25:30.883747+00:00",
+  "updated_at": "2026-12-25T18:36:31.146+00:00"
+ },
+ {
+  "id": "26562e6b-1b69-4260-a6fb-51a62db6e9d0",
+  "unit": "Bones Spade [55%]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 67
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:25:34.635304+00:00",
+  "updated_at": "2026-12-25T18:25:34.635304+00:00"
+ },
+ {
+  "id": "5163de40-5847-4983-b761-8fed13bba864",
+  "unit": "White Reaper [Abyssal Limb]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 40
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:25:59.254015+00:00",
+  "updated_at": "2026-12-25T18:25:59.254015+00:00"
+ },
+ {
+  "id": "93a03c97-e542-4e88-b776-e5d1330019c2",
+  "unit": "Star King",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 54
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:26:10.016837+00:00",
+  "updated_at": "2026-12-25T18:26:10.016837+00:00"
+ },
+ {
+  "id": "2fd6b4fd-c555-45e5-a682-8a53a0d67d97",
+  "unit": "Koji [Serious]++",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 69
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:26:17.480131+00:00",
+  "updated_at": "2026-12-25T18:26:17.480131+00:00"
+ },
+ {
+  "id": "a9770cfe-92dc-4708-b5b6-d9e4460096a8",
+  "unit": "PinkHairBoy+",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 54
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:26:38.210091+00:00",
+  "updated_at": "2026-12-25T18:26:38.210091+00:00"
+ },
+ {
+  "id": "7a065179-f742-447f-80a9-2bfc1a2c1c06",
+  "unit": "Pure Archer [Letzt Stil]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 43
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:26:45.711576+00:00",
+  "updated_at": "2026-12-28T20:57:37.29+00:00"
+ },
+ {
+  "id": "cb6271fd-604d-46ef-b187-b6a5cf2ed595",
+  "unit": "Red Gem [Scarlet]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 26
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:26:59.324561+00:00",
+  "updated_at": "2026-12-25T18:26:59.324561+00:00"
+ },
+ {
+  "id": "7d22b57b-0f35-44ea-9f4c-ade02154fdf7",
+  "unit": "Beauty Upper Moon",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 18
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:27:04.575938+00:00",
+  "updated_at": "2026-12-25T18:27:04.575938+00:00"
+ },
+ {
+  "id": "65e49add-51b0-4e0d-a841-ed00a5d11489",
+  "unit": "Uchigo [FB]++",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 14
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:27:09.224216+00:00",
+  "updated_at": "2026-12-25T18:27:09.224216+00:00"
+ },
+ {
+  "id": "0ee1b3db-30bf-40c5-8f99-7c66347c8f21",
+  "unit": "Aqua Magica",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 20
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:27:12.531671+00:00",
+  "updated_at": "2026-12-25T18:27:12.531671+00:00"
+ },
+ {
+  "id": "b74a8372-894b-4ffe-8c50-71db2be725ab",
+  "unit": "Fallen Angel+",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 30
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:27:15.787283+00:00",
+  "updated_at": "2026-12-25T18:27:15.787283+00:00"
+ },
+ {
+  "id": "ac9328e7-010a-4e72-bcd7-8e64ff1e102e",
+  "unit": "Death Surgeon",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 30
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:27:18.224248+00:00",
+  "updated_at": "2026-12-25T18:27:18.224248+00:00"
+ },
+ {
+  "id": "51b7b959-3b1e-43af-896e-87cf478f520e",
+  "unit": "Yata [Judgment]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 25
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:27:26.563241+00:00",
+  "updated_at": "2026-12-25T18:27:26.563241+00:00"
+ },
+ {
+  "id": "95b31222-e9b3-40e3-9984-655b657d840a",
+  "unit": "Crow Phantom+",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 33
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:27:39.896386+00:00",
+  "updated_at": "2026-12-25T18:27:39.896386+00:00"
+ },
+ {
+  "id": "e6c70f99-3a4a-4710-9c91-20c506320890",
+  "unit": "Hoku [Inf]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 39
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:28:02.455243+00:00",
+  "updated_at": "2026-12-25T18:28:02.455243+00:00"
+ },
+ {
+  "id": "45dcb06e-c169-4b60-9953-0d060f9932c6",
+  "unit": "Flying Shadow [Flames]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 53
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:28:06.708971+00:00",
+  "updated_at": "2026-12-25T18:28:06.708971+00:00"
+ },
+ {
+  "id": "6189ca4a-1ab5-40e5-b6cb-7406b530ce8e",
+  "unit": "Sagittarius Knight",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 54
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:28:17.461362+00:00",
+  "updated_at": "2026-12-25T18:36:05.391+00:00"
+ },
+ {
+  "id": "dc38e9c8-eaca-4b44-8380-3beb6a30e006",
+  "unit": "Kongkun [Everlasting Legend]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 34
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:28:21.74485+00:00",
+  "updated_at": "2026-12-25T18:32:38.56+00:00"
+ },
+ {
+  "id": "8b5a1838-11c0-4afc-8d74-2b4fcf54d7b4",
+  "unit": "Bloody Brother [Supernova]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 59
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:28:43.349309+00:00",
+  "updated_at": "2026-12-25T18:28:43.349309+00:00"
+ },
+ {
+  "id": "9a8c7573-f4fc-4417-a141-9763af8920e5",
+  "unit": "Flame Emperor++",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 29
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:28:48.281973+00:00",
+  "updated_at": "2026-12-28T20:55:35.651+00:00"
+ },
+ {
+  "id": "2f0e2e84-7150-4613-8193-a926db9ee953",
+  "unit": "Insect Fighter [Perfect]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 54
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:28:59.782855+00:00",
+  "updated_at": "2026-12-25T18:28:59.782855+00:00"
+ },
+ {
+  "id": "6d28d3f2-5ff7-42a9-a4fc-08be91107a40",
+  "unit": "Purgatory [Ablaze]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 45
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:29:14.055104+00:00",
+  "updated_at": "2026-12-25T18:29:14.055104+00:00"
+ },
+ {
+  "id": "cc0afaec-319d-456b-9d5d-562fdacda39d",
+  "unit": "Smiley String+",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 42
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:29:19.625106+00:00",
+  "updated_at": "2026-12-25T18:29:19.625106+00:00"
+ },
+ {
+  "id": "a7757685-1bc3-41f1-9ddc-2117f39232c2",
+  "unit": "Fairy Draconic",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 37
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:29:26.202044+00:00",
+  "updated_at": "2026-12-25T18:29:26.202044+00:00"
+ },
+ {
+  "id": "9124d91a-3637-4a43-9c6a-8be8217ad049",
+  "unit": "Torture Phantom [Pain]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 23
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:29:34.058134+00:00",
+  "updated_at": "2026-12-28T20:52:48.194+00:00"
+ },
+ {
+  "id": "3e5a9017-14ec-4ef1-a085-451e683438c0",
+  "unit": "Hunter Kid [End]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 44
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:29:58.680669+00:00",
+  "updated_at": "2026-12-25T18:29:58.680669+00:00"
+ },
+ {
+  "id": "9a145169-7051-4fd7-9c22-39c9b39cec36",
+  "unit": "Legendary Kroly [SSJ]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 36
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:30:01.369569+00:00",
+  "updated_at": "2026-12-25T18:30:01.369569+00:00"
+ },
+ {
+  "id": "3528c625-d0b8-47de-843f-d1648afe66b9",
+  "unit": "Brute Captain [Bankai]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 34
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:30:03.900802+00:00",
+  "updated_at": "2026-12-25T18:30:03.900802+00:00"
+ },
+ {
+  "id": "cbbdef38-5cff-4f58-927f-40d9516e16e7",
+  "unit": "Konghan [SSJ2]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 29
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:30:09.878103+00:00",
+  "updated_at": "2026-12-25T18:30:09.878103+00:00"
+ },
+ {
+  "id": "0f7d0ce8-4e45-4d2f-bc8d-130487f4056b",
+  "unit": "Koji [Curse King]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 33
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:30:16.878458+00:00",
+  "updated_at": "2026-12-25T18:30:16.878458+00:00"
+ },
+ {
+  "id": "84291a18-9e72-4366-89b4-dcb03be35c19",
+  "unit": "Lorelei+",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 41
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:30:21.049975+00:00",
+  "updated_at": "2026-12-25T18:30:21.049975+00:00"
+ },
+ {
+  "id": "dd1ba16a-a105-429f-b084-3f3324325464",
+  "unit": "Royal Girl[Water Armor]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 39
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:30:30.66104+00:00",
+  "updated_at": "2026-12-25T18:30:30.66104+00:00"
+ },
+ {
+  "id": "040f3051-ded1-4d4d-a9f0-83c1656716f8",
+  "unit": "Undead+",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 22
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:30:41.955117+00:00",
+  "updated_at": "2026-12-25T18:30:41.955117+00:00"
+ },
+ {
+  "id": "fde118fd-95fb-4bf8-adbd-1476192bb80e",
+  "unit": "Shark Mermaid+",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 18
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:30:50.450601+00:00",
+  "updated_at": "2026-12-25T18:30:50.450601+00:00"
+ },
+ {
+  "id": "301d6dfe-99ad-405f-87c4-3c60564bc9a3",
+  "unit": "Permeation Hero+",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 18
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:30:53.539287+00:00",
+  "updated_at": "2026-12-25T18:30:53.539287+00:00"
+ },
+ {
+  "id": "e686a168-80a0-4016-ba92-9a3808724417",
+  "unit": "Clown Phantom+",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 21
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:30:56.610141+00:00",
+  "updated_at": "2026-12-25T18:30:56.610141+00:00"
+ },
+ {
+  "id": "3b363905-9ce3-47f0-8285-ad1a2366db41",
+  "unit": "Demon King",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 35
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:31:13.138685+00:00",
+  "updated_at": "2026-12-25T18:31:13.138685+00:00"
+ },
+ {
+  "id": "b8025fe5-ec2b-4155-a4a6-af39e6a14c06",
+  "unit": "Dragon Slayer[Red]++",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 28
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:31:28.868862+00:00",
+  "updated_at": "2026-12-25T18:31:28.868862+00:00"
+ },
+ {
+  "id": "2a1483a2-8977-4642-9811-f26427f755c7",
+  "unit": "Bomb Devil",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 31
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:31:34.834164+00:00",
+  "updated_at": "2026-12-25T18:31:34.834164+00:00"
+ },
+ {
+  "id": "5e2e8e16-3f12-4a5b-8757-49a1449e0723",
+  "unit": "Zombie Pledge [March]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 36
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:31:53.990862+00:00",
+  "updated_at": "2026-12-28T20:56:11.59+00:00"
+ },
+ {
+  "id": "143e5478-6676-48ec-b44f-b1780da7f56e",
+  "unit": "Dark Flame Lover [Banishment]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 44
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:32:03.772248+00:00",
+  "updated_at": "2026-12-25T18:32:03.772248+00:00"
+ },
+ {
+  "id": "8260e981-5963-4a0d-b916-b78c9f4fba60",
+  "unit": "Firefighter Shun [Grace]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 44
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:32:10.336241+00:00",
+  "updated_at": "2026-12-25T18:32:10.336241+00:00"
+ },
+ {
+  "id": "5bc57033-9a35-4251-8a0a-811ff9b51d48",
+  "unit": "Perfect Hero",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 54
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:32:18.796219+00:00",
+  "updated_at": "2026-12-25T18:35:40.156+00:00"
+ },
+ {
+  "id": "6a0567d3-a827-42b3-b856-9697d6436cb3",
+  "unit": "Execution Squad Leader++",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 52
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:32:48.421451+00:00",
+  "updated_at": "2026-12-25T18:32:48.421451+00:00"
+ },
+ {
+  "id": "8d010e44-558f-4fc5-b20f-63a4616d7cb2",
+  "unit": "Volcano Curse [Domain]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 32
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:33:03.604437+00:00",
+  "updated_at": "2026-12-25T18:33:11.986+00:00"
+ },
+ {
+  "id": "d0a990de-0799-450e-b762-f7fea79a51d5",
+  "unit": "Golden Kriezer",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 49
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:33:42.135717+00:00",
+  "updated_at": "2026-12-25T18:33:42.135717+00:00"
+ },
+ {
+  "id": "13de58b7-06f2-4f6e-bdd8-f0a82d356f9d",
+  "unit": "Monako Osho",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 35
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:33:55.641588+00:00",
+  "updated_at": "2026-12-25T18:33:55.641588+00:00"
+ },
+ {
+  "id": "7bf63549-4f22-4739-b386-fbddb0b8b95a",
+  "unit": "King of Bunnies+",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 59
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:34:46.58272+00:00",
+  "updated_at": "2026-12-25T18:34:46.58272+00:00"
+ },
+ {
+  "id": "bba717ce-e152-4ada-9fc4-2fa6ba8f90ea",
+  "unit": "Zero Mortal",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 69
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:34:56.020932+00:00",
+  "updated_at": "2026-12-25T18:34:56.020932+00:00"
+ },
+ {
+  "id": "136b6469-7c53-4807-a264-30addaf608ac",
+  "unit": "Kroly [LSSJ]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 58
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:35:01.077666+00:00",
+  "updated_at": "2026-12-25T18:35:01.077666+00:00"
+ },
+ {
+  "id": "2c5cdecb-b477-4fb5-9cbf-15cba3758341",
+  "unit": "Renegade Cultist",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 33
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:35:05.999807+00:00",
+  "updated_at": "2026-12-25T18:35:05.999807+00:00"
+ },
+ {
+  "id": "ca0d4491-1aa0-470d-b10d-61373b7d0e8e",
+  "unit": "Railgun [Electric]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 57
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:35:13.109173+00:00",
+  "updated_at": "2026-12-25T18:35:13.109173+00:00"
+ },
+ {
+  "id": "70876690-bf6e-41d0-b504-7773dd7f2c3a",
+  "unit": "Soul Traitor [TYBW]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 38
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:35:24.154875+00:00",
+  "updated_at": "2026-12-25T18:35:24.154875+00:00"
+ },
+ {
+  "id": "4e465a8f-ce6a-4e8c-85f7-9e6db1bbae45",
+  "unit": "Violet+",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 42
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:35:44.764108+00:00",
+  "updated_at": "2026-12-25T18:35:44.764108+00:00"
+ },
+ {
+  "id": "5eb3da5d-2ae2-4683-980f-32174ed876a7",
+  "unit": "Hero Slayer [Savage]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 36
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:35:50.762959+00:00",
+  "updated_at": "2026-12-25T18:35:50.762959+00:00"
+ },
+ {
+  "id": "cce4ec1b-14b7-47e9-bde5-3b0f8c2945c9",
+  "unit": "Power Reaper",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 43
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:35:54.763523+00:00",
+  "updated_at": "2026-12-25T18:35:54.763523+00:00"
+ },
+ {
+  "id": "db66df42-8f21-439c-b60a-9629ef88a1a3",
+  "unit": "Vatican Paladin",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 62
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:36:01.190474+00:00",
+  "updated_at": "2026-12-25T18:36:01.190474+00:00"
+ },
+ {
+  "id": "a4ff7dd9-4c2e-467e-84ce-e41da276107b",
+  "unit": "Magma Admiral",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 58
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:36:36.005005+00:00",
+  "updated_at": "2026-12-28T20:55:46.745+00:00"
+ },
+ {
+  "id": "081f86ee-3335-4327-925d-6bc972ce8c91",
+  "unit": "Princess+",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 72
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:36:40.111728+00:00",
+  "updated_at": "2026-12-25T18:36:40.111728+00:00"
+ },
+ {
+  "id": "fd086430-1d03-4c3d-9732-60e0eb71a632",
+  "unit": "Angelic Dragon",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 54
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:36:47.38182+00:00",
+  "updated_at": "2026-12-25T18:36:47.38182+00:00"
+ },
+ {
+  "id": "bbb3cb32-d80a-4e57-9846-a2c42e26c86f",
+  "unit": "Zanto",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 45
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:36:54.919042+00:00",
+  "updated_at": "2026-12-25T18:36:54.919042+00:00"
+ },
+ {
+  "id": "3c22a471-8d33-4f1e-8a3b-6a4d3018e379",
+  "unit": "Demon Sword [Madness]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 64
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:37:14.304548+00:00",
+  "updated_at": "2026-12-25T18:37:14.304548+00:00"
+ },
+ {
+  "id": "c36de610-b78c-4178-b15a-58f0c4b3a923",
+  "unit": "Peem [Honored]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 69
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:37:34.238449+00:00",
+  "updated_at": "2026-12-25T18:37:34.238449+00:00"
+ },
+ {
+  "id": "223731db-d178-4822-be6e-f530d7021d83",
+  "unit": "Peace Symbol [United]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 68
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:37:44.13434+00:00",
+  "updated_at": "2026-12-25T18:37:44.13434+00:00"
+ },
+ {
+  "id": "cb7a1d46-53a1-4aed-bff7-5a4597736950",
+  "unit": "Muge+",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 51
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:37:49.991736+00:00",
+  "updated_at": "2026-12-25T18:37:49.991736+00:00"
+ },
+ {
+  "id": "d5cf7afe-3d54-4292-8725-4c3d25180781",
+  "unit": "Kujaku Demon [Third Eye]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 68
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:38:03.697334+00:00",
+  "updated_at": "2026-12-25T18:38:03.697334+00:00"
+ },
+ {
+  "id": "081a80dd-ce0e-4b8a-aa7e-88c0c651a635",
+  "unit": "Flame Exorcist [Limit]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 67
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:38:13.01444+00:00",
+  "updated_at": "2026-12-25T18:38:13.01444+00:00"
+ },
+ {
+  "id": "3d6ce0b4-85d2-4090-800a-8d45b4166bef",
+  "unit": "Immortal King Kes",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 61
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:38:21.836932+00:00",
+  "updated_at": "2026-12-25T18:38:21.836932+00:00"
+ },
+ {
+  "id": "b34f7502-d39f-469e-b46f-61f5128603f6",
+  "unit": "Reaper Girl Milla [Blood]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 70
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:38:37.00124+00:00",
+  "updated_at": "2026-12-25T18:38:37.00124+00:00"
+ },
+ {
+  "id": "efad1d05-8670-4b5c-996f-69422e334ac9",
+  "unit": "Shadow☆Star",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 71
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-25T18:39:00.287876+00:00",
+  "updated_at": "2026-12-25T18:39:00.287876+00:00"
+ },
+ {
+  "id": "da0b4f97-48eb-45d3-bc1d-fe8802714164",
+  "unit": "Star Knight Almer",
+  "kind": "rework",
+  "data": {
+   "by": "Glyph",
+   "l1": true,
+   "ts": 1798643772836,
+   "atk": {},
+   "spa": {},
+   "note": "Change passive [Incinerate] -> [Incinerate + cosmic]\nReduce Placement limit from 4 > 3\n",
+   "plim": 3,
+   "uniq": "[Mark of the king]\nAll enemies hit by arthur become marked. Marked enemies lose all resistances and take 2.5x his damage every 5s the mark remains \nthe mark remains for 15s\n",
+   "pcase": "avg",
+   "rwMan": {
+    "atk": {},
+    "spa": {}
+   },
+   "title": "[SR++] Arthur Rework",
+   "plFrom": 4,
+   "cmdAuto": {
+    "atk": {},
+    "spa": {}
+   },
+   "cmdLast": {}
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-26T16:12:27.281397+00:00",
+  "updated_at": "2026-12-30T15:16:12.916+00:00"
+ },
+ {
+  "id": "9ce00a56-b5f0-4bd0-bb2c-4e15ab9689fd",
+  "unit": "Dark Flower[Salter]",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 71
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-26T23:13:50.728412+00:00",
+  "updated_at": "2026-12-26T23:13:50.728412+00:00"
+ },
+ {
+  "id": "d07a994a-602a-42ac-90cf-18a48abe7a87",
+  "unit": "Blood Queen+",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 66
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-26T23:13:55.750525+00:00",
+  "updated_at": "2026-12-26T23:13:55.750525+00:00"
+ },
+ {
+  "id": "318bb2e4-ea6d-46ed-b6bf-e410f5932186",
+  "unit": "True Saint",
+  "kind": "portrait",
+  "data": {
+   "by": "Glyph",
+   "ts": 1798367620874,
+   "img": "data:image/webp;base64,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"
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-27T10:33:41.566889+00:00",
+  "updated_at": "2026-12-27T10:33:41.566889+00:00"
+ },
+ {
+  "id": "6bf40d5a-5580-4c84-a9d5-6ba1a8b5d31b",
+  "unit": "Meli [Assault]",
+  "kind": "rework",
+  "data": {
+   "by": "Glyph",
+   "l1": false,
+   "ts": 1798374287944,
+   "atk": {
+    "0": 650,
+    "2": 650,
+    "3": 650,
+    "4": 650,
+    "5": 650,
+    "6": 650,
+    "7": 650,
+    "8": 650,
+    "9": 650,
+    "10": 650,
+    "11": 650,
+    "12": 650
+   },
+   "spa": {},
+   "note": "increase DMG by 650%\nChange passives [Counter + despair] -> [assault + overpower] ",
+   "uniq": "UPG1 \n[Full counter]\nif [Meli assault]  is stunned deal 250% of his damage to all enemies in range\n\nUPG 12\n[Revenge Counter]\nEvery 10s deal 3x his damage to all enemies in range",
+   "rwMan": {
+    "atk": {},
+    "spa": {}
+   },
+   "setup": {
+    "buf": 2,
+    "cat": 1.54,
+    "lead": 130,
+    "trait": "honored_one"
+   },
+   "title": "[SR++] Meliodas rework",
+   "cmdAuto": {
+    "atk": {
+     "0": 650,
+     "2": 650,
+     "3": 650,
+     "4": 650,
+     "5": 650,
+     "6": 650,
+     "7": 650,
+     "8": 650,
+     "9": 650,
+     "10": 650,
+     "11": 650,
+     "12": 650
+    },
+    "spa": {}
+   },
+   "cmdLast": {
+    "atk": 650
+   }
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-27T12:11:22.49996+00:00",
+  "updated_at": "2026-12-27T12:24:48.051+00:00"
+ },
+ {
+  "id": "02d6d005-7e3c-4cda-9f98-56f4b319207d",
+  "unit": "Sea Curse+",
+  "kind": "rework",
+  "data": {
+   "by": "Glyph",
+   "ts": 1798392265057,
+   "atk": {
+    "0": 300,
+    "2": 300,
+    "3": 300,
+    "4": 300,
+    "5": 300,
+    "6": 300,
+    "7": 300,
+    "8": 300,
+    "9": 300,
+    "10": 300,
+    "11": 300,
+    "12": 300,
+    "13": 300
+   },
+   "spa": {},
+   "note": "Increase damage by 300%\n",
+   "uniq": "[Disaster tides]\nWhen placed all [aqua] element  units increase their damage by 75%",
+   "rwMan": {
+    "atk": {},
+    "spa": {}
+   },
+   "title": "[SCR+] Dagon rework",
+   "cmdAuto": {
+    "atk": {
+     "0": 300,
+     "2": 300,
+     "3": 300,
+     "4": 300,
+     "5": 300,
+     "6": 300,
+     "7": 300,
+     "8": 300,
+     "9": 300,
+     "10": 300,
+     "11": 300,
+     "12": 300,
+     "13": 300
+    },
+    "spa": {}
+   },
+   "cmdLast": {
+    "atk": 300
+   },
+   "summons": {
+    "s": {
+     "smy5u8yv2": {
+      "pm": null,
+      "col": "#a78bfa",
+      "img": "portraits/p064.webp",
+      "key": "smy5u8yv2",
+      "pas": [
+       "Pressure"
+      ],
+      "rng": 120,
+      "spa": 6,
+      "upg": "13",
+      "base": 300000,
+      "name": "eel summon",
+      "lvMax": 75,
+      "short": "eel"
+     },
+     "smy5u93kj": {
+      "pm": null,
+      "col": "#a78bfa",
+      "img": "portraits/p064.webp",
+      "key": "smy5u93kj",
+      "pas": [
+       "Pressure"
+      ],
+      "rng": 120,
+      "spa": 0,
+      "upg": "13",
+      "base": 300000,
+      "name": "Eel summon",
+      "lvMax": 75,
+      "short": "eel"
+     },
+     "smy5u95u9": {
+      "pm": null,
+      "col": "#a78bfa",
+      "img": "portraits/p064.webp",
+      "key": "smy5u95u9",
+      "pas": [
+       "Drown"
+      ],
+      "rng": 120,
+      "spa": 6,
+      "upg": "13",
+      "base": 30000,
+      "name": "Eel summon",
+      "lvMax": 75,
+      "short": "Eel"
+     },
+     "smy5ucdd2": {
+      "pm": null,
+      "col": "#a78bfa",
+      "img": "portraits/p064.webp",
+      "key": "smy5ucdd2",
+      "pas": [
+       "Pressure"
+      ],
+      "rng": 120,
+      "spa": 6,
+      "upg": "13",
+      "base": 300000,
+      "name": "eel summon",
+      "lvMax": 75,
+      "short": "eel"
+     },
+     "smy5ucsmc": {
+      "pm": null,
+      "col": "#a78bfa",
+      "img": "portraits/p064.webp",
+      "key": "smy5ucsmc",
+      "pas": [
+       "Drown"
+      ],
+      "rng": 120,
+      "spa": 6,
+      "upg": "13",
+      "base": 300000,
+      "name": "eel summon",
+      "lvMax": 75,
+      "short": "eel"
+     }
+    },
+    "del": [],
+    "set": {}
+   }
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-27T12:38:48.32326+00:00",
+  "updated_at": "2026-12-27T17:24:25.141+00:00"
+ },
+ {
+  "id": "91fd5885-6b5d-491a-922d-57af8a6367b2",
+  "unit": "Spiral Driller",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 57
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-28T20:57:31.702294+00:00",
+  "updated_at": "2026-12-28T20:57:31.702294+00:00"
+ },
+ {
+  "id": "50e03b0a-1568-48b0-bd6a-b1e7645eda0f",
+  "unit": "effect:Infinity",
+  "kind": "effect",
+  "data": {
+   "by": "Unlimited [Final]",
+   "fx": [
+    "slow"
+   ],
+   "ns": [
+    {
+     "ex": [],
+     "fam": [],
+     "self": false,
+     "with": [
+      "Slow"
+     ]
+    }
+   ],
+   "ts": 1798493521754,
+   "vd": {
+    "v": "counts as utility (slow)",
+    "dps": false,
+    "fam": "slow",
+    "like": "Slow"
+   },
+   "def": "When within unlimiteds range enemies are afflicted with [infinity] \nenemies afflicted with infinity slow down the closer they are to the units original position\n[infinity] cannot be stacked with [slowness]",
+   "src": "unit",
+   "name": "Infinity",
+   "author": "Glyph"
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-28T21:32:02.153543+00:00",
+  "updated_at": "2026-12-28T21:32:02.153543+00:00"
+ },
+ {
+  "id": "4cbf61c1-34c0-46e3-a530-65378323e5f9",
+  "unit": "effect:Name",
+  "kind": "effect",
+  "data": {
+   "by": "Visionary [Imagine]",
+   "fx": [
+    "slow 30%"
+   ],
+   "ns": [],
+   "ts": 1798537294897,
+   "vd": {
+    "v": "counts as utility (slow)",
+    "dps": false,
+    "fam": "slow",
+    "like": "Slow"
+   },
+   "def": "enemies with [Name] are slowed by 30% for 5s",
+   "src": "unit",
+   "name": "Name",
+   "author": "Glyph"
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-29T09:41:35.100873+00:00",
+  "updated_at": "2026-12-29T09:41:35.100873+00:00"
+ },
+ {
+  "id": "83ef4622-cb15-48ef-8922-041952ee7cbf",
+  "unit": "Dragon Slayer[Red]++",
+  "kind": "rework",
+  "data": {
+   "by": "Glyph",
+   "ts": 1798546234718,
+   "atk": {
+    "0": 450,
+    "2": 450,
+    "3": 450,
+    "4": 450,
+    "5": 450,
+    "6": 450,
+    "7": 450,
+    "8": 450,
+    "9": 450
+   },
+   "evo": {
+    "v": {
+     "Gold": 3000000,
+     "Red Orb": 40000,
+     "DealDamage": 75000000000,
+     "Ancient Orb": 25,
+     "Dark Spirit": 15,
+     "Calamity Orb": 25,
+     "Demonic Heart": 25,
+     "Secret Crystal": 35000,
+     "Crimson Cloud Medal": 10
+    },
+    "add": {
+     "Flame Fruit": 5
+    },
+    "del": []
+   },
+   "spa": {},
+   "note": "Increase DMG by 450%\nChange passives [Burn + paralyze] -> [Incinerate+ discharge]\nPlacement limit 3-> 1\n",
+   "plim": 1,
+   "uniq": "[Flame devourer]\nIncrease this units damage by 35% for every [Bright Burning Warrior] unit in his range\n\nThis unit deals 50% of his damage to all enemies in range inflicted with [burn] every 5s",
+   "pcase": "avg",
+   "rwMan": {
+    "atk": {},
+    "spa": {}
+   },
+   "setup": {
+    "buf": 2,
+    "cat": 1.54,
+    "lead": 130,
+    "trait": "fallen_one"
+   },
+   "title": "[R++] Natsu rework",
+   "plFrom": 3,
+   "cmdAuto": {
+    "atk": {
+     "0": 450,
+     "2": 450,
+     "3": 450,
+     "4": 450,
+     "5": 450,
+     "6": 450,
+     "7": 450,
+     "8": 450,
+     "9": 450
+    },
+    "spa": {}
+   },
+   "cmdLast": {
+    "atk": 450
+   }
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-29T09:47:38.677247+00:00",
+  "updated_at": "2026-12-29T12:10:34.796+00:00"
+ },
+ {
+  "id": "2e7af158-7bc3-4f10-95a2-42d1a5db5714",
+  "unit": "Cursed Katana",
+  "kind": "note",
+  "data": {
+   "t": "Checked in game: upg 10 Lv100, The Fallen One (TFO), lead +135%, category ×1.6, buffer ×3. ATK game 26.85M vs app 12.42M (+116.12%): Lead ATK +443% would match (you entered +135%), or another +308% ATK in the pool; SPA game 6.3 vs app 7 (−10.00%): A missing −10% SPA (Streamliner, Arcanist, Dark Summoner traits)."
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-29T14:05:20.188812+00:00",
+  "updated_at": "2026-12-29T14:05:20.188812+00:00"
+ },
+ {
+  "id": "893c0aa8-1af7-430d-8c51-81377a267f0b",
+  "unit": "Koji [Serious]++",
+  "kind": "rework",
+  "data": {
+   "by": "Glyph",
+   "ts": 1798583472563,
+   "atk": {
+    "0": 100,
+    "2": 100,
+    "3": 100,
+    "4": 100,
+    "5": 100,
+    "6": 100,
+    "7": 100,
+    "8": 100,
+    "9": 100
+   },
+   "spa": {},
+   "note": "+100% cost\n+100% dmg",
+   "uniq": "[Sparks of black]\nNew effect: [Black flash] \n10% chance to deal 10x his damage to enemies in his AOE \nevery time [Black flash] hits increase the next chance of it hitting by 5% (max 60%)",
+   "rwMan": {
+    "atk": {},
+    "spa": {}
+   },
+   "setup": {
+    "buf": 2,
+    "cat": 1.54,
+    "lead": 130,
+    "trait": "honored_one"
+   },
+   "title": "[UR++] Yuji rework",
+   "cmdAuto": {
+    "atk": {
+     "0": 100,
+     "2": 100,
+     "3": 100,
+     "4": 100,
+     "5": 100,
+     "6": 100,
+     "7": 100,
+     "8": 100,
+     "9": 100
+    },
+    "spa": {}
+   },
+   "cmdLast": {
+    "atk": 100
+   }
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-29T15:44:29.46845+00:00",
+  "updated_at": "2026-12-29T22:31:12.62+00:00"
+ },
+ {
+  "id": "72bcf924-6d4c-47b3-b667-6028b41c8376",
+  "unit": "effect:Black Flash",
+  "kind": "effect",
+  "data": {
+   "by": "Koji [Serious]++",
+   "fx": [
+    "deal 10x unit damage",
+    "has Black Flash"
+   ],
+   "ns": [],
+   "ts": 1798565266897,
+   "vd": {
+    "v": "counts as DPS",
+    "dps": true,
+    "fam": "dot",
+    "like": null
+   },
+   "def": "10% chance to deal 10x his damage to enemies in his AOE \nevery time [Black flash] hits increase the next chance of it hitting by 5% (max 60%)",
+   "src": "unit",
+   "name": "Black Flash",
+   "author": "Glyph"
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-29T17:26:49.454197+00:00",
+  "updated_at": "2026-12-29T17:27:46.994+00:00"
+ },
+ {
+  "id": "5a58d837-420d-4f27-be72-86431410b5ec",
+  "unit": "Kongshita [Angel]",
+  "kind": "rework",
+  "data": {
+   "by": "Glyph",
+   "ts": 1798643544648,
+   "atk": {
+    "0": 250,
+    "2": 250,
+    "3": 250,
+    "4": 250,
+    "5": 250,
+    "6": 250,
+    "7": 250,
+    "8": 250,
+    "9": 250
+   },
+   "spa": {},
+   "note": "250% Dmg increase\n",
+   "uniq": "[Angel born in hell]\nFor every [Dark element] unit placed decrease this units attack by 30%\nfor every [Light element]unit placed Increase this units attack by 40% \n\ndeal 1.5x more damage to [dark] enemies",
+   "pcase": "avg",
+   "rwMan": {
+    "atk": {},
+    "spa": {}
+   },
+   "setup": {
+    "buf": 2,
+    "cat": 1.54,
+    "lead": 130,
+    "trait": "honored_one"
+   },
+   "title": "[MR] Gogeta rework",
+   "cmdAuto": {
+    "atk": {
+     "0": 250,
+     "2": 250,
+     "3": 250,
+     "4": 250,
+     "5": 250,
+     "6": 250,
+     "7": 250,
+     "8": 250,
+     "9": 250
+    },
+    "spa": {}
+   },
+   "cmdLast": {
+    "atk": 250
+   }
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-30T14:46:38.940341+00:00",
+  "updated_at": "2026-12-30T15:12:24.825+00:00"
+ },
+ {
+  "id": "00a6502b-7bbb-4199-95cd-150cec3a17dd",
+  "unit": "Wukong+",
+  "kind": "rework",
+  "data": {
+   "by": "Glyph",
+   "ts": 1798695068339,
+   "atk": {
+    "0": 450,
+    "2": 450,
+    "3": 450,
+    "4": 450,
+    "5": 450,
+    "6": 450,
+    "7": 450,
+    "8": 450,
+    "9": 450,
+    "10": 450,
+    "11": 450,
+    "12": 450
+   },
+   "spa": {},
+   "note": "450% atk increase",
+   "uniq": "[",
+   "rwMan": {
+    "atk": {},
+    "spa": {}
+   },
+   "title": "[SCR+] Jin mori rework",
+   "cmdAuto": {
+    "atk": {
+     "0": 450,
+     "2": 450,
+     "3": 450,
+     "4": 450,
+     "5": 450,
+     "6": 450,
+     "7": 450,
+     "8": 450,
+     "9": 450,
+     "10": 450,
+     "11": 450,
+     "12": 450
+    },
+    "spa": {}
+   },
+   "cmdLast": {
+    "atk": 450
+   }
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-31T05:30:15.060047+00:00",
+  "updated_at": "2026-12-31T05:31:08.408+00:00"
+ }
+]

@@ -2409,12 +2409,12 @@
   "data": {
    "by": "Glyph",
    "l1": true,
-   "ts": 1798302451490,
+   "ts": 1798643772836,
    "atk": {},
    "spa": {},
    "note": "Change passive [Incinerate] -> [Incinerate + cosmic]\nReduce Placement limit from 4 > 3\n",
    "plim": 3,
-   "uniq": "[Star ring] \nAfter 100 Takedowns increase damage by 50% \nAfter 200 takedowns increase damage by 75% \nAfter 300 takedowns guarntee [Incinerate + cosmic] \nAfter 400 takedowns deal 1x his damage with [Void] to all enemies in range\n",
+   "uniq": "[Mark of the king]\nAll enemies hit by arthur become marked. Marked enemies lose all resistances and take 2.5x his damage every 5s the mark remains \nthe mark remains for 15s\n",
    "pcase": "avg",
    "rwMan": {
     "atk": {},
@@ -2430,7 +2430,7 @@
   },
   "author": "Glyph",
   "created_at": "2026-12-26T16:12:27.281397+00:00",
-  "updated_at": "2026-12-26T16:27:31.57+00:00"
+  "updated_at": "2026-12-30T15:16:12.916+00:00"
  },
  {
   "id": "9ce00a56-b5f0-4bd0-bb2c-4e15ab9689fd",
@@ -2910,5 +2910,114 @@
   "author": "Glyph",
   "created_at": "2026-12-29T17:26:49.454197+00:00",
   "updated_at": "2026-12-29T17:27:46.994+00:00"
+ },
+ {
+  "id": "5a58d837-420d-4f27-be72-86431410b5ec",
+  "unit": "Kongshita [Angel]",
+  "kind": "rework",
+  "data": {
+   "by": "Glyph",
+   "ts": 1798643544648,
+   "atk": {
+    "0": 250,
+    "2": 250,
+    "3": 250,
+    "4": 250,
+    "5": 250,
+    "6": 250,
+    "7": 250,
+    "8": 250,
+    "9": 250
+   },
+   "spa": {},
+   "note": "250% Dmg increase\n",
+   "uniq": "[Angel born in hell]\nFor every [Dark element] unit placed decrease this units attack by 30%\nfor every [Light element]unit placed Increase this units attack by 40% \n\ndeal 1.5x more damage to [dark] enemies",
+   "pcase": "avg",
+   "rwMan": {
+    "atk": {},
+    "spa": {}
+   },
+   "setup": {
+    "buf": 2,
+    "cat": 1.54,
+    "lead": 130,
+    "trait": "honored_one"
+   },
+   "title": "[MR] Gogeta rework",
+   "cmdAuto": {
+    "atk": {
+     "0": 250,
+     "2": 250,
+     "3": 250,
+     "4": 250,
+     "5": 250,
+     "6": 250,
+     "7": 250,
+     "8": 250,
+     "9": 250
+    },
+    "spa": {}
+   },
+   "cmdLast": {
+    "atk": 250
+   }
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-30T14:46:38.940341+00:00",
+  "updated_at": "2026-12-30T15:12:24.825+00:00"
+ },
+ {
+  "id": "00a6502b-7bbb-4199-95cd-150cec3a17dd",
+  "unit": "Wukong+",
+  "kind": "rework",
+  "data": {
+   "by": "Glyph",
+   "ts": 1798695068339,
+   "atk": {
+    "0": 450,
+    "2": 450,
+    "3": 450,
+    "4": 450,
+    "5": 450,
+    "6": 450,
+    "7": 450,
+    "8": 450,
+    "9": 450,
+    "10": 450,
+    "11": 450,
+    "12": 450
+   },
+   "spa": {},
+   "note": "450% atk increase",
+   "uniq": "[",
+   "rwMan": {
+    "atk": {},
+    "spa": {}
+   },
+   "title": "[SCR+] Jin mori rework",
+   "cmdAuto": {
+    "atk": {
+     "0": 450,
+     "2": 450,
+     "3": 450,
+     "4": 450,
+     "5": 450,
+     "6": 450,
+     "7": 450,
+     "8": 450,
+     "9": 450,
+     "10": 450,
+     "11": 450,
+     "12": 450
+    },
+    "spa": {}
+   },
+   "cmdLast": {
+    "atk": 450
+   }
+  },
+  "author": "Glyph",
+  "created_at": "2026-12-31T05:30:15.060047+00:00",
+  "updated_at": "2026-12-31T05:31:08.408+00:00"
  }
 ]
