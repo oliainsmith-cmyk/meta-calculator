@@ -1,4 +1,4 @@
-const CACHE="awtd-meta-v9.10.1";
+const CACHE="awtd-meta-v9.11.0";
 const CORE=["./","./index.html","./manifest.webmanifest","./icon.svg","./icons/icon-192.png","./icons/icon-512.png","./icons/icon-maskable-512.png","./icons/icon-180.png","./wiki-icons.js"];
 // v9.6.7: pictures and fonts live in their own cache that is KEPT across app updates, so portraits/keyart do not re-download and pop in after every release. Picture files are never overwritten in place (a changed picture gets a new name), so cached copies never go stale.
 const IMG="awtd-img-v1", IMG_MAX=1200;
