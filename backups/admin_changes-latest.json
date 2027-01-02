@@ -375,11 +375,11 @@
   "kind": "override",
   "data": {
    "note": "",
-   "score": 72
+   "score": 67
   },
   "author": "Glyph",
   "created_at": "2026-12-19T08:48:34.15476+00:00",
-  "updated_at": "2026-12-19T08:48:34.15476+00:00"
+  "updated_at": "2027-01-01T13:50:16.333+00:00"
  },
  {
   "id": "9f080e68-7656-48c1-a798-ef8fbb2f6dcc",
@@ -2438,11 +2438,11 @@
   "kind": "override",
   "data": {
    "note": "",
-   "score": 71
+   "score": 68
   },
   "author": "Glyph",
   "created_at": "2026-12-26T23:13:50.728412+00:00",
-  "updated_at": "2026-12-26T23:13:50.728412+00:00"
+  "updated_at": "2027-01-01T13:50:07.935+00:00"
  },
  {
   "id": "d07a994a-602a-42ac-90cf-18a48abe7a87",
@@ -3025,5 +3025,29 @@
   "author": "Glyph",
   "created_at": "2026-12-31T05:30:15.060047+00:00",
   "updated_at": "2026-12-31T13:57:24.683+00:00"
+ },
+ {
+  "id": "3203a0e1-8980-4b68-a875-9d574bedaab3",
+  "unit": "Kongkun [GT]++",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 67
+  },
+  "author": "Glyph",
+  "created_at": "2027-01-01T13:49:19.240535+00:00",
+  "updated_at": "2027-01-01T13:49:28.668+00:00"
+ },
+ {
+  "id": "7a46b672-3edb-4df4-b0b4-b006d633ca07",
+  "unit": "Void Captain",
+  "kind": "override",
+  "data": {
+   "note": "",
+   "score": 67
+  },
+  "author": "Glyph",
+  "created_at": "2027-01-01T13:49:42.444324+00:00",
+  "updated_at": "2027-01-01T13:49:42.444324+00:00"
  }
 ]
